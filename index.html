@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interview Masterclass — শুনুন · দেখুন · পড়ুন</title>
 <meta name="description" content="বাংলায় সহজ interview প্রস্তুতি: audio শুনুন, visual poster দেখুন, topic পড়ুন। Bangladesh ও International আলাদা।">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--text:#1a1a18;--muted:#5c5c58;--border:#e3e3de;--accent:#0f6b4f;--accent-soft:#e6f2ed;--warn:#fff4e0}
@@ -226,7 +227,7 @@ function resolve(u,base){
   const path=decodeURIComponent(url.pathname.slice(1));let frag=url.hash.slice(1);
   try{frag=decodeURIComponent(frag)}catch(e){}
   if(path.endsWith(".md"))return {href:read(path)+(frag?"#"+frag:"")};
-  return {href:path+url.hash,file:true};
+  return {href:"."+url.pathname.replace(/^\/+/,"/")+url.hash,file:true};
 }
 function inline(src,base){
   const keep=[];const hold=h=>"\u0000"+(keep.push(h)-1)+"\u0000";
@@ -250,7 +251,7 @@ const indent=l=>l.length-l.trimStart().length;
 const startsBlock=l=>RE.fence.test(l)||RE.head.test(l)||RE.hr.test(l)||RE.quote.test(l)||RE.item.test(l)||RE.open.test(l)||RE.close.test(l)||RE.row.test(l);
 function mdToHtml(md,path){
   const ctx={path,slugs:new Map(),tasks:new Map(),done:store.get("ticks",{})[path]||{}};
-  return blocks(md.replace(/\r\n?/g,"\n").split("\n"),ctx);
+  return blocks(md.replace(/[\u0000\u0001]/g,"").replace(/\r\n?/g,"\n").split("\n"),ctx);
 }
 function blocks(L,ctx){
   let h="",i=0;const t=s=>inline(s,ctx.path);
@@ -434,12 +435,17 @@ function quick(title,sub,track,topic){
 
 /* ---------- reader and routing ---------- */
 let shown=null,visit=0; /* shown = the file now on screen; visit stops a slow file from replacing a newer page */
+/* Only Markdown files from this site. A link such as #read/https://other.site/x.md must not load. */
+function ownFile(path){
+  try{const root=new URL(".",location.href.split("#")[0]),u=new URL(path,root);
+    return u.origin===root.origin&&u.pathname.startsWith(root.pathname)&&u.pathname.endsWith(".md")&&!u.search}catch(e){return false}
+}
 async function reader(path,frag){
   const mine=++visit;
   if(shown!==path){
     shown=null;app.innerHTML=backBtn()+`<p class="sub">লোড হচ্ছে…</p>`;
     let md;
-    try{const r=await fetch(path);if(!r.ok)throw new Error(r.status);md=await r.text()}
+    try{if(!ownFile(path))throw new Error("not our file");const r=await fetch(path);if(!r.ok)throw new Error(r.status);md=await r.text()}
     catch(e){if(mine===visit)app.innerHTML=backBtn()+`<div class="note">এই file টা লোড করা যায়নি। Internet দেখে আবার চেষ্টা করুন, অথবা <a href="${esc(REPO+encodeURI(path))}" target="_blank" rel="noopener">GitHub-এ খুলুন</a>।</div>`;return}
     if(mine!==visit)return;
     app.innerHTML=backBtn()+`<div class="reader">${mdToHtml(md,path)}</div>`+backBtn();shown=path;
