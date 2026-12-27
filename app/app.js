@@ -48,7 +48,7 @@ function addPart(id,d){const p=store.get("parts",{});p[id]=Math.max(0,(p[id]||0)
 const inPlan=(x,nos,re)=>nos.includes(x[2])&&(!re||re.test(x[1]));
 const pool=t=>(t.read||[]).flatMap(([p,nos,re])=>(UNITS[p]||[]).filter(x=>inPlan(x,nos,re)).map(x=>({p,s:x[0],t:x[1]})));
 function progress(t){const a=pool(t),left=a.filter(x=>!isRead(x.p,x.s));return {all:a.length,done:a.length-left.length,next:left[0]||(t.loop?a[0]:null)}}
-const taskDone=t=>{const v=ticks()[t.id];if(v!==undefined)return v;if(partsDone(t.id)>=partsOf(t))return true;if(t.read&&!t.loop){const p=progress(t);return p.all>0&&p.done===p.all}return false};
+const taskDone=t=>{const v=ticks()[t.id];if(v!==undefined)return v===true;if(partsDone(t.id)>=partsOf(t))return true;if(t.read&&!t.loop){const p=progress(t);return p.all>0&&p.done===p.all}return false};
 const taskHref=t=>{if(t.go)return t.go;if(t.to)return read(t.to);const n=progress(t).next||pool(t)[0];return n?read(n.p+"#"+n.s):read(t.read[0][0])};
 const weekKey=()=>pathKey()==="90"?"week":"week"+pathKey();
 /* A week chosen by hand is the starting point. Finished weeks after it are still skipped. */
@@ -377,7 +377,7 @@ function startCards(gate){
   else{const c=cardStats(),due=d.filter(x=>p[x.k]&&p[x.k][1]<=now).sort((a,b)=>p[a.k][1]-p[b.k][1]),fr=d.filter(x=>!p[x.k]).slice(0,c.fresh);run={q:[...due,...fr].slice(0,ROUND)}}
   Object.assign(run,{i:0,n:run.q.length,ok:0,miss:new Set(),open:false});
 }
-const sessionHead=(exit,a,b)=>`<div class="shead"><a class="x" href="${exit}" aria-label="বন্ধ করুন">${icon("x")}</a><progress max="${b}" value="${a}" aria-label="অগ্রগতি"></progress><span class="pos">${Math.min(a+1,b)} / ${b}</span></div>`;
+const sessionHead=(exit,a,b)=>`<div class="shead"><a class="x" href="${exit}" aria-label="বন্ধ করুন">${icon("x")}</a><progress max="${Number(b)}" value="${Number(a)}" aria-label="অগ্রগতি"></progress><span class="pos">${Math.min(Number(a)+1,Number(b))} / ${Number(b)}</span></div>`;
 /* card backs are our own file, but only these tags are let through */
 const rich=s=>tidy(esc(s)).replace(/&lt;(\/?(?:b|i|code)|br\s*\/?)&gt;/g,"<$1>").replace(/&amp;(lt|gt|amp|quot|nbsp|#\d+);/g,"&$1;");
 function cardView(){
@@ -424,7 +424,7 @@ function startMcq(cat){
   store.set("mcq",{q,i:0,a:[],test:s.test,cat,d:today()});return true;
 }
 function mcqView(){
-  const m=store.get("mcq",null);if(!m)return pageMcq();
+  const m=store.get("mcq",null);if(!m||!m.q.every(x=>BANK[x]))return pageMcq();
   if(m.i>=m.q.length)return mcqEnd(m);
   const q=BANK[m.q[m.i]],my=m.a[m.i],seen=my!==undefined&&!m.test;
   show(`${sessionHead("#practice",m.i,m.q.length)}<div class="sbody"><div class="ask" id="ask" role="heading" aria-level="1">${q.s}</div><div class="opts">${q.o.map((o,k)=>{
@@ -483,7 +483,17 @@ async function pageSearch(){
 }
 
 /* ---------- settings ---------- */
-const KEEP=["ticks","parts","read","last","lastDoc","day","days","week","week60","week30","path","moved","own","allopen","size","date","cards","newcards","stack","mcq","mcqseen","mcqset","resume","speed"];
+/* What a saved progress file may hold. The file comes from outside, so each value is checked before it is kept. */
+const isInt=v=>Number.isInteger(v)&&v>=0,isBool=v=>typeof v==="boolean",isText=v=>typeof v==="string",isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const mapOf=f=>v=>isObj(v)&&Object.values(v).every(f),listOf=f=>v=>Array.isArray(v)&&v.every(f),oneOf=(...a)=>v=>a.includes(v);
+const SHAPE={
+  ticks:mapOf(mapOf(isBool)),parts:mapOf(isInt),read:mapOf(mapOf(isInt)),last:mapOf(isText),
+  lastDoc:v=>isObj(v)&&[v.p,v.s,v.t,v.d].every(isText),day:v=>isObj(v)&&isInt(v.d)&&mapOf(isBool)(v.done),days:listOf(isInt),
+  week:isInt,week60:isInt,week30:isInt,path:oneOf("90","60","30",null),moved:isBool,own:mapOf(isText),allopen:isBool,size:oneOf("","17","20","22"),
+  date:v=>isText(v)&&/^(\d{4}-\d\d-\d\d)?$/.test(v),cards:mapOf(v=>listOf(isInt)(v)&&v.length===4),newcards:v=>isObj(v)&&isInt(v.d)&&isInt(v.n),
+  stack:v=>isText(v)&&/^[a-z]+$/.test(v),mcq:v=>isObj(v)&&listOf(isInt)(v.q)&&v.q.length>0&&isInt(v.i)&&listOf(isInt)(v.a)&&isBool(v.test)&&isText(v.cat),
+  mcqseen:mapOf(isInt),mcqset:v=>isObj(v)&&[10,30,60].includes(v.n)&&isBool(v.test),resume:v=>isObj(v)&&isText(v.file)&&isInt(v.t),speed:v=>typeof v==="number"&&v>=.5&&v<=3};
+const KEEP=Object.keys(SHAPE);
 function pageSettings(){
   show(`${crumb("#today","আজ")}<h1>Setting</h1><section><h2>আলো</h2><div class="seg" role="group" aria-label="Theme">${[["light","দিন"],["dark","রাত"]].map(([k,t])=>`<button type="button" data-theme-set="${k}" aria-pressed="${document.documentElement.dataset.theme===k}">${t}</button>`).join("")}</div></section>
   <section><h2>লেখার মাপ</h2><div class="seg" role="group" aria-label="লেখার মাপ">${[["17","ছোট"],["","সাধারণ"],["20","বড়"],["22","আরও বড়"]].map(([k,t])=>`<button type="button" data-size-set="${k}" aria-pressed="${(store.get("size","")||"")===k}">${t}</button>`).join("")}</div></section>
@@ -493,7 +503,7 @@ function pageSettings(){
 function exportAll(){const o={};KEEP.forEach(k=>{const v=store.get(k,null);if(v!==null)o[k]=v});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"interview-masterclass",v:1,o})],{type:"application/json"}));a.download="interview-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function importAll(f){
   let m="এই ফাইলটা এই app-এর নয়।";
-  try{const j=JSON.parse(await f.text());if(j.app==="interview-masterclass"&&j.o&&typeof j.o==="object"){KEEP.forEach(k=>{if(k in j.o)store.set(k,j.o[k])});m="Progress এসেছে।"}}catch(e){}
+  try{const j=JSON.parse(await f.text());if(j.app==="interview-masterclass"&&j.o&&typeof j.o==="object"){let bad=0;KEEP.forEach(k=>{if(!(k in j.o))return;if(SHAPE[k](j.o[k]))store.set(k,j.o[k]);else bad++});m=bad?"কিছু অংশ পড়া গেল না, বাকি progress এসেছে।":"Progress এসেছে।"}}catch(e){}
   if($("setmsg"))$("setmsg").textContent=m;
 }
 
