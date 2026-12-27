@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Masterclass — শুনুন · দেখুন · পড়ুন</title>
+<meta name="description" content="বাংলায় সহজ interview প্রস্তুতি: audio শুনুন, visual poster দেখুন, topic পড়ুন। Bangladesh ও International আলাদা।">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1a1a18;--muted:#5c5c58;--border:#e3e3de;--accent:#0f6b4f;--accent-soft:#e6f2ed;--warn:#fff4e0}
+[data-theme=dark]{--bg:#141412;--card:#1e1e1b;--text:#f0efe9;--muted:#a8a79f;--border:#33332f;--accent:#4cc9a0;--accent-soft:#1d2f28;--warn:#332a18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7}
+a{color:var(--accent)}button{font:inherit;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 150px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px}
+header.top .logo{font-weight:700;font-size:19px;flex:1}
+.iconbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;min-width:48px;min-height:48px;font-size:20px}
+h1{font-size:28px;line-height:1.35;margin:18px 0 4px}h2{font-size:22px;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0 0 16px}
+.biggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigbtn{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 16px;text-align:left;color:var(--text);min-height:118px}
+.bigbtn .em{font-size:34px;display:block}.bigbtn .t{font-size:22px;font-weight:700;display:block;margin-top:6px}
+.bigbtn .d{color:var(--muted);font-size:15px;display:block}
+.bigbtn:active{border-color:var(--accent);background:var(--accent-soft)}
+.search{width:100%;padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:10px 0}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:8px 0;color:var(--text);min-height:64px}
+.row .grow{flex:1}.row .title{font-weight:600;display:block}.row .meta{color:var(--muted);font-size:14px;display:block}
+.play{width:52px;height:52px;flex:none;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:20px}
+[data-theme=dark] .play{color:#0c1a14}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--accent-soft);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:10px 16px;min-height:48px;font-weight:600}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mini button{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;min-height:48px}
+.back{background:none;border:none;color:var(--accent);font-weight:700;padding:12px 0;min-height:48px;font-size:18px}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#player .pt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player audio{width:100%;margin-top:6px}
+#player .ctl{display:flex;gap:8px;align-items:center}
+#player .ctl button{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;min-height:44px}
+.hidden{display:none!important}
+.reader{font-size:17px;overflow-wrap:break-word}
+.reader h1{font-size:26px}.reader h2{font-size:22px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.reader h3{font-size:19px}.reader table{border-collapse:collapse;display:block;overflow-x:auto;margin:12px 0}
+.reader th,.reader td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+.reader th{background:var(--accent-soft)}
+.reader code{background:var(--accent-soft);padding:1px 6px;border-radius:6px;font-size:15px}
+.reader pre{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;overflow-x:auto}
+.reader pre code{background:none;padding:0}
+.reader blockquote{border-left:4px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--muted)}
+.note{background:var(--warn);border-radius:14px;padding:14px 16px;margin:14px 0}
+@media(max-width:520px){.biggrid{grid-template-columns:1fr 1fr}.bigbtn{min-height:108px;padding:18px 14px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">🎓 Interview Masterclass</div>
+  <button class="iconbtn" id="themeBtn" aria-label="Dark / light">🌙</button>
+</header>
+<main class="wrap" id="app"></main>
+
+<div id="player" class="hidden">
+  <div class="pt" id="playerTitle">—</div>
+  <audio id="audioEl" controls preload="metadata"></audio>
+  <div class="ctl">
+    <button id="prevBtn">⏮ আগের</button>
+    <button id="nextBtn">পরের ⏭</button>
+    <button data-speed="0.75">0.75×</button>
+    <button data-speed="1">1×</button>
+    <button data-speed="1.25">1.25×</button>
+    <button data-speed="1.5">1.5×</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+const AUDIO=[
+["intro-and-plan","শুরু ও পুরা Plan","15 মিনিট"],
+["software-engineering","Software Engineering কী, সব Foundation","42 মিনিট"],
+["sql","SQL — Join, Index, সব Question","49 মিনিট"],
+["schema-design","Schema Design + FD (Functional Dependency)","48 মিনিট"],
+["laravel-php","Laravel + PHP","31 মিনিট"],
+["node-typescript","Node.js + TypeScript","31 মিনিট"],
+["react-nextjs","React + Next.js","61 মিনিট"],
+["api-auth-security","API, Auth ও Security","59 মিনিট"],
+["system-design","System Design","59 মিনিট"],
+["dsa-oop-cs","DSA, OOP ও CS Fundamental","57 মিনিট"],
+["devops-production","CI/CD + DevOps + Production","61 মিনিট"],
+["ai-llm","AI / LLM Systems","43 মিনিট"],
+["real-world-scenarios","Real-World Production সমস্যা","52 মিনিট"],
+["behavioral-hr","Behavioral ও HR Question","40 মিনিট"],
+["any-stack","যেকোনো Stack, যেকোনো Question","41 মিনিট"],
+["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer — Personal ও Tricky","24 মিনিট"],
+["global-interview","🌍 International Interview — US, EU, Remote","34 মিনিট"],
+["forward-deployed-engineer","FDE — Forward Deployed Engineer","29 মিনিট"],
+["roles-and-domains","সব Role ও Domain","19 মিনিট"],
+["beyond-technical","Technical-এর বাইরে — Salary, Offer, Joining","26 মিনিট"]];
+const TOPICS=[
+["software-engineering","Software Engineering Foundation"],["sql","SQL"],["schema-design","Schema Design + FD"],
+["laravel-php","Laravel + PHP"],["node-typescript","Node.js + TypeScript"],["react-nextjs","React + Next.js"],
+["api-auth-security","API, Auth ও Security"],["system-design-scenarios","System Design"],
+["dsa-oop-cs","DSA, OOP ও CS"],["devops-production","CI/CD + DevOps"],
+["ai-llm","AI / LLM"],["real-world-scenarios","Real-World সমস্যা"],
+["behavioral-hr","Behavioral ও HR"],["any-stack","যেকোনো Stack"],
+["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer"],["global-interview","🌍 International Interview"],
+["forward-deployed-engineer","FDE — Forward Deployed Engineer"],["roles-and-domains","সব Role ও Domain"]];
+const POSTERS=[
+["master-map","🗺️ পুরা Map এক Page-এ"],["software-engineering","Software Engineering"],
+["sql","SQL"],["schema-design","Schema + FD"],["laravel-php","Laravel + PHP"],
+["node-typescript","Node + TypeScript"],["react-nextjs","React + Next.js"],
+["api-auth-security","API, Auth, Security"],["system-design","System Design"],
+["dsa-oop-cs","DSA, OOP, CS"],["devops-production","CI/CD + DevOps"],
+["ai-llm","AI / LLM"],["real-world-scenarios","Real-World সমস্যা"],
+["behavioral-hr","Behavioral ও HR"],["any-stack","যেকোনো Stack"],
+["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer"],["global-interview","🌍 International"],
+["forward-deployed-engineer","FDE"],["roles-and-domains","সব Role ও Domain"],
+["beyond-technical","Technical-এর বাইরে"],["extras","অনুশীলনের সব যন্ত্র"]];
+const EXTRAS=[
+["glossary-bangla.md","📚 Glossary — সহজ বাংলায় সব শব্দ"],
+["extras/mcq-bank.md","📝 MCQ Bank — 240টা প্রশ্ন"],
+["extras/anki-README.md","🃏 Anki Cards — 415টা, মুখস্থের জন্য"],
+["extras/mock-interviews.md","🎤 Mock Interview — চাপের মধ্যে অনুশীলন"],
+["extras/coding-drills.md","💻 Coding Drills — 15টা Pattern"],
+["extras/english-phrases-bangla.md","🗣️ Interview English — 111টা বাক্য"],
+["extras/interview-day.md","📅 Interview-এর দিন — Checklist"],
+["extras/study-calendar-90.md","🗓️ পড়ার Plan — 90 / 60 / 30 দিন"],
+["extras/beyond-technical.md","💰 Salary, Offer, Probation, Joining"],
+["extras/company-prep-template.md","🏢 Company অনুযায়ী প্রস্তুতি"],
+["question-bank.md","❓ Question Bank"],
+["project-defence.md","🛡️ নিজের Project বোঝানো"],
+["phase-0-basics.md","Phase 0 — Basic ঠিক করা"],
+["phase-1-core.md","Phase 1 — Core গভীরে"],
+["phase-2-senior.md","Phase 2 — Senior Level"],
+["phase-3-mock.md","Phase 3 — Mock ও Negotiation"],
+["resources.md","🔗 Free Resources"]];
+const app=document.getElementById("app");
+const audioEl=document.getElementById("audioEl");
+let cur=-1;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function go(hash){location.hash=hash}
+function playTrack(i){
+  cur=i;const a=AUDIO[i];
+  document.getElementById("player").classList.remove("hidden");
+  document.getElementById("playerTitle").textContent="🎧 "+a[1]+" · "+a[2];
+  audioEl.src="audio/"+a[0]+".mp3";audioEl.play().catch(()=>{});
+  try{localStorage.setItem("lastTrack",String(i))}catch(e){}
+}
+audioEl.addEventListener("ended",()=>{if(cur<AUDIO.length-1)playTrack(cur+1)});
+document.getElementById("nextBtn").onclick=()=>{if(cur<AUDIO.length-1)playTrack(cur+1)};
+document.getElementById("prevBtn").onclick=()=>{if(cur>0)playTrack(cur-1)};
+document.querySelectorAll("[data-speed]").forEach(b=>b.onclick=()=>{audioEl.playbackRate=parseFloat(b.dataset.speed)});
+const themeBtn=document.getElementById("themeBtn");
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("theme",t)}catch(e){}}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+try{setTheme(localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){setTheme("light")}
+
+function home(){
+  app.innerHTML=`
+  <h1>Interview-এর সব প্রস্তুতি<br>এক জায়গায়</h1>
+  <p class="sub">বাংলায় সহজ করে। শুনুন, দেখুন, পড়ুন — যেটা ইচ্ছা, এক tap-এ।</p>
+  <input class="search" id="q" type="search" placeholder="🔍 খুঁজুন — যেমন: SQL, salary, FDE, join">
+  <div id="results"></div>
+  <div class="biggrid" style="margin-top:14px">
+    <button class="bigbtn" onclick="go('#listen')"><span class="em">🎧</span><span class="t">শুনুন</span><span class="d">20টা audio · চোখ বন্ধ করে শোনা যাবে</span></button>
+    <button class="bigbtn" onclick="go('#posters')"><span class="em">🖼️</span><span class="t">দেখুন</span><span class="d">Visual poster · এক নজরে সব</span></button>
+    <button class="bigbtn" onclick="go('#topics')"><span class="em">📖</span><span class="t">পড়ুন</span><span class="d">18টা topic · বাংলা + English line</span></button>
+    <button class="bigbtn" onclick="go('#extras')"><span class="em">🧰</span><span class="t">অনুশীলন</span><span class="d">MCQ · Anki · Mock · Glossary</span></button>
+  </div>
+  <h2>সরাসরি যান</h2>
+  <div class="chips">
+    <button class="chip" onclick="go('#bd')">🇧🇩 বাংলাদেশ Interview</button>
+    <button class="chip" onclick="go('#global')">🌍 International Interview</button>
+    <button class="chip" onclick="go('#fde')">FDE</button>
+    <button class="chip" onclick="go('#fd')">FD — Functional Dependency</button>
+    <button class="chip" onclick="go('#devops')">CI/CD + DevOps</button>
+  </div>
+  <div class="note">🇧🇩 বাংলাদেশ আর 🌍 International <b>সম্পূর্ণ আলাদা</b> রাখা হয়েছে — process, salary, culture সব আলাদা। একটার কৌশল অন্যটায় মেশাবেন না।</div>
+  <h2>কোথা থেকে শুরু করবেন?</h2>
+  <button class="row" onclick="playTrack(0)"><span class="play" style="display:grid;place-items:center">▶</span><span class="grow"><span class="title">প্রথমে এইটা শুনুন — শুরু ও পুরা Plan</span><span class="meta">15 মিনিট · তারপর SQL থেকে এগোন</span></span></button>`;
+  const q=document.getElementById("q"),res=document.getElementById("results");
+  q.oninput=()=>{
+    const v=q.value.trim().toLowerCase();if(!v){res.innerHTML="";return}
+    let h="";
+    AUDIO.forEach((a,i)=>{if((a[1]+a[0]).toLowerCase().includes(v))h+=`<button class="row" onclick="playTrack(${i})"><span>🎧</span><span class="grow"><span class="title">${esc(a[1])}</span><span class="meta">Audio · ${a[2]}</span></span></button>`});
+    TOPICS.forEach(t=>{if((t[1]+t[0]).toLowerCase().includes(v))h+=`<button class="row" onclick="go('#read/topics/${t[0]}.md')"><span>📖</span><span class="grow"><span class="title">${esc(t[1])}</span><span class="meta">পড়ুন</span></span></button>`});
+    POSTERS.forEach(p=>{if((p[1]+p[0]).toLowerCase().includes(v))h+=`<button class="row" onclick="go('#read/visuals/${p[0]}.md')"><span>🖼️</span><span class="grow"><span class="title">${esc(p[1])}</span><span class="meta">Poster দেখুন</span></span></button>`});
+    EXTRAS.forEach(e=>{if(e[1].toLowerCase().includes(v))h+=`<button class="row" onclick="go('#read/${e[0]}')"><span>🧰</span><span class="grow"><span class="title">${esc(e[1])}</span></span></button>`});
+    res.innerHTML=h||`<p class="sub">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>`;
+  };
+}
+function backBtn(){return `<button class="back" onclick="go('#home')">← ফিরে যান</button>`}
+function listen(){
+  app.innerHTML=backBtn()+`<h1>🎧 শুনুন</h1><p class="sub">20টা track, মোট প্রায় 14 ঘণ্টা। একটা শেষ হলে পরেরটা নিজে চলবে।</p>`+
+  AUDIO.map((a,i)=>`<button class="row" onclick="playTrack(${i})"><span class="play" style="display:grid;place-items:center">▶</span><span class="grow"><span class="title">${i+1}. ${esc(a[1])}</span><span class="meta">${a[2]}</span></span></button>`).join("");
+}
+function listPage(title,sub,items,icon,prefix){
+  app.innerHTML=backBtn()+`<h1>${title}</h1><p class="sub">${sub}</p>`+
+  items.map(it=>`<button class="row" onclick="go('#read/${prefix}${it[0]}.md')"><span style="font-size:24px">${icon}</span><span class="grow"><span class="title">${esc(it[1])}</span></span><span>›</span></button>`).join("");
+}
+function extras(){
+  app.innerHTML=backBtn()+`<h1>🧰 অনুশীলন</h1><p class="sub">MCQ, Anki, mock, glossary — সব এইখানে।</p>`+
+  EXTRAS.map(e=>`<button class="row" onclick="go('#read/${e[0]}')"><span class="grow"><span class="title">${esc(e[1])}</span></span><span>›</span></button>`).join("")+
+  `<a class="row" style="text-decoration:none" href="extras/anki-cards.tsv" download><span class="grow"><span class="title">⬇️ Anki cards file নামান (.tsv)</span><span class="meta">415টা card · Anki app-এ import করুন</span></span></a>`;
+}
+function quick(title,sub,audioIdx,poster,topic){
+  app.innerHTML=backBtn()+`<h1>${title}</h1><p class="sub">${sub}</p>
+  <button class="row" onclick="playTrack(${audioIdx})"><span class="play" style="display:grid;place-items:center">▶</span><span class="grow"><span class="title">🎧 শুনুন</span><span class="meta">${AUDIO[audioIdx][1]} · ${AUDIO[audioIdx][2]}</span></span></button>
+  <button class="row" onclick="go('#read/visuals/${poster}.md')"><span style="font-size:24px">🖼️</span><span class="grow"><span class="title">Poster দেখুন</span><span class="meta">এক নজরে সব</span></span><span>›</span></button>
+  <button class="row" onclick="go('#read/topics/${topic}.md')"><span style="font-size:24px">📖</span><span class="grow"><span class="title">বিস্তারিত পড়ুন</span><span class="meta">বাংলা ব্যাখ্যা + English interview line</span></span><span>›</span></button>`;
+}
+function inline(s){
+  s=esc(s);
+  s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{
+    if(/^(https?:|mailto:|#)/.test(u))return `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+    return `<a href="#read/${u.replace(/^\.\//,"")}">${t}</a>`});
+  return s;
+}
+function mdToHtml(md){
+  const lines=md.split("\n");let h="",i=0,inList=false,listTag="ul";
+  const closeList=()=>{if(inList){h+="</"+listTag+">";inList=false}};
+  while(i<lines.length){
+    let ln=lines[i];
+    if(ln.startsWith("```")){closeList();let code="";i++;while(i<lines.length&&!lines[i].startsWith("```")){code+=lines[i]+"\n";i++}i++;h+="<pre><code>"+esc(code)+"</code></pre>";continue}
+    if(/^\|.*\|\s*$/.test(ln)&&i+1<lines.length&&/^\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      closeList();const cells=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      h+="<table><tr>"+cells(ln).map(c=>"<th>"+inline(c)+"</th>").join("")+"</tr>";i+=2;
+      while(i<lines.length&&/^\|.*\|\s*$/.test(lines[i])){h+="<tr>"+cells(lines[i]).map(c=>"<td>"+inline(c)+"</td>").join("")+"</tr>";i++}
+      h+="</table>";continue}
+    const hd=ln.match(/^(#{1,6})\s+(.*)/);
+    if(hd){closeList();const n=Math.min(hd[1].length+0,6);h+=`<h${n}>${inline(hd[2])}</h${n}>`;i++;continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(ln)){closeList();h+="<hr>";i++;continue}
+    if(/^\s*>\s?/.test(ln)){closeList();h+="<blockquote>"+inline(ln.replace(/^\s*>\s?/,""))+"</blockquote>";i++;continue}
+    const ul=ln.match(/^\s*[-*]\s+(.*)/),ol=ln.match(/^\s*\d+[.)]\s+(.*)/);
+    if(ul||ol){const tag=ol?"ol":"ul";if(!inList||listTag!==tag){closeList();h+="<"+tag+">";inList=true;listTag=tag}h+="<li>"+inline((ul||ol)[1])+"</li>";i++;continue}
+    closeList();
+    if(ln.trim())h+="<p>"+inline(ln)+"</p>";
+    i++;
+  }
+  closeList();return h;
+}
+async function reader(path){
+  app.innerHTML=backBtn()+`<p class="sub">লোড হচ্ছে…</p>`;window.scrollTo(0,0);
+  try{
+    const r=await fetch(path);if(!r.ok)throw new Error(r.status);
+    const md=await r.text();
+    app.innerHTML=backBtn()+`<div class="reader">${mdToHtml(md)}</div>`+backBtn();
+  }catch(e){
+    app.innerHTML=backBtn()+`<div class="note">এই file টা লোড করা যায়নি। <a href="${esc(path)}">সরাসরি খুলুন</a></div>`;
+  }
+}
+function route(){
+  const hash=location.hash||"#home";window.scrollTo(0,0);
+  if(hash.startsWith("#read/"))return reader(decodeURIComponent(hash.slice(6)));
+  switch(hash){
+    case "#listen":return listen();
+    case "#posters":return listPage("🖼️ দেখুন","Visual poster — এক নজরে পুরা topic। 60 second তাকিয়ে মনে রাখুন।",POSTERS,"🖼️","visuals/");
+    case "#topics":return listPage("📖 পড়ুন","18টা topic — বাংলা ব্যাখ্যা, English interview line, trap, অনুশীলন।",TOPICS,"📖","topics/");
+    case "#extras":return extras();
+    case "#bd":return quick("🇧🇩 বাংলাদেশ Interview","Personal, tricky, nervous-making question — job change, dropout, পাঁচ বছরে এত কাজ, salary trap। International থেকে আলাদা।",15,"bangladesh-interviewer","bangladesh-interviewer");
+    case "#global":return quick("🌍 International Interview","US, EU, remote, FAANG loop, visa, USD salary। বাংলাদেশ থেকে আলাদা।",16,"global-interview","global-interview");
+    case "#fde":return quick("FDE — Forward Deployed Engineer","Customer-এর ভিতরে বসে সমস্যা বুঝে solution বানানো role।",17,"forward-deployed-engineer","forward-deployed-engineer");
+    case "#fd":return quick("FD — Functional Dependency","Armstrong axioms, closure, candidate key, 1NF থেকে BCNF — schema poster-এর FD অংশে।",3,"schema-design","schema-design");
+    case "#devops":return quick("CI/CD + DevOps","Pipeline, Docker, Kubernetes, Terraform, monitoring, rollback — কোনো ফাঁক নেই।",10,"devops-production","devops-production");
+    default:return home();
+  }
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>

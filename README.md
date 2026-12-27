@@ -1,5 +1,8 @@
 # Full Stack / Senior Interview Roadmap
 
+> **🌐 Live web app (সহজ):** https://riazbd.github.io/full-stack-interview-roadmap/ — শুনুন, দেখুন, পড়ুন, সব এক tap-এ। GitHub ঘাঁটা লাগবে না।
+
+
 **Nav:** [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
 
 ## 🇧🇩 কীভাবে খুলবে (সহজ ধাপ)
