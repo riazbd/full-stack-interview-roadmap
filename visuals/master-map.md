@@ -8,7 +8,7 @@
 
 > 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা বাড়ির ছাদ: এখান থেকে ১২টা ঘরই দেখা যায়, কোন ঘর কোনটার সাথে জোড়া। প্রথমে পুরো শহরের ছবিটা ৬০ সেকেন্ড দেখো, ঢেকে মুখে বলো।
 > তারপর একটা click-এর যাত্রা ধাপে ধাপে বলো, এটাই "তোমার stack বোঝাও" প্রশ্নের উত্তর।
-> ৯০ দিনের রাস্তায় নিজের জায়গাটা চিহ্নিত করো, পরের ধাপের exit test পাস না করে এগোবে না।
+> ১২ সপ্তাহের রাস্তায় নিজের জায়গাটা চিহ্নিত করো। ছয়টা শেষ পরীক্ষা পাশ করলে পড়া থামাও।
 > কোনো ঘরে দুর্বল লাগলে নিচের link ধরে সেই পোস্টারে যাও, আবার ছাদে ফিরে আসো।
 
 ## 🇧🇩 পদ্ধতিটা সহজ বাংলায় (আগে এটা পড়ো) / The method in simple Bangla first
@@ -17,9 +17,9 @@
 
 **Memory palace (মনে মনে বাড়ি):** মনে করো একটা বাড়ি, তার ১২টা ঘর। SQL রান্নাঘরে, system design ছাদে, behavioral চায়ের আড্ডায়। প্রতিটা ধারণা একটা জিনিস হয়ে ঘরের নির্দিষ্ট জায়গায় থাকে, জায়গা বদলায় না। Interview-তে প্রশ্ন এলে paragraph মনে করো না: ঘরে ঢুকে চারপাশে যা দেখছ তা বর্ণনা করো।
 
-**Spaced schedule (ফাঁক দিয়ে আবার দেখা):** আজ শেখো, কাল শুধু one-glance বাক্স, ৩ দিন পর 🔴 ফাঁদ আর 🔵 লাইন, ৭ দিন পর পুরো বাড়ি হাঁটো, ২১ দিন পর কাউকে শেখানোর মতো করে বলো। Interview-এর সকালে শুধু one-glance আর ফাঁদ, নতুন কিছু না। ভুলে যাওয়ার ঠিক আগের মুহূর্তে আবার দেখলেই মনে থাকে সবচেয়ে বেশি দিন।
+**Spaced schedule (ফাঁক দিয়ে আবার দেখা):** আজ শেখো, কাল শুধু one-glance বাক্স, ৩ দিন পর 🔴 ফাঁদ আর 🔵 লাইন, ৭ দিন পর পুরো বাড়ি হাঁটো, ২১ দিন পর কাউকে শেখানোর মতো করে বলো। Interview-এর সকালে পড়া নয়। ভুলে যাওয়ার ঠিক আগের মুহূর্তে আবার দেখলেই মনে থাকে সবচেয়ে বেশি দিন।
 
-*English, short: look 60 seconds, cover, say aloud, check only the misses. One house, 12 fixed rooms; in the interview, walk the room and describe it. Review Day 0, 1, 3, 7, 21, then only one-glance boxes on interview morning.*
+*English, short: look 60 seconds, cover, say aloud, check only the misses. One house, 12 fixed rooms; in the interview, walk the room and describe it. Review Day 0, 1, 3, 7, 21. No study on the interview morning.*
 
 
 > 🏠 One house, 12 rooms ([README](README.md)). This page is the **roof terrace** (⑦ System Design): stand here and see how every room connects into one living city. 👁️ Glance at this before any system-design or "explain your stack" question.
@@ -138,68 +138,29 @@ flowchart LR
 
 ---
 
-## 🛣️ 2. The 90-Day Road (you are somewhere on this road: find your marker)
+## 🛣️ 2. The 12-Week Road (find your marker)
 
-> 🇧🇩 সহজ বাংলায়: ৯০ দিনের রাস্তা: তুমি এখন কোন ধাপে আছ, পরের ধাপে যেতে কী পারতে হবে।
+> 🇧🇩 সহজ বাংলায়: ১২ সপ্তাহের রাস্তা: তুমি এখন কোথায়, আর কখন থামবে। পুরো তালিকা: [study-calendar-90.md](../extras/study-calendar-90.md)
 
 ```mermaid
-flowchart LR
-    Start(["🚪 Day 0<br/>Enter the house"]) --> P0
-
-    subgraph P0["PHASE 0 - Days 1-14 - Foundations"]
-        A1["🍳 SQL basics<br/>SELECT, JOIN, GROUP BY"]
-        A2["📜 Schema thinking<br/>keys, relations"]
-        A3["🧰 DSA warm-up<br/>arrays, strings, hashmap"]
-        A4["☕ Your story<br/>60-second intro"]
-        A1 --> A2 --> A3 --> A4
-    end
-
-    P0 --> T0{"🚧 Exit test 0<br/>Write 10 queries cold<br/>+ explain a JOIN aloud"}
-
-    subgraph P1["PHASE 1 - Days 15-35 - Core Stack"]
-        B1["👨‍🍳 Laravel deep<br/>lifecycle, Eloquent, queues"]
-        B2["🍵 Node + TypeScript<br/>event loop, async"]
-        B3["🎭 React / Next.js<br/>state, rendering, data"]
-        B4["🛂 API + Auth<br/>REST, JWT, security"]
-        B1 --> B2 --> B3 --> B4
-    end
-
-    T0 --> P1
-    P1 --> T1{"🚧 Exit test 1<br/>Build + defend one<br/>full-stack feature"}
-
-    subgraph P2["PHASE 2 - Days 36-60 - Senior Depth"]
-        C1["🌆 System design<br/>scale, cache, queues"]
-        C2["🔑 DevOps / production<br/>Docker, CI/CD, incidents"]
-        C3["📚 AI / LLM<br/>RAG, agents, evals"]
-        C4["🚑 Real scenarios<br/>debug, migrate, rescue"]
-        C1 --> C2 --> C3 --> C4
-    end
-
-    T1 --> P2
-    P2 --> T2{"🚧 Exit test 2<br/>Design a system<br/>on a whiteboard, timed"}
-
-    subgraph P3["PHASE 3 - Days 61-90 - Mock + Polish"]
-        D1["🎤 Mock interviews<br/>record, review, redo"]
-        D2["🧰 DSA timed sets<br/>patterns, not puzzles"]
-        D3["☕ Behavioral bank<br/>8 STAR stories ready"]
-        D4["💰 Salary + negotiation<br/>know your number"]
-        D1 --> D2 --> D3 --> D4
-    end
-
-    T2 --> P3
-    P3 --> T3{"🚧 Exit test 3<br/>Two clean mocks<br/>back to back"}
-    T3 --> Win(["🏆 Interview day<br/>walk the house,<br/>describe your home"])
+flowchart TD
+    A(["🚪 Week 1<br/>Your story: pitch + 2 projects"]) --> B["🍳 Weeks 2-3<br/>SQL + schema · mock 1"]
+    B --> C["🧰 Weeks 4-5<br/>OOP in real code, booking, design · mock 2"]
+    C --> D["👨‍🍳 Weeks 6-7<br/>Backend, API, bug hunts, code review · mock 3"]
+    D --> E["🎭 Weeks 8-9<br/>React + Next.js · mock 4"]
+    E --> F["📚 Week 10<br/>Work with AI, one full design"]
+    F --> G{"🚧 Day 70<br/>No new topics"}
+    G --> H["🎤 Weeks 11-12<br/>Mocks 5-8, six exit tests"]
+    H --> I(["🏆 All six pass<br/>Write the date. Stop."])
 ```
 
-| Phase | Days | 🏠 Rooms | Milestone you can *show* | 🚧 Exit test (don't pass, don't proceed) |
-|---|---|---|---|---|
-| **0: Foundations** | 1–14 | ①②⑧⑫ | Queries + schema sketch from memory | 10 SQL queries cold; explain JOIN + index aloud in 2 min |
-| **1: Core stack** | 15–35 | ③④⑤⑥ | One full-stack feature, end to end | Defend every layer: route → auth → DB → response |
-| **2: Senior depth** | 36–60 | ⑦⑨⑩⑪ | Whiteboard design + incident story | Timed design: scale it ×100, name what breaks first |
-| **3: Mock + polish** | 61–90 | all 12, weekly walk | Recorded mocks improving weekly | Two clean mocks back-to-back; 8 STAR stories without notes |
+| Marker | Proof, not a feeling |
+|---|---|
+| Every week | Twice: 5 core cards aloud, without notes. Pass = 4 |
+| Week 12 | [Six exit tests](../extras/study-calendar-90.md#six-exit-tests), with dates |
+| An interview comes early | Go to [the final 7 days](../extras/study-calendar-90.md#the-final-7-days) at once |
 
-> 🟡 **Careful:** the road is a loop, not a ladder: every phase, keep walking earlier rooms (Day 7 / 21 reviews). Foundations rust fastest.
-> 🔢 **Number hook:** **14–35–60–90** = four gates on one road. No gate, no next stretch.
+> 🔴 **Trap:** starting with your favourite topic. The road starts with your own story, because every interview asks for it.
 
 ---
 
@@ -286,7 +247,7 @@ Never learn a room in isolation. Every new room is an old room with one wall mov
 
 ## 👁️ One Glance: The Whole Map in 15 Seconds
 
-> 🇧🇩 সহজ বাংলায়: ১৫ সেকেন্ডে পুরো মানচিত্র মনে করা। Interview-এর সকালে এটাই দেখো।
+> 🇧🇩 সহজ বাংলায়: ১৫ সেকেন্ডে পুরো মানচিত্র মনে করা। 
 
 ```
  🧑 → 🎭 Browser → 📦 CDN → 🛡️ WAF → 🚦 LB → 🛂 Auth → 👨‍🍳🍵 App (stateless, cloned)
@@ -295,7 +256,7 @@ Never learn a room in isolation. Every new room is an old room with one wall mov
                                                           │        │
                                                     🍳 DB (truth)  🧺 S3 · 📚 LLM/RAG
  🔑 Caretaker wraps it all: CI/CD ships it · 📹 logs watch it · 🚨 alerts wake you · 💾 backups save you
- 🛣️ 90 days: 1–14 foundations → 15–35 core → 36–60 senior → 61–90 mocks → 🏆 walk in, describe your home
+ 🛣️ 12 weeks: story → SQL → real code → backend → React → AI + design → mocks → 🏆 six tests pass, stop
 ```
 
 ← Back to the house: [visuals/README.md](README.md) · Interactive: [masterclass-visual.html](masterclass-visual.html)

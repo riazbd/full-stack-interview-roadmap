@@ -22,7 +22,7 @@ flowchart LR
 
 
 > For: a 5+ years full-stack engineer targeting Senior roles in Dhaka + remote.
-> This file expands `../behavioral-and-salary.md` into a full teach-from-zero guide.
+> This is the only behavioural and salary file. The old `behavioral-and-salary.md` now points here.
 > Simple, clear English. Jargon explained. Scripts you can actually say.
 > **Honesty rules (non-negotiable):**
 > - Current status framing: **independent / freelance senior engineer** building AI/LLM and
@@ -94,6 +94,7 @@ Rules:
 | 6 | Mentoring / raising quality | ____ | mentoring, leadership, why senior |
 | 7 | Ambiguity → decision | ____ | ambiguity, leadership, client work |
 | 8 | Requirement change / difficult client | ____ | client handling, communication |
+| 9 | Optional: you convinced people without being their manager | ____ | influence, leadership, disagreement |
 
 > If a story is weak/small, tell it honestly at its real size and extract the lesson.
 > A small true story with clear decisions beats a grand invented one, because follow-up questions expose invention.
@@ -502,6 +503,12 @@ evidence ends processes. Anchor with research + your differentiators.
 Remote/international roles: bands vary by country/company and contract type
 (employee vs contractor, tax, payment method). Research the specific company's
 range; ask about contract type, payment currency/method, and who bears fees/tax.
+
+**Decide these before any call, and write them down:**
+
+- [ ] Ranges checked in live ads this week (date: ____)
+- [ ] My target range: ____ to ____ BDT a month, total package
+- [ ] My lowest number, private: ____
 
 ### Q: What is your salary expectation? (the main script: don't anchor first)
 

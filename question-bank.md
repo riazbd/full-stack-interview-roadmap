@@ -1,6 +1,6 @@
 # Question Bank
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
 
 **Contents:** [SQL / database](#sql--database) · [Backend — Laravel / Node / APIs](#backend--laravel--node--apis) · [Frontend — JS/TS/React/Next](#frontend--jstsreactnext) · [CS / DSA / OOP](#cs--dsa--oop) · [System design](#system-design) · [DevOps / security](#devops--security) · [Behavioral / HR](#behavioral--hr) · [AI-assisted workflow (2025–26 rounds)](#ai-assisted-workflow-202526-rounds)
 
@@ -13,7 +13,7 @@ Practice rule: answer aloud, timed, then check against the strong shape. Every m
 
 ## SQL / database
 
-> 🇧🇩 সহজ বাংলায়: SQL অনুশীলনের সাইট আর ডেটাবেসের ভেতরের কাজ বোঝার resource। প্রতিদিন timer দিয়ে query লেখা।
+> 🇧🇩 সহজ বাংলায়: JOIN, GROUP BY, window function না দেখে লেখা, index আর isolation মুখে বোঝানো। উত্তরের আগে বলো কোন database: PostgreSQL না MySQL।
 
 - [ ] Types of joins; write a LEFT JOIN anti-join
 - [ ] WHERE vs HAVING; query execution order
@@ -80,7 +80,7 @@ Strong: mechanism + performance/accessibility + library-vs-handroll judgment. We
 
 ## System design
 
-> 🇧🇩 সহজ বাংলায়: ফ্রি বই, primer আর অনুশীলনের জায়গা। আগে কাঠামো, তারপর drill।
+> 🇧🇩 সহজ বাংলায়: চেনা design প্রশ্নগুলো। আগে requirement আর হিসাব, তারপর সহজ design, তারপর দুটো জায়গায় গভীরে।
 
 - [ ] URL shortener / notification system / chat / rate limiter
 - [ ] Multi-tenant ERP/SaaS
@@ -108,7 +108,7 @@ Strong: clarifies, quantifies, simple first, deep-dives the chosen bottleneck, f
 - [ ] Why leaving; why us; salary expectation; notice period
 - [ ] Questions for us (always have 3 tailored ones)
 
-Strong: STAR, metrics, reflection. Weak: team-only story, blame, no result. See [behavioral-and-salary.md](behavioral-and-salary.md).
+Strong: STAR, metrics, reflection. Weak: team-only story, blame, no result. See [topics/behavioral-hr.md](topics/behavioral-hr.md).
 
 ## AI-assisted workflow (2025–26 rounds)
 
@@ -121,4 +121,4 @@ Strong: STAR, metrics, reflection. Weak: team-only story, blame, no result. See 
 
 ---
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

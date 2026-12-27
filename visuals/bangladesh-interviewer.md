@@ -1,6 +1,6 @@
 # 🇧🇩 BANGLADESH INTERVIEWER — Personal · Tricky · Nervous · Dhaka · Credibility · EXTREME-DENSITY VISUAL
 
-⬅ [README](../README.md) · [Master map](master-map.md) · [Behavioral & HR poster](behavioral-hr.md) · [Behavioral & salary](../behavioral-and-salary.md) · [Project defence](../project-defence.md) · [Interview day](../extras/interview-day.md) · [Beyond technical](../extras/beyond-technical.md) · [Glossary](../glossary-bangla.md) · 🎧 [Audio script](../audio/scripts/bangladesh-interviewer.md)
+⬅ [README](../README.md) · [Master map](master-map.md) · [Behavioral & HR poster](behavioral-hr.md) · [Behavioural and HR](../topics/behavioral-hr.md) · [Project defence](../project-defence.md) · [Interview day](../extras/interview-day.md) · [Beyond technical](../extras/beyond-technical.md) · [Glossary](../glossary-bangla.md) · 🎧 [Audio script](../audio/scripts/bangladesh-interviewer.md)
 
 > 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** Dhaka interview-তে শুধু code না, মানুষটাকে যাচাই করে — থাকবে তো, বিশ্বাস করা যাবে তো, চাপে ভাঙবে তো, salary নিয়ে ঝামেলা করবে তো। প্রতিটা section-এ আগে বাংলা বোঝো, তারপর 🔵 English line জোরে বলো। `____` মানে তোমার আসল তথ্য, বানানো সংখ্যা না।
 > **সততার আইন:** independent/freelance senior engineer, যেখানে employee ছিলে না সেখানে employee দাবি না · Resort Mela **built, not launched, not sold**, users/revenue/payment gateway বানানো না · বাবা মারা গেছেন — এক লাইন, সম্মান নিয়ে, করুণা চাওয়া না · আগের জায়গা নিয়ে খারাপ কথা না, অনুনয় না, নিজেকে ছোট করা না। **তুমি senior, fit বেছে নিচ্ছ।**

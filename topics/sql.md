@@ -47,9 +47,9 @@ A table is like a spreadsheet: rows (records) and columns (fields). A query is a
 branches(id, name, city)
 customers(id, name, email, branch_id, created_at)
 products(id, sku, name, price, stock_qty)
-orders(id, customer_id, branch_id, status, total, created_at)        -- status: 'pending','paid','shipped','cancelled'
+orders(id, customer_id, branch_id, status, total, discount, created_at, paid_at)  -- status: 'pending','paid','shipped','cancelled'
 order_items(id, order_id, product_id, qty, unit_price)
-payments(id, order_id, amount, method, paid_at)
+payments(id, order_id, invoice_id, amount, method, reference, paid_at)
 employees(id, name, manager_id, department, salary, hired_at)
 ```
 
@@ -169,7 +169,7 @@ WHERE o.status = 'paid';
 
 **Interview line:** "INNER JOIN returns only rows with a match on both sides." (বাংলা মানে: দুই দিকেই মিল থাকলেই row আসে।)
 
-**Trap:** Forgetting `ON` (or writing a wrong ON) creates a CROSS JOIN explosion, every left row paired with every right row. 10,000 × 10,000 = 100 million rows. The query times out and other queries queue behind it.
+**Trap:** A wrong or always-true `ON` creates a CROSS JOIN explosion, every left row paired with every right row. (Leaving `ON` out completely is a syntax error in PostgreSQL; MySQL accepts it for INNER JOIN and silently does the cross join. Old comma joins do it on both.) 10,000 × 10,000 = 100 million rows. The query times out and other queries queue behind it.
 
 ### Q: LEFT JOIN — what, why, how?
 
@@ -231,12 +231,16 @@ WHERE p.id IS NULL OR b.id IS NULL;   -- only the mismatches
 
 **How (kivabe):**
 ```sql
-SELECT b.name, m.month, COALESCE(SUM(o.total),0) AS sales
+SELECT b.id, b.name, m.month_start, COALESCE(SUM(o.total),0) AS sales
 FROM branches b
-CROSS JOIN (SELECT generate_series(1,12) AS month) m   -- Postgres; MySQL: use a numbers table
+CROSS JOIN generate_series(DATE '2026-01-01', DATE '2026-12-01', INTERVAL '1 month') AS m(month_start)
+                                                       -- Postgres; MySQL: use a calendar/numbers table
 LEFT JOIN orders o ON o.branch_id = b.id
-  AND EXTRACT(MONTH FROM o.created_at) = m.month AND o.status='paid'
-GROUP BY b.name, m.month;
+  AND o.created_at >= m.month_start AND o.created_at < m.month_start + INTERVAL '1 month'
+  AND o.status='paid'
+GROUP BY b.id, b.name, m.month_start;
+-- Join on a date range, not EXTRACT(MONTH ...): month number alone adds Jan 2025 to Jan 2026.
+-- Group by b.id too: two branches can share one name.
 ```
 
 **When / When NOT (kokhon):** Only with at least one small side (12 months, 5 statuses). Never between two big tables.
@@ -680,7 +684,7 @@ A **subquery** is a query inside a query. A **CTE** (Common Table Expression, `W
 
 **What (ki):** Scalar = returns one value (`WHERE salary > (SELECT AVG(salary) FROM employees)`). `IN (SELECT ...)` = value in a list. `EXISTS (SELECT 1 ...)` = at least one matching row (correlated: inner query references outer row).
 
-**Why (keno):** Each expresses a different question; EXISTS stops at first match (fast for existence), IN materializes/compares a list.
+**Why (keno):** Each expresses a different question; EXISTS asks "is there at least one?", IN compares with a set of values. For speed, modern PostgreSQL and MySQL usually plan `IN (subquery)` and `EXISTS` the same way (a semi-join), so choose by meaning and check EXPLAIN. The real danger is `NOT IN` with a NULL in the list.
 
 **How (kivabe):**
 ```sql
@@ -869,10 +873,11 @@ CREATE TABLE customers (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL
 );
--- UUID alternative: id UUID PRIMARY KEY DEFAULT gen_random_uuid()
+-- UUID alternative: id UUID PRIMARY KEY DEFAULT uuidv7()            -- PostgreSQL 18+, time-ordered
+--                   id UUID PRIMARY KEY DEFAULT gen_random_uuid()   -- older versions, random v4
 ```
 
-**When / When NOT (kokhon):** Bigint identity: small, fast, sequential (great for B-tree inserts), but guessable/enumerable in URLs and awkward for offline/multi-writer merging. UUIDv4: unguessable, merge-friendly, but 16 bytes, random insert order fragments indexes. UUIDv7 (time-ordered) is the modern compromise. For ERP internal tables: bigint. For public-facing ids: UUID (or expose bigint + authorization checks, never rely on unguessability alone).
+**When / When NOT (kokhon):** Bigint identity: small, fast, sequential (great for B-tree inserts), but guessable/enumerable in URLs and awkward for offline/multi-writer merging. UUIDv4: unguessable, merge-friendly, but 16 bytes, random insert order fragments indexes. UUIDv7 (time-ordered) is the modern compromise; PostgreSQL 18+ has `uuidv7()` built in. It reveals creation time. For ERP internal tables: bigint. For public-facing ids: UUID (or expose bigint + authorization checks, never rely on unguessability alone).
 
 **Real-world scenario:** Orders exposed as `/orders/1042` let a competitor enumerate order volume; switching public reference to UUID (keeping bigint PK internally) fixed leakage without schema surgery.
 
@@ -975,7 +980,7 @@ An **index** is a sorted lookup structure (like a book's index) that lets the DB
 
 **What (ki):** A balanced tree of sorted keys: root → branch nodes → leaf nodes holding row pointers. Finding a value takes ~log steps (a million rows ≈ 3–4 page reads). Because leaves are sorted and linked, range queries (`>`, `BETWEEN`, `ORDER BY ... LIMIT`) are fast too.
 
-**Why (keno):** B-tree is the default index in Postgres/MySQL and serves equality, range, sorting, and prefix matching (`LIKE 'abc%'`).
+**Why (keno):** B-tree is the default index in Postgres/MySQL and serves equality, range, sorting, and prefix matching (`LIKE 'abc%'`). In PostgreSQL, prefix `LIKE` needs a `text_pattern_ops` index (or the C collation); MySQL uses the plain index.
 
 **How (kivabe):**
 ```sql
@@ -1017,7 +1022,7 @@ CREATE INDEX idx_orders_customer_created ON orders(customer_id, created_at DESC)
 
 > 🇧🇩 **সহজ বাংলায়:** একাধিক column মিলিয়ে index বানালে ক্রমটাই আসল: আগে যেগুলোতে হুবহু মিল খুঁজবেন (branch_id = 5), শেষে range বা সাজানোর column (created_at)। ক্রম উল্টো হলে index থাকলেও query সেটা ঠিকমতো ব্যবহার করতে পারে না।
 
-**What (ki):** In `(a, b, c)`, the index is sorted by a, then b within a, then c. It can be used for `a`, `a+b`, `a+b+c` (leftmost prefix), not for `b` alone efficiently. Put **equality columns first, then range/sort column last**.
+**What (ki):** In `(a, b, c)`, the index is sorted by a, then b within a, then c. It can be used for `a`, `a+b`, `a+b+c` (leftmost prefix), not for `b` alone reliably: PostgreSQL 18+ and MySQL 8+ can "skip scan" when `a` has only a few distinct values, but do not design around it. Put **equality columns first, then range/sort column last**.
 
 **Why (keno):** Wrong order = index exists but query still scans. This is a top senior-interview discriminator.
 
@@ -1077,7 +1082,8 @@ CREATE INDEX idx_products_attrs ON products USING GIN (attrs);                  
 WHERE DATE(created_at) = '2026-12-27'
 -- Good: sargable range (sargable = index can be used)
 WHERE created_at >= '2026-12-27' AND created_at < '2026-12-28'
--- Bad: implicit cast (id is bigint, comparing to text) — fix types in app/query.
+-- Bad: MySQL string column compared with a number (WHERE phone = 1712345678) → full scan.
+--      Pass the right type: WHERE phone = '1712345678'. PostgreSQL gives an error for text = integer instead.
 -- Check stats: ANALYZE orders;  (Postgres)  / ANALYZE TABLE orders; (MySQL)
 ```
 
@@ -1087,7 +1093,7 @@ WHERE created_at >= '2026-12-27' AND created_at < '2026-12-28'
 
 **Interview line:** "Indexes get ignored for low selectivity, functions on the column, type casts, and stale statistics — I rewrite to sargable ranges and check the plan." (বাংলা মানে: Column-এ function, type-এর গরমিল বা পুরনো হিসাব থাকলে index বাদ পড়ে।)
 
-**Trap:** `OR` conditions across different columns (`WHERE a=? OR b=?`) often prevent single-index use; sometimes `UNION ALL` of two indexed queries wins. Check EXPLAIN, don't assume.
+**Trap:** `OR` conditions across different columns (`WHERE a=? OR b=?`) often prevent single-index use; sometimes two indexed queries joined with `UNION` win. Not plain `UNION ALL`: a row matching both conditions comes back twice. Use `UNION` with a unique key in the select list. Check EXPLAIN, don't assume.
 
 ### Q: EXPLAIN — your slow-query optimization method, step by step?
 
@@ -1195,7 +1201,7 @@ BEGIN ISOLATION LEVEL REPEATABLE READ;  -- Postgres; MySQL: SET TRANSACTION ISOL
 COMMIT;
 ```
 
-**When / When NOT (kokhon):** Default level for most CRUD. Repeatable Read/Serializable for multi-step invariants (check-then-act on aggregates, e.g. "total discount budget not exceeded"), and be ready to **retry** on serialization failures. Serializable in Postgres can abort with error 40001; retry logic is mandatory, not optional.
+**When / When NOT (kokhon):** Default level for most CRUD. Repeatable Read for a stable snapshot (a multi-query report). For a rule over several rows (check-then-act on aggregates, e.g. "total discount budget not exceeded") Repeatable Read is **not enough**: two transactions can both read 80, both add 20, and a budget of 100 becomes 120 (write skew). Use **Serializable + retry**, or lock one parent row with `FOR UPDATE`, or one conditional UPDATE on a counter. Serializable in Postgres can abort with error 40001; retry logic is mandatory, not optional.
 
 **Real-world scenario:** Two cashiers read stock=1 at Read Committed and both sold the last item. Fix was atomic decrement (next Q), not blanket Serializable everywhere.
 
@@ -1693,7 +1699,7 @@ Equality columns (branch_id, status) first, range/order column (created_at) last
 4. LEFT JOIN + WHERE on right column → behaves as INNER JOIN.
 5. `UNION` vs `UNION ALL` → dedupe vs keep; ALL is faster.
 6. Second-highest salary with `LIMIT 1 OFFSET 1` → wrong under ties.
-7. Index on `(a,b)` helps `WHERE b=?` alone? → Not efficiently (leftmost prefix).
+7. Index on `(a,b)` helps `WHERE b=?` alone? → Not reliably (leftmost prefix). PG 18+/MySQL 8+ may skip-scan if `a` has few distinct values.
 8. Postgres auto-indexes FK columns? → No. MySQL InnoDB does.
 9. Default isolation: Postgres → Read Committed. MySQL InnoDB → Repeatable Read.
 10. `DELETE` vs `TRUNCATE` → row-wise/WHERE/transactional vs whole-table fast empty.

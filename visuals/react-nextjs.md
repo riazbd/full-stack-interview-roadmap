@@ -65,7 +65,7 @@ flowchart TD
     subgraph NEXT["🏠 NEXT.JS — where + freshness"]
         L["RSC trunk: server, DB, secrets, 0 JS"] --> M["Client leaves: hooks/events/browser"]
         N["SSG build-time"] --- O["ISR + revalidate/tag"] --- P["SSR per-request"] --- Q["Streaming Suspense"]
-        R["4 caches"] --> S["revalidateTag / Path, router.refresh"]
+        R["4 caches"] --> S["updateTag / revalidateTag(tag,max) / Path, router.refresh"]
     end
     subgraph PERF["🚦 PROOF"]
         T["LCP ≤2.5s loading"] --- U["INP ≤200ms response"] --- V["CLS ≤0.1 stability"]
@@ -106,7 +106,7 @@ flowchart TD
 |25|SSG/ISR/SSR/stream| poster / reprinted / live-per-visitor / act-by-act|cache personal data; SSR=SEO myth|
 |26|Next cache|×4 name the stale layer; tag public, purge on write|all `no-store` panic fix|
 |27|Actions vs Handlers| own-UI mutation vs external HTTP contract; auth inside both|"action isn't an API so safe"|
-|28|Metadata/image/font| server meta/OG · sized image · priority=hero only|document.title SEO; 4MB hero|
+|28|Metadata/image/font| server meta/OG · sized image · preload=hero only|document.title SEO; 4MB hero|
 |29|Web Vitals| LCP load · INP respond · CLS jump; field data first|quote thresholds only; FID≠INP|
 |30|Bundle/split/lazy| route-auto, lazy heavy feature, named imports tree-shake|lazy hero/LCP content|
 |31|Virtualize 10k| ~20 visible rows in DOM, recycle on scroll|CSS-hide all rows; index keys|
@@ -339,7 +339,7 @@ const [x,setX]=useState(0); if(!user) return <Login/>; // ✅ hooks first, retur
 | Hook | Job | Re-render? | Deps/cleanup | 🔴 Trap | 🟢 Use |
 |---|---|---|---|---|---|
 |`useState`|value across renders|setter schedules|-|snapshot read-after-set|UI data|
-|`useEffect`|sync external system|after commit|deps `===` compare; return cleanup|derive/click/reset in effect|fetch*, subscribe, timer, DOM, analytics|
+|`useEffect`|sync external system|after commit|deps `Object.is` compare; return cleanup|derive/click/reset in effect|fetch*, subscribe, timer, DOM, analytics|
 |`useMemo`|cache computed value|-|recompute when deps change|cheap math; correctness crutch|expensive calc; stable effect-dep|
 |`useCallback`|cache fn identity|-|new fn when deps change|alone w/o memo child = nothing|stable prop → memo child|
 |`React.memo`|skip render if props shallow-eq|skips|-|inline `{}`/`[]`/fn prop breaks|heavy row/list item|
@@ -397,7 +397,7 @@ useEffect(()=>{ const t=setInterval(()=>setCount(count+1),1000); // count frozen
 ### 4.4 Memo trio: evidence or don't
 
 ```jsx
-const sorted=useMemo(()=>bigList.sort(byDate),[bigList]); // expensive ✅
+const sorted=useMemo(()=>[...bigList].sort(byDate),[bigList]); // copy first, sort() mutates ✅
 const onSave=useCallback(()=>save(id),[id]);              // stable for memo child ✅
 const Row=memo(({item,onSave})=>(...));
 <Row style={{color:"red"}}/>  // new object/render → memo useless 🔴
@@ -507,7 +507,7 @@ flowchart TD
 |Runs|server only|server first paint + hydrate in browser|
 |Can|DB/files/secrets, async/await|hooks, events, browser APIs|
 |JS shipped|0 for itself|its code + deps|
-|Props across|→ serializable plain data only: no functions, Date→string|receives server components as `children` |
+|Props across|→ serializable: plain data, Date stays Date, Map/Set/Promise/Server Function ok; ordinary functions 🔴|receives server components as `children` |
 |🟢|trunk: page/layout/data/SEO content|leaves: gallery, add-to-cart, table search|
 |🔴|`"use client"` whole page "to make it work"|fetch client-side what server rendered|
 
@@ -537,10 +537,10 @@ Per page, not per app: e-commerce home/category=ISR · checkout/orders=dynamic �
 flowchart LR
     REQ["request / navigation"] --> RC["4 ROUTER CACHE (client)<br/>visited routes, instant back/fwd<br/>fix: router.refresh()"]
     RC --> FRC["3 FULL ROUTE CACHE (server)<br/>static HTML + RSC payload<br/>fix: revalidatePath"]
-    FRC --> DC["2 DATA CACHE (server)<br/>fetch results across requests<br/>fix: revalidateTag / revalidate secs"]
+    FRC --> DC["2 DATA CACHE (server)<br/>fetch results across requests<br/>fix: updateTag / revalidateTag(tag,max) / revalidate secs"]
     DC --> RM["1 REQUEST MEMOIZATION<br/>same fetch deduped in ONE render<br/>auto, per-request only"]
     RM --> DB[("DB / API")]
-    MUT["mutation: admin edits price"] -->|"revalidateTag('products')"| DC
+    MUT["mutation: admin edits price"] -->|"updateTag('products')"| DC
 ```
 
 | Layer | Lives | Holds | Purge / control |
@@ -553,7 +553,8 @@ flowchart LR
 ```js
 fetch(url,{next:{revalidate:60,tags:["products"]}}); // public, tagged
 fetch(url,{cache:"no-store"});                       // per-user/always fresh
-revalidateTag("products"); revalidatePath("/products"); router.refresh();
+updateTag("products"); /* Server Action, see own write */ revalidateTag("products","max"); /* stale ok */
+revalidatePath("/products"); router.refresh();   // one-arg revalidateTag deprecated in Next 16
 ```
 Public read-heavy + tags → write purges precisely, next visit fresh (no timer wait). Time-revalidate="fresh enough", tag/path after write="fresh now". Never shared-cache per-user. 🟡 Defaults changed across Next versions - state version, set options explicitly.
 🔴 Vague "Next cache" blame · everything `no-store` = perf surrender.
@@ -582,10 +583,10 @@ CSRF: Next checks Origin for actions; authz still yours.
 | Tool | Rule | 🔴 |
 |---|---|---|
 |`metadata`/`generateMetadata({params})`|server title/description/OG share image per product; unique/indexable, `noindex` dashboard/search|client document.title hack|
-|`next/image`|resized modern format, width/height anti-CLS, alt required, `priority` LCP hero ONLY, lazy below-fold|4MB original; priority everything|
+|`next/image`|resized modern format, width/height anti-CLS, alt required, `preload` (Next 16; was `priority`) LCP hero ONLY, lazy below-fold|4MB original; preload everything|
 |`next/font`|self-host, no flash/shift|external font swap CLS|
 
-🔵 *"Server metadata, sized image priority-hero-only, next/font kills shift."*
+🔵 *"Server metadata, sized image preload-hero-only, next/font kills shift."*
 
 ---
 
@@ -596,12 +597,12 @@ CSRF: Next checks Origin for actions; authz still yours.
 
 | Metric | Measures | 🟢 Good | 🟡 Needs work | 🔴 Poor | Causes → fixes |
 |---|---|---|---|---|---|
-|**LCP** Largest Contentful Paint|loading: biggest hero/headline visible|≤2.5s|2.5–4.0s|>4.0s|huge hero→next/image+priority+preload · blocking CSS/JS→split/defer · slow TTFB→SSG/ISR/CDN · CSR-only→server render|
+|**LCP** Largest Contentful Paint|loading: biggest hero/headline visible|≤2.5s|2.5–4.0s|>4.0s|huge hero→next/image+preload · blocking CSS/JS→split/defer · slow TTFB→SSG/ISR/CDN · CSR-only→server render|
 |**INP** Interaction to Next Paint|responsiveness: tap/key→visual response|≤200ms|200–500ms|>500ms|long task→split/yield/worker · huge re-render→memo/virtualize/colocate · heavy handler→debounce, optimistic UI|
 |**CLS** Cumulative Layout Shift|stability: content jumps|≤0.1|0.1–0.25|>0.25|no dimensions→w/h aspect-ratio · font swap→next/font · injected above→reserve skeleton space|
 
 Measure: Lighthouse=lab (can lie) + real-user field data on users' actual device/network. Optimize failing metric; perfect score on logged-in dashboard ≠ goal. FID=old, INP=current.
-Scenario: storefront LCP=full-size banner→resize+priority+CDN · dashboard INP=2,000 rows→virtualize · mobile drill: LCP hero, CLS dimensions, INP heavy click.
+Scenario: storefront LCP=full-size banner→resize+preload+CDN · dashboard INP=2,000 rows→virtualize · mobile drill: LCP hero, CLS dimensions, INP heavy click.
 🔵 *"LCP loading, INP responsiveness, CLS stability - field data, fix specific cause."*
 
 ### 7.2 Bundle · Virtualize · Autocomplete
@@ -739,7 +740,7 @@ const double=computed(()=>count.value*2);</script>
 |4|SSG/ISR/dynamic/stream: blog, product daily price, my orders, slow chart+KPIs|SSG · ISR+tag on edit · dynamic never shared · streaming shell+KPI, chart Suspense|
 |5|Spot bugs: effect `[]` setSel(items[0]), index key, div click|stale/derived-prop anti-pattern→init/key-reset/derive · `it.id` key · `<button>` keyboard|
 |6|Debounce from memory vs throttle|§2.8 code; silence-once search vs max-rate scroll; cleanup+stable identity|
-|7|Mobile: LCP poor, jumps, tap lag|hero image/priority/CDN-ISR · dimensions/aspect/font · split/memo/virtualize/optimistic|
+|7|Mobile: LCP poor, jumps, tap lag|hero image/preload/CDN-ISR · dimensions/aspect/font · split/memo/virtualize/optimistic|
 
 ## 🔴 10. TRAP WALL: every kill-shot, grouped
 > 🇧🇩 সহজ বাংলায়: যে ভুলগুলোতে ধরা খাওয়া নিশ্চিত, দল বেঁধে সাজানো।
@@ -751,7 +752,7 @@ REACT   mutate state same-ref · props=root trigger · index/random keys · valu
         conditional hooks · read-after-set · derive-in-effect · {} dep · silence deps lint
         memo-everything · useCallback w/o memo child · ref-as-state · virtual-DOM-fast claim
 NEXT    use-client whole page · secret in client · cache personal · SSR=SEO · hydration mismatch
-        vague cache blame · all no-store · action-not-API-safe · priority all images
+        vague cache blame · all no-store · action-not-API-safe · preload all images
 PERF    thresholds-only answer · FID for INP · lazy hero · CSS-hide 10k · debounce-no-abort
         lab-only data · perfect-score dashboard
 BROWSER reflow=paint · read-write thrash · stopProp=preventDefault · token localStorage

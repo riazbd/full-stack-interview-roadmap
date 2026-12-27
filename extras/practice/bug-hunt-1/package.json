@@ -1,0 +1,1 @@
+{ "name": "bug-hunt-1-clinic", "private": true, "type": "module", "scripts": { "test": "node --test" } }

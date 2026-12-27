@@ -1,6 +1,6 @@
 # Mock Interviews: Pressure System
 
-**Nav:** [README](../README.md) · [Phase 3](../phase-3-mock.md) · [English Phrases](english-phrases-bangla.md) · [Interview Day](interview-day.md) · [Company Prep](company-prep-template.md) · [Coding Drills](coding-drills.md)
+**Nav:** [README](../README.md) · [The plan](study-calendar-90.md) · [English Phrases](english-phrases-bangla.md) · [Interview Day](interview-day.md) · [Company Prep](company-prep-template.md) · [Coding Drills](coding-drills.md)
 
 ## 🇧🇩 আগে বাংলায়: এই ফাইলটা কী
 
@@ -24,12 +24,12 @@ Two mock formats: a 45-minute structured mock for learning a topic, and a 60-min
 | Rule | Concrete version |
 |---|---|
 | Timer | Visible countdown. When it hits 0, stop mid-sentence. Unfinished = data, not failure. |
-| Speaking | Every thought aloud. Silence >20 seconds = communication point lost (see rubric). |
+| Speaking | Think aloud. If you need silence, announce it: "Give me 30 seconds". More than 20 seconds of silence that you did not announce = communication point lost. |
 | Tools | Plain editor or paper. No autocomplete, no AI, no docs: unless the real round explicitly allows them. Confirm AI policy with the recruiter in writing before the real day; assume banned. |
 | Recording | Phone voice recorder or screen record, every time. You cannot score communication from memory. |
 | Interviewer | Best: a stranger/peer who will interrupt. Acceptable: a friend reading the attack questions (§5) cold. Solo: record, then score yourself 24h later, not immediately. |
 | Question source | Pick before starting, sealed: 1 coding/SQL + 1 design or project deep-dive + 1 behavioral. Do not peek and pre-solve. |
-| Frequency | 2–3 per week in the final phase; minimum 6 pressure mocks before a senior loop. One mock + debrief = 75–90 min total. Budget it like work. |
+| Frequency | Eight mocks in the [plan](study-calendar-90.md), from week 3. At least two with strangers. One mock + debrief = 75–90 min. |
 
 **বাংলা:** Timer দেখা যাবে, মুখে বলতে হবে, recording থাকবে। প্রশ্ন আগে দেখে solve করে mock দিলে সেটা অভিনয়, অনুশীলন না।
 
@@ -302,20 +302,23 @@ At each rung, rehearse the same 3 recovery lines until they are automatic (full 
 
 - "Let me restate the problem to make sure I have it right."
 - "I don't use that daily: here is the concept as I understand it, and how I would verify."
-- "Give me 30 seconds to think through the options out loud."
+- "Give me 30 seconds, then I will walk you through it."
 
 **বাংলা সারাংশ:** চাপ নতুন বলেই ভয় লাগে। ৮ ধাপের সিঁড়ি: একা লেখা → timer+মুখে → camera → পরিচিত মানুষ → peer follow-up → অচেনা interviewer → pressure mock → পুরো দিনের simulation। এক ধাপ pass না করে পরের ধাপ নয়।
 
 ---
 
-## 9. Weekly cadence (final 2–3 weeks)
+## 9. When to do the eight mocks
 
-| Day | Session | Length |
+| Mock | Week in [the plan](study-calendar-90.md) | Format |
 |---|---|---|
-| Mon | Structured mock (weakest axis) + debrief | 45 + 15 min |
-| Wed | Pressure mock + debrief | 60 + 15 min |
-| Fri | Story-bank rehearsal: 4 stories, timed, recorded | 30 min |
-| Sat | Attack-question sprint: 10 questions from §5, 90s each | 20 min |
-| Daily | Anki from debrief logs | 15 min |
+| 1 | 3 | 45 min, with a friend. Use the voice recorder |
+| 2 | 5 | 45 min, include one design |
+| 3 | 7 | 45 min, include code review |
+| 4 | 9 | 45 min, with a stranger if you can |
+| 5 and 6 | 11 | 60 min pressure mock, one with a stranger |
+| 7 and 8 | 12 | 60 min pressure mock, two different interviewers |
 
-Interview within 48 hours: no new topics, no pressure mock the night before. One structured mock max, then [interview-day.md](interview-day.md) checklist.
+**Interrupt me once.** Ask every partner to stop you once in the middle, so that you practise the [blank-mind script](interview-day.md#4-when-your-mind-goes-blank).
+
+The last live mock is on day -3. After that: no new topics and no mocks. Use the [interview-day card](interview-day.md).

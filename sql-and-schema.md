@@ -1,10 +1,12 @@
-# SQL & Schema Design: Weighted Heaviest
+# SQL and schema: the 3-days-before sheet
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
 
 **Contents:** [Must-know checklist](#must-know-checklist) · [Schema design method (memorize the ritual)](#schema-design-method-memorize-the-ritual) · [ERP drills (30 min each, timed, defended aloud)](#erp-drills-30-min-each-timed-defended-aloud) · [Multi-tenancy](#multi-tenancy) · [P1 / P2](#p1--p2) · [Daily drill format](#daily-drill-format)
 
-This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and senior deep dives all hit SQL. Drill timed, write queries by hand, speak the reasoning.
+> 🇧🇩 **সহজ বাংলায়:** এটা শেখার file নয়, ঝালাইয়ের পাতা। শেখার জন্য [topics/sql.md](topics/sql.md) আর [topics/schema-design.md](topics/schema-design.md)। Interview-এর ৩ দিন আগে এই তালিকা ধরে মুখে বলো, যেটা আটকায় শুধু সেটা খুলে দেখো।
+
+**Use this sheet 3 days before an interview.** Say each line aloud. Open the topic file only for a line you cannot say. To learn the material the first time, use [SQL](topics/sql.md) and [schema design](topics/schema-design.md).
 
 ## Must-know checklist
 
@@ -15,7 +17,7 @@ This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and s
 - [ ] WHERE (row filter, pre-aggregation) vs HAVING (group filter, post-aggregation)
 - [ ] NULL semantics: `IS NULL` (never `= NULL`), COUNT(*) vs COUNT(col), `NOT IN` + NULL trap (returns no rows: use NOT EXISTS), COALESCE/NULLIF
 - [ ] DISTINCT cost; conditional aggregation `SUM(CASE WHEN … THEN amount ELSE 0 END)` for pivot-style ERP reports
-- [ ] UNION (dedupes, sorts) vs UNION ALL (keeps duplicates, faster); INTERSECT/EXCEPT
+- [ ] UNION (dedupes; output order not guaranteed, add ORDER BY) vs UNION ALL (keeps duplicates, faster); INTERSECT/EXCEPT
 - [ ] Pagination: LIMIT/OFFSET degrades on deep pages; keyset/cursor (`WHERE (created_at, id) < (?, ?) ORDER BY … LIMIT n`) stays fast
 
 ### Joins (say the Venn, watch row multiplication)
@@ -35,7 +37,7 @@ This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and s
 - [ ] PK: surrogate vs natural; UUID (distributed-friendly, index-unfriendly if random) vs bigint identity (compact, sequential)
 - [ ] FK + ON DELETE/UPDATE actions (RESTRICT/CASCADE/SET NULL): choose deliberately
 - [ ] UNIQUE incl. composite and partial (`WHERE deleted_at IS NULL`); CHECK; NOT NULL; defaults
-- [ ] DELETE (row-wise, triggers fire) vs TRUNCATE (fast, resets) vs DROP (schema gone)
+- [ ] DELETE (row-wise, triggers fire) vs TRUNCATE (fast; MySQL resets auto-increment, PostgreSQL only with RESTART IDENTITY) vs DROP (schema gone)
 - [ ] 1NF atomic values → 2NF no partial-key dependency → 3NF no transitive dependency; anomalies each prevents
 - [ ] Denormalize only for measured read pain: reporting tables, materialized views, cached counters with a reconciliation job. Default 3NF.
 
@@ -119,4 +121,4 @@ Interview line: *"Access patterns first, then entities and relationships, keys a
 
 ---
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

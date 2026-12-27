@@ -9,7 +9,7 @@
 
 ### Memory Palace: **Restaurant Kitchen Brigade**: one order enters, a whole brigade serves it, nothing is remembered between orders.
 > Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud
-> **Versions assumed:** Laravel 11/12, PHP 8.2–8.4. Where 10 differs, noted. Defaults = framework defaults, verify in your `config/*.php` + `.env`.
+> **Versions assumed:** Laravel 13 (12 = security fixes only until Feb 2027, 11 = ended Mar 2026), PHP 8.3–8.5. Where older versions differ, noted. Defaults = framework defaults, verify in your `config/*.php` + `.env`.
 
 ---
 
@@ -473,10 +473,10 @@ old code ✅ new ✅      fallback to old               new code ✅ only
 
 ```php
 Schema::table('orders', fn(Blueprint $t)=>$t->string('status_v2')->nullable()->index());
-// deploy → backfill job (chunked, idempotent) → dual-write → switch reads
+// deploy dual-write → backfill job (chunked, idempotent) → switch reads
 // NEXT release: ->change() NOT NULL + dropColumn('status')
 ```
-🔵 *"Expand-migrate-contract: add nullable, backfill in chunks, switch code, drop old next deploy - migration must survive old+new code together."*
+🔵 *"Expand-migrate-contract: add nullable, dual-write, backfill in chunks, switch reads, drop old next deploy - migration must survive old+new code together."*
 
 ---
 
@@ -582,7 +582,7 @@ Cache::increment('views:'.$id); // atomic counters (redis/db)
 |Cache-aside|Check cache→miss→load DB→store+TTL→serve. App owns invalidation|
 |TTL|Safety net, not invalidation strategy. Short TTL + explicit forget on write, together|
 |Key design|`products:cat:5:locale:bn:tenant:9:v2` namespaced, versionable 🔴 missing user/tenant/locale = cross-user leak|
-|Stampede|Hot key expires, 1000 requests rebuild simultaneously → DB crush. Cure: lock (one rebuilds), TTL jitter ±10–20%, stale-while-revalidate (`Cache::flexible` Laravel 11+: fresh/stale windows), pre-warm|
+|Stampede|Hot key expires, 1000 requests rebuild simultaneously → DB crush. Cure: lock + re-check cache INSIDE lock (else every waiter rebuilds), TTL jitter ±10–20%, stale-while-revalidate (`Cache::flexible` Laravel 11+: fresh/stale windows), pre-warm|
 |Never cache|Source of truth (eviction!), per-user sensitive w/o user in key, huge objects w/o memory math, negative results forever|
 |Config/route/view cache|`config:cache route:cache view:cache event:cache` prod deploy; `optimize:clear` local. 🔴 `env()` outside config files returns null once config cached - read config() only|
 |Session/cache/queue Redis|Separate DB indexes/prefixes; cache eviction policy must not evict queue/session (separate instances ideally)|
@@ -599,7 +599,7 @@ Cache::increment('views:'.$id); // atomic counters (redis/db)
 |Shape|Closure `Gate::define('access-admin', fn(User $u)=>$u->isAdmin())`|Class per model: `OrderPolicy::view/update/delete/restore/forceDelete/create/viewAny`|
 |For|Global/model-less abilities|Model-bound rules: ownership, status, tenant|
 |Discovery|Defined in provider boot|Auto: `App\Models\Order`→`App\Policies\OrderPolicy`; or `Gate::policy()` explicit|
-|Check|`$user->can('access-admin')`, `Gate::allows/denies`, `@can`| `$this->authorize('view',$order)` 403 · `$user->cannot('update',$order)` · Blade `@can('update',$order)` · route `can:update,order` MW|
+|Check|`$user->can('access-admin')`, `Gate::allows/denies`, `@can`| `Gate::authorize('view',$order)` 403 (`$this->authorize` needs AuthorizesRequests trait) · `$user->cannot('update',$order)` · Blade `@can('update',$order)` · route `can:update,order` MW|
 |Guest|Nullable `?User $user` param allows guest check|Same; default deny if type non-nullable and guest|
 |`before()`|Gate::before admin superpower|Policy `before(User $u,string $ability)` return true/false/null 🔴 admin bypass accidentally crossing tenant isolation|
 |Response|bool or `Response::allow()/deny('msg')/denyWithStatus(404)`|Same; deny-as-404 hides existence (IDOR probing)|
@@ -709,7 +709,8 @@ public function test_user_cannot_view_another_users_order(): void {
 public function test_checkout_queues_confirmation(): void {
   Queue::fake(); Mail::fake();
   $this->actingAs($user)->postJson('/api/checkout',$payload)->assertCreated();
-  Queue::assertPushed(SendOrderConfirmation::class);
+  Queue::assertPushed(CallQueuedListener::class,   // listener → wrapper job
+    fn($j)=>$j->class===SendOrderConfirmation::class);
   Mail::assertNothingSent(); // queued, not inline
 }
 // Factories: User::factory()->count(50)->create(); states ->admin(); sequences; recycle()
@@ -768,7 +769,7 @@ class OrderService {
 
 | Item|Truth|
 |---|---|
-|`composer.json`|Desired constraints: `"php":"^8.2"`, `"laravel/framework":"^11.0"` (^ = compatible: >=11.0 <12.0; ~11.2 = >=11.2 <12.0... ~ = last digit bump; exact pin; `*` 🔴)|
+|`composer.json`|Desired constraints: `"php":"^8.3"`, `"laravel/framework":"^13.0"` (^ = compatible: >=13.0 <14.0; ~13.2 = >=13.2 <14.0... ~ = last digit bump; exact pin; `*` 🔴)|
 |`composer.lock`|Exact resolved versions+hashes. Apps: COMMIT both. Libraries: lock usually not committed|
 |Prod install|`composer install --no-dev --optimize-autoloader` from lock, in CI/build, never `composer update` on prod 🔴|
 |Update|`composer update vendor/pkg` locally → test → commit json+lock together|
@@ -886,7 +887,7 @@ AUTHZ? model rule→policy+scoped list query · global→gate · UI hide→never
 |TenantContext under Octane|scoped; singleton leaks, bind breaks set-once-read-elsewhere|
 |timeout 120, retry_after 90|Duplicate parallel run; retry_after>timeout e.g. 180 + idempotent|
 |`all()`+`guarded=[]`+is_admin|fillable + validated() + injection test|
-|Rename col, zero downtime|Expand nullable→backfill chunks→dual-write→contract next deploy|
+|Rename col, zero downtime|Expand nullable→dual-write→backfill chunks→switch reads→contract later deploy|
 |Binding, other's order, no policy|200 leak; policy→403 (or 404 hide)|
 |`remember('dashboard')` per-user|Key lacks user/tenant → first user's data for all|
 |Monthly revenue 1M rows|QB aggregate+index, no model hydration|

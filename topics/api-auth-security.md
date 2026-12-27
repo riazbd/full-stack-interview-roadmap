@@ -451,7 +451,7 @@ RBAC for coarse capabilities, ABAC rules for limits ("manager can approve up to 
 **Interview line:** "TLS in transit, encryption at rest with managed keys, Argon2id for passwords, and never store data I don't need." (বাংলা মানে: পথে TLS, সংরক্ষণে managed key দিয়ে encryption, password-এ Argon2id, অদরকারি ডেটা রাখি না।)
 **Trap:** Base64 called "encryption" (it's encoding, reversible by anyone); rolling custom crypto.
 
-### Q: A05 Injection (SQL, NoSQL, command, XSS grouped here in 2025)
+### Q: A05 Injection (SQL, NoSQL, command, XSS; XSS has been grouped here since 2021)
 
 > 🇧🇩 **সহজ বাংলায়:** Input-কে কোড হিসেবে চালিয়ে দেওয়াই injection, সেটা SQL হোক বা browser-এর script। মান সবসময় ডেটা হিসেবে যাবে, bound parameter আর output encoding দিয়েই সেটা নিশ্চিত হয়।
 
@@ -487,7 +487,7 @@ RBAC for coarse capabilities, ABAC rules for limits ("manager can approve up to 
 **Interview line:** "Strong hashing, throttling, MFA, secure session lifecycle, and safe reset flows, authentication is a system, not a login form." (বাংলা মানে: শক্ত hash, throttling, MFA, session lifecycle, নিরাপদ reset; authentication একটা ব্যবস্থা।)
 **Trap:** Session id in URL; not rotating session after login (session fixation).
 
-### Q: A08 Software and Data Integrity Failures
+### Q: A08 Software or Data Integrity Failures
 
 > 🇧🇩 **সহজ বাংলায়:** Update বা import করা ফাইল যাচাই ছাড়া বিশ্বাস করলে সেটাই কোড চালানোর রাস্তা হয়ে যায়। Signature মেলাও, schema দিয়ে যাচাই করো, CI pipeline-কেও production-এর মতোই পাহারা দাও।
 

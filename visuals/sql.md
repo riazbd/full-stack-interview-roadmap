@@ -383,13 +383,13 @@ CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- 
 
 ```
 B-TREE sorted balanced tree: ROOT[500] → branch[100|300][700|900] → leaves sorted+linked [10][42][87]→[100][150]→…→row ptr
-1M rows ≈ 3–4 page reads (fanout ~100s/page) · equality ✔ range ✔ ORDER BY…LIMIT ✔ LIKE 'abc%' ✔ (prefix) · LIKE '%abc' ✘
+1M rows ≈ 3–4 page reads (fanout ~100s/page) · equality ✔ range ✔ ORDER BY…LIMIT ✔ LIKE 'abc%' ✔ (prefix; PG needs text_pattern_ops or C collation) · LIKE '%abc' ✘
 COST always: disk + every INSERT/UPDATE/DELETE maintains each index. Index ≠ free speed; don't index tiny tables/every column.
 ```
 | Index type | Structure | Best 🟢 | Worst 🔴 | Example |
 |---|---|---|---|---|
 | B-tree (default) | sorted balanced tree, linked leaves | =, <, >, BETWEEN, ORDER BY+LIMIT, prefix LIKE, IN | %leading wildcard, function on col, low selectivity alone | `(customer_id, created_at DESC)` history page: 2M scan→4-page dive |
-| Composite B-tree | sorted a, then b in a, then c | equality cols → one range/sort col last | b alone (no leftmost prefix); 2nd range only filters | `(branch_id=, status=, created_at range/order)` |
+| Composite B-tree | sorted a, then b in a, then c | equality cols → one range/sort col last | b alone (no leftmost prefix; PG18+/MySQL8+ may skip-scan if a has few values); 2nd range only filters | `(branch_id=, status=, created_at range/order)` |
 | Covering / INCLUDE (PG) | key cols + payload cols in leaf | index-only scan, no table visit | wide index write cost; stale visibility map → heap fetches | `(customer_id,created_at DESC) INCLUDE (total,status)` |
 | Partial (PG) | B-tree on predicate subset | hot subset: pending queue, live rows | query predicate must imply index predicate | `(created_at) WHERE status='pending'` tiny |
 | Expression (PG/MySQL8 functional) | B-tree on computed value | `lower(email)` login + case-insensitive unique | query must use SAME expression `lower(email)=lower($1)` | `UNIQUE(lower(email))` |
@@ -404,7 +404,7 @@ COST always: disk + every INSERT/UPDATE/DELETE maintains each index. Index ≠ f
 | PG heap + indexes | unordered heap; ALL indexes separate via ctid; MVCC updates=new row versions, vacuum cleans, visibility map→index-only | flexible indexes | update-heavy → bloat if vacuum lags; HOT updates mitigate | covering index high value |
 ### Composite order + sargability (Q35, Q37)
 ```
-(leftmost prefix) index (a,b,c) serves a · a+b · a+b+c · a+c (c filters) — NOT b or c alone efficiently
+(leftmost prefix) index (a,b,c) serves a · a+b · a+b+c · a+c (c filters) — NOT b or c alone reliably (skip scan is a bonus, not a design)
 ORDER: equality cols first (any order among them; selective-first tiebreak) → range OR sort col LAST (only one gets seek+order)
 🔴 single-col indexes a,b,c hoping combine: PG may BitmapAnd, still worse than one composite esp. ORDER BY/LIMIT
 SARGABLE = bare column vs constant: created_at>='2026-12-27' AND <'2026-12-28' ✔
@@ -418,10 +418,10 @@ SARGABLE = bare column vs constant: created_at>='2026-12-27' AND <'2026-12-28' �
 | Leading wildcard | trigram GIN or full-text |
 | Stale statistics after bulk import | `ANALYZE orders;` PG / `ANALYZE TABLE` MySQL; plan flip index→seq explained |
 | Not leftmost prefix | reorder composite or add index for that pattern |
-| OR across columns `a=? OR b=?` | may BitmapOr (PG) or seq; sometimes UNION ALL of two indexed queries wins - check plan |
+| OR across columns `a=? OR b=?` | may BitmapOr (PG) or seq; sometimes UNION of two indexed queries wins (UNION ALL returns a both-match row twice 🔴) - check plan |
 | ORDER BY + LIMIT with matching index | no Sort node; without → sort all matches then limit |
 | `!=` / `NOT IN` / `IS NOT NULL` | usually large fraction → seq scan legit |
-| Type mismatch param (text vs bigint) | implicit cast kills index; bind correct type |
+| Type mismatch: MySQL string col = number | implicit cast → full scan; bind correct type (PG: error for text = int) |
 ### EXPLAIN node types (Q38 vocabulary)
 | Node | Meaning | 🟢/🔴 read |
 |---|---|---|
@@ -722,7 +722,7 @@ MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL 
 |---|---|---|
 | Compare | `= <> != < <= > >=` · `BETWEEN a AND b` inclusive both ends · `IN (…)` · `IS NULL` · `IS DISTINCT FROM` | BETWEEN timestamps end-day misses 23:59:59.999 → half-open range |
 | Logic | AND binds tighter than OR → parenthesize `(a OR b) AND c` · NOT | precedence bugs in WHERE |
-| Pattern | `LIKE 'abc%'` prefix index · `ILIKE` PG case-insens · `%` any run, `_` one char, ESCAPE | `'%abc'` no B-tree → trigram GIN |
+| Pattern | `LIKE 'abc%'` prefix index (PG: text_pattern_ops) · `ILIKE` PG case-insens · `%` any run, `_` one char, ESCAPE | `'%abc'` no B-tree → trigram GIN |
 | String | `lower/upper/trim/length/substring/concat ||` PG · MySQL CONCAT | function on col in WHERE kills index unless expr index |
 | Numeric | `ROUND(x,2)` half-away PG numeric · `ABS/CEIL/FLOOR` · `x/NULLIF(y,0)` · int/int = int division PG/MySQL DIV | `1/2=0` PG int → `1.0/2` or cast for % |
 | Date | `now()/CURRENT_DATE` · `created_at + INTERVAL '30 days'` · `AGE/EXTRACT(epoch…)` · `DATE_TRUNC` | EXTRACT in WHERE filter; naive vs tz |

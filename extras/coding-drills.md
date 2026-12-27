@@ -329,7 +329,7 @@ function hasCycle(head) {
 }
 ```
 
-Guard is `fast && fast.next`: checking only `fast` crashes on even-length lists. Name that edge case before the interviewer does.
+Guard is `fast && fast.next`: checking only `fast` crashes on **odd**-length lists (`fast` lands on the last node, `fast.next` is null, then `.next` fails). Name that edge case before the interviewer does.
 </details>
 
 **Completion:**
@@ -611,7 +611,7 @@ function coinChange(coins, amount) {
 function mergeIntervals(intervals) {
   if (!intervals.length) return [];
   const sorted = [...intervals].sort((a, b) => a[0] - b[0]);
-  const merged = [sorted[0]];
+  const merged = [[...sorted[0]]]; // copy, so the caller's arrays are not changed
   for (let i = 1; i < sorted.length; i++) {
     const last = merged[merged.length - 1];
     const [start, end] = sorted[i];
@@ -676,7 +676,7 @@ function countComponents(n, edges) {
 countComponents(5, [[0,1],[1,2],[3,4]]); // 2
 ```
 
-Start with n components; each successful union reduces the count by exactly 1. Path compression is the detail that makes find near-O(1); name it.
+Start with n components; each successful union reduces the count by exactly 1. Path compression alone makes find O(log n) amortised. Add union by size or rank to reach near-O(1), O(α(n)); name both.
 </details>
 
 **Completion:**
@@ -702,7 +702,7 @@ function countComponents(n, edges) {
 
 **Blank variant (20 min):** `hasRedundantEdge(n, edges)`: return the first edge that connects two already-connected nodes, else `null`. Tests: `n=3, [[0,1],[1,2],[2,0]] → [2,0]`; `n=2, [[0,1]] → null`.
 
-**Complexity:** O(n + edges · α(n)) ≈ O(n + edges) time, O(n) space.
+**Complexity:** O(n + edges · log n) amortised with path compression only; O(n + edges · α(n)) ≈ O(n + edges) if you also union by size. O(n) space.
 
 ---
 

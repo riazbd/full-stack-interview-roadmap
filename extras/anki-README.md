@@ -1,6 +1,8 @@
 # Anki Cards: আমদানি ও সেটিং / Import and Settings
 
-> 🇧🇩 **সহজ বাংলায়:** `anki-cards.tsv` ফাইলে ৪১৫টা card আছে। সামনে interviewer-এর প্রশ্ন (English), পেছনে ছোট উত্তর + মুখে বলার interview line + সহজ বাংলা এক লাইন। Anki-তে import করে প্রতিদিন due card শেষ করো, উত্তর মুখে বলে তারপর উল্টাও।
+**Nav:** [README](../README.md) · [The plan](study-calendar-90.md) · [Practice rounds](practice-rounds.md)
+
+> 🇧🇩 **সহজ বাংলায়:** `anki-cards.tsv` ফাইলে ৪১৫টা card আছে। সামনে interviewer-এর প্রশ্ন (English), পেছনে ছোট উত্তর + মুখে বলার interview line + সহজ বাংলা এক লাইন। সব পড়তে হবে না: ১১০টা **core** card রাখো, বাকিগুলো suspend করো। দিনে প্রায় ২টা নতুন, ১৫ মিনিট। উত্তর মুখে বলে তারপর উল্টাও।
 
 English: [anki-cards.tsv](anki-cards.tsv) holds **415 cards** built from the Q&A and interview lines in all 12 files under [../topics/](../topics/sql.md): 383 topic Q&A cards, 22 production-scenario cards, 10 system-design drill cards. Front = the question as an interviewer asks it. Back = short answer, then **Interview line:** (say this aloud), then **সহজ বাংলা:** one line. Fields use `<br>` for line breaks; there are no tabs or newlines inside a field.
 
@@ -19,6 +21,26 @@ English: [anki-cards.tsv](anki-cards.tsv) holds **415 cards** built from the Q&A
 | `interview::laravel-php` | 19 | [topics/laravel-php.md](../topics/laravel-php.md) |
 | `interview::node-typescript` | 18 | [topics/node-typescript.md](../topics/node-typescript.md) |
 
+## আগে এটা করো: ১১০টা core card / Do this first: keep 110 core cards
+
+> 🇧🇩 **সহজ বাংলায়:** ৪১৫টা card একসঙ্গে চালালে review-এর চাপে ডুবে যাবে। ১০০টা সবার জন্য, আর ১০টা তোমার backend-এর জন্য: Node অথবা Laravel। বাকিগুলো মুছবে না, শুধু suspend করবে।
+
+| Tag | Cards | Keep |
+|---|---:|---|
+| `core` | 100 | Always: SQL 24, OOP/algorithms/CS 18, React 14, API and login 14, schema 10, system design 10, behavioural 10 |
+| `core-node` | 10 | If the job ads you want say Node |
+| `core-laravel` | 10 | If they say Laravel |
+
+After you import (steps below), do this once in the Anki Browser:
+
+1. Search `deck:Interview`. Select all (`Ctrl+A`). Choose `Suspend` (in the `Cards` menu, or right-click).
+2. Search `deck:Interview (tag:core OR tag:core-node)`. Select all. Click suspend again to unsuspend them. You should see **110 cards**. For Laravel, use `tag:core-laravel`.
+3. In week 1, learn 25 of them. After that, about 2 new cards on each study day.
+
+Bring a suspended card back only when a mock, an interview or a job ad needs it. Short of time? The [plan](study-calendar-90.md) uses 70 cards for 60 days and 40 cards for 30 days.
+
+**The behavioural and incident cards have blanks (`____`).** Fill them with your own true facts before you learn them. Do not invent a number.
+
 ## আমদানি / Import (desktop, 2 minutes)
 
 > 🇧🇩 **সহজ বাংলায়:** Anki খুলে File → Import, ফাইলটা বেছে নাও, separator Tab, HTML চালু, তৃতীয় column-টা Tags। Deck-এর নাম দাও `Interview`।
@@ -32,7 +54,7 @@ English: [anki-cards.tsv](anki-cards.tsv) holds **415 cards** built from the Q&A
 
 ## FSRS সেটিং / FSRS settings
 
-> 🇧🇩 **সহজ বাংলায়:** FSRS চালু করো, desired retention ৯০% রাখো। ৯০-দিনের ছকে দিনে ১০টা নতুন card, ৬০-দিনে ১২টা, ৩০-দিনের crash-এ ২০টা: তার বেশি নিলে review-এর চাপে ডুবে যাবে।
+> 🇧🇩 **সহজ বাংলায়:** FSRS চালু করো, desired retention ৯০% রাখো। প্রথম সপ্তাহে ২৫টা নতুন card, তারপর দিনে ২টা। Suspend করা card আসবে না।
 
 Deck options for the `Interview` deck (gear icon next to the deck):
 
@@ -40,13 +62,13 @@ Deck options for the `Interview` deck (gear icon next to the deck):
 |---|---|---|
 | FSRS | On | Schedules from your actual recall history instead of fixed multipliers. |
 | Desired retention | **0.90 (90%)** | Target: you recall 9 of 10 cards when due. 0.95 roughly doubles review load for a small gain; 0.85 leaves too many interview lines shaky. |
-| New cards/day | **10** (90-day plan) | 415 cards introduced in about 42 study days, leaving days 43-90 for review + mocks. 60-day plan: 12/day. 30-day crash: 20/day, and expect 60-90 min/day of reviews by week 3: that is the cost, stated before you pick it. |
+| New cards/day | **5** in week 1, then **2** | Week 1: 25 cards in 5 study days. After that, about 85 cards at 2 a day. This keeps cards near 15 minutes a day. Raise it to 3 only if you started late. |
 | Maximum reviews/day | 999 | A low cap hides due cards; the queue then lies to you. Finish due cards daily instead. |
 | Learning steps / relearning steps | Leave defaults | FSRS handles interval growth; hand-tuned steps fight it. |
 | Interval modifier / FSRS parameters | Leave at default (1.00) | Run "Optimize" (if your version shows it) after ~1,000 reviews, then monthly. Optimizing on 50 reviews fits noise. |
 | Leech threshold | 8 lapses, tag only (do not auto-suspend) | A leech card is a topic you keep missing: rewrite it smaller, do not hide it. |
 
-Order of new cards: default order follows the file (SQL first, behavioral last), which matches the [study calendar](study-calendar-90.md). To drill one topic before its calendar day, use a filtered deck: `tag:interview::sql is:new`, limit 20.
+Order of new cards: the default order follows the file, so SQL comes first and behavioural comes last. The [plan](study-calendar-90.md) starts with your own story, so begin with a filtered deck: `tag:core tag:interview::behavioral-hr`. Then continue in file order.
 
 ## উত্তর দেওয়ার নিয়ম / How to grade yourself
 
@@ -56,12 +78,12 @@ Order of new cards: default order follows the file (SQL first, behavioral last),
 - **Again**: blank, wrong rule, or you could not say the interview line. **Hard**: right rule, slow or missing the trap/example. **Good**: right rule + interview line, normal speed. **Easy**: instant, with example: use it rarely; Easy on a guess inflates the interval and the card vanishes until after the interview.
 - Never press Hard to avoid Again. FSRS trusts your grades; lying to it breaks the schedule in your favour on screen and against you in the room.
 - A card you miss twice: open the topic file section, re-read only that part, then edit the card back shorter in your own words. Cards you wrote yourself stick better than cards you only read.
-- New miss from a mock or MCQ set: add one card the same day (Front = question as asked, Back = rule + interview line + বাংলা এক লাইন, tag `interview::<topic>`).
+- New miss from a mock or an interview: add one card the same day (Front = question as asked, Back = rule + interview line + বাংলা এক লাইন, tag `interview::<topic>`).
 
-## ১/৩/৭/২১ সিঁড়ি / The 1/3/7/21 review ladder
+## মুখে বলার পরীক্ষা / The spoken gate
 
-> 🇧🇩 **সহজ বাংলায়:** নতুন topic শেখার পর দিন ১, ৩, ৭, ২১-এ আবার মুখে বলো। Anki এই ছন্দটা নিজে ধরে রাখে; সিঁড়িটা হলো calendar-এর যাচাই।
+> 🇧🇩 **সহজ বাংলায়:** সপ্তাহে দুদিন ৫টা core card বেছে নাও, যেগুলো ৭ দিন বা তার বেশি দেখোনি। না দেখে মুখে উত্তর দাও। ৪টা পারলে পাশ। না পারলে পরের দিন ওগুলো ঠিক করো, নতুন card বন্ধ রাখো।
 
-The ladder is the manual check behind FSRS, used in [study-calendar-90.md](study-calendar-90.md): learn on day 0, recall aloud on **day 1, day 3, day 7, day 21**. Each rung: close the file, say the interview lines for that day's topic, write one query or sketch from memory. A failed rung means the topic goes back into that week's repair slot, whatever Anki says. FSRS intervals will drift away from exactly 1/3/7/21 as it learns your memory: that drift is correct; the ladder stays as the spoken audit Anki cannot do.
+FSRS decides when you see a card. The [spoken gate](study-calendar-90.md#the-spoken-gate) checks that you can say it aloud. A card is **green** when you say it correctly, cold, in under 90 seconds, with an example, on 3 different days.
 
-Interview week: new cards/day = 0. Due cards + leech cards + traps only. Nothing new in the last 3 days.
+**In the last 7 days:** new cards per day = 0. Do only the core cards that are due.

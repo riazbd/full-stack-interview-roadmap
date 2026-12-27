@@ -406,7 +406,7 @@ flowchart LR
 |---|---|---|
 | আবেদনের আগে | CV, GitHub, site, bdjobs: সব জায়গায় এক তথ্য | তারিখ আর পদবি মিলিয়ে দেখা |
 | Interview ডাক পেলে | Company one-pager, route, buffer, documents folder | ঠিকানা offline screenshot |
-| আগের দিন 22:00-এর মধ্যে | হালকা review শেষ, পোশাক তৈরি, alarm দুটো | নতুন topic নয় |
+| আগের দিন সন্ধ্যার মধ্যে | হালকা review শেষ, পোশাক তৈরি, alarm দুটো | নতুন topic নয় |
 | Interview দিন | T-15 এলাকায়, T-10..5 ভেতরে, phone silent | দেরি হলে আগেই এক লাইন |
 | 24 ঘণ্টার মধ্যে | ধন্যবাদ email, debrief note নিজের জন্য | প্রশ্ন হুবহু লিখে রাখা |
 | প্রতিশ্রুত তারিখ +2 কর্মদিবস | একবার খোঁজ, তারপর থামা | বারবার message নয় |
@@ -550,7 +550,7 @@ GitHub pin 4-6 repo; reference 2-3 জন, আগে অনুমতি
 
 ## 18 এক পাতার master checklist: ছাপিয়ে রাখার মতো
 
-> 🇧🇩 সহজ বাংলায়: পুরো যাত্রা এক পাতায়। Interview-এর আগের রাতে এই তালিকা ধরে টিক দাও, নতুন কিছু শিখো না।
+> 🇧🇩 সহজ বাংলায়: পুরো যাত্রা এক পাতায়। Interview-এর ৪ দিন আগে এই তালিকা ধরে টিক দাও। আগের রাতে শুধু interview-day card।
 
 - [ ] CV, GitHub, site, bdjobs: সব জায়গায় এক তথ্য, তারিখ মিলিয়ে
 - [ ] Company one-pager: stack, domain, gap উত্তর, 3 প্রশ্ন
@@ -560,7 +560,7 @@ GitHub pin 4-6 repo; reference 2-3 জন, আগে অনুমতি
 - [ ] Pitch 90 সেকেন্ড timer দিয়ে দুবার, project গল্প একবার
 - [ ] Salary one-pager পকেটে: range, floor, package যাচাইয়ের প্রশ্ন
 - [ ] Remote হলে camera, light, audio, backup internet পরীক্ষা করা
-- [ ] Alarm দুটো, ঘুম 7-8 ঘণ্টা, 22:00-এর মধ্যে পড়া শেষ
+- [ ] Alarm দুটো, ঘুম 7-8 ঘণ্টা, সন্ধ্যার মধ্যে পড়া শেষ
 - [ ] মাথা ফাঁকা হলে routine: শ্বাস, restate, ছোট উদাহরণ, ধারণা, যাচাই
 - [ ] শেষ প্রশ্ন তৈরি: background নিয়ে উদ্বেগ থাকলে এখনই পরিষ্কার করা
 - [ ] 24 ঘণ্টায় ধন্যবাদ email আর debrief note-এর পরিকল্পনা

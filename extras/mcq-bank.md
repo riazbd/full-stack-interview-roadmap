@@ -1,8 +1,10 @@
-# MCQ Bank: ঢাকার gate অনুশীলন / Dhaka-Gate MCQ Practice
+# MCQ bank: written test-এর অনুশীলন / Practice for written tests
 
-> 🇧🇩 **সহজ বাংলায়:** মোট 240টা MCQ, ৮ ভাগে ৩০টা করে: OOP, SQL, OS, DSA, JS, Laravel, React, Networking। প্রতিটায় ফাঁদ-ওয়ালা ভুল option আছে, ঠিক যেমন screening পরীক্ষায় থাকে। উত্তর spoiler-এর ভেতরে, বাংলায় ব্যাখ্যাসহ: কোনটা ঠিক, বাকিগুলো কেন ভুল।
+**Nav:** [README](../README.md) · [The plan](study-calendar-90.md) · [Core cards](anki-README.md)
 
-English: 240 questions, 8 categories × 30. Distractors are traps, not filler: reversed definitions, true-but-wrong-layer answers, and output-prediction bait. Source material: the topic files linked per category; study order in [study-calendar-90.md](study-calendar-90.md), recall cards in [anki-cards.tsv](anki-cards.tsv).
+> 🇧🇩 **সহজ বাংলায়:** এটা পরিকল্পনার অংশ নয়। Company-র written বা MCQ test থাকলে তবেই ২টা set দাও। মোট 240টা MCQ, ৮ ভাগে ৩০টা করে: OOP, SQL, OS, DSA, JS, Laravel, React, Networking। প্রতিটায় ফাঁদ-ওয়ালা ভুল option আছে, ঠিক যেমন screening পরীক্ষায় থাকে। উত্তর spoiler-এর ভেতরে, বাংলায় ব্যাখ্যাসহ: কোনটা ঠিক, বাকিগুলো কেন ভুল।
+
+English: 240 questions, 8 categories × 30. Distractors are traps, not filler: reversed definitions, true-but-wrong-layer answers, and output-prediction bait. Source material: the topic files linked per category; **use it only when a company has a written test: two sets are enough** ([the plan](study-calendar-90.md#add-ons-by-company-type)). Recall cards in [anki-cards.tsv](anki-cards.tsv).
 
 ## Timer দিয়ে পরীক্ষা / Timed-set instructions
 
@@ -10,17 +12,17 @@ English: 240 questions, 8 categories × 30. Distractors are traps, not filler: r
 
 | Set | Questions | Time | Pass | If you fail |
 |---|---:|---:|---|---|
-| Daily gate | 10 (one category) | 10 min | ≥8 (80%) | 45 min repair next morning before new topic; log every miss |
-| Weekly set | 30 (mixed: take Q1-4 from each category in rotation) | 30 min | ≥24 (80%) | Re-read the two weakest categories, retake a fresh 30 in 3 days |
+| Short set | 10 (one category) | 10 min | ≥8 (80%) | Say the rule for each miss aloud |
+| Mixed set | 30 (mixed: take Q1-4 from each category in rotation) | 30 min | ≥24 (80%) | Re-read the two weakest categories, take a fresh 30 in 3 days |
 | Category test | 30 (one full category below) | 30 min | ≥24 (80%) | Below 18 (60%): restart that topic file; 18-23: drills + Anki tag for that topic, retake in 7 days |
-| Full mock screen | 60 (mixed, unseen order) | 60 min | ≥48 (80%) | Treat as Phase gate fail: plan pauses, repair week |
+| Full mock screen | 60 (mixed, unseen order) | 60 min | ≥48 (80%) | Take one more set from your weakest category. The plan does not stop |
 
 Rules that make the score mean something:
 
 - Timer visible, one pass, no searching, no opening spoilers mid-set. Guess rather than leave blank; mark guesses with `?` and count a guessed-right as a miss for repair purposes.
 - Score first, then open spoilers. For every miss write one mistake-notebook line: question, your answer, the correct rule in one sentence. Add an Anki card if the rule is not already in the deck.
 - A category counts as passed only at ≥80% twice, at least 7 days apart. Same-day retake measures memory of the answers, not the rule.
-- Dhaka screening reality, stated plainly: cut-offs vary by company and are rarely published. 60% is a floor some screens use; 80% is the training target here because interview-day nerves and unfamiliar wording cost marks. Train above the floor.
+- Dhaka screening reality, stated plainly: cut-offs vary by company and are rarely published. 80% is the training target here, not a measured fact about any company.
 - Mixed-set recipe without a script: start at a different offset each week (week 1: Q1-4 per category, week 2: Q5-8, and so on), shuffle category order on paper.
 
 ## সূচি / Index
@@ -42,10 +44,10 @@ Rules that make the score mean something:
 
 **Q1.** Encapsulation mainly protects against what?
 
-- A. Too many classes
+- A. Having too many classes in one module, which makes the code hard to navigate
 - B. Outside code putting an object into an invalid state
 - C. Inheritance depth
-- D. Slow method calls
+- D. Slow method calls, because private fields are read faster than public ones
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -69,9 +71,9 @@ Rules that make the score mean something:
 **Q3.** Square extends Rectangle and forces width=height in setters. A test sets width 5, height 4, expects area 20, gets 16. Lesson?
 
 - A. Use static methods
-- B. Inheritance is always wrong
-- C. Make Rectangle final everywhere
-- D. Subtype must keep parent behaviour; prefer composition/separate types here
+- B. Inheritance is always wrong, so every class should stand alone and copy the code it needs
+- C. Make Rectangle final everywhere so that nobody can extend it by mistake again
+- D. Subtype must keep the parent's behaviour; use composition here
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -81,10 +83,10 @@ Rules that make the score mean something:
 
 **Q4.** Which change follows Open/Closed best for adding a new payment method?
 
-- A. Add a new class implementing PaymentMethod, checkout code unchanged
-- B. Copy checkout into checkout2()
-- C. Add another if-else branch in checkout
-- D. Add a global flag
+- A. Add a new class implementing PaymentMethod and register it, leaving checkout unchanged
+- B. Copy checkout into checkout2() so the old flow stays untouched
+- C. Add another if-else branch in checkout for the new method's name
+- D. Add a global flag that switches checkout to the new method
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -108,9 +110,9 @@ Rules that make the score mean something:
 **Q6.** Dependency Inversion means high-level code depends on…
 
 - A. Static helper
-- B. Concrete MySQL class
-- C. Global singleton
-- D. Abstraction (interface), concrete class injected
+- B. The concrete MySQL class, created once at boot
+- C. A global singleton that every module can reach directly
+- D. An abstraction; the concrete class is injected
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -122,8 +124,8 @@ Rules that make the score mean something:
 
 - A. Split into small role interfaces (ISP)
 - B. Make methods static
-- C. Use abstract class with 12 abstract methods
-- D. Add default empty bodies everywhere
+- C. Use an abstract class with 12 abstract methods instead of the interface
+- D. Add default empty bodies everywhere so nothing throws any more
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -134,9 +136,9 @@ Rules that make the score mean something:
 **Q8.** Polymorphism lets checkout call `pay()` on Bkash, Card, Cash without if-else. What makes it work?
 
 - A. Private methods
-- B. Copy-paste per class
-- C. Same method name only
-- D. Common interface + each class its own implementation, chosen at runtime
+- B. Copy-pasting the checkout code once per class and renaming it
+- C. The same method name only; no shared type or contract is needed at all
+- D. A common interface; each class supplies its own implementation
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -147,9 +149,9 @@ Rules that make the score mean something:
 **Q9.** Abstract class vs interface, senior answer?
 
 - A. Interface methods must all be private
-- B. They are identical
+- B. They are identical; the choice between them is only a naming style
 - C. Interface can hold shared state and constructor logic; abstract class cannot
-- D. Abstract class: shared code/state for related classes; interface: capability contract, multiple allowed
+- D. Abstract class: shared code and state; interface: a contract, many allowed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -160,9 +162,9 @@ Rules that make the score mean something:
 **Q10.** Composition over inheritance: a Car HAS-A Engine instead of Car IS-A Engine because…
 
 - A. Composition needs no classes
-- B. Inheritance cannot call methods
-- C. Engine can be swapped/tested alone; inheritance would claim Car is an Engine
-- D. Composition is always faster
+- B. Inheritance cannot call the parent's methods once they are overridden in the child
+- C. The engine can be swapped and tested alone; a Car is not an Engine
+- D. Composition is always faster, because no virtual method table is needed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -173,9 +175,9 @@ Rules that make the score mean something:
 **Q11.** Singleton's main interview critique?
 
 - A. Cannot have methods
-- B. Slower than factory
-- C. Hidden global state: hard to test, order-dependent, concurrency traps
-- D. Uses too much memory always
+- B. It is slower than a factory, because every call must check the instance
+- C. Hidden global state: any code can change it, so tests depend on order and cannot run alone
+- D. It always uses too much memory, since the object is never freed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -185,9 +187,9 @@ Rules that make the score mean something:
 
 **Q12.** Strategy pattern fits which problem?
 
-- A. Notify many listeners
-- B. Build complex object step by step
-- C. Swap algorithm at runtime: discount rules, sorting, payment methods
+- A. Notifying many listeners when the state of one object changes
+- B. Building a complex object step by step, with many optional parts
+- C. Swapping an algorithm at runtime, such as discount rules
 - D. One instance only
 
 <details><summary>Answer / উত্তর</summary>
@@ -199,9 +201,9 @@ Rules that make the score mean something:
 **Q13.** Observer pattern: order placed → email, SMS, audit log react. Trap to name?
 
 - A. Too few classes
-- B. Only works synchronously in all languages
-- C. Cannot use interfaces
-- D. Listener failure/order and memory leaks from never unsubscribing
+- B. It only works synchronously, in every language, so it always blocks checkout
+- C. It cannot use interfaces, so each listener must be a concrete class
+- D. Listener failure or order, and leaks from never unsubscribing
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -211,10 +213,10 @@ Rules that make the score mean something:
 
 **Q14.** Factory vs direct `new` everywhere: factory earns its place when…
 
-- A. Class has one constructor argument
-- B. Creation logic branches by type/config and callers should not know concrete classes
+- A. The class has exactly one constructor argument and no dependencies
+- B. Creation branches by type or config, and callers should not know it
 - C. Methods are static
-- D. You want fewer files
+- D. You want fewer files, since one factory can replace several classes
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -225,9 +227,9 @@ Rules that make the score mean something:
 **Q15.** Decorator adds logging + retry around an API client without editing it. Key property?
 
 - A. Needs global state
-- B. Changes client signature
-- C. Inherits and overrides everything
-- D. Wraps same interface, behaviour stacks by composition
+- B. It changes the client's signature, so callers must be updated
+- C. It inherits from the client and overrides every public method
+- D. It wraps the same interface, so behaviour can be stacked
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -237,10 +239,10 @@ Rules that make the score mean something:
 
 **Q16.** Adapter vs Facade?
 
-- A. Both rename methods only
+- A. Both only rename methods, so either name is fine in a review
 - B. No difference
-- C. Adapter: convert one interface to another; Facade: simple front over a messy subsystem
-- D. Facade converts types; Adapter hides subsystem
+- C. Adapter converts an interface; Facade simplifies a subsystem
+- D. Facade converts one type to another; Adapter hides a whole subsystem
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -250,10 +252,10 @@ Rules that make the score mean something:
 
 **Q17.** Repository pattern in Laravel: honest trade-off?
 
-- A. Useful when queries repeat/test doubles needed; thin wrapper over Eloquent adds ceremony
-- B. Replaces database
+- A. Useful for repeated queries and test doubles; over Eloquent it can be just ceremony
+- B. It replaces the database, so tests and production never need a real connection
 - C. Always required by Laravel
-- D. Makes SQL faster
+- D. It makes SQL faster, because queries are compiled once and then reused
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -263,10 +265,10 @@ Rules that make the score mean something:
 
 **Q18.** Overloading vs overriding?
 
-- A. Overriding needs different params
-- B. Overloading: same name, different params, compile-time; overriding: subclass replaces parent method, runtime
+- A. Overriding needs different parameters; overloading must keep exactly the same parameters
+- B. Overloading: same name, different parameters; overriding: subclass replaces a parent method
 - C. Overloading only in interfaces
-- D. Both runtime
+- D. Both are resolved at runtime by looking at the object's real class
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -276,9 +278,9 @@ Rules that make the score mean something:
 
 **Q19.** `private` vs `protected` vs `public`: default choice for fields?
 
-- A. public, less code
-- B. protected always
-- C. private, expose behaviour through methods
+- A. public, because it needs less code and no getters
+- B. protected always, so that any subclass can change them later
+- C. private, with behaviour exposed through methods
 - D. static public
 
 <details><summary>Answer / উত্তর</summary>
@@ -289,9 +291,9 @@ Rules that make the score mean something:
 
 **Q20.** Immutability (readonly value object, e.g. Money) buys what?
 
-- A. Smaller objects always
-- B. Faster DB writes
-- C. Safe sharing, no surprise mutation, easy reasoning/testing
+- A. Objects that are always smaller than their mutable versions
+- B. Faster database writes, because unchanged fields are skipped
+- C. Safe sharing between threads and callers, no surprise changes, and easier tests
 - D. Automatic caching
 
 <details><summary>Answer / উত্তর</summary>
@@ -302,9 +304,9 @@ Rules that make the score mean something:
 
 **Q21.** God class smell: UserManager with 40 methods doing auth, billing, reports. First move?
 
-- A. Add comments
-- B. Make methods static
-- C. Split by responsibility, extract collaborators behind interfaces
+- A. Add comments to each method so the next reader knows its group
+- B. Make the methods static so no instance has to be created
+- C. Split by responsibility and extract collaborators
 - D. Rename it
 
 <details><summary>Answer / উত্তর</summary>
@@ -315,10 +317,10 @@ Rules that make the score mean something:
 
 **Q22.** Tell, Don't Ask: `if (account.balance > amount) account.balance -= amount` outside the class is bad because…
 
-- A. Subtraction is unsafe
+- A. Subtraction is unsafe on money, so only addition should be used
 - B. Getters are slow
-- C. Balance should be public
-- D. Rule lives outside; another caller can skip the check and corrupt state
+- C. Balance should be public, so that callers do not need a getter at all
+- D. The rule lives outside, so another caller can skip the check
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -328,9 +330,9 @@ Rules that make the score mean something:
 
 **Q23.** Anemic domain model: entities are bags of getters/setters, all logic in services. Senior verdict?
 
-- A. Sometimes fine for CRUD; rules scattered across services hurt when invariants grow
-- B. Always best practice
-- C. Required for ORM
+- A. Sometimes fine for CRUD; it hurts when rules grow and scatter
+- B. Always best practice, because entities should never contain behaviour
+- C. Required by every ORM, since mapped classes cannot have methods
 - D. Faster than rich model
 
 <details><summary>Answer / উত্তর</summary>
@@ -342,9 +344,9 @@ Rules that make the score mean something:
 **Q24.** Dependency injection container resolves `PaymentGateway` to `BkashGateway`. Who decides the mapping?
 
 - A. The database
-- B. PHP runtime guesses
-- C. Binding config/provider, outside the consumer
-- D. The class using it
+- B. The PHP runtime, which guesses the closest matching class name
+- C. The binding in config or a provider, outside the consumer
+- D. The class using it, by calling new on the gateway it prefers
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -367,9 +369,9 @@ Rules that make the score mean something:
 
 **Q26.** Tight coupling example?
 
-- A. OrderService does `new BkashGateway()` and reads `$_POST` inside
-- B. Constructor takes interface
-- C. Events between modules
+- A. OrderService calls `new BkashGateway()` inside its own method, so it cannot be swapped
+- B. A constructor that takes an interface as its parameter
+- C. Events published between two modules through a message bus
 - D. DTO between layers
 
 <details><summary>Answer / উত্তর</summary>
@@ -380,9 +382,9 @@ Rules that make the score mean something:
 
 **Q27.** Value object vs entity?
 
-- A. Entity cannot have methods
+- A. Entity cannot have methods; value object must have at least one
 - B. Entity: identity matters (Order #5); value object: equality by value (Money 100 BDT)
-- C. Value object has primary key
+- C. Value object has its own primary key and table; entity is only a snapshot of it
 - D. Same thing
 
 <details><summary>Answer / উত্তর</summary>
@@ -393,10 +395,10 @@ Rules that make the score mean something:
 
 **Q28.** Law of Demeter violation?
 
-- A. Calling own method
-- B. `order->customer->address->city` chains through strangers
+- A. Calling one of your own private methods
+- B. `order->customer->address->city`
 - C. Using interface
-- D. Passing DTO
+- D. Passing a DTO between two layers
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -406,10 +408,10 @@ Rules that make the score mean something:
 
 **Q29.** When is inheritance the right tool?
 
-- A. True is-a with shared behaviour and subtype keeps parent contract
-- B. To avoid interfaces
+- A. A true is-a, where the subtype keeps the parent's contract
+- B. When you want to avoid writing interfaces for a small project
 - C. To access private fields
-- D. Code reuse only, any two classes
+- D. Code reuse only: any two classes that share a few lines should have a common parent
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -420,9 +422,9 @@ Rules that make the score mean something:
 **Q30.** Mocking in tests is easy when code depends on interfaces because…
 
 - A. Interfaces skip assertions
-- B. Mocks run faster than DB always
-- C. You inject a fake implementation; no real gateway/DB needed
-- D. PHPUnit requires interfaces
+- B. Mocks always run faster than the database, whatever the design is
+- C. You can inject a fake; no real gateway or database needed
+- D. PHPUnit refuses to mock anything that is not an interface
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -450,14 +452,14 @@ Rules that make the score mean something:
 
 **Q2.** `SELECT branch_id, SUM(total) AS revenue FROM orders WHERE revenue > 1000 GROUP BY branch_id` fails because…
 
-- A. GROUP BY must come first in text
-- B. SUM needs HAVING always
+- A. GROUP BY must be written before WHERE in the text of the query
+- B. SUM needs HAVING always, even when no filter on the total is used
 - C. branch_id needs DISTINCT
-- D. Alias revenue does not exist yet at WHERE time
+- D. The alias revenue does not exist yet, because WHERE runs before SELECT creates it
 
 <details><summary>Answer / উত্তর</summary>
 
-**D**: সঠিক D: WHERE চলে SELECT-এর আগে। B ভুল, শর্তটা group-এর ওপর হলে HAVING লাগত, কিন্তু error-এর কারণ alias। A/C অপ্রাসঙ্গিক।
+**D**: সঠিক D: WHERE চলে SELECT-এর আগে, তাই alias তখনও নেই। ঠিক করার উপায় `HAVING SUM(total) > 1000`, কারণ শর্তটা group-এর ওপর। B ভুল: SUM-এর জন্য HAVING সবসময় লাগে না, শুধু যোগফলের ওপর শর্ত দিলে লাগে। A/C অপ্রাসঙ্গিক।
 
 </details>
 
@@ -465,8 +467,8 @@ Rules that make the score mean something:
 
 - A. Identical, HAVING is newer
 - B. HAVING only works with DISTINCT
-- C. WHERE filters groups, HAVING filters rows
-- D. WHERE filters rows before grouping; HAVING filters groups after aggregation
+- C. WHERE filters groups after aggregation; HAVING filters rows before it
+- D. WHERE filters rows before grouping; HAVING filters groups after it
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -489,9 +491,9 @@ Rules that make the score mean something:
 
 **Q5.** INNER JOIN vs LEFT JOIN?
 
-- A. LEFT keeps all left rows, unmatched right columns NULL; INNER keeps matches only
-- B. INNER keeps all left rows
-- C. LEFT removes duplicates
+- A. LEFT keeps every left row, with NULLs where nothing matches; INNER keeps only matches
+- B. INNER keeps every left row, with NULLs where nothing matches; LEFT keeps only matches
+- C. LEFT removes duplicate rows from the left table; INNER keeps all of them
 - D. LEFT is faster always
 
 <details><summary>Answer / উত্তর</summary>
@@ -502,10 +504,10 @@ Rules that make the score mean something:
 
 **Q6.** `WHERE id NOT IN (SELECT customer_id FROM orders)` returns nothing when subquery contains one NULL. Why?
 
-- A. Index missing
+- A. The index on customer_id is missing, so the subquery is skipped
 - B. Orders table locked
 - C. x NOT IN (..., NULL) is never TRUE; use NOT EXISTS
-- D. NOT IN is deprecated
+- D. NOT IN is deprecated and always returns an empty set in new versions
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -515,23 +517,23 @@ Rules that make the score mean something:
 
 **Q7.** `WHERE email = NULL` matches?
 
-- A. Rows with '' only
+- A. Rows where email is NULL
 - B. All rows
 - C. No rows; must use IS NULL
-- D. Rows with empty email
+- D. Rows where email is an empty string
 
 <details><summary>Answer / উত্তর</summary>
 
-**C**: সঠিক C: NULL মানে অজানা, = দিয়ে মেলে না। D/A IS NULL বা ='' লাগবে। B ভুল।
+**C**: সঠিক C: NULL মানে অজানা, তাই `= NULL` কখনও TRUE হয় না। A-র জন্য `IS NULL` লাগবে, D-র জন্য `= ''`। B ভুল।
 
 </details>
 
 **Q8.** COUNT(*) vs COUNT(email)?
 
-- A. COUNT(email) counts duplicates twice
+- A. COUNT(email) counts every duplicate twice; COUNT(*) counts it once
 - B. COUNT(*) counts rows; COUNT(email) skips NULL emails
 - C. Same always
-- D. COUNT(*) skips NULL rows
+- D. COUNT(*) skips rows containing a NULL; COUNT(email) counts all rows
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -542,8 +544,8 @@ Rules that make the score mean something:
 **Q9.** Second-highest salary per department, ties handled: best tool?
 
 - A. MAX(salary) twice
-- B. LIMIT 1 OFFSET 1 per department in a loop
-- C. DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC), filter rank=2
+- B. LIMIT 1 OFFSET 1, run once per department inside an application loop
+- C. DENSE_RANK() per department by salary DESC, then rank = 2
 - D. GROUP BY salary
 
 <details><summary>Answer / উত্তর</summary>
@@ -554,7 +556,7 @@ Rules that make the score mean something:
 
 **Q10.** ROW_NUMBER vs RANK vs DENSE_RANK on salaries 100,100,90?
 
-- A. RANK 1,1,2; DENSE_RANK 1,1,3
+- A. ROW_NUMBER 1,2,3; RANK 1,1,2; DENSE_RANK 1,1,3
 - B. 1,1,2 for all
 - C. ROW_NUMBER 1,2,3; RANK 1,1,3; DENSE_RANK 1,1,2
 - D. All give 1,2,3
@@ -567,9 +569,9 @@ Rules that make the score mean something:
 
 **Q11.** Latest order per customer: correct pattern?
 
-- A. ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC)=1, or DISTINCT ON in Postgres
-- B. GROUP BY customer_id, SELECT MAX(created_at), other columns loose
-- C. ORDER BY created_at LIMIT 1
+- A. ROW_NUMBER() per customer by created_at DESC, keep 1
+- B. GROUP BY customer_id with MAX(created_at), selecting the other columns as they are
+- C. ORDER BY created_at DESC LIMIT 1, run over the whole orders table
 - D. HAVING MAX(created_at)
 
 <details><summary>Answer / উত্তর</summary>
@@ -580,10 +582,10 @@ Rules that make the score mean something:
 
 **Q12.** Join multiplies rows: orders JOIN order_items, then SUM(o.total) is inflated because…
 
-- A. SUM is broken with joins
-- B. Need DISTINCT on SUM
+- A. SUM is broken with joins, so it must always be done in the application
+- B. It needs SUM(DISTINCT o.total), which is always safe for order totals
 - C. Index missing
-- D. Order total repeats per item row; pre-aggregate or sum at item grain
+- D. The order total repeats once per item row; aggregate first
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -593,22 +595,22 @@ Rules that make the score mean something:
 
 **Q13.** EXISTS vs IN for 'customers who have any order'?
 
-- A. EXISTS stops at first match and is NULL-safe; IN materialises list, NULL trap with NOT IN
-- B. IN always faster
-- C. EXISTS returns duplicates
-- D. IN cannot use index
+- A. Both give the same rows; the NULL trap belongs to NOT IN, so prefer NOT EXISTS for the negative
+- B. IN is always faster, because its subquery result is cached for the whole session
+- C. EXISTS returns one copy of the customer for each order, so it needs DISTINCT
+- D. IN cannot use an index, so it always scans the whole orders table
 
 <details><summary>Answer / উত্তর</summary>
 
-**A**: সঠিক A। B নিশ্চিত নয়। C EXISTS duplicate দেয় না। D ভুল।
+**A**: সঠিক A: PostgreSQL আর MySQL 8 দুটোকেই সাধারণত একই semi-join বানায়, তাই `IN` বনাম `EXISTS`-এ গতির তফাত প্রায় থাকে না। আসল ফাঁদ `NOT IN`: list-এ একটা NULL থাকলে কোনো row আসে না। C ভুল: EXISTS duplicate দেয় না। B/D ভুল।
 
 </details>
 
 **Q14.** Anti-join: products never sold?
 
-- A. INNER JOIN sales WHERE qty=0
-- B. CROSS JOIN
-- C. LEFT JOIN sales ON ... WHERE s.id IS NULL, or NOT EXISTS
+- A. INNER JOIN sales ... WHERE s.qty = 0, then remove duplicate products
+- B. CROSS JOIN sales, then keep the products that appear only once
+- C. LEFT JOIN sales ... WHERE s.id IS NULL, or NOT EXISTS
 - D. UNION
 
 <details><summary>Answer / উত্তর</summary>
@@ -619,23 +621,23 @@ Rules that make the score mean something:
 
 **Q15.** Composite index (branch_id, created_at): query filters only created_at. Index use?
 
-- A. Leftmost column missing, so B-tree cannot seek efficiently; may scan whole index
-- B. Full use
+- A. Not reliably: the leading column is missing, so it cannot seek directly
+- B. Full use: any column inside a composite index can be searched directly
 - C. Error
-- D. Automatic reorder
+- D. Full use after an automatic reorder of the index columns by the planner
 
 <details><summary>Answer / উত্তর</summary>
 
-**A**: সঠিক A: বামদিকের column ছাড়া seek হয় না। B/D ভুল ধারণা। C query চলবে, ধীরে।
+**A**: সঠিক A: বামদিকের column না থাকলে সরাসরি seek হয় না। ব্যতিক্রম বলতে পারলে বাড়তি নম্বর: branch_id-র আলাদা মান অল্প হলে MySQL 8.0.13+ আর PostgreSQL 18 skip scan করতে পারে। ভরসা না করে `EXPLAIN` দেখো। B/D ভুল ধারণা। C query চলবে, ধীরে।
 
 </details>
 
 **Q16.** Index on (status, created_at) for `WHERE status='paid' ORDER BY created_at`: why this order?
 
-- A. Order never matters
-- B. created_at first always
+- A. Order never matters, because the planner rearranges the columns
+- B. created_at must always be first, because dates have more distinct values
 - C. Alphabetical
-- D. Equality column first, then range/sort column
+- D. Equality column first, then the range or sort column
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -645,10 +647,10 @@ Rules that make the score mean something:
 
 **Q17.** Which kills index use on created_at?
 
-- A. created_at BETWEEN ... AND ...
+- A. created_at BETWEEN '2026-01-01' AND '2026-01-31'
 - B. ORDER BY created_at
 - C. created_at >= '2026-01-01'
-- D. DATE(created_at) = '2026-01-01' (function on column, no expression index)
+- D. DATE(created_at) = '2026-01-01'
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -658,9 +660,9 @@ Rules that make the score mean something:
 
 **Q18.** Seq Scan in EXPLAIN is always bad?
 
-- A. Yes, add index
-- B. Means table corrupted
-- C. No: small table or most rows returned, seq scan is cheapest
+- A. Yes: add an index on every column in the WHERE clause until it disappears
+- B. Yes: it means the index is corrupted and must be rebuilt
+- C. No: for a small table, or a query that needs most of the rows, reading it all is cheapest
 - D. Only in MySQL
 
 <details><summary>Answer / উত্তর</summary>
@@ -671,8 +673,8 @@ Rules that make the score mean something:
 
 **Q19.** Dirty read means reading…
 
-- A. Old backup
-- B. Deleted rows
+- A. An old backup copy instead of the live table
+- B. Rows that were deleted and committed long ago
 - C. NULL values
 - D. Uncommitted data from another transaction
 
@@ -697,10 +699,10 @@ Rules that make the score mean something:
 
 **Q21.** Oversell guard: stock 1, two buyers. Safe update?
 
-- A. Cache stock in Redis only
+- A. Keep stock only in Redis and copy it to the database at the end of the day
 - B. Lock whole table forever
-- C. UPDATE products SET stock=stock-1 WHERE id=? AND stock>0; check affected rows
-- D. Read stock in app, check >0, then UPDATE
+- C. UPDATE ... SET stock = stock - 1 WHERE id = ? AND stock > 0, then check affected rows
+- D. SELECT stock in the app, check that it is above zero, then run a separate UPDATE with the new value
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -710,10 +712,10 @@ Rules that make the score mean something:
 
 **Q22.** Deadlock prevention, practical set?
 
-- A. Longer transactions
+- A. Longer transactions, so that fewer of them can overlap at a time
 - B. Disable indexes
-- C. Consistent lock order, short transactions, retry on deadlock error
-- D. Use SERIALIZABLE everywhere
+- C. Consistent lock order, short transactions, retry on error
+- D. Use SERIALIZABLE everywhere, because it makes deadlocks impossible
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -723,10 +725,10 @@ Rules that make the score mean something:
 
 **Q23.** UNIQUE constraint vs app-level check for email?
 
-- A. Unique slows reads to unusable
+- A. A unique constraint slows reads so much that it should be avoided
 - B. Use index without unique
-- C. DB unique is the last line: two concurrent requests both pass app check, only constraint stops duplicate
-- D. App check enough
+- C. Two requests can both pass the app check; only the constraint stops them
+- D. The app check is enough if the query runs just before the insert in the same request
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -736,23 +738,23 @@ Rules that make the score mean something:
 
 **Q24.** DELETE vs TRUNCATE vs DROP?
 
-- A. DELETE row-wise, WHERE allowed, rollback-able; TRUNCATE empties table fast; DROP removes table
-- B. TRUNCATE keeps structure? No, removes table
+- A. DELETE removes chosen rows; TRUNCATE empties the table; DROP removes it
+- B. DELETE empties the table; TRUNCATE removes the table; DROP removes chosen rows
 - C. Same
-- D. DROP deletes rows only
+- D. DROP deletes only the rows; the table and its indexes stay in place
 
 <details><summary>Answer / উত্তর</summary>
 
-**A**: সঠিক A। C/B/D সংজ্ঞা উল্টোপাল্টা।
+**A**: সঠিক A। DELETE-এ WHERE দেওয়া যায়। TRUNCATE-এর পর table-এর গঠন থাকে, শুধু row যায়। PostgreSQL-এ TRUNCATE transaction-এর ভেতরে rollback করা যায়; MySQL-এ যায় না (implicit commit)। B/C/D সংজ্ঞা উল্টোপাল্টা।
 
 </details>
 
 **Q25.** Normalization to 3NF mainly removes…
 
 - A. Indexes
-- B. NULLs entirely
-- C. Update/insert/delete anomalies from duplicated facts
-- D. All joins
+- B. All NULL values, by splitting every table in two
+- C. Update, insert and delete anomalies
+- D. All joins, because each fact sits in one wide table
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -763,9 +765,9 @@ Rules that make the score mean something:
 **Q26.** Denormalize (store customer_name on order) when?
 
 - A. Never allowed
-- B. Measured read pain, and you accept update cost/staleness, e.g. invoice snapshot
-- C. To avoid foreign keys
-- D. Always for speed
+- B. Read pain is measured, and you accept the cost of keeping the copies in step
+- C. When you want to avoid creating foreign keys on the table
+- D. Always, because fewer joins are faster in every situation
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -775,9 +777,9 @@ Rules that make the score mean something:
 
 **Q27.** Keyset (cursor) pagination beats OFFSET 100000 because…
 
-- A. DB seeks by last seen key instead of scanning/discarding 100k rows; stable under inserts
-- B. Cursor uses less SQL
-- C. Cursor sorts automatically
+- A. It seeks from the last seen key instead of discarding 100k rows
+- B. The cursor sends less SQL text, so the network round trip is shorter
+- C. The cursor sorts automatically, so no ORDER BY or index is needed
 - D. OFFSET is deprecated
 
 <details><summary>Answer / উত্তর</summary>
@@ -789,9 +791,9 @@ Rules that make the score mean something:
 **Q28.** UNION vs UNION ALL?
 
 - A. Identical
-- B. UNION ALL removes duplicates
+- B. UNION ALL removes duplicates; UNION keeps them and is faster
 - C. UNION ALL needs same column names only
-- D. UNION dedupes (sort/hash cost); UNION ALL keeps all, faster when dupes impossible
+- D. UNION removes duplicates; UNION ALL keeps them and is faster
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -802,9 +804,9 @@ Rules that make the score mean something:
 **Q29.** Self-join for employee + manager name needs…
 
 - A. GROUP BY manager_id
-- B. Recursive CTE always
-- C. Two tables
-- D. Same table twice with aliases: employees e JOIN employees m ON e.manager_id=m.id (LEFT if no manager)
+- B. A recursive CTE always, even for a single level
+- C. Two physical tables, one for employees and one for managers
+- D. The same table twice, with two aliases
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -815,13 +817,13 @@ Rules that make the score mean something:
 **Q30.** `LIKE '%rahim%'` on name cannot use normal B-tree index because…
 
 - A. Name column too short
-- B. LIKE is case-sensitive always
-- C. Wildcard anywhere breaks it
-- D. Leading wildcard: no known prefix to seek; use trigram/full-text index
+- B. LIKE is always case-sensitive, while the index is not
+- C. A wildcard anywhere, even at the end, makes every index useless
+- D. A leading wildcard gives the B-tree no known prefix, so there is nowhere to start seeking
 
 <details><summary>Answer / উত্তর</summary>
 
-**D**: সঠিক D: শুরু জানা না থাকলে seek হয় না; 'rahim%' চলত। C/B/A ভুল ব্যাখ্যা।
+**D**: সঠিক D: শুরু জানা না থাকলে seek হয় না; trigram বা full-text index লাগে। `'rahim%'` index পায়, তবে PostgreSQL-এ collation `C` না হলে `text_pattern_ops` দিয়ে index বানাতে হয়। C/B/A ভুল ব্যাখ্যা।
 
 </details>
 
@@ -833,9 +835,9 @@ Rules that make the score mean something:
 **Q1.** Process vs thread?
 
 - A. Process is lighter
-- B. Process: own memory; threads share process memory, own stack/registers
+- B. A process has its own memory; threads of one process share it
 - C. Identical
-- D. Thread has own address space; process shares
+- D. A thread has its own address space; processes share one with each other
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -845,9 +847,9 @@ Rules that make the score mean something:
 
 **Q2.** Race condition is…
 
-- A. Two threads, result depends on timing/order of shared access
-- B. Network delay
-- C. Slow CPU
+- A. The result depends on the timing of shared access
+- B. A network delay that makes one of two requests arrive late
+- C. A slow CPU that cannot finish both tasks before the deadline
 - D. Deadlock synonym
 
 <details><summary>Answer / উত্তর</summary>
@@ -859,7 +861,7 @@ Rules that make the score mean something:
 **Q3.** Deadlock needs which set?
 
 - A. High CPU only
-- B. Long query
+- B. A long query, a missing index, a full connection pool, and a slow client
 - C. Mutual exclusion, hold-and-wait, no preemption, circular wait
 - D. Two databases
 
@@ -872,21 +874,21 @@ Rules that make the score mean something:
 **Q4.** Stack vs heap?
 
 - A. Same memory
-- B. Stack: function calls/locals, LIFO, auto-freed; heap: dynamic allocation, manual/GC managed
-- C. Heap is faster always
-- D. Stack stores files
+- B. Stack: calls and locals, freed automatically; heap: dynamic, freed manually or by GC
+- C. Heap: calls and locals, freed automatically; it is always faster than the stack
+- D. Stack stores open files and sockets; heap stores only the program's code
 
 <details><summary>Answer / উত্তর</summary>
 
-**B**: সঠিক B। C নিশ্চিত নয়। D/A ভুল।
+**B**: সঠিক B। C উল্টো: calls আর locals থাকে stack-এ। D/A ভুল।
 
 </details>
 
 **Q5.** Context switch cost comes from…
 
-- A. Saving/restoring registers, cache/TLB pollution
-- B. DNS lookup
-- C. Disk spin-up
+- A. Saving registers and losing warm caches
+- B. Looking up the DNS name of the next process
+- C. Waiting for the disk to spin up before each switch
 - D. Compiling code
 
 <details><summary>Answer / উত্তর</summary>
@@ -897,10 +899,10 @@ Rules that make the score mean something:
 
 **Q6.** Concurrency vs parallelism?
 
-- A. Parallelism needs one core
+- A. Parallelism needs only one core; concurrency needs at least two cores to work at all
 - B. Concurrency needs GPU
 - C. Same
-- D. Concurrency: dealing with many tasks interleaved; parallelism: executing simultaneously on cores
+- D. Concurrency: many tasks interleaved; parallelism: many run at the same instant
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -911,9 +913,9 @@ Rules that make the score mean something:
 **Q7.** Mutex vs semaphore?
 
 - A. Identical
-- B. Mutex: one owner locks/unlocks; semaphore: counter allows N permits
-- C. Semaphore only for files
-- D. Mutex allows N owners
+- B. Mutex: one owner; semaphore: up to N permits
+- C. Semaphores work only for files; mutexes work only for memory
+- D. Mutex: up to N owners; semaphore: exactly one owner
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -923,10 +925,10 @@ Rules that make the score mean something:
 
 **Q8.** Virtual memory lets a process…
 
-- A. Use infinite RAM
+- A. Use unlimited RAM without ever slowing down, whatever the machine has
 - B. Skip CPU cache
-- C. Share all memory
-- D. See its own address space; pages mapped to RAM/swap, isolation between processes
+- C. Share all of its memory with every other process by default
+- D. See its own address space, isolated from other processes
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -936,23 +938,23 @@ Rules that make the score mean something:
 
 **Q9.** Page fault means…
 
-- A. Needed page not in RAM; OS loads it (minor) or from disk (major)
-- B. Permission denied
-- C. Program crashed always
+- A. The page is not mapped now: a minor fault needs no disk read, a major one does
+- B. The process has no permission to read the file, so the kernel returns an error code
+- C. The program has crashed and must always be restarted by its supervisor
 - D. Disk full
 
 <details><summary>Answer / উত্তর</summary>
 
-**A**: সঠিক A: স্বাভাবিক ঘটনা, major হলে ধীর। C/D/B অন্য error।
+**A**: সঠিক A: স্বাভাবিক ঘটনা। Minor fault: page আগে থেকেই RAM-এ, শুধু map করা বাকি, তাই disk লাগে না। Major fault: disk থেকে আনতে হয়, তাই ধীর। C/D/B অন্য error।
 
 </details>
 
 **Q10.** Thrashing is…
 
-- A. Disk defragmentation
-- B. Thread starvation synonym
+- A. The disk being defragmented while programs are running
+- B. One thread waiting forever while other threads keep running
 - C. CPU overheating
-- D. Too many processes, constant paging, little real work done
+- D. Constant paging, so little real work gets done
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -963,9 +965,9 @@ Rules that make the score mean something:
 **Q11.** System call is…
 
 - A. Compiler step
-- B. Request from user mode to kernel: read file, open socket, fork
-- C. HTTP request
-- D. Calling another function in same process
+- B. A request from user mode to the kernel
+- C. An HTTP request from one service to another service
+- D. Calling another function inside the same process
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -976,9 +978,9 @@ Rules that make the score mean something:
 **Q12.** User mode vs kernel mode: why split?
 
 - A. Only for drivers
-- B. Kernel mode is slower code
-- C. Speed only
-- D. Protection: user code cannot touch hardware/other memory directly
+- B. Kernel mode is slower, so ordinary code should avoid it
+- C. Speed only: programs would work the same with one mode
+- D. Protection: user code cannot touch hardware or another process's memory directly
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -989,8 +991,8 @@ Rules that make the score mean something:
 **Q13.** File descriptor leak symptom?
 
 - A. DNS failure
-- B. Too many open files error after running a while
-- C. High CPU at start
+- B. "Too many open files" after running for a while
+- C. High CPU in the first seconds after start, then normal
 - D. Clock drift
 
 <details><summary>Answer / উত্তর</summary>
@@ -1001,10 +1003,10 @@ Rules that make the score mean something:
 
 **Q14.** Zombie process is…
 
-- A. Killed process
-- B. Finished child whose exit status parent never collected
+- A. A killed process whose memory the kernel can never give back again
+- B. A finished child whose parent has not collected its exit status
 - C. Running forever
-- D. Daemon
+- D. A background service that was started without any terminal attached
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1014,10 +1016,10 @@ Rules that make the score mean something:
 
 **Q15.** Daemon vs foreground process?
 
-- A. Foreground cannot write files
+- A. A foreground process cannot write files, but a daemon can
 - B. Daemon needs GUI
-- C. Daemon is faster
-- D. Daemon runs background, detached from terminal
+- C. A daemon is faster, because the kernel gives it higher priority
+- D. It runs in the background, detached from a terminal
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1028,9 +1030,9 @@ Rules that make the score mean something:
 **Q16.** Signal SIGTERM vs SIGKILL?
 
 - A. Same
-- B. SIGKILL allows cleanup
-- C. SIGTERM: polite stop, app can clean up; SIGKILL: immediate, cannot be caught
-- D. SIGTERM cannot be caught
+- B. SIGKILL allows cleanup if the handler finishes within ten seconds
+- C. SIGTERM asks and allows cleanup; SIGKILL cannot be caught
+- D. SIGKILL asks and allows cleanup; SIGTERM cannot be caught
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1040,10 +1042,10 @@ Rules that make the score mean something:
 
 **Q17.** CPU-bound vs I/O-bound: Node event loop suffers with…
 
-- A. CPU-bound blocking work on main thread
+- A. CPU-bound work on the main thread, such as hashing or a very large JSON parse
 - B. Neither
-- C. I/O-bound
-- D. Both equally
+- C. I/O-bound work such as database queries
+- D. Both equally, because everything shares one thread
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1055,8 +1057,8 @@ Rules that make the score mean something:
 
 - A. Same
 - B. Preemptive needs app code
-- C. Cooperative is OS default everywhere
-- D. Preemptive: OS can interrupt running task; cooperative: task must yield
+- C. Cooperative: the OS can interrupt a task at any time, and it is the default everywhere
+- D. Preemptive: the OS can interrupt a task; cooperative: the task must yield
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1066,10 +1068,10 @@ Rules that make the score mean something:
 
 **Q19.** Starvation vs deadlock?
 
-- A. Starvation needs circular wait
-- B. Deadlock resolves itself
+- A. Starvation needs a circular wait; deadlock only needs one very slow task
+- B. Deadlock resolves itself after a timeout; starvation never can
 - C. Same
-- D. Starvation: task waits indefinitely while others progress; deadlock: circular wait, none progress
+- D. Starvation: one task waits while others progress; deadlock: none progress
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1079,10 +1081,10 @@ Rules that make the score mean something:
 
 **Q20.** Copy-on-write after fork() means…
 
-- A. Pages shared until one side writes, then copied
+- A. Pages are shared until one side writes
 - B. Disk copy
-- C. Full memory copy immediately
-- D. No memory shared ever
+- C. The full memory is copied immediately at fork time
+- D. No memory is ever shared between parent and child
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1092,10 +1094,10 @@ Rules that make the score mean something:
 
 **Q21.** Cache locality: iterating array row-wise beats column-wise in C because…
 
-- A. Compiler magic
-- B. Sequential access pulls cache lines that get fully used
+- A. The compiler rewrites row loops into parallel threads
+- B. Sequential access uses every cache line fully
 - C. Arrays sort themselves
-- D. Heap is sequential
+- D. The heap is sequential, but the stack is not
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1105,10 +1107,10 @@ Rules that make the score mean something:
 
 **Q22.** L1/L2/L3 cache vs RAM: interview point?
 
-- A. RAM is faster
-- B. Cache tiny but ~100x faster; locality decides real speed
+- A. RAM is faster, but the cache is larger and cheaper
+- B. Cache is tiny but far faster, so locality matters
 - C. Cache bigger than RAM
-- D. Cache stores files
+- D. The cache stores recently opened files from the disk
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1118,10 +1120,10 @@ Rules that make the score mean something:
 
 **Q23.** Blocking vs non-blocking I/O?
 
-- A. Blocking waits; non-blocking returns immediately, readiness via epoll/event loop
-- B. Non-blocking is always parallel
+- A. Blocking waits; non-blocking returns at once and checks readiness later
+- B. Non-blocking always means the work runs in parallel on several cores
 - C. Blocking uses threads only
-- D. Same with timeout
+- D. They are the same, except that blocking calls have a longer timeout
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1131,9 +1133,9 @@ Rules that make the score mean something:
 
 **Q24.** epoll/kqueue exists to…
 
-- A. Speed disk
-- B. Schedule cron
-- C. Watch thousands of sockets efficiently without a thread per connection
+- A. Speed up the disk by reordering reads and writes
+- B. Schedule cron jobs more precisely than the normal timer
+- C. Watch thousands of sockets from one thread, waking only for the ready ones
 - D. Encrypt traffic
 
 <details><summary>Answer / উত্তর</summary>
@@ -1144,10 +1146,10 @@ Rules that make the score mean something:
 
 **Q25.** OOM killer acts when…
 
-- A. Disk full
-- B. CPU 100%
+- A. The disk is full and no more logs can be written
+- B. The CPU stays at 100% for longer than one minute
 - C. Too many threads only
-- D. Memory exhausted; kernel kills a process to survive
+- D. Memory is exhausted, so the kernel kills a process
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1157,10 +1159,10 @@ Rules that make the score mean something:
 
 **Q26.** Load average 8 on 4 cores means…
 
-- A. 8 GB RAM used
-- B. About 8 runnable/waiting tasks; oversubscribed vs 4 cores
+- A. 8 GB of RAM is in use across the 4 cores of the machine
+- B. About 8 tasks want to run, but only 4 can at once
 - C. Error code 8
-- D. 8% CPU
+- D. The CPU is 8% busy, so the machine is nearly idle now
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1170,10 +1172,10 @@ Rules that make the score mean something:
 
 **Q27.** Inode exhaustion: disk has space but file creation fails because…
 
-- A. RAM full
-- B. Permissions
+- A. RAM is full, so the kernel cannot cache the new file
+- B. Permissions: the directory became read-only by itself
 - C. CPU busy
-- D. No inodes left: too many small files
+- D. No inodes are left: too many small files
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1184,9 +1186,9 @@ Rules that make the score mean something:
 **Q28.** Hard link vs symlink?
 
 - A. Same
-- B. Hard link crosses filesystems freely
-- C. Hard link: another name for same inode; symlink: path pointer, can dangle
-- D. Symlink shares inode
+- B. Hard link: works across filesystems freely; symlink: only inside one disk
+- C. Hard link: another name for one inode; symlink: a path that can dangle
+- D. Symlink: shares the inode of the target, so it survives when the target is deleted
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1197,9 +1199,9 @@ Rules that make the score mean something:
 **Q29.** chmod 755 means…
 
 - A. Octal for 755 MB
-- B. Everyone write
+- B. Everyone can read and write, nobody can execute
 - C. Owner rwx, group rx, others rx
-- D. Owner read only
+- D. Only the owner can read, everyone else is blocked
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1209,10 +1211,10 @@ Rules that make the score mean something:
 
 **Q30.** Swap usage high + latency spikes: first interpretation?
 
-- A. CPU upgrade needed first
+- A. The CPU must be upgraded first, then measure again
 - B. Network issue
-- C. Normal, ignore
-- D. RAM pressure; working set exceeds RAM, paging hurts latency
+- C. Normal behaviour: swap is always used, so ignore it
+- D. RAM pressure: the working set does not fit
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1240,7 +1242,7 @@ Rules that make the score mean something:
 
 **Q2.** Hash map average lookup vs worst case?
 
-- A. O(log n) average
+- A. O(log n) average, O(n log n) worst with many collisions
 - B. Always O(1)
 - C. O(n) average
 - D. O(1) average, O(n) worst with many collisions
@@ -1254,9 +1256,9 @@ Rules that make the score mean something:
 **Q3.** Two-sum in O(n): key idea?
 
 - A. Recursion
-- B. Store seen values in hash map; check complement in O(1)
-- C. Sort then nested loop
-- D. Binary search each
+- B. Store seen values in a hash map and check the complement
+- C. Sort the array first, then compare every pair in a nested loop
+- D. Run a binary search for each element on the unsorted array
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1266,9 +1268,9 @@ Rules that make the score mean something:
 
 **Q4.** Sliding window fits…
 
-- A. Graph cycles
-- B. Contiguous subarray/substring with condition that expands/shrinks monotonically
-- C. Any array problem
+- A. Finding cycles in a graph with a moving group of nodes
+- B. A contiguous part of the array, where growing or shrinking the window changes the condition steadily
+- C. Any array problem, as long as the array fits into memory at once
 - D. Sorting strings
 
 <details><summary>Answer / উত্তর</summary>
@@ -1280,9 +1282,9 @@ Rules that make the score mean something:
 **Q5.** Two pointers on sorted array for pair sum: why move left pointer when sum too small?
 
 - A. Cache
-- B. Random
-- C. Sorted order guarantees larger values to the right, so sum must grow
-- D. To skip duplicates only
+- B. It is random; moving either pointer gives the same result
+- C. Larger values are guaranteed to be on the right
+- D. Only to skip duplicates; the sum itself is not affected
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1305,10 +1307,10 @@ Rules that make the score mean something:
 
 **Q7.** BFS uses which structure, and finds what in unweighted graph?
 
-- A. Queue; shortest path in edges
-- B. Stack; deepest path
+- A. Queue; shortest path by number of edges
+- B. Stack; the deepest path from the start node
 - C. Hash set; cycles only
-- D. Heap; min weight
+- D. Heap; the path with the minimum total weight
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1318,9 +1320,9 @@ Rules that make the score mean something:
 
 **Q8.** DFS iterative uses stack; recursion depth risk is…
 
-- A. Hash collision
-- B. Call stack overflow on deep/skewed input
-- C. Heap overflow
+- A. Hash collisions when two nodes have equal values
+- B. Call stack overflow on deep or skewed input, such as a very long chain
+- C. Heap overflow, because each call creates an object
 - D. Queue full
 
 <details><summary>Answer / উত্তর</summary>
@@ -1331,9 +1333,9 @@ Rules that make the score mean something:
 
 **Q9.** Top-K largest from stream: best structure?
 
-- A. Max-heap of all n
-- B. Sort all each time
-- C. Min-heap of size K, O(n log K)
+- A. Max-heap of all n elements
+- B. Sort all elements after each new one
+- C. Min-heap of size K
 - D. Linked list
 
 <details><summary>Answer / উত্তর</summary>
@@ -1357,10 +1359,10 @@ Rules that make the score mean something:
 
 **Q11.** Merge sort vs quicksort interview trade-off?
 
-- A. Merge: stable, O(n) extra space, guaranteed O(n log n); quick: in-place, average fast, worst O(n²)
+- A. Merge: stable, extra O(n) space; quick: in place, O(n²) worst case
 - B. Same space
-- C. Merge worst O(n²)
-- D. Quick always stable
+- C. Merge: unstable, in place, O(n²) worst case; quick: always O(n log n)
+- D. Quick: always stable, so it is the default for sorting records by two keys
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1370,10 +1372,10 @@ Rules that make the score mean something:
 
 **Q12.** Stable sort matters when…
 
-- A. Array small
+- A. The array is small and fits into a single cache line
 - B. Using heap
-- C. Secondary order must survive: sort by name, then by department keeping name order inside
-- D. Sorting numbers only
+- C. An earlier order must survive a second sort
+- D. Sorting plain numbers, where equal values look the same
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1383,10 +1385,10 @@ Rules that make the score mean something:
 
 **Q13.** Linked list vs array: insert at head / random access?
 
-- A. List wins both
+- A. List: O(1) insert at the head and O(1) access, so it wins both cases
 - B. Same
-- C. Array wins both
-- D. List O(1) head insert, O(n) access; array O(1) access, O(n) head insert
+- C. Array: O(1) insert at the head and O(1) access, so it wins both cases
+- D. List: O(1) insert, O(n) access; array: O(1) access, O(n) insert
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1396,10 +1398,10 @@ Rules that make the score mean something:
 
 **Q14.** Detect cycle in linked list: Floyd method?
 
-- A. Hash set of values
+- A. Put each node's value in a hash set and look for a repeat
 - B. Sort nodes
-- C. Reverse list
-- D. Slow/fast pointers; they meet if cycle exists, O(1) space
+- C. Reverse the list and check whether the head has changed
+- D. Slow and fast pointers meet if there is a cycle
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1422,10 +1424,10 @@ Rules that make the score mean something:
 
 **Q16.** Balanced BST (AVL/red-black) guarantees…
 
-- A. O(1) search
+- A. O(1) search, because the height is always one
 - B. Sorted array
-- C. O(log n) search/insert/delete by keeping height bounded
-- D. No rotations
+- C. O(log n) search, insert and delete
+- D. No rotations are ever needed after an insert
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1435,10 +1437,10 @@ Rules that make the score mean something:
 
 **Q17.** Trie fits which problem?
 
-- A. Prefix search: autocomplete, dictionary words
+- A. Prefix search, such as autocomplete
 - B. Shortest path
-- C. Top-K numbers
-- D. Cycle detection
+- C. Finding the top K numbers in a stream
+- D. Detecting a cycle in a directed graph
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1448,10 +1450,10 @@ Rules that make the score mean something:
 
 **Q18.** DP signal in a problem?
 
-- A. Greedy choice obvious
-- B. Overlapping subproblems + optimal substructure; memoize/tabulate
+- A. A greedy choice that is obviously right at every step
+- B. Overlapping subproblems and optimal substructure
 - C. Sorted input
-- D. Graph with weights
+- D. Any graph with weights, because edges must be added up
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1461,9 +1463,9 @@ Rules that make the score mean something:
 
 **Q19.** Memoization vs tabulation?
 
-- A. Top-down recursion + cache vs bottom-up table filling
+- A. Top-down recursion with a cache vs a bottom-up table
 - B. Same code
-- C. Tabulation uses recursion
+- C. Bottom-up recursion with a cache vs a top-down table filled in loops
 - D. Memoization needs sorted input
 
 <details><summary>Answer / উত্তর</summary>
@@ -1474,9 +1476,9 @@ Rules that make the score mean something:
 
 **Q20.** Greedy fails when…
 
-- A. Input large
-- B. Local best choice blocks global optimum; coin systems without canonical denominations
-- C. Negative numbers only
+- A. The input is large, so there are too many choices to compare
+- B. The local best choice blocks the global optimum
+- C. Negative numbers appear, and for no other reason
 - D. Using heap
 
 <details><summary>Answer / উত্তর</summary>
@@ -1488,9 +1490,9 @@ Rules that make the score mean something:
 **Q21.** Dijkstra limitation?
 
 - A. Only trees
-- B. Unweighted graphs
-- C. Negative edge weights break its greedy finalization
-- D. Needs sorted array
+- B. It works only on graphs where all edges are equal
+- C. Negative edge weights break its greedy step
+- D. It needs the nodes in a sorted array before it starts
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1500,9 +1502,9 @@ Rules that make the score mean something:
 
 **Q22.** Union-Find fits…
 
-- A. Connectivity: same component? merge sets, near O(1) amortized
-- B. Shortest path
-- C. Autocomplete
+- A. Asking whether two nodes are connected, and merging groups
+- B. Finding the shortest path between two nodes in a weighted graph
+- C. Autocomplete, where words sharing a prefix are grouped together
 - D. Sorting
 
 <details><summary>Answer / উত্তর</summary>
@@ -1514,8 +1516,8 @@ Rules that make the score mean something:
 **Q23.** Monotonic stack classic use?
 
 - A. Hashing
-- B. Level order
-- C. Binary search
+- B. Visiting a tree level by level in O(n)
+- C. Binary search on a sorted array in O(log n)
 - D. Next greater element in O(n)
 
 <details><summary>Answer / উত্তর</summary>
@@ -1526,10 +1528,10 @@ Rules that make the score mean something:
 
 **Q24.** Prefix sum answers range sum queries in…
 
-- A. O(1) after O(n) build: pref[r]-pref[l-1]
+- A. O(1) after an O(n) build
 - B. O(n²)
-- C. O(n) each
-- D. O(log n) build
+- C. O(n) each, after an O(n) build
+- D. O(1) after an O(log n) build
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1539,9 +1541,9 @@ Rules that make the score mean something:
 
 **Q25.** Backtracking pruning point?
 
-- A. Cut branch early when constraint already violated
-- B. Use DP table
-- C. Try all, filter at end
+- A. Cut a branch as soon as a constraint is violated
+- B. Replace the recursion with a DP table in every problem
+- C. Try every combination and filter the invalid ones at the end
 - D. Sort input always
 
 <details><summary>Answer / উত্তর</summary>
@@ -1552,10 +1554,10 @@ Rules that make the score mean something:
 
 **Q26.** Recursion base case missing causes…
 
-- A. Compiler error always
-- B. Wrong answer only
+- A. A compiler error in every programming language
+- B. A wrong answer only; the function still returns
 - C. Faster run
-- D. Infinite recursion, stack overflow
+- D. Infinite recursion and a stack overflow
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1565,23 +1567,23 @@ Rules that make the score mean something:
 
 **Q27.** Big-O of nested loops i<n, j<i?
 
-- A. O(n)
+- A. O(n), since the inner loop is shorter than n
 - B. O(2^n)
-- C. O(n²): about n²/2 iterations, constants dropped
-- D. O(n log n)
+- C. O(n²): about n²/2 steps, and constants are dropped
+- D. O(n log n), since the inner loop runs half the time
 
 <details><summary>Answer / উত্তর</summary>
 
-**C**: সঠিক C: অর্ধেক হলেও বর্গ। A/D/B কম ধরা।
+**C**: সঠিক C: মোট প্রায় n²/2 বার চলে, constant বাদ দিলে O(n²)। A আর D কম ধরে, B অনেক বেশি ধরে।
 
 </details>
 
 **Q28.** Space complexity of recursion depth n (each frame O(1))?
 
 - A. O(n²)
-- B. O(1)
-- C. O(log n) always
-- D. O(n) call stack
+- B. O(1), since each frame is constant
+- C. O(log n) always, for any recursion
+- D. O(n), for the call stack
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1591,9 +1593,9 @@ Rules that make the score mean something:
 
 **Q29.** Interval merge: first step?
 
-- A. Sort by start, then sweep merging overlaps
-- B. Two pointers unsorted
-- C. Hash map
+- A. Sort by start, then sweep and merge
+- B. Move two pointers over the unsorted list
+- C. Put every start in a hash map by length
 - D. Heap
 
 <details><summary>Answer / উত্তর</summary>
@@ -1604,10 +1606,10 @@ Rules that make the score mean something:
 
 **Q30.** LRU cache O(1) get/put needs…
 
-- A. Queue only
+- A. Queue only, with the newest key at the back
 - B. BST only
 - C. Hash map + doubly linked list
-- D. Array + sort
+- D. Array kept sorted by last-used time
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1687,7 +1689,7 @@ Rules that make the score mean something:
 
 **Q6.** `var` in loop with setTimeout prints (i=0..2)?
 
-- A. undefined thrice
+- A. undefined three times
 - B. Error
 - C. 0,1,2
 - D. 3,3,3
@@ -1713,10 +1715,10 @@ Rules that make the score mean something:
 
 **Q8.** Closure is…
 
-- A. Callback synonym
-- B. Function plus variables from its defining scope, kept alive
-- C. Class method
-- D. Anonymous function
+- A. Any function that is passed as a callback to another one
+- B. A function plus the variables from its defining scope, kept alive after that scope ends
+- C. A class method that can read the private fields of its object
+- D. An anonymous function that runs as soon as it is defined
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1726,10 +1728,10 @@ Rules that make the score mean something:
 
 **Q9.** Arrow function `this` comes from…
 
-- A. Caller
-- B. Surrounding lexical scope at definition
-- C. New object
-- D. Global always
+- A. The object before the dot at the call, like a normal method
+- B. The surrounding scope where it is defined
+- C. A new empty object, created each time it is called
+- D. The global object always, in every kind of module
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1752,23 +1754,23 @@ Rules that make the score mean something:
 
 **Q11.** `Promise.all` rejects when…
 
-- A. Never
-- B. Slowest finishes
-- C. All reject
-- D. First rejection; other promises keep running but result is lost
+- A. Never: it always resolves with a list of statuses
+- B. The slowest promise finishes, whatever its result is
+- C. All of the promises have rejected, not just one
+- D. The first one rejects; the others keep running, but their results are lost
 
 <details><summary>Answer / উত্তর</summary>
 
-**D**: সঠিক D: একটা fail মানেই all fail, বাকিরা থামে না। C allSettled-এর ভাবনা। B/A ভুল।
+**D**: সঠিক D: একটা fail মানেই `Promise.all` fail; বাকিরা থামে না, শুধু তাদের ফল হারায়। C হলো `Promise.any`-এর নিয়ম (সবাই fail করলে তবেই reject)। A হলো `Promise.allSettled`, সেটা কখনও reject করে না। B ভুল।
 
 </details>
 
 **Q12.** Promise.allSettled vs all?
 
-- A. all returns statuses
-- B. allSettled rejects faster
-- C. Same
-- D. allSettled waits for every outcome, reports status per promise
+- A. all returns a status per promise; allSettled returns only values
+- B. allSettled rejects faster, at the first failed promise
+- C. Same behaviour; allSettled is only the newer name
+- D. allSettled waits for all and reports each status
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1778,8 +1780,8 @@ Rules that make the score mean something:
 
 **Q13.** async function always returns…
 
-- A. undefined
-- B. Value directly
+- A. undefined, unless you use await inside
+- B. The returned value directly, like a normal function
 - C. A Promise
 - D. Callback
 
@@ -1791,23 +1793,23 @@ Rules that make the score mean something:
 
 **Q14.** Unhandled rejection risk: `async () => { throw }` called without catch/await in try?
 
-- A. Caught by global try
-- B. Returns error object
-- C. Unhandled promise rejection; Node may crash process depending on flags/version
-- D. Silent always
+- A. It is caught by any try block that is open anywhere in the program
+- B. It returns the error object to the caller as a normal value
+- C. Unhandled rejection: current Node exits with an error by default
+- D. It is always silent, so the process continues as if nothing happened
 
 <details><summary>Answer / উত্তর</summary>
 
-**C**: সঠিক C। D/A বিপজ্জনক ধারণা। B ভুল।
+**C**: সঠিক C: Node 15 থেকে default-এ process exit code 1 দিয়ে বন্ধ হয়; `--unhandled-rejections` flag দিয়ে আচরণ বদলানো যায়। D/A বিপজ্জনক ধারণা। B ভুল।
 
 </details>
 
 **Q15.** Event loop: long synchronous loop in request handler causes…
 
-- A. DB lock
-- B. Only that request slow
-- C. Memory leak
-- D. All requests stall: loop blocked, timers/health checks delayed
+- A. The database locks its tables until the loop ends
+- B. Only that one request is slow; the others continue
+- C. Memory leaks, because the loop variable is never freed
+- D. All requests stall while the loop is blocked, and timers and health checks run late
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1817,23 +1819,23 @@ Rules that make the score mean something:
 
 **Q16.** process.nextTick vs Promise.then order in Node?
 
-- A. nextTick queue runs before microtask queue
-- B. Timer first
-- C. Random
-- D. Promise first
+- A. nextTick queue first, then promise microtasks (CommonJS)
+- B. The timers phase runs before both of them, then nextTick
+- C. Random: the order can change on every single run
+- D. Promise microtasks first, then the nextTick queue (CommonJS)
 
 <details><summary>Answer / উত্তর</summary>
 
-**A**: সঠিক A: nextTick সবার আগে, অপব্যবহারে loop আটকায়। D/B/C ভুল।
+**A**: সঠিক A, CommonJS file-এ: আগে nextTick queue, তারপর promise। ES module-এর top level-এ উল্টো হয়: module নিজেই microtask-এর ভেতরে চলে, তাই promise আগে। Callback-এর ভেতরে দুই জায়গাতেই nextTick আগে। B/C ভুল।
 
 </details>
 
 **Q17.** setImmediate vs setTimeout(0) inside I/O callback?
 
-- A. setImmediate first inside I/O cycle
-- B. setTimeout always first
-- C. Random always
-- D. Same tick
+- A. setImmediate runs first
+- B. setTimeout always runs first
+- C. Random on every run, even there
+- D. Both run in the same tick together
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1843,10 +1845,10 @@ Rules that make the score mean something:
 
 **Q18.** Shallow copy `{...obj}` trap?
 
-- A. Copies nothing
-- B. Freezes obj
-- C. Nested objects still shared; mutating nested mutates original
-- D. Deep by default
+- A. It copies nothing: both names point to the same object
+- B. It freezes the original, so later writes fail
+- C. Nested objects are still shared with the original
+- D. It is deep by default, so it is slow on large objects
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1856,10 +1858,10 @@ Rules that make the score mean something:
 
 **Q19.** `Object.freeze` is…
 
-- A. Shallow: top-level locked, nested still mutable
-- B. Same as const on properties
-- C. Deep freeze
-- D. Encryption
+- A. Shallow: nested objects can still be changed
+- B. The same as const, but applied to properties of every level
+- C. Deep: every nested object is locked as well
+- D. Encryption of the object's values in memory
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1869,10 +1871,10 @@ Rules that make the score mean something:
 
 **Q20.** Map vs plain object for cache keys?
 
-- A. Object better for any key type
-- B. Same
-- C. Map: any key type, insertion order, size property; object keys become strings/symbols
-- D. Map cannot iterate
+- A. Plain object: it accepts any key type, while Map accepts only strings
+- B. Same thing: Map is only a newer syntax for a plain object
+- C. Map: any key type, insertion order and a size property; object keys become strings or symbols
+- D. Map cannot be iterated, so it is only for single lookups
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1882,14 +1884,14 @@ Rules that make the score mean something:
 
 **Q21.** Debounce vs throttle?
 
-- A. Same
-- B. Debounce: wait for pause; throttle: at most once per interval
-- C. Debounce for scroll always
-- D. Throttle waits for pause
+- A. They are the same; the name depends on the library that you use
+- B. Debounce waits for a pause; throttle runs at most once per interval
+- C. Debounce is always the right one for scroll; throttle is for typing
+- D. Throttle waits for a pause; debounce runs at most once per interval
 
 <details><summary>Answer / উত্তর</summary>
 
-**B**: সঠিক B: search input-এ debounce, scroll/resize-এ throttle। A/D উল্টো। C নিয়ম নয়।
+**B**: সঠিক B: search input-এ debounce, scroll/resize-এ throttle। D উল্টো। A ভুল। C নিয়ম নয়।
 
 </details>
 
@@ -1921,10 +1923,10 @@ Rules that make the score mean something:
 
 **Q24.** Hoisting: function declaration vs const arrow called before definition?
 
-- A. Arrow hoisted fully
-- B. Both work
-- C. Declaration hoisted fully; const arrow in TDZ, ReferenceError
-- D. Both error
+- A. The arrow is fully hoisted; the declaration throws ReferenceError
+- B. Both work, because all functions are moved to the top of the file
+- C. The declaration works; the const arrow throws ReferenceError
+- D. Both throw an error, since nothing can be used before its line
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1934,10 +1936,10 @@ Rules that make the score mean something:
 
 **Q25.** Prototype chain lookup: property not on object?
 
-- A. Creates property
-- B. Error
-- C. Returns null
-- D. Walks up prototype chain, then undefined
+- A. It creates the property on the object with null
+- B. It throws a ReferenceError for the missing name
+- C. It returns null as soon as the object lacks it
+- D. It walks up the prototype chain and gives undefined if nothing is found
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1947,10 +1949,10 @@ Rules that make the score mean something:
 
 **Q26.** `this` in class method passed as callback unbound?
 
-- A. Global object in strict
-- B. Class instance always
-- C. Lost; bind or arrow wrapper needed
-- D. Bound automatically
+- A. It becomes the global object, even in strict mode
+- B. It is always the class instance, whoever calls it
+- C. It is lost; use bind or an arrow wrapper
+- D. It is bound automatically by the class syntax
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1960,10 +1962,10 @@ Rules that make the score mean something:
 
 **Q27.** JSON.parse(JSON.stringify(obj)) deep clone loses…
 
-- A. Functions, undefined, Date becomes string, circular refs throw
-- B. Nested objects
-- C. Numbers
-- D. Strings
+- A. Functions and undefined; Date becomes a string, circular references throw
+- B. Nested objects below the second level
+- C. Numbers, because they become strings
+- D. Strings that contain Unicode characters
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1973,10 +1975,10 @@ Rules that make the score mean something:
 
 **Q28.** AbortController use in fetch search box?
 
-- A. Speeds server
-- B. Retries automatically
-- C. Caches response
-- D. Cancel stale request so slow old response cannot overwrite new results
+- A. Speed up the server by giving this request more priority
+- B. Retry the request automatically when the network fails
+- C. Cache the response so the same search is not sent again
+- D. Cancel the old request, so a slow old answer cannot overwrite the new results
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1986,10 +1988,10 @@ Rules that make the score mean something:
 
 **Q29.** TypeScript `unknown` vs `any`?
 
-- A. Same
-- B. unknown forces narrowing before use; any disables checking
-- C. unknown is runtime type
-- D. any is safer
+- A. They are the same; unknown is only the newer name for any
+- B. unknown needs narrowing before use; any turns checking off
+- C. unknown is a runtime type, so it also checks values in production
+- D. any is safer, because the compiler checks each use of the value
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -1999,10 +2001,10 @@ Rules that make the score mean something:
 
 **Q30.** Types vs runtime safety: API returns wrong shape, TS type says fine. Guard?
 
-- A. Add more interfaces
-- B. Runtime validation (zod) at boundary; types vanish at runtime
-- C. Trust type
-- D. Use any
+- A. Add more interfaces, so that every field is described
+- B. Validate at the boundary at runtime (e.g. zod), because types vanish after compiling
+- C. Trust the type: the compiler has already checked it
+- D. Use any for the response, then cast it where it is needed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2017,10 +2019,10 @@ Rules that make the score mean something:
 
 **Q1.** Laravel request entry point and path?
 
-- A. Controller first
-- B. public/index.php → bootstrap → HTTP kernel → middleware → router → controller → response
-- C. artisan serve handles prod
-- D. routes/web.php directly
+- A. Controller first → middleware → router → public/index.php → response
+- B. public/index.php → bootstrap → kernel → middleware → router → controller → response
+- C. artisan serve handles production traffic → router → controller → view
+- D. routes/web.php directly, because nginx is configured to load that file
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2030,10 +2032,10 @@ Rules that make the score mean something:
 
 **Q2.** bind vs singleton in container?
 
-- A. bind caches forever
-- B. bind: new instance each resolve; singleton: one shared instance per request/app
-- C. Same
-- D. Singleton per user session
+- A. bind: cached forever after first use; singleton: new instance each time
+- B. bind: new instance each time; singleton: one shared instance
+- C. Same behaviour; singleton is only a shorter name for bind
+- D. singleton: one instance per logged-in user, kept in the session
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2043,10 +2045,10 @@ Rules that make the score mean something:
 
 **Q3.** Service provider register() vs boot()?
 
-- A. register runs per route
-- B. register: bind into container only; boot: after all registered, can use other services
-- C. Same phase
-- D. boot binds, register uses
+- A. register runs once per route; boot runs once per controller call
+- B. register only binds; boot runs after all providers are registered
+- C. Both run in the same phase, so either one can use other services safely
+- D. boot only binds; register runs after all providers are booted
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2057,9 +2059,9 @@ Rules that make the score mean something:
 **Q4.** N+1 query: orders list, each shows customer name, 101 queries. Fix?
 
 - A. Eager load: Order::with('customer')
-- B. Raw SQL always
-- C. Cache whole page only
-- D. Add index on name
+- B. Rewrite the whole page in raw SQL
+- C. Cache only the full rendered page
+- D. Add an index on the customer's name
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2069,10 +2071,10 @@ Rules that make the score mean something:
 
 **Q5.** preventLazyLoading in dev helps by…
 
-- A. Speeding prod
-- B. Disabling Eloquent
-- C. Caching relations
-- D. Throwing when lazy relation accessed, exposing N+1 early
+- A. Making the production queries run faster
+- B. Disabling Eloquent relations completely
+- C. Caching every relation after its first use
+- D. Throwing when a relation is lazy loaded, so N+1 shows up early
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2082,10 +2084,10 @@ Rules that make the score mean something:
 
 **Q6.** Mass assignment: `User::create($request->all())` with is_admin in payload, is_admin fillable. Result?
 
-- A. Validation blocks it
-- B. Laravel strips unknown fields
-- C. Privilege escalation: attacker sets is_admin=1
-- D. Error
+- A. Validation blocks it automatically, even without a rule
+- B. Laravel strips it, because the form had no such field
+- C. Privilege escalation: the attacker sends is_admin=1 and it is saved to the row
+- D. An error: create() refuses an array from the request
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2095,10 +2097,10 @@ Rules that make the score mean something:
 
 **Q7.** $fillable vs $guarded senior choice?
 
-- A. Whitelist fillable for sensitive models; guarded=[] opens everything
-- B. Same
-- C. Neither matters with validation
-- D. Guarded empty array safest
+- A. Whitelist with $fillable; guarded = [] opens everything
+- B. Same effect either way, so the choice is only about style in the team
+- C. Neither matters, once the request passes through any validation
+- D. guarded = [] is the safest, because the empty list blocks everything
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2108,10 +2110,10 @@ Rules that make the score mean something:
 
 **Q8.** Route model binding implicit: `function show(Post $post)` with missing id gives…
 
-- A. 500
+- A. 500, with a stack trace
 - B. 404 automatically
-- C. Null post
-- D. Empty model
+- C. A null $post in the method
+- D. An empty, unsaved Post model
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2121,10 +2123,10 @@ Rules that make the score mean something:
 
 **Q9.** Scoped binding prevents…
 
-- A. Mass assignment
-- B. Child model from another parent: /users/1/posts/9 where post 9 belongs to user 2 → 404
-- C. CSRF
-- D. Slow queries
+- A. Mass assignment on the child model's fields
+- B. Opening a child through the wrong parent
+- C. CSRF on forms that change the child
+- D. Slow queries on tables with many children
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2134,10 +2136,10 @@ Rules that make the score mean something:
 
 **Q10.** Middleware order trap: auth after throttle vs before?
 
-- A. Only one middleware allowed
-- B. Middleware runs after controller
-- C. Order never matters
-- D. Order changes behaviour: throttle by user needs auth first; global vs route order matters
+- A. Only one middleware is allowed on a route, so order cannot matter
+- B. Every middleware runs after the controller, in reverse order
+- C. Order never matters, because Laravel sorts them by name
+- D. Order matters: throttling by user needs auth to run first
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2147,10 +2149,10 @@ Rules that make the score mean something:
 
 **Q11.** Queue job retries: retry_after must be…
 
-- A. Equal to timeout always
-- B. Zero
-- C. Shorter than job runtime
-- D. Longer than max job runtime, else job runs twice concurrently
+- A. Equal to the timeout value, always
+- B. Zero, so that failed jobs retry at once
+- C. Shorter than the job's usual runtime
+- D. Longer than the job's maximum runtime
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2160,10 +2162,10 @@ Rules that make the score mean something:
 
 **Q12.** Idempotent job design for sending invoice email?
 
-- A. Trust queue exactly-once
-- B. Send twice, user ignores
-- C. Dedupe key/unique constraint + check sent_at before sending
-- D. Disable retries
+- A. Trust the queue: it delivers each job exactly once
+- B. Send it twice if needed; the customer can ignore one
+- C. A unique key plus a sent_at check before sending
+- D. Disable retries, so the job can never run again
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2173,10 +2175,10 @@ Rules that make the score mean something:
 
 **Q13.** ShouldQueue + dispatch after DB commit: why afterCommit?
 
-- A. Speed
-- B. Queue needs commit flag for billing
-- C. Avoids serialization
-- D. Worker may run before transaction commits and not see the row
+- A. Speed: the queue is faster when no transaction is open
+- B. The queue needs the commit flag to count jobs for billing
+- C. It avoids serializing the model into the job's payload
+- D. The worker may pick up the job before the commit and not find the row yet
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2186,10 +2188,10 @@ Rules that make the score mean something:
 
 **Q14.** Cache stampede on hot key expiry: guard?
 
-- A. Disable cache
-- B. Bigger server
-- C. Lock/jitter/early refresh so one request rebuilds, others wait or serve stale
-- D. Longer TTL only
+- A. Disable the cache for that key, so that nothing can ever expire
+- B. A bigger database server, so it can survive all of the requests
+- C. One request rebuilds under a lock; others get the stale value
+- D. Only a longer TTL, so the same problem happens less often
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2199,10 +2201,10 @@ Rules that make the score mean something:
 
 **Q15.** Policy vs Gate?
 
-- A. Same
-- B. Policy: per-model authorization class; Gate: simple closure checks not tied to a model
-- C. Gate for models only
-- D. Policy replaces auth
+- A. They are the same; Gate is the old name from early versions
+- B. Policy: a class per model; Gate: a closure for one check
+- C. Gate works only for models; Policy works only for simple checks
+- D. Policy replaces authentication, so no login is needed for it
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2212,10 +2214,10 @@ Rules that make the score mean something:
 
 **Q16.** FormRequest over controller validation because…
 
-- A. Faster
-- B. Validation + authorization separated, controller stays thin, reusable
-- C. Skips rules
-- D. Auto-saves model
+- A. It is faster, because the rules are compiled once at deploy time
+- B. Rules and authorization leave the controller and can be reused
+- C. It skips the rules when the user is already logged in to the app
+- D. It saves the model automatically once every rule has passed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2225,10 +2227,10 @@ Rules that make the score mean something:
 
 **Q17.** Migration on huge table: adding index in MySQL/Postgres prod, safe way?
 
-- A. Edit old migration already run
-- B. Concurrent/online index build, expand-contract for column changes, backfill in batches
-- C. Run in peak, lock fine
-- D. Drop table, recreate
+- A. Edit the old migration that has already run, then run it again
+- B. Build the index online, change columns by expand-contract, and backfill in small batches
+- C. Run it at peak time, since a short table lock does no harm
+- D. Drop the table and recreate it with the new index in place
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2238,10 +2240,10 @@ Rules that make the score mean something:
 
 **Q18.** Eloquent vs query builder vs raw SQL choice?
 
-- A. Eloquent for model logic/relations; builder for reports/joins; raw for proven hot spots, parameterised
-- B. Builder cannot join
-- C. Eloquent always
-- D. Raw always fastest so default
+- A. Eloquent for models, builder for reports, raw for proven hot spots
+- B. Eloquent for joins only, because the query builder cannot join tables
+- C. Eloquent always, even for reports that read a million rows
+- D. Raw SQL by default, because it is always the fastest of the three
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2251,10 +2253,10 @@ Rules that make the score mean something:
 
 **Q19.** Events/listeners hurt when…
 
-- A. Never
-- B. Hidden flow: debugging order, transactions, and side effects become invisible
-- C. Using queues
-- D. Too many classes
+- A. Never: more events always make the code easier to change
+- B. The flow is hidden, so side effects are hard to follow
+- C. They are queued, because queued listeners cannot fail safely
+- D. The number of classes slows down the autoloader in production
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2264,10 +2266,10 @@ Rules that make the score mean something:
 
 **Q20.** Testing: fake vs mock vs factory?
 
-- A. Mock creates DB rows
-- B. Same
-- C. Factory sends email
-- D. Factory builds test data; fake swaps service (Mail::fake); mock asserts interactions
+- A. Mock: creates database rows; fake: checks calls; factory: sends mail
+- B. Same thing: three names for one tool, chosen by the test's author
+- C. Factory: sends the email; mock: test data; fake: a slower database
+- D. Factory: builds test data; fake: swaps a service (Mail::fake); mock: checks which calls were made
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2277,10 +2279,10 @@ Rules that make the score mean something:
 
 **Q21.** PHP 8: constructor property promotion + readonly gives…
 
-- A. Slower classes
-- B. Multiple inheritance
-- C. Less boilerplate; readonly prevents reassignment after init
-- D. Dynamic properties
+- A. Slower classes, because each property is checked twice
+- B. Multiple inheritance through the constructor's parameters
+- C. Less boilerplate, and no reassignment after init
+- D. Dynamic properties that can be added after creation
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2290,10 +2292,10 @@ Rules that make the score mean something:
 
 **Q22.** Composer require vs require-dev + lock file?
 
-- A. Dev packages ship to prod fine
-- B. Lock file optional in teams
-- C. require is for dev
-- D. require-dev only for development; composer.lock pins exact versions for reproducible installs
+- A. Dev packages should also ship to production, so that both match
+- B. The lock file is optional in teams; each person can update freely
+- C. require: development only; require-dev: what production needs
+- D. require-dev: development only; the lock file pins exact versions
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2303,10 +2305,10 @@ Rules that make the score mean something:
 
 **Q23.** PSR-4 autoloading maps…
 
-- A. Class name to file path by namespace prefix
-- B. DB tables to models
-- C. Env to config
-- D. Routes to controllers
+- A. Class names to file paths by namespace
+- B. Database tables to their Eloquent models
+- C. Environment values to the config files
+- D. Route names to their controller methods
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2316,10 +2318,10 @@ Rules that make the score mean something:
 
 **Q24.** Opcache does what in production?
 
-- A. Caches compiled PHP bytecode in memory, skips re-parsing files per request
-- B. Caches HTML
-- C. Replaces Redis
-- D. Caches DB queries
+- A. Keeps compiled PHP bytecode in memory, so files are not parsed on each request
+- B. Caches the rendered HTML of each page
+- C. Replaces Redis for sessions and queues
+- D. Caches the results of database queries
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2329,10 +2331,10 @@ Rules that make the score mean something:
 
 **Q25.** PHP-FPM pool exhausted symptom?
 
-- A. Requests queue/timeout at nginx (502/504) while DB idle; workers all busy
-- B. Queue jobs duplicate
-- C. CSS breaks
-- D. DB down
+- A. 502/504 from nginx while the database is idle
+- B. Queue jobs run twice, though the workers are idle
+- C. CSS files return 404 after every new deploy
+- D. The database is down and refuses all connections
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2342,10 +2344,10 @@ Rules that make the score mean something:
 
 **Q26.** belongsToMany pivot needs what for extra data like quantity?
 
-- A. JSON column always
-- B. Nothing
-- C. hasManyThrough
-- D. Pivot table + withPivot('quantity') to read it
+- A. Always a JSON column on the parent model
+- B. Nothing: every pivot column is loaded by default
+- C. hasManyThrough instead of belongsToMany
+- D. withPivot('quantity') on the relation
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2355,10 +2357,10 @@ Rules that make the score mean something:
 
 **Q27.** Soft delete trap in unique email?
 
-- A. Deleted row still holds email in unique index; re-register fails unless partial unique/scoped
-- B. No trap
-- C. Soft delete removes row
-- D. Unique ignores deleted
+- A. The deleted row still holds the email in the unique index, so signing up again fails
+- B. There is no trap: the email is free again right after delete
+- C. The soft delete removes the row, so its history is lost
+- D. The unique index ignores rows that have a deleted_at value
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2368,10 +2370,10 @@ Rules that make the score mean something:
 
 **Q28.** `php artisan queue:restart` needed after deploy because…
 
-- A. DB schema
-- B. Long-running workers hold old code in memory
-- C. Routes
-- D. Cache
+- A. It applies new migrations to the database
+- B. Long-running workers keep the old code in memory until they restart
+- C. It reloads the route list for web requests
+- D. It clears the application's cached values
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2381,10 +2383,10 @@ Rules that make the score mean something:
 
 **Q29.** Horizon vs plain queue:work?
 
-- A. Same
-- B. Horizon: Redis queue dashboard, balancing, metrics; queue:work is bare worker
-- C. Horizon for database queue only
-- D. Horizon sends email
+- A. They are the same command with two different names in Laravel
+- B. Horizon adds a dashboard and balancing for Redis queues
+- C. Horizon works only with the database queue driver, not Redis
+- D. Horizon sends the emails; queue:work handles all other jobs
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2394,14 +2396,14 @@ Rules that make the score mean something:
 
 **Q30.** CSRF token missing on POST form gives…
 
-- A. Silent success
-- B. 404
+- A. Success, with the check silently skipped
+- B. 404 Not Found
 - C. 419 Page Expired
-- D. 500 always
+- D. 500 Server Error, always
 
 <details><summary>Answer / উত্তর</summary>
 
-**C**: সঠিক C: Laravel-এর চেনা code। B/D/A ভুল।
+**C**: সঠিক C: Laravel-এর চেনা code। Laravel 13 আগে `Sec-Fetch-Site` header দেখে; same-origin হলে token ছাড়াই পার হয়, না হলে token মেলায়, না মিললে 419। শুধু origin দেখার mode চালু থাকলে 403 আসে। B/D/A ভুল।
 
 </details>
 
@@ -2412,10 +2414,10 @@ Rules that make the score mean something:
 
 **Q1.** React re-renders a component when…
 
-- A. DOM changes
-- B. CSS changes
-- C. State/props/context it uses change; parent re-render also re-renders children by default
-- D. Every second
+- A. The DOM changes, for example through a browser extension
+- B. Its CSS changes, such as a new class or a media query
+- C. Its state or context changes, or its parent re-renders
+- D. Every second, when React checks the tree for differences
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2425,10 +2427,10 @@ Rules that make the score mean something:
 
 **Q2.** Key prop using array index breaks when…
 
-- A. Items reorder/insert/delete: state sticks to position, wrong row keeps input value
-- B. List static
-- C. Keys are numbers
-- D. List long
+- A. Items are reordered, inserted or deleted
+- B. The list is static and never changes at all
+- C. The keys are numbers instead of strings
+- D. The list is longer than about a hundred items
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2438,10 +2440,10 @@ Rules that make the score mean something:
 
 **Q3.** useEffect with empty deps [] and interval capturing count: stale closure symptom?
 
-- A. Effect runs twice
-- B. Interval sees first count forever; use functional setState or ref
-- C. Memory leak only
-- D. Count updates fine
+- A. The effect runs twice on each update, so the count doubles
+- B. It always sees the first count; use functional setState or keep the value in a ref
+- C. Only a memory leak; the displayed count is still correct
+- D. Nothing is wrong: the count updates normally each second
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2451,10 +2453,10 @@ Rules that make the score mean something:
 
 **Q4.** Effect cleanup runs…
 
-- A. After paint always twice
-- B. Only on unmount
-- C. Before effect re-runs and on unmount
-- D. Never
+- A. Always twice, right after the browser paints
+- B. Only on unmount, never between two renders
+- C. Before the effect re-runs, and on unmount
+- D. Never, unless you call it yourself in the code
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2464,10 +2466,10 @@ Rules that make the score mean something:
 
 **Q5.** Controlled vs uncontrolled input?
 
-- A. Uncontrolled is faster always
-- B. Controlled: value from state, onChange updates; uncontrolled: DOM holds value, read via ref
-- C. Controlled needs no onChange
-- D. Same
+- A. Uncontrolled: always faster, so controlled inputs should be avoided today
+- B. Controlled: value lives in state; uncontrolled: value lives in the DOM
+- C. Controlled: needs no onChange, because React writes the value by itself
+- D. Same behaviour: the difference is only in how the label is attached to it
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2477,10 +2479,10 @@ Rules that make the score mean something:
 
 **Q6.** State colocation principle?
 
-- A. State in URL always
-- B. All state in Redux
-- C. Props drilling always bad
-- D. Keep state as low/close to where used as possible; lift only when shared
+- A. Keep all state in the URL, so that any page can be bookmarked
+- B. Keep all state in Redux, so there is only one place to look
+- C. Avoid passing props at all, because prop drilling is always bad
+- D. Keep state close to where it is used; lift only when shared
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2490,10 +2492,10 @@ Rules that make the score mean something:
 
 **Q7.** Server state (API data) vs client state (modal open): right homes?
 
-- A. Server state in localStorage
-- B. Both Redux
-- C. Server: TanStack Query cache/refetch; client: useState/Zustand
-- D. Both useState with manual fetch everywhere
+- A. Server state: localStorage, so it survives a refresh; client state: Redux
+- B. Both in Redux, so that the whole app has only one source of truth
+- C. Server state: TanStack Query; client state: useState or Zustand
+- D. Both in useState, with a manual fetch in each component that needs data
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2503,10 +2505,10 @@ Rules that make the score mean something:
 
 **Q8.** Context re-render trap?
 
-- A. Context replaces server cache
-- B. Any context value change re-renders all consumers; split contexts or memoize value
-- C. Only class components
-- D. Context never re-renders
+- A. Context replaces the server cache, so data becomes stale
+- B. Any change of the value re-renders all consumers, so split the context or memoize the value
+- C. Only class components can read it, so hooks are ignored
+- D. Context never re-renders, so the screen shows old data
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2516,10 +2518,10 @@ Rules that make the score mean something:
 
 **Q9.** useMemo/useCallback senior answer?
 
-- A. Wrap everything
-- B. Only for strings
-- C. Use when measured: expensive compute or stable reference for memoized child; otherwise overhead + complexity
-- D. Never use
+- A. Wrap everything, because a memo can never cost anything
+- B. Use them only for strings, since objects are always equal
+- C. Use them where measurement shows a real cost
+- D. Never use them, because they always make the app slower
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2529,10 +2531,10 @@ Rules that make the score mean something:
 
 **Q10.** React.memo child still re-renders because…
 
-- A. CSS
-- B. Memo broken
-- C. State inside child
-- D. Parent passes new object/function prop each render, shallow compare fails
+- A. Its CSS changed, so React has to compare styles again
+- B. React.memo is broken when a component has more than one prop
+- C. The child has state inside, so memo is switched off for it
+- D. The parent passes a new object or function each render, so the shallow compare fails
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2542,10 +2544,10 @@ Rules that make the score mean something:
 
 **Q11.** Derived state anti-pattern: useEffect copying props into state. Better?
 
-- A. Ref copy
-- B. Compute during render, or key remount when identity changes
-- C. setState in render
-- D. More effects
+- A. Copy the props into a ref and read the ref in the JSX
+- B. Compute it during render, or remount with a key
+- C. Call setState directly in render on every single pass
+- D. Add more effects, one for each prop that can change
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2555,10 +2557,10 @@ Rules that make the score mean something:
 
 **Q12.** List virtualization needed when…
 
-- A. 10 rows
-- B. Thousands of DOM rows hurt scroll/memory; render only visible window
-- C. Using keys
-- D. Images present
+- A. There are 10 rows, but each has a long text
+- B. Thousands of DOM rows slow down scrolling
+- C. The list uses keys that come from a database
+- D. Some of the rows contain images or icons
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2568,10 +2570,10 @@ Rules that make the score mean something:
 
 **Q13.** Error boundary catches…
 
-- A. Event handler errors
-- B. Render/lifecycle errors in subtree; not async/event errors
-- C. CSS errors
-- D. Fetch errors automatically
+- A. Errors thrown inside event handlers
+- B. Errors during render in its subtree
+- C. CSS errors in any of its children
+- D. Failed fetch calls, automatically
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2581,10 +2583,10 @@ Rules that make the score mean something:
 
 **Q14.** Suspense fallback shows while…
 
-- A. Child suspends: lazy component or data library fetching
-- B. State updates
-- C. Routing only
-- D. CSS loads
+- A. A child suspends, e.g. a lazy component
+- B. Any state update is waiting to be applied
+- C. Only a route change is happening, nothing else
+- D. The CSS files of the page are being loaded
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2594,10 +2596,10 @@ Rules that make the score mean something:
 
 **Q15.** Next.js Server Component can…
 
-- A. Use useState
-- B. Handle onClick
-- C. Fetch data/async directly, no client JS for it; cannot use hooks/browser APIs
-- D. Access window
+- A. Use useState to keep a counter on the server
+- B. Handle onClick without any client component
+- C. Fetch data directly and send no client JS, but it cannot use hooks or events
+- D. Read window and localStorage during render
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2607,10 +2609,10 @@ Rules that make the score mean something:
 
 **Q16.** Client Component boundary: 'use client' needed for…
 
-- A. Metadata
-- B. Interactivity: hooks, event handlers, browser APIs
-- C. Data fetching
-- D. SEO
+- A. The page's metadata, such as title and description
+- B. Hooks, event handlers and browser APIs
+- C. Data fetching, because servers cannot call an API
+- D. SEO, since crawlers read only client components
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2620,10 +2622,10 @@ Rules that make the score mean something:
 
 **Q17.** SSR vs SSG vs ISR choice for product page changing hourly?
 
-- A. SSR always
-- B. SSG forever stale
-- C. CSR only
-- D. ISR: static speed with timed revalidation; SSR if per-request personal
+- A. SSR always, even for the same content
+- B. SSG once, and accept old data forever
+- C. CSR only, with an empty first HTML page
+- D. ISR, with timed revalidation
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2633,10 +2635,10 @@ Rules that make the score mean something:
 
 **Q18.** Hydration mismatch cause?
 
-- A. Missing key
-- B. Slow network
-- C. Server HTML differs from first client render: Date.now(), random, window access
-- D. Large bundle
+- A. A list item has no key, so React cannot match rows
+- B. A slow network delivers the JavaScript after the HTML
+- C. Server HTML differs from the first client render, e.g. Date.now() or window access
+- D. The bundle is too large, so hydration times out
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2646,10 +2648,10 @@ Rules that make the score mean something:
 
 **Q19.** LCP measures…
 
-- A. Layout shift
-- B. Input delay
-- C. Largest content paint time; hero image/text usually
-- D. Total load
+- A. How much the layout shifts while loading
+- B. How long the page takes to react to input
+- C. When the largest content is painted
+- D. The total time until every request has ended
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2659,10 +2661,10 @@ Rules that make the score mean something:
 
 **Q20.** INP bad on button click: likely cause?
 
-- A. Long JS task blocking main thread during interaction
-- B. Font loading
-- C. DNS
-- D. Image size
+- A. A long JS task blocks the main thread while the user is interacting
+- B. The web font is still loading from the CDN
+- C. The DNS lookup for the API domain is slow
+- D. The hero image is too large for the screen
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2672,10 +2674,10 @@ Rules that make the score mean something:
 
 **Q21.** CLS fix for images?
 
-- A. Reserve width/height or aspect-ratio so layout does not jump
-- B. Compress only
-- C. CDN
-- D. Lazy load all
+- A. Reserve space with width and height
+- B. Only compress the images to a smaller size
+- C. Serve the images from a CDN near the user
+- D. Lazy load all images, including the hero
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2685,10 +2687,10 @@ Rules that make the score mean something:
 
 **Q22.** Bundle splitting: dynamic import for heavy chart on admin page because…
 
-- A. Server faster
-- B. Type safety
-- C. SEO
-- D. Users who never open admin do not download chart code
+- A. The server answers the page's API calls faster than before
+- B. Type safety: the chart's props are checked at build time
+- C. SEO: crawlers rank pages with dynamic imports higher
+- D. Users who never open the admin page do not download the chart's code at all
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2698,10 +2700,10 @@ Rules that make the score mean something:
 
 **Q23.** Debounced search + AbortController together solve…
 
-- A. Caching
-- B. Fewer requests + stale response cannot overwrite newer results
-- C. Pagination
-- D. Server load only
+- A. Caching: the same search is answered from the browser's memory
+- B. Too many requests, and old responses overwriting new ones
+- C. Pagination: the next page of results is loaded automatically
+- D. Server load only; the order of responses needs a separate fix
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2711,10 +2713,10 @@ Rules that make the score mean something:
 
 **Q24.** Form validation UX senior point?
 
-- A. Disable submit silently
-- B. Alert box
-- C. Validate only on submit, red everywhere
-- D. Inline errors near field, validate on blur/submit, keep input, aria-describedby
+- A. Disable submit without a message until everything is right
+- B. Show one alert box that lists every error at the same time
+- C. Validate only on submit, then colour every field red at once
+- D. Inline errors near the field, checked on blur and submit, with the user's input kept
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2724,10 +2726,10 @@ Rules that make the score mean something:
 
 **Q25.** Accessibility: clickable div vs button?
 
-- A. Div faster
-- B. Button cannot be styled
-- C. Same with cursor pointer
-- D. Button gives keyboard focus, Enter/Space, role free; div needs all hand-built
+- A. A div is faster, because the browser attaches no default behaviour
+- B. A button cannot be styled, so a div is needed for a custom design
+- C. They are the same once the div has cursor: pointer and an onClick
+- D. A button gives keyboard focus, Enter/Space and a role for free
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2737,10 +2739,10 @@ Rules that make the score mean something:
 
 **Q26.** Reconciliation: changing element type div→span at same position?
 
-- A. Error
-- B. Unmounts old subtree, mounts new; state lost
-- C. Updates in place
-- D. Keeps state
+- A. React throws an error, because types must not change
+- B. The old subtree unmounts and its state is lost
+- C. It updates in place and changes only the tag name
+- D. It keeps the state and moves it into the new element
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2750,10 +2752,10 @@ Rules that make the score mean something:
 
 **Q27.** StrictMode double-invokes effects in development to…
 
-- A. Surface missing cleanup/impure render before production
-- B. Slow app
-- C. Test server
-- D. Double fetch in prod
+- A. Reveal missing cleanup and impure renders before the code reaches production
+- B. Slow the app down, so weak devices are simulated
+- C. Test the server with twice as many requests
+- D. Fetch everything twice in production as well
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2763,23 +2765,23 @@ Rules that make the score mean something:
 
 **Q28.** Next.js data cache stale after mutation: fix?
 
-- A. Hard refresh instruction to users
-- B. Restart server
-- C. revalidatePath/revalidateTag after mutation
-- D. Disable cache globally
+- A. Ask the users to do a hard refresh after each save
+- B. Restart the server after each mutation is finished
+- C. Call updateTag, revalidateTag or revalidatePath
+- D. Disable the cache globally, for every page and fetch
 
 <details><summary>Answer / উত্তর</summary>
 
-**C**: সঠিক C। B/D/A অতিরিক্ত বা অকেজো।
+**C**: সঠিক C: Next.js 16-তে নিজের লেখা সাথে সাথে দেখাতে Server Action-এ `updateTag(tag)`; একটু পরে হলেও চলে এমন data-য় `revalidateTag(tag, 'max')`; একটা page-এর জন্য `revalidatePath(path)`। B/D/A অতিরিক্ত বা অকেজো।
 
 </details>
 
 **Q29.** Image optimization next/image mainly gives…
 
-- A. Smaller DB
-- B. Responsive sizes, modern formats, lazy load, layout space reserved
-- C. CDN billing
-- D. SEO guarantee
+- A. A smaller database, since images are stored once
+- B. Right sizes, modern formats, lazy loading and reserved layout space
+- C. Lower CDN billing, because no CDN is used any more
+- D. A guarantee of a better position in search results
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2789,10 +2791,10 @@ Rules that make the score mean something:
 
 **Q30.** Vue ref vs React useState honest compare?
 
-- A. React mutates state
-- B. Identical
-- C. Vue ref: mutable .value with tracking; React state: immutable snapshot per render, setter schedules re-render
-- D. Vue has no reactivity
+- A. React: state is mutated directly; Vue: a new object every time
+- B. Identical: only the names of the functions are different
+- C. Vue: mutable .value, tracked; React: a snapshot per render
+- D. Vue: no reactivity at all; React: tracks each property read
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2807,10 +2809,10 @@ Rules that make the score mean something:
 
 **Q1.** TCP vs UDP?
 
-- A. TCP: reliable ordered stream, handshake; UDP: datagrams, no delivery/order guarantee, low overhead
-- B. TCP for live video always
-- C. Same
-- D. UDP reliable ordered
+- A. TCP: reliable, ordered stream; UDP: no delivery or order guarantee
+- B. TCP: always used for live video, because every frame has to arrive
+- C. Same guarantees; UDP is only the older name for the same protocol
+- D. UDP: reliable, ordered stream; TCP: no delivery or order guarantee
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2820,10 +2822,10 @@ Rules that make the score mean something:
 
 **Q2.** DNS resolves…
 
-- A. IP to MAC
-- B. Domain name to IP address (A/AAAA records)
-- C. Port to process
-- D. URL to HTML
+- A. An IP address to a MAC address
+- B. A domain name to an IP address
+- C. A port number to a running process
+- D. A URL to the page's HTML file
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2846,10 +2848,10 @@ Rules that make the score mean something:
 
 **Q4.** HTTPS TLS handshake establishes…
 
-- A. Caching
-- B. Compression
-- C. Encrypted channel + server identity via certificate
-- D. Faster routing
+- A. A cache for responses that both sides can reuse later
+- B. Compression of the headers and body to save bandwidth
+- C. An encrypted channel, plus proof of who the server is through its certificate
+- D. A faster route between the client and the server
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2872,10 +2874,10 @@ Rules that make the score mean something:
 
 **Q6.** 401 vs 403?
 
-- A. Same
-- B. 401 unauthenticated (who are you); 403 authenticated but not allowed
-- C. 401 means forbidden
-- D. 403 means not found
+- A. They are the same; the choice depends on the framework
+- B. 401: not logged in; 403: logged in, but not allowed
+- C. 401: logged in, but not allowed; 403: not logged in
+- D. 403: the page is not found; 401: the page has moved
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2885,10 +2887,10 @@ Rules that make the score mean something:
 
 **Q7.** 404 vs 409 vs 422 vs 429?
 
-- A. 429 validation
-- B. 409 not found
-- C. 404 not found; 409 conflict (version/duplicate); 422 validation; 429 rate limited
-- D. All server errors
+- A. 404 not found; 409 rate limit; 422 conflict; 429 validation
+- B. 404 validation; 409 not found; 422 rate limit; 429 conflict
+- C. 404 not found; 409 conflict; 422 validation; 429 rate limit
+- D. All four are server errors, so the client should always retry
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2898,10 +2900,10 @@ Rules that make the score mean something:
 
 **Q8.** Safe + idempotent methods?
 
-- A. POST safe
-- B. DELETE not idempotent by definition of effect
-- C. GET/HEAD safe; GET/PUT/DELETE idempotent; POST generally neither
-- D. PATCH always idempotent
+- A. Safe: POST, because the server checks the body first
+- B. DELETE is not idempotent, since the second call gives 404
+- C. Safe: GET, HEAD; idempotent: also PUT and DELETE
+- D. PATCH is always idempotent, whatever its body contains
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2911,10 +2913,10 @@ Rules that make the score mean something:
 
 **Q9.** Idempotency key on payment POST solves…
 
-- A. Speed
-- B. Validation
-- C. Auth
-- D. Retry/double-click creates one charge; server stores key + result
+- A. The payment is processed faster by the gateway
+- B. The amount and the currency are validated once
+- C. Only a logged-in user can send the request
+- D. A retry or double-click does not charge twice
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2924,10 +2926,10 @@ Rules that make the score mean something:
 
 **Q10.** CORS is enforced by…
 
-- A. DNS
-- B. Server rejecting requests
-- C. Firewall
-- D. Browser blocking JS reading cross-origin response without permission headers
+- A. DNS, before the connection is even opened
+- B. The server, which rejects every such request
+- C. The firewall between the two different domains
+- D. The browser, which stops JS reading a cross-origin response without permission headers
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2937,10 +2939,10 @@ Rules that make the score mean something:
 
 **Q11.** CSRF attack rides on…
 
-- A. Browser automatically sending cookies with forged cross-site request; defence SameSite + token
-- B. Stolen token
-- C. SQL injection
-- D. Weak password
+- A. Cookies that the browser sends automatically
+- B. A token stolen from the user's local storage
+- C. SQL text injected into a form on the site
+- D. A weak password reused on many websites
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2950,10 +2952,10 @@ Rules that make the score mean something:
 
 **Q12.** XSS stored vs reflected?
 
-- A. XSS is server crash
-- B. Stored: payload saved, hits many users; reflected: payload in URL, hits clicker
-- C. Same
-- D. Reflected saved in DB
+- A. XSS means that the server crashes; the two names are its causes
+- B. Stored: saved in the database; reflected: comes from the URL
+- C. Same attack; the name depends only on the browser that is used
+- D. Reflected: saved in the database; stored: comes from the URL
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2963,10 +2965,10 @@ Rules that make the score mean something:
 
 **Q13.** JWT payload is…
 
-- A. Base64url encoded, readable by anyone; signature proves integrity
-- B. Encrypted
-- C. Secret
-- D. Hashed
+- A. Encoded, not encrypted: anyone can read it; the signature proves it was not changed
+- B. Encrypted with the server's key
+- C. Secret until the token expires
+- D. Hashed, so it cannot be reversed
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2976,10 +2978,10 @@ Rules that make the score mean something:
 
 **Q14.** Refresh token rotation + reuse detection catches…
 
-- A. Stolen refresh token replay: old token reuse revokes family
-- B. CSRF
-- C. Weak password
-- D. Slow login
+- A. Replay of a stolen refresh token
+- B. CSRF against the refresh endpoint
+- C. A weak password during registration
+- D. Slow logins caused by a heavy hash
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -2989,10 +2991,10 @@ Rules that make the score mean something:
 
 **Q15.** Cookie flags for session: HttpOnly + Secure + SameSite do…
 
-- A. Encrypt cookie
-- B. HttpOnly blocks JS read; Secure HTTPS only; SameSite limits cross-site sending
-- C. Extend expiry
-- D. Speed
+- A. They encrypt the cookie's value inside the browser
+- B. HttpOnly blocks JS reads; Secure means HTTPS only; SameSite limits cross-site sending
+- C. They extend the expiry each time the user is active
+- D. They make the cookie smaller, so requests are faster
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3002,10 +3004,10 @@ Rules that make the score mean something:
 
 **Q16.** Load balancer L4 vs L7?
 
-- A. Same
-- B. L7 is UDP
-- C. L4 reads cookies
-- D. L4 routes by IP/port (TCP); L7 by HTTP path/host/headers
+- A. They are the same; the number is only a product version
+- B. L7 is only for UDP traffic; L4 is only for HTTP traffic
+- C. L4 reads cookies and paths; L7 only sees IP and port
+- D. L4 routes by IP and port; L7 by path, host and headers
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3015,10 +3017,10 @@ Rules that make the score mean something:
 
 **Q17.** Reverse proxy (nginx) in front of app gives…
 
-- A. TLS termination, static files, buffering, routing to app instances
-- B. DB replication
-- C. Queue processing
-- D. Code compilation
+- A. TLS termination, static files and routing
+- B. Replication of the database to a second server
+- C. Queue processing for slow background jobs
+- D. Compilation of the code before each request
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3028,10 +3030,10 @@ Rules that make the score mean something:
 
 **Q18.** HTTP/2 main win vs HTTP/1.1?
 
-- A. No headers
-- B. Multiplexed streams over one connection, header compression; no head-of-line blocking per request at HTTP layer
-- C. Encryption mandatory by spec
-- D. UDP transport
+- A. Requests no longer need any headers
+- B. Many streams share one connection, and headers are compressed
+- C. Encryption is mandatory in the spec
+- D. It uses UDP instead of TCP for transport
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3041,10 +3043,10 @@ Rules that make the score mean something:
 
 **Q19.** HTTP/3 uses QUIC over…
 
-- A. IP only
-- B. UDP, with TLS 1.3 built in, faster handshake, stream independence
-- C. WebSocket
-- D. TCP
+- A. IP only, with no transport layer
+- B. UDP, with TLS 1.3 built in
+- C. WebSocket, kept open all the time
+- D. TCP, with a shorter handshake
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3054,10 +3056,10 @@ Rules that make the score mean something:
 
 **Q20.** WebSocket vs SSE vs long polling?
 
-- A. WebSocket full-duplex; SSE server→client stream over HTTP; polling repeated requests
-- B. Polling is push
-- C. Same
-- D. SSE is bidirectional
+- A. WebSocket: both directions; SSE: server to client; polling: repeated requests
+- B. WebSocket: server to client; SSE: both directions; polling: a real server push
+- C. Same: three names for one protocol, chosen by the browser at connect time
+- D. SSE: both directions over one TCP socket; WebSocket: only from the client
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3080,10 +3082,10 @@ Rules that make the score mean something:
 
 **Q22.** CDN cache hit means…
 
-- A. Browser cache only
-- B. DB queried faster
-- C. Edge server serves copy; origin never sees request
-- D. DNS cached
+- A. Only the browser's own cache answered the request
+- B. The database was queried faster than on a miss
+- C. The edge server answers with its own copy, so the origin never sees the request
+- D. The DNS answer was cached, but the origin still worked
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3093,10 +3095,10 @@ Rules that make the score mean something:
 
 **Q23.** Cache-Control: no-store vs no-cache?
 
-- A. no-store: do not store at all; no-cache: store but revalidate before use
-- B. Both mean private
-- C. Same
-- D. no-cache deletes
+- A. no-store: never keep it; no-cache: keep it, but revalidate
+- B. Both mean private: only the user's own browser may keep it
+- C. Same effect; no-cache is only the older name for no-store
+- D. no-cache: delete it now; no-store: keep it, but revalidate
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3106,10 +3108,10 @@ Rules that make the score mean something:
 
 **Q24.** ETag / If-None-Match flow returns…
 
-- A. 200 with body always
-- B. 304 Not Modified when unchanged, body skipped
-- C. 301 redirect
-- D. 204
+- A. 200, always with the complete body
+- B. 304, with no body, when unchanged
+- C. 301, with a new address to follow
+- D. 204, to say that nothing exists
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3119,9 +3121,9 @@ Rules that make the score mean something:
 
 **Q25.** Rate limiting response should include…
 
-- A. 200 empty
-- B. 500
-- C. 404
+- A. 200 with an empty body
+- B. 500 and an error page
+- C. 404 until the limit resets
 - D. 429 + Retry-After header
 
 <details><summary>Answer / উত্তর</summary>
@@ -3132,10 +3134,10 @@ Rules that make the score mean something:
 
 **Q26.** Webhook receiver must verify…
 
-- A. Only JSON shape
-- B. Content-Type
-- C. Sender IP only always
-- D. Signature (HMAC) + timestamp, then idempotent handling of duplicate deliveries
+- A. Only the JSON shape, since the provider is trusted
+- B. The Content-Type header, which attackers cannot change
+- C. Only the sender's IP address, which never changes
+- D. The signature (HMAC) and timestamp, then handle duplicate deliveries
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3145,10 +3147,10 @@ Rules that make the score mean something:
 
 **Q27.** SSRF: user supplies URL, server fetches it. Danger?
 
-- A. Server tricked into internal metadata/admin endpoints; allowlist + block private ranges
-- B. Slow response
-- C. XSS
-- D. Large payload only
+- A. The server can be sent to internal addresses
+- B. The response is slow, so the user waits longer
+- C. XSS, because the page's scripts run on the server
+- D. Only a large payload that fills up the disk
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3158,10 +3160,10 @@ Rules that make the score mean something:
 
 **Q28.** SQL injection defence that actually works?
 
-- A. Parameterised queries/prepared statements; input never becomes SQL text
-- B. Blacklist words like SELECT
-- C. Escape quotes by hand
-- D. Hide error messages only
+- A. Parameterised queries
+- B. A blacklist of words like SELECT
+- C. Escaping quotes by hand in each query
+- D. Only hiding the database error messages
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3171,10 +3173,10 @@ Rules that make the score mean something:
 
 **Q29.** Password storage correct?
 
-- A. Argon2id/bcrypt with salt, slow by design
-- B. Plain with access control
-- C. MD5 hash
-- D. Encrypted reversible
+- A. Argon2id or bcrypt with a salt
+- B. Plain text with strict access control
+- C. An MD5 hash, because it is very fast
+- D. Reversible encryption with one app key
 
 <details><summary>Answer / উত্তর</summary>
 
@@ -3184,10 +3186,10 @@ Rules that make the score mean something:
 
 **Q30.** Latency vs bandwidth: Dhaka→US API slow on small payloads, main culprit?
 
-- A. Round-trip latency: each request/response pays distance; reduce round trips, cache, edge
-- B. Bandwidth
-- C. CPU always
-- D. JSON size only
+- A. Round-trip latency: every request pays for the distance
+- B. Low bandwidth on the user's side
+- C. CPU on the server, always
+- D. Only the size of the JSON
 
 <details><summary>Answer / উত্তর</summary>
 

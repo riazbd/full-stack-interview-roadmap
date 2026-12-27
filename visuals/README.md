@@ -19,9 +19,9 @@
 
 **Memory palace (মনে মনে বাড়ি):** মনে করো একটা বাড়ি, তার ১২টা ঘর। SQL রান্নাঘরে, system design ছাদে, behavioral চায়ের আড্ডায়। প্রতিটা ধারণা একটা জিনিস হয়ে ঘরের নির্দিষ্ট জায়গায় থাকে, জায়গা বদলায় না। Interview-তে প্রশ্ন এলে paragraph মনে করো না: ঘরে ঢুকে চারপাশে যা দেখছ তা বর্ণনা করো।
 
-**Spaced schedule (ফাঁক দিয়ে আবার দেখা):** আজ শেখো, কাল শুধু one-glance বাক্স, ৩ দিন পর 🔴 ফাঁদ আর 🔵 লাইন, ৭ দিন পর পুরো বাড়ি হাঁটো, ২১ দিন পর কাউকে শেখানোর মতো করে বলো। Interview-এর সকালে শুধু one-glance আর ফাঁদ, নতুন কিছু না। ভুলে যাওয়ার ঠিক আগের মুহূর্তে আবার দেখলেই মনে থাকে সবচেয়ে বেশি দিন।
+**Spaced schedule (ফাঁক দিয়ে আবার দেখা):** আজ শেখো, কাল শুধু one-glance বাক্স, ৩ দিন পর 🔴 ফাঁদ আর 🔵 লাইন, ৭ দিন পর পুরো বাড়ি হাঁটো, ২১ দিন পর কাউকে শেখানোর মতো করে বলো। Interview-এর সকালে পড়া নয়। ভুলে যাওয়ার ঠিক আগের মুহূর্তে আবার দেখলেই মনে থাকে সবচেয়ে বেশি দিন।
 
-*English, short: look 60 seconds, cover, say aloud, check only the misses. One house, 12 fixed rooms; in the interview, walk the room and describe it. Review Day 0, 1, 3, 7, 21, then only one-glance boxes on interview morning.*
+*English, short: look 60 seconds, cover, say aloud, check only the misses. One house, 12 fixed rooms; in the interview, walk the room and describe it. Review Day 0, 1, 3, 7, 21. No study on the interview morning.*
 
 
 > Each cheat-sheet compresses its whole topic (facts, numbers, thresholds, commands, decision rules, traps, coverage-checklisted Q by Q) into matrices, ladders and diagrams. Test: answer any interview question on the topic from the visual alone.
@@ -188,7 +188,7 @@ Day 0        Day 1        Day 3        Day 7        Day 21       Interview
 | ⑩ | [ai-llm.md](ai-llm.md) | 📚 Library | Brilliant librarian, invented pages = hallucination; open book = RAG |
 | ⑪ | [real-world-scenarios.md](real-world-scenarios.md) | 🚑 Emergency Room | Triage tags: red first = stop the bleeding, then diagnose |
 | ⑫ | [behavioral-hr.md](behavioral-hr.md) | ☕ Tea Adda | Four sips of cha = Situation, Task, Action, Result |
-| 🗺️ | [master-map.md](master-map.md) | 🌆 Whole city + 90-day road | One click's trip through the city; how all rooms connect |
+| 🗺️ | [master-map.md](master-map.md) | 🌆 Whole city + 12-week road | One click's trip through the city; how all rooms connect |
 | 🖥️ | [masterclass-visual.html](masterclass-visual.html) | 🏠 Whole house, interactive | Clickable house: open in a browser, walk it visually |
 
 ---
@@ -216,8 +216,8 @@ Day 0        Day 1        Day 3        Day 7        Day 21       Interview
 
 | When | Do this | Don't |
 |---|---|---|
-| 🌙 **Night before** | Full house walk ①→⑫ (25 min). 🔴 traps of the job's stack. Lay out clothes, documents, route. Sleep early: sleep is when memory consolidates. | Learn anything new. Cramming tonight evicts what you know. |
-| 🌅 **Morning** | 👁️ one-glance boxes only, coffee in hand. Say 5 🔵 lines aloud in the shower. | Open a full cheat-sheet. Test yourself on new questions. |
+| 🌙 **Night before** | Only the [interview-day card](../extras/interview-day.md): 45 minutes, then stop. Walk the house ①→⑫ earlier, 3 days before. Lay out clothes, documents, route. Sleep on time. | Learn anything new, or walk the whole house again. |
+| 🌅 **Morning** | No study. Usual tea or coffee, usual breakfast. Say your pitch aloud once ([morning times](../extras/interview-day.md)). | Open any cheat-sheet or test yourself. |
 | 🪑 **Waiting room** | Eyes soft, walk the house in your head. Land on the room matching their stack. Breathe out slowly, twice. | Scroll notes / phone. Panic-review destroys the calm route. |
 | 🚪 **In the room** | Question lands → *which room?* → walk it → describe the objects → land the 🔵 line. Stuck? Say what you'd check first (🚑 triage): process beats silence. | Answer from raw text memory. Always enter through the room. |
 

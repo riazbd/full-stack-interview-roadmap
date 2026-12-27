@@ -296,7 +296,7 @@ if (user) { const [x, setX] = useState(0); }
 const [x, setX] = useState(0);
 if (!user) return <Login />;
 ```
-**When / When NOT (kokhon):** No exceptions. Need conditional logic? Put the condition inside the hook/effect, or extract a child component that is conditionally rendered.
+**When / When NOT (kokhon):** One exception: React 19's `use` may be called inside conditions and loops. Every other hook keeps the rule. Need conditional logic? Put the condition inside the hook/effect, or extract a child component that is conditionally rendered.
 **Real-world scenario:** `useEffect` after `if (loading) return ...` works until loading flips, then hook count changes and React throws "rendered more hooks than before".
 **Interview line:** "Hooks are matched by call order, so they must run unconditionally at the top level every render; conditions go inside the hook, not around it." (বাংলা মানে: hook order দিয়ে মেলানো হয়, তাই শর্ত ছাড়া ওপরে ডাকতে হয়; শর্ত hook-এর ভেতরে।)
 **Trap:** Calling hooks in event handlers or plain functions. Custom hooks must start with `use` so lint rules can check them.
@@ -329,7 +329,7 @@ const [data2, setData2] = useState(expensiveParse());     // runs EVERY render
 
 > 🇧🇩 **সহজ বাংলায়:** Effect হলো React-এর বাইরের জগতের সঙ্গে যোগাযোগ: fetch, subscription, timer। Cleanup মানে সেই যোগাযোগ গুটিয়ে নেওয়া, যেমন পুরনো fetch abort করা; কিন্তু শুধু হিসাব করে মান বের করা render-এই হয়, effect লাগে না।
 
-**What (ki):** `useEffect(fn, deps)` runs `fn` after render/commit when deps changed. Return a cleanup function to undo it (unsubscribe, clear timer, abort fetch). No deps array = every render; `[]` = mount only; `[a,b]` = when a or b changes (compared with `===`).
+**What (ki):** `useEffect(fn, deps)` runs `fn` after render/commit when deps changed. Return a cleanup function to undo it (unsubscribe, clear timer, abort fetch). No deps array = every render; `[]` = mount only; `[a,b]` = when a or b changes (compared with `Object.is`, which is `===` except for `NaN` and `-0`).
 **Why (keno):** Effects synchronize with systems outside React (network, subscriptions, DOM, timers). Using them for pure data transformation causes extra renders and loops.
 **How (kivabe):**
 ```jsx
@@ -376,7 +376,7 @@ setInterval(() => setCount(c => c + 1), 1000);
 **Why (keno):** Memoizing everything adds comparison cost, memory, and code complexity, and often does nothing because a new prop object breaks it anyway.
 **How (kivabe):**
 ```jsx
-const sorted = useMemo(() => bigList.sort(byDate), [bigList]); // expensive calc
+const sorted = useMemo(() => [...bigList].sort(byDate), [bigList]); // copy first: sort() mutates props/state (or use toSorted)
 const onSave = useCallback(() => save(id), [id]);             // stable for memo child
 const Row = memo(function Row({ item, onSave }) { ... });
 // But: <Row style={{color:"red"}} /> — new object each render, memo useless
@@ -384,7 +384,7 @@ const Row = memo(function Row({ item, onSave }) { ... });
 **When / When NOT (kokhon):** USE when: measured expensive calculation, or passing props to a memoized heavy child / list row, or a value is an effect dep and must be stable. NOT for: cheap math, every handler by default, premature optimization without Profiler evidence. First fixes are state colocation and splitting components.
 **Real-world scenario:** 500-row table re-renders on each keystroke in a filter box. Memoized rows + stable callbacks make only changed rows render. Memoizing a `total = a + b` elsewhere does nothing.
 **Interview line:** "I memoize only with evidence, expensive computations or stable props for memoized children, because memo itself has cost and breaks if any prop identity changes." (বাংলা মানে: প্রমাণ থাকলেই memoize করি; memo-র নিজের খরচ আছে আর prop বদলালেই ভেঙে যায়।)
-**Trap:** `useCallback` alone does nothing if the child is not memoized. And React Compiler (newer tooling) auto-memoizes in some setups, still know the manual model; interviewers test the model.
+**Trap:** `useCallback` alone does nothing if the child is not memoized. And React Compiler (stable 1.0 since October 2025) memoizes automatically; React's docs recommend it for new code. In Next.js 16 it is available but off by default. Still know the manual model: interviewers test it, and `useMemo`/`useCallback` remain the escape hatch, e.g. for a stable effect dependency.
 
 ### Q: useRef — DOM access and mutable values that don't render
 
@@ -529,7 +529,7 @@ export default async function Page() {
 "use client";
 export function OrderTable({ orders }) { const [q, setQ] = useState(""); ... }
 ```
-Props crossing server→client must be serializable (plain data, no functions, Dates become strings). A client component can receive server components as `children`.
+Props crossing server→client must be serializable by React: plain data, `Date` (stays a Date), `Map`, `Set`, Promises and Server Functions are fine. Ordinary functions and class instances are not. A client component can receive server components as `children`.
 **When / When NOT (kokhon):** Client only where you need state/effects/events/browser APIs. Don't put `"use client"` on a whole page/layout "to make it work", that ships everything and loses server benefits. Don't fetch in client what the server already rendered.
 **Real-world scenario:** Product page: server renders details/SEO content; only the image gallery and add-to-cart button are client components.
 **Interview line:** "Server Components fetch and render on the server with zero client JS; I push the client boundary down to the interactive leaves and pass only serializable props across." (বাংলা মানে: Server Component server-এ render হয়ে JS পাঠায় না; client সীমানা interactive পাতায় নামিয়ে দিই।)
@@ -548,6 +548,7 @@ Props crossing server→client must be serializable (plain data, no functions, D
 | Product/catalog, prices change hourly | ISR (revalidate 60–3600s or on-demand) | Fast + fresh enough |
 | Dashboard, account, per-user | SSR / dynamic | Personal, must be current, not cacheable shared |
 | Page with one slow widget | Streaming + Suspense | Fast shell, slow part streams in |
+Next.js 16 with Cache Components: one page can mix all of these. The static shell and `"use cache"` parts are prerendered; the rest runs at request time inside `<Suspense>`. The table is still the right way to think about each *part* of a page.
 **When / When NOT (kokhon):** Never SSG/ISR-cache personalized or permissioned data (one user could see another's cached page). Don't SSR a static marketing page, wasted server, slower TTFB (time to first byte).
 **Real-world scenario:** E-commerce: home + category = ISR; checkout + orders = dynamic SSR; recommendations widget streams in after main content.
 **Interview line:** "Static for public and stable, ISR for public but changing, dynamic SSR for personal data, and streaming so slow sections don't block the shell." (বাংলা মানে: public স্থির হলে static, বদলালে ISR, ব্যক্তিগত হলে dynamic, ধীর অংশ streaming-এ।)
@@ -555,24 +556,110 @@ Props crossing server→client must be serializable (plain data, no functions, D
 
 ### Q: Next.js caching and revalidation — why is my data stale?
 
-> 🇧🇩 **সহজ বাংলায়:** ডেটা পুরনো দেখালে আগে বের করো কোন cache layer (স্তর) ধরে রেখেছে: Data Cache, Full Route Cache, নাকি Router Cache। Public ডেটায় tag দিয়ে রাখলে লেখার পরপরই revalidateTag দিয়ে ঠিক ওইটুকুই ফেলে দেওয়া যায়।
+> 🇧🇩 **সহজ বাংলায়:** ডেটা পুরনো দেখালে আগে বের করো কোন cache layer (স্তর) ধরে রেখেছে: Data Cache, Full Route Cache, নাকি Router Cache। Public ডেটায় tag দিয়ে রাখলে লেখার পর ঠিক ওইটুকুই ফেলে দেওয়া যায়: নিজের বদল সাথে সাথে দেখতে হলে Server Action-এ updateTag, একটু দেরি চললে revalidateTag(tag, 'max')।
 
-**What (ki):** Layers: (1) **Data Cache**, `fetch` results cached on server across requests. (2) **Full Route Cache**, rendered HTML/RSC payload for static routes. (3) **Router Cache**, client-side cache of visited routes for instant back/forward. (4) Request memoization, same fetch in one render deduped.
+**What (ki):** Name the model first. **Older model (Next 14/15, and 16 without Cache Components)** has four layers: (1) **Data Cache**, `fetch` results cached on server across requests. (2) **Full Route Cache**, rendered HTML/RSC payload for static routes. (3) **Router Cache**, client-side cache of visited routes for instant back/forward. (4) Request memoization, same fetch in one render deduped. **Next.js 16 with Cache Components:** nothing is cached unless you write `"use cache"`; see the Next.js 16 question below.
 **Why (keno):** "I updated the DB but page shows old data" is the #1 Next.js production confusion; seniors explain which layer held it.
 **How (kivabe):**
 ```js
 fetch(url, { next: { revalidate: 60, tags: ["products"] } }); // ISR-style, tagged
 fetch(url, { cache: "no-store" });                            // always fresh
 // after a mutation in a Server Action / route handler:
-revalidateTag("products");        // purge tagged data
+updateTag("products");            // Server Action only: this user sees the new value at once
+revalidateTag("products", "max"); // stale-while-revalidate: next visitor may still get old data once
+                                  // (one-argument revalidateTag("products") is deprecated in Next 16)
 revalidatePath("/products");      // purge that route
 router.refresh();                 // client: re-fetch current route from server
 ```
 Note: caching defaults have changed between Next.js versions, state your version's behavior and set cache options explicitly instead of relying on defaults.
 **When / When NOT (kokhon):** Cache public, read-heavy data with tags so writes can purge precisely. Never shared-cache per-user data. Time-based revalidate for "fresh enough"; tag/path revalidation right after writes for "fresh now".
-**Real-world scenario:** Admin edits price → Server Action saves → `revalidateTag("products")` → storefront shows new price on next visit without waiting for the timer.
+**Real-world scenario:** Admin edits price → Server Action saves → `updateTag("products")` → the admin sees the new price immediately, without waiting for the timer. A payment webhook (Route Handler) that cannot serve stale data uses `revalidateTag("products", { expire: 0 })`.
 **Interview line:** "I name the cache layer causing staleness, cache public data with tags, and revalidate by tag or path immediately after mutations." (বাংলা মানে: কোন layer পুরনো ডেটা ধরেছে সেটা বলি, tag দিয়ে cache করি, mutation-এর পর revalidate করি।)
 **Trap:** Blaming "Next cache" vaguely, or fixing staleness by making everything `no-store` and losing all performance.
+
+### Q: React 19 — Actions, useActionState, useOptimistic, use
+
+> 🇧🇩 **সহজ বাংলায়:** আগে form পাঠাতে pending, error, optimistic দেখানো, সব হাতে লিখতে হতো। React 19-এ async function-কেই Action হিসেবে দিলে React নিজে pending আর error সামলায়। useOptimistic আগে ফলটা দেখিয়ে দেয়, ব্যর্থ হলে আগের মান ফিরে আসে।
+
+**What (ki):** An **Action** is an async function run in a transition. React tracks its pending state and errors. `useActionState` returns the last result, a wrapped action and `isPending`. `useFormStatus` reads the parent form's pending state. `useOptimistic` shows the expected value at once. `use` reads a Promise or context, even inside a condition. New function components no longer need `forwardRef`; `ref` is a normal prop.
+**Why (keno):** It removes hand-written `isLoading` / `error` / rollback state, the place where most form bugs live. It also shows the interviewer you used React recently.
+**How (kivabe):**
+```jsx
+"use client";
+import { useActionState, useOptimistic } from "react";
+
+function PriceForm({ savePrice, price }) {
+  const [state, formAction, isPending] = useActionState(savePrice, { error: null });
+  return (
+    <form action={formAction}>
+      <input name="price" defaultValue={price} />
+      <button disabled={isPending}>{isPending ? "Saving…" : "Save"}</button>
+      {state.error && <p role="alert">{state.error}</p>}
+    </form>
+  );
+}
+
+function Favourite({ liked, toggle }) {
+  const [shown, setShown] = useOptimistic(liked);
+  return (
+    <form action={async () => { setShown(!shown); await toggle(); }}>
+      <button aria-pressed={shown}>{shown ? "★" : "☆"}</button>
+    </form>
+  );
+}
+```
+**When / When NOT (kokhon):** Use for form submits and small mutations. For server data with caching, polling and pagination, TanStack Query still fits. React 19.2 also added `<Activity>` (hide UI but keep its state) and `useEffectEvent` (read the latest props inside an effect; never put it in the dependency array).
+**Real-world scenario:** Favourite button: the star fills at once. If the request fails, `useOptimistic` returns to the real value, and you show a message.
+**Interview line:** "React 19 Actions handle pending, errors and optimistic state for async mutations, so I write the mutation and the rollback comes with it." (বাংলা মানে: React 19-এর Action pending, error আর optimistic অবস্থা নিজে সামলায়; আমি শুধু mutation লিখি।)
+**Trap:** Saying `useFormState`: it was renamed to `useActionState`. Also expecting `useOptimistic` to save anything; it only changes what is shown while the action runs.
+
+### Q: Next.js 16 — "use cache", updateTag, proxy.ts. What changed?
+
+> 🇧🇩 **সহজ বাংলায়:** আগে প্রশ্ন ছিল "কেন cache হয়ে গেল?", এখন Cache Components চালু থাকলে নিয়ম উল্টো: তুমি "use cache" না লিখলে কিছুই cache হয় না। তাই উত্তরের আগে বলো কোন version আর কোন model।
+
+**What (ki):** With **Cache Components** on, dynamic code runs at request time by default and caching is opt-in with `"use cache"`. `cacheTag` and `cacheLife` label a cached part and set its lifetime. `middleware.ts` became `proxy.ts`. `params`, `searchParams`, `cookies()` and `headers()` must be awaited, and request data must sit inside `<Suspense>` or the build stops with an error. Turbopack is the default bundler. New projects from 16.4 (October 2026) have Cache Components on; existing apps may still use the older model.
+**Why (keno):** "Next caches fetch by default" was true for one version, and is wrong for others. Naming the version is the senior answer.
+**How (kivabe):**
+```jsx
+import { Suspense } from "react";
+import { cacheTag, cacheLife } from "next/cache";
+
+// Known ids are built early. Without this, `await params` is request data:
+// the build fails unless you read it inside <Suspense>.
+export async function generateStaticParams() {
+  return [{ id: "1" }, { id: "2" }];
+}
+
+async function ProductInfo({ id }) {      // same for everyone → cached
+  "use cache";
+  cacheTag(`product-${id}`);
+  cacheLife("hours");
+  const p = await db.product.find(id);
+  return <h1>{p.name}</h1>;
+}
+
+export default async function Page({ params }) {
+  const { id } = await params;
+  return (
+    <>
+      <ProductInfo id={id} />
+      <Suspense fallback={<StockSkeleton />}>
+        <LiveStock id={id} />             {/* request time, never cached */}
+      </Suspense>
+    </>
+  );
+}
+```
+| Situation | Use |
+|---|---|
+| Server Action, the editor must see the change now | `updateTag(tag)` |
+| Public content, a short delay is fine | `revalidateTag(tag, "max")` |
+| Webhook in a Route Handler, stale data not allowed | `revalidateTag(tag, { expire: 0 })` |
+
+**When / When NOT (kokhon):** Cache only what is the same for everyone who shares the key. Never put a per-user price in a shared cached part.
+**Real-world scenario:** Product page: description cached for hours, stock live, price depends on the logged-in customer. One page, three rules.
+**Interview line:** "First I name the version and the cache model. With Cache Components, caching is opt-in, and after a write I choose updateTag for read-your-own-write or revalidateTag with 'max' for stale-while-revalidate." (বাংলা মানে: আগে version আর cache-এর নিয়ম বলি; তারপর নিজের বদল সাথে সাথে দেখাতে updateTag, একটু দেরি চললে revalidateTag।)
+**Trap:** Checking permission only in `proxy.ts`. Next.js itself says Proxy is not an authorization boundary: use it for quick redirects, and check access next to the data, in the action, route handler or data layer.
 
 ### Q: Server Actions vs Route Handlers vs API routes
 
@@ -600,21 +687,22 @@ export async function POST(req) { /* verify signature, process, return Response 
 
 ### Q: Metadata, SEO, images and fonts in Next.js
 
-> 🇧🇩 **সহজ বাংলায়:** Title আর share preview server থেকেই আসতে হবে, নাহলে Google আর Facebook ঠিকমতো পড়তে পারে না। Hero image-এ priority, বাকিগুলো lazy; প্রতিটা ছবির width/height থাকলে layout লাফায় না।
+> 🇧🇩 **সহজ বাংলায়:** Title আর share preview server থেকেই আসতে হবে, নাহলে Google আর Facebook ঠিকমতো পড়তে পারে না। Hero image-এ preload, বাকিগুলো lazy; প্রতিটা ছবির width/height থাকলে layout লাফায় না।
 
 **What (ki):** `metadata` export / `generateMetadata` sets title, description, Open Graph (social share) tags server-side. `next/image` serves resized modern-format images with width/height to prevent layout shift. `next/font` self-hosts fonts and avoids flash/shift.
 **Why (keno):** SEO and Core Web Vitals move ranking and conversion, so tie each metadata/image/font choice to LCP or CLS.
 **How (kivabe):**
 ```jsx
 export async function generateMetadata({ params }) {
-  const p = await getProduct(params.slug);
+  const { slug } = await params; // Next 15+: params is a Promise; Next 16 removed sync access
+  const p = await getProduct(slug);
   return { title: p.name, description: p.summary, openGraph: { images: [p.image] } };
 }
-<Image src={p.image} alt={p.name} width={800} height={600} priority /> // hero only
+<Image src={p.image} alt={p.name} width={800} height={600} preload /> // hero only (Next 16; older versions: priority)
 ```
-**When / When NOT (kokhon):** `priority` only for the LCP hero image; lazy-load below-fold images. Unique title/description per indexable page; `noindex` for dashboards/search-result pages.
+**When / When NOT (kokhon):** `preload` (called `priority` before Next 16) only for the LCP hero image; lazy-load below-fold images. Unique title/description per indexable page; `noindex` for dashboards/search-result pages.
 **Real-world scenario:** Product pages get correct share previews and fast LCP from a properly sized hero image instead of a 4MB original.
-**Interview line:** "Server-rendered metadata for SEO and sharing, next/image with dimensions and priority only on the hero, next/font to kill font shift." (বাংলা মানে: metadata server-এ, next/image-এ মাপসহ priority শুধু hero-তে, font-এ next/font।)
+**Interview line:** "Server-rendered metadata for SEO and sharing, next/image with dimensions and preload only on the hero, next/font to kill font shift." (বাংলা মানে: metadata server-এ, next/image-এ মাপসহ preload শুধু hero-তে, font-এ next/font।)
 **Trap:** Client-side `document.title` hacks for SEO pages; missing alt text (accessibility + SEO).
 
 ---
@@ -630,12 +718,12 @@ export async function generateMetadata({ params }) {
 **What (ki):** Google's user-experience metrics. **LCP** (Largest Contentful Paint): when the biggest visible element (hero image/headline) appears, loading speed. **INP** (Interaction to Next Paint): delay from click/tap/keypress to visual response, responsiveness. **CLS** (Cumulative Layout Shift): how much content jumps around while loading, visual stability.
 **Why (keno):** They affect SEO ranking and conversion; naming the three metrics earns nothing without one diagnosis per metric.
 **How (kivabe):**
-- LCP slow → hero image shipped as a 4MB original with no priority/preload, render-blocking CSS/JS, slow server (TTFB), client-side-only rendering. Fix: `next/image` + priority + preload, SSG/ISR/CDN, less JS.
+- LCP slow → hero image shipped as a 4MB original with no preload, render-blocking CSS/JS, slow server (TTFB), client-side-only rendering. Fix: `next/image` + `preload` on the hero, SSG/ISR/CDN, less JS.
 - INP slow → a >200ms JS task on click, e.g. re-rendering 2,000 rows per keystroke. Fix: split work, memoize/virtualize lists, move heavy compute to worker, debounce input handlers, smaller components.
 - CLS high → images/ads without dimensions, fonts swapping, content injected above. Fix: width/height or aspect-ratio, `next/font`, reserve space with skeletons.
 Measure: Lighthouse (lab) + real-user data (field), lab alone can lie; check the actual device/network of your users.
 **When / When NOT (kokhon):** Optimize the metric that is actually failing for real users; a 100 Lighthouse score on a logged-in dashboard is worth less than the feature delayed to get it.
-**Real-world scenario:** Storefront LCP hurt by a full-size banner; resizing + priority + CDN fixes it. Dashboard INP hurt by rendering 2,000 table rows; virtualization fixes it.
+**Real-world scenario:** Storefront LCP hurt by a full-size banner; resizing + preload + CDN fixes it. Dashboard INP hurt by rendering 2,000 table rows; virtualization fixes it.
 **Interview line:** "LCP is loading, INP is interaction responsiveness, CLS is layout stability, I measure with field data, then fix the specific cause: image/server for LCP, main-thread work for INP, reserved space for CLS." (বাংলা মানে: LCP loading, INP সাড়া, CLS স্থিরতা; field data দেখে নির্দিষ্ট কারণ সারাই।)
 **Trap:** Quoting thresholds from memory as the answer; method + causes matter more. Also confusing FID (old metric) with INP (current).
 
@@ -857,7 +945,7 @@ function List({ items }) {
 
 ### Drill 7: Performance diagnosis
 Mobile product page: LCP poor, layout jumps, tap on "Add" feels laggy. One cause + fix each.
-**Answer:** LCP: oversized hero → `next/image`, priority, CDN/ISR. CLS: image without dimensions → width/height/aspect-ratio, font handling. INP: heavy click handler/re-render → smaller component, memoize/virtualize, split long task, optimistic UI.
+**Answer:** LCP: oversized hero → `next/image`, preload, CDN/ISR. CLS: image without dimensions → width/height/aspect-ratio, font handling. INP: heavy click handler/re-render → smaller component, memoize/virtualize, split long task, optimistic UI.
 
 ---
 
@@ -886,9 +974,10 @@ Tick only when you can explain it out loud in 60 seconds with an example, no not
 - [ ] Error boundaries (what they don't catch) + Suspense skeletons
 - [ ] RSC vs Client Components: boundary low, serializable props, server-only secrets
 - [ ] SSG / ISR / SSR / streaming: choose per page, never cache personal data
-- [ ] Next caching layers + revalidateTag/Path/router.refresh; stale-data diagnosis
+- [ ] Next caching: old four layers vs `"use cache"`; updateTag vs revalidateTag(tag,'max'); stale-data diagnosis
+- [ ] React 19 Actions: useActionState, useOptimistic, useFormStatus, use
 - [ ] Server Actions vs Route Handlers; auth inside every action
-- [ ] Metadata/SEO, next/image priority rules, next/font
+- [ ] Metadata/SEO, next/image preload rules, next/font
 - [ ] Core Web Vitals LCP/INP/CLS: cause + fix each, field vs lab data
 - [ ] Bundle splitting, lazy loading, tree-shaking, analyzer
 - [ ] Virtualized lists vs pagination

@@ -319,7 +319,7 @@ $user->is_admin = true; $user->save();
 Schema::table('orders', function (Blueprint $t) {
     $t->string('status_v2')->nullable()->index();
 });
-// 2) Backfill in chunks (job), dual-write in code, read new with fallback
+// 2) Deploy dual-write in code first, THEN backfill old rows in chunks (job), then read new with fallback
 // 3) Later migration: make NOT NULL, drop old column
 ```
 ```bash
@@ -328,8 +328,8 @@ php artisan migrate:status
 # Never: migrate:fresh / migrate:rollback blindly in production
 ```
 **When / When NOT (kokhon):** Additive changes (new table, nullable column, index) usually safe. Rename/drop/type-change = expand-contract. Index on huge MySQL/Postgres table: use online/concurrent index where supported; schedule low-traffic window.
-**Real-world scenario:** Rename `users.name` → `full_name` in one deploy: old running workers still write `name` → errors. Expand-contract: add `full_name`, backfill, switch code, drop `name` next release.
-**Interview line:** "For production I use expand-migrate-contract: add nullable first, backfill in chunks, switch code, then remove the old column in a later deploy." (বাংলা মানে: আগে nullable যোগ, data ভরা, code সরানো, পরের deploy-এ পুরনোটা ফেলা।)
+**Real-world scenario:** Rename `users.name` → `full_name` in one deploy: old running workers still write `name` → errors. Expand-contract: add `full_name`, write both columns, backfill, switch reads, drop `name` in a later release.
+**Interview line:** "For production I use expand-migrate-contract: add nullable first, dual-write, backfill in chunks, switch reads, then remove the old column in a later deploy." (বাংলা মানে: আগে nullable যোগ, দুটোতেই লেখা, পুরনো data ভরা, পড়া সরানো, পরের deploy-এ পুরনোটা ফেলা।)
 **Trap:** Editing an already-run migration (other environments already applied it, create a new one). Seeding production data inside migration without chunking/idempotency.
 
 ### Q: Queues — ShouldQueue, retries, backoff, idempotent jobs, Horizon, queue:restart?
@@ -348,9 +348,11 @@ class SendInvoiceEmail implements ShouldQueue {
     public function __construct(public int $invoiceId) {} // pass ID, not whole model
     public function handle(Mailer $mailer): void {
         $invoice = Invoice::find($this->invoiceId);
-        if (! $invoice || $invoice->email_sent_at) return; // idempotent guard
+        if (! $invoice || $invoice->email_sent_at) return; // narrows the window, NOT fully idempotent
         $mailer->send($invoice);
         $invoice->update(['email_sent_at' => now()]);
+        // Crash after send(), or two workers at once, can still send twice. Safer: claim first with one
+        // atomic UPDATE ... WHERE email_sent_at IS NULL, or give the mail provider an idempotency key.
     }
     public function failed(Throwable $e): void { /* alert / mark failed */ }
 }
@@ -380,8 +382,13 @@ $products = Cache::remember("products:cat:{$catId}", now()->addMinutes(10),
 
 Cache::forget("products:cat:{$catId}"); // invalidate on product update (observer/event)
 
-// Stampede protection: lock so one request rebuilds, others wait/use stale
-Cache::lock("rebuild:{$catId}", 10)->block(5, fn () => rebuildCache($catId));
+// Stampede protection: lock AND check the cache again inside the lock.
+// Without the second check every waiter gets the lock in turn and rebuilds again.
+$key = "products:cat:{$catId}";
+$products = Cache::get($key) ?? Cache::lock("rebuild:{$catId}", 10)->block(5,
+    fn () => Cache::get($key) ?? tap(loadProducts($catId), fn ($v) => Cache::put($key, $v, 600)));
+// Simpler: serve stale while one request refreshes (fresh 5 min, stale up to 10 min)
+$products = Cache::flexible($key, [300, 600], fn () => loadProducts($catId));
 // Tags (Redis/Memcached only): Cache::tags(['products'])->flush();
 ```
 **When / When NOT (kokhon):** Cache read-heavy, slowly-changing data. NOT per-user sensitive data without user in key; NOT as source of truth (cache can be evicted). Short TTL + explicit invalidation together.
@@ -406,7 +413,8 @@ class OrderPolicy {
     }
 }
 // Controller:
-$this->authorize('view', $order);          // throws 403
+Gate::authorize('view', $order);           // throws 403. $this->authorize() needs the AuthorizesRequests trait,
+                                           // which new Laravel 11+ apps do not include
 if ($request->user()->cannot('update', $order)) { abort(403); }
 // Blade: @can('update', $order) ... @endcan
 // Gate for non-model: Gate::define('access-admin', fn (User $u) => $u->isAdmin());
@@ -477,7 +485,7 @@ class SendOrderConfirmation implements ShouldQueue { // queued listener
 **Why (keno):** Prove auth, validation, tenant isolation, money logic; refactor safely.
 **How (kivabe):**
 ```php
-use RefreshDatabase; // fresh DB per test (migrations run)
+use RefreshDatabase; // migrates once if needed, then wraps each test in a transaction and rolls it back
 
 public function test_user_cannot_view_another_users_order(): void {
     $owner = User::factory()->create();
@@ -488,7 +496,9 @@ public function test_user_cannot_view_another_users_order(): void {
 public function test_checkout_queues_confirmation(): void {
     Queue::fake(); Mail::fake();
     $this->actingAs($user)->postJson('/api/checkout', $payload)->assertCreated();
-    Queue::assertPushed(SendOrderConfirmation::class);
+    // SendOrderConfirmation is a queued LISTENER, so Laravel pushes a wrapper job:
+    Queue::assertPushed(CallQueuedListener::class, // Illuminate\Events\CallQueuedListener
+        fn ($job) => $job->class === SendOrderConfirmation::class);
     Mail::assertNothingSent(); // queued, not sent inline
 }
 ```
@@ -537,8 +547,8 @@ $svc->total(price: 100, qty: 2); // named arguments
 **How (kivabe):**
 ```json
 { "autoload": { "psr-4": { "App\\": "app/" } },
-  "require": { "php": "^8.2", "laravel/framework": "^11.0" },
-  "require-dev": { "phpunit/phpunit": "^11.0" } }
+  "require": { "php": "^8.3", "laravel/framework": "^13.0" },
+  "require-dev": { "phpunit/phpunit": "^12.0" } }
 ```
 ```bash
 composer install --no-dev --optimize-autoloader  # production: from lock file
@@ -592,7 +602,7 @@ php artisan queue:restart   # workers reload code separately
 *Answer:* `$fillable` allow-list without is_admin; pass `$request->validated()` only; add test asserting extra field ignored.
 
 **Drill 5, Migration:** Rename column used by running workers, zero downtime. Steps?
-*Answer:* Add new nullable column → backfill chunks → dual-write/read-new → deploy → drop old column next release (expand-contract).
+*Answer:* Add new nullable column → deploy dual-write (old + new) → backfill old rows in chunks → switch reads to the new column → stop writing the old one → drop it in a later release (expand-contract). Dual-write comes **before** backfill; otherwise rows written in between are lost.
 
 **Drill 6, Binding vs policy:** `GET /orders/{order}` implicit binding, order belongs to another user. Status without policy? With policy?
 *Answer:* Without: 200 (data leak). With policy view check: 403 (or 404 if hiding existence). Binding only finds record.

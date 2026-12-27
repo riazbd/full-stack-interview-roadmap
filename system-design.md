@@ -1,8 +1,12 @@
-# System Design
+# System design: the 3-days-before sheet
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
 
 **Contents:** [Timed framework (45–60 min)](#timed-framework-4560-min) · [Building blocks checklist](#building-blocks-checklist) · [Canonical drills](#canonical-drills) · [Drill: multi-tenant ERP/SaaS (own edge)](#drill-multi-tenant-erpsaas-own-edge) · [Drill: real-time voice AI receptionist (own edge)](#drill-real-time-voice-ai-receptionist-own-edge) · [Drill: RAG / AI agent system](#drill-rag--ai-agent-system) · [Estimation cheat sheet (practice aloud)](#estimation-cheat-sheet-practice-aloud)
+
+> 🇧🇩 **সহজ বাংলায়:** এটা ঝালাইয়ের পাতা। পুরো design শেখার জন্য [topics/system-design-scenarios.md](topics/system-design-scenarios.md)। Interview-এর ৩ দিন আগে এখান থেকে কাঠামোটা একবার মুখে বলো।
+
+**Use this sheet 3 days before an interview.** To learn the designs the first time, use [system design scenarios](topics/system-design-scenarios.md).
 
 Senior bar: drive the round, quantify, choose and defend, name failure modes, cover operability/monitoring/rollout. Commonest failure = running out of time without one coherent design.
 
@@ -105,4 +109,4 @@ Simplest-first ladder: prompt → structured output → RAG → tools/workflow �
 
 ---
 
-**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

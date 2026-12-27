@@ -382,6 +382,25 @@ Documentation-এর অভ্যাস যা interview-তে বলবে: RE
 
 > 🇧🇩 **সহজ বাংলায়:** Take-home মানে বাসায় বসে আসল কাজের মতো একটা ছোট project। এখানে পরীক্ষা শুধু code না — সময়ের বিচার, README, test, আর সিদ্ধান্ত লিখে রাখা। সবচেয়ে বড় ভুল: তিন দিন ধরে নিখুঁত বানাতে যাওয়া। ওরা বলেছে চার ঘণ্টা মানে চার ঘণ্টার কাজ দেখতে চায়; বেশি করলে বিচার খারাপ মনে হয়, ভালো না।
 
+### 5.0 নিরাপত্তা আগে: নকল coding test-এ malware
+
+> 🇧🇩 **সহজ বাংলায়:** কিছু অপরাধী recruiter সেজে "coding test" পাঠায়। সেই project চালালে, এমনকি VS Code-এ খুলে "Trust" চাপলেও, password, `.env`, browser-এর login আর cloud token চুরি হতে পারে। তাই অচেনা কারো code কখনো নিজের আসল computer-এ চালাবে না।
+
+A joint government alert (18 September 2026) says one such campaign infected at least 30,000 PCs between about December 2025 and July 2026, and names web freelancers as targets: [seven-agency alert](https://www.ic3.gov/CSA/2026/260918.pdf). Some traps run as soon as you open and trust the folder in VS Code: [Microsoft, 11 March 2026](https://microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews).
+
+**Before you open any take-home repository:**
+
+1. Check the company on its own website. Check that the recruiter's email uses that company's domain.
+2. Open the code only in a throwaway virtual machine or a cloud workspace: no SSH keys, no `.env`, no logged-in browser, no client code.
+3. In VS Code choose **Restricted Mode**. Do not open the project inside a folder you already trust; the protection then does not start.
+4. Read `package.json` scripts and `.vscode/tasks.json` before you run anything. Install with scripts off first: `npm ci --ignore-scripts`.
+5. Stop if they push you to run it during the call, to turn off antivirus, or to install their "meeting app".
+
+**If you already ran something suspicious:** disconnect the machine, change passwords and revoke tokens from a different device, and tell any client whose code or keys were on it.
+
+- **English line:** "I open external code in an isolated environment as a security habit. That adds a few minutes to setup; is that fine?" (বাংলা মানে: বাইরের code আমি আলাদা নিরাপদ জায়গায় খুলি, এটা আমার অভ্যাস।)
+- **Trap:** তাড়াহুড়ায় "শুধু একবার চালিয়ে দেখি"। আসল company এই সতর্কতায় খুশি হয়; যে রাগ করে, সে-ই সন্দেহের।
+
 ### 5.1 Timebox
 
 - শুরুর আগে পড়ো: কী চাওয়া হয়েছে, কত সময় বলা হয়েছে, জমা দেওয়ার
@@ -936,6 +955,8 @@ clawback, শুরুর তারিখ, location/remote শর্ত, notice/
 
 | সংকেত | মানে হতে পারে |
 |---|---|
+| Interview-এর আগে তাদের code, app বা "meeting software" চালাতে চাপ দেয় | Malware হতে পারে; শুধু throwaway VM-এ খোলো ([5.0](#50-নিরাপত্তা-আগে-নকল-coding-test-এ-malware)) |
+| Recruiter-এর email company-র domain থেকে নয় | নকল recruiter হতে পারে; company-র site থেকে যাচাই করো |
 | Authorization নিয়ে মিথ্যা বলতে বলে | আইনি ঝুঁকি তোমার ঘাড়ে |
 | চুক্তি না পড়ে আজই সই করতে চাপ | শর্তে সমস্যা লুকানো থাকতে পারে |
 | বেতনের অংশ "পরে ঠিক হবে" মুখে | লিখিত না হলে হবে না ধরে নাও |

@@ -2,7 +2,7 @@
 
 > 🇧🇩 সহজ বাংলায়: interview-তে যেসব ইংরেজি শব্দ বারবার আসবে, সেগুলোর মানে চায়ের আড্ডার ভাষায়। শব্দটা চিনলে বাকি পড়া অর্ধেক সহজ হয়ে যাবে।
 
-**Nav:** [README](README.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Topics](topics/sql.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Topics](topics/sql.md) · [Visuals](visuals/README.md)
 
 ## কীভাবে ব্যবহার করবে
 
@@ -174,7 +174,7 @@
 | **Memory leak** | ব্যবহার শেষ, তবু memory ছাড়ছে না; ধীরে ধীরে ভরে যায় | event listener সরাতে ভুলে গেলে হয় |
 | **Microtask vs macrotask** | Promise-এর কাজ (micro) timer-এর (macro) আগে চলে | console-এ 1,4,3,2 ছাপার রহস্য এটাই |
 | **Narrowing** | যাচাই করে টাইপ ছোট করে নিশ্চিত হওয়া | typeof x === 'string' হলে x লেখাই |
-| **nextTick vs setImmediate** | nextTick সবার আগে, setImmediate পরের চক্রে | output prediction প্রশ্নের প্রিয় জুটি |
+| **nextTick vs setImmediate** | CommonJS-এ sync কোডের পরেই nextTick (ES module-এর উপরের স্তরে Promise আগে), setImmediate পরের চক্রে | output prediction প্রশ্নের প্রিয় জুটি |
 | **Non-blocking I/O** | অপেক্ষা না করে অন্য কাজ করা | এক Node হাজারো connection সামলাতে পারে |
 | **Operational vs programmer error** | আশা করা সমস্যা (নেটওয়ার্ক) বনাম কোডের ভুল (bug) | প্রথমটা সামলাও, দ্বিতীয়টায় crash করে জানাও |
 | **Prototype** | JS-এ object অন্য object থেকে বৈশিষ্ট্য ধার করে | class আসলে prototype-এর উপর মিষ্টি আবরণ |
@@ -435,5 +435,5 @@
 
 ---
 
-**Nav:** [README](README.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Topics](topics/sql.md) · [Visuals](visuals/README.md)
+**Nav:** [README](README.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Topics](topics/sql.md) · [Visuals](visuals/README.md)
 

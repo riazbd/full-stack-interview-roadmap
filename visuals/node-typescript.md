@@ -9,7 +9,7 @@
 
 ### Memory Palace: **Cha Stall**: ONE waiter, MANY tables. He never stands still waiting for water to boil.
 > Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud
-> **Versions assumed:** Node 20/22 LTS, TypeScript 5.x, `strict:true`. Defaults = Node/V8 defaults, verify with `node -v`, flags, container limits.
+> **Versions assumed:** Node 24/26 LTS (20 ended Apr 2026), TypeScript 5.x–7, `strict:true`. Defaults = Node/V8 defaults, verify with `node -v`, flags, container limits.
 
 ---
 
@@ -51,7 +51,8 @@
 │ 🚰 Pipe don't bucket = streams + backpressure, flat memory any file size    │
 │ 🏷️ TS labels checked at packing, GONE at shop = validate runtime (zod)      │
 │ 🔒 Closing: Stop ▶ Drain ▶ Close ▶ Exit (+force timeout)                     │
-│ GOLDEN ORDER: sync ▶ nextTick ▶ microtask ▶ timers/poll/check/close         │
+│ ORDER (CommonJS): sync ▶ nextTick ▶ microtask ▶ timers/poll/check/close     │
+│ ES module top level: sync ▶ microtask ▶ nextTick ▶ timers                   │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 **1 breath:** one waiter, never waits, kettles whistle when ready - TS labels vanish before stall opens.
@@ -166,13 +167,13 @@ Diagram simplified: nextTick+microtask drain after EVERY individual callback, in
 | Priority | Queue | Source | Guarantee |
 |---|---|---|---|
 |1|Call stack|Sync code|Runs to completion, nothing interrupts|
-|2|nextTick|`process.nextTick`|Before microtasks; drains fully incl. newly queued|
+|2|nextTick|`process.nextTick`|Before microtasks (CommonJS + callbacks; at ESM top level microtasks go first); drains fully incl. newly queued|
 |3|Microtask|Promise.then/catch/finally, queueMicrotask, await resume|After nextTick; nextTick queued inside microtask runs before next microtask batch continues*|
 |4|Macrotask phases|Timers, poll I/O, check, close|One callback → back to priority 2–3 drain|
 |-|setTimeout(0) vs setImmediate top-level|Timers vs check|🔴 NOT guaranteed: depends process startup time vs 1ms clamp|
 |-|setTimeout(0) vs setImmediate in I/O cb|Poll just ran, check next|🟢 setImmediate ALWAYS first|
 
-*Precise: Node drains nextTick queue, then microtask queue; nextTicks queued during microtask drain are processed before returning to loop phases (observed in Ex.2 E after G - microtasks already queued finish first in that interleaving; interview-safe rule = nextTick before microtasks before phases).
+*Precise: Node drains nextTick queue, then microtask queue; nextTicks queued during microtask drain are processed before returning to loop phases (observed in Ex.2 E after G - microtasks already queued finish first in that interleaving; interview-safe rule = in CommonJS nextTick before microtasks before phases; ESM top level swaps the first two).
 
 ### §4.2 Worked outputs (verified patterns)
 
@@ -183,7 +184,8 @@ setTimeout(()=>console.log('timer'),0);
 setImmediate(()=>console.log('immediate'));
 Promise.resolve().then(()=>console.log('promise'));
 process.nextTick(()=>console.log('nextTick'));
-// sync → nextTick → promise → timer/immediate (last two order NOT guaranteed top-level)
+// CommonJS: sync → nextTick → promise → timer/immediate (last two order NOT guaranteed top-level)
+// ESM (.mjs): sync → promise → nextTick → timer/immediate
 
 // Ex.2
 console.log('A');
@@ -194,7 +196,7 @@ Promise.resolve().then(()=>{ console.log('D promise');
 process.nextTick(()=>{ console.log('F nextTick');
   Promise.resolve().then(()=>console.log('G promise-in-nextTick')); });
 console.log('H');
-// A H F D G E, then B/C either order
+// CommonJS: A H F D G E, then B/C either order · ESM: A H D F E G, then B/C
 // sync A,H → nextTick F (queues micro G) → microtasks D,G (D queues nextTick E) → E → phases
 
 // Ex.3 — inside I/O: guaranteed
@@ -216,7 +218,7 @@ f(); console.log('2');            // 1 2 3
 |`setImmediate`|Yield to I/O between CPU chunks|Assuming beats timer at top level|
 |`setTimeout(fn,ms)`|Delay ≥ms|Exact timing assumption; busy loop delays it|
 
-🔵 *"Sync, then nextTick, then promise microtasks, then loop phases; inside I/O callback setImmediate always beats zero timer."*
+🔵 *"In CommonJS: sync, then nextTick, then promise microtasks, then loop phases; at ESM top level promises come first; inside I/O callback setImmediate always beats zero timer."*
 
 ---
 
@@ -373,7 +375,7 @@ crypto.timingSafeEqual(a,b); // secret compare, same length; 🔴 === timing lea
 |File marker|`"type":"module"` or `.mjs`|No type / `"type":"commonjs"` or `.cjs`|
 |Imports|Extensions required in Node (`./x.js` even if source `.ts` under NodeNext)|Extension optional, folder index resolution|
 |Live bindings|Imported bindings live (readonly view)|Copy of exports object values at require time|
-|Interop|ESM→CJS: `import pkg from 'cjs'` default=module.exports; named imports only if statically detectable|CJS→ESM: dynamic `await import()` safest; `require(esm)` supported recent Node for graphs without top-level await, else `ERR_REQUIRE_ESM` 🔴|
+|Interop|ESM→CJS: `import pkg from 'cjs'` default=module.exports; named imports only if statically detectable|CJS→ESM: dynamic `await import()` safest; `require(esm)` works since Node 22.12 for graphs without top-level await, else `ERR_REQUIRE_ASYNC_MODULE` (older Node: `ERR_REQUIRE_ESM`) 🔴|
 |JSON|`import data from './x.json' with {type:'json'}` (syntax evolving) / fs read|`require('./x.json')` cached object (mutation shared 🔴)|
 |TS config|`module: NodeNext` + `moduleResolution: NodeNext` (Node ESM rules) or `Bundler` (bundler apps)|`module: commonjs` legacy|
 
@@ -756,7 +758,7 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 ```
 |Drill|Answer|
 |---|---|
-|Top-level order sync/timer/promise/nextTick/immediate|sync→nextTick→promise→timer/immediate either|
+|Top-level order sync/timer/promise/nextTick/immediate|CJS: sync→nextTick→promise→timer/immediate either; ESM: promise before nextTick|
 |I/O cb timer0 vs immediate|Immediate always (check after poll)|
 |Recursive nextTick|Starves timers/I/O 100% CPU; yield setImmediate|
 |20 parallel scrypt+fs default|Pool 4 queues rest; UV_THREADPOOL_SIZE pre-start|

@@ -62,8 +62,9 @@ setTimeout(() => console.log('timer'), 0);
 setImmediate(() => console.log('immediate'));
 Promise.resolve().then(() => console.log('promise'));
 process.nextTick(() => console.log('nextTick'));
-// sync → nextTick → promise → timer/immediate (order of last two NOT guaranteed
+// CommonJS: sync → nextTick → promise → timer/immediate (order of last two NOT guaranteed
 // at top level; inside an I/O callback, setImmediate always beats setTimeout(0))
+// ES module top level: promise runs BEFORE nextTick (the module itself runs as a microtask)
 ```
 **When / When NOT (kokhon):** Use this model for ordering/debugging. Do NOT rely on timer exactness, `setTimeout(fn, 100)` means "not before 100ms", later if thread busy.
 **Real-world scenario:** Health check times out though CPU low: one synchronous JSON.parse of a 50MB payload blocks the loop; timers/poll cannot run. Fix: stream/chunk/worker.
@@ -72,9 +73,9 @@ process.nextTick(() => console.log('nextTick'));
 
 ### Q: nextTick vs microtask vs setImmediate vs setTimeout(0) — predict output.
 
-> 🇧🇩 **সহজ বাংলায়:** সাধারণ কোড শেষ হলেই আগে nextTick, তারপর Promise-এর microtask (ছোট্ট জরুরি কাজ), তারপর timer। I/O callback-এর ভেতরে থাকলে setImmediate সবসময় setTimeout(0)-এর আগে, এই একটা জায়গাতেই order guaranteed।
+> 🇧🇩 **সহজ বাংলায়:** সাধারণ কোড শেষ হলেই আগে nextTick, তারপর Promise-এর microtask (ছোট্ট জরুরি কাজ), তারপর timer। I/O callback-এর ভেতরে থাকলে setImmediate সবসময় setTimeout(0)-এর আগে, এই একটা জায়গাতেই order guaranteed। একটা ব্যতিক্রম: ES module (import) file-এর একদম উপরের স্তরে আগে Promise, পরে nextTick।
 
-**What (ki):** Priority after current synchronous code: `process.nextTick` queue first, then microtasks (Promises), then loop phases (timers/check).
+**What (ki):** Priority after current synchronous code: `process.nextTick` queue first, then microtasks (Promises), then loop phases (timers/check). This is the CommonJS order, and the order inside callbacks. At the **top level of an ES module** promises run first, then nextTick, because the module is already running as a microtask.
 **Why (keno):** Output-order screens test exactly this. The real bug behind it: recursive nextTick starves I/O forever.
 **How (kivabe):**
 ```js
@@ -90,10 +91,11 @@ process.nextTick(() => {
   Promise.resolve().then(() => console.log('G promise-in-nextTick'));
 });
 console.log('H');
-// Verified output: A H F D G E, then B/C (B/C order not guaranteed at top level)
+// Verified output (CommonJS): A H F D G E, then B/C (B/C order not guaranteed at top level)
+// Same code as an ES module (.mjs): A H D F E G, then B/C
 // Reading it: sync A,H → nextTick F → microtasks in queued order D,G →
 // nextTick E (queued during D) → timer/immediate phase.
-// Interview-safe rule: nextTick before microtasks; both before
+// Interview-safe rule: in CommonJS, nextTick before microtasks; at ESM top level, microtasks first; both before
 // timers/immediate. Inside I/O callback: setImmediate before setTimeout(0).
 ```
 ```js
@@ -105,7 +107,7 @@ fs.readFile(__filename, () => {
 ```
 **When / When NOT (kokhon):** `queueMicrotask`/Promise for normal defer; `setImmediate` to yield to I/O between chunks; `nextTick` rarely (Node internals, emit after constructor). Never recursive nextTick/microtask loop, starves timers and I/O (event loop never advances).
 **Real-world scenario:** Library emits event in constructor before caller attached listener; `process.nextTick(() => this.emit('ready'))` lets caller subscribe first.
-**Interview line:** "Synchronous code first, then nextTick, then promise microtasks, then timers and setImmediate, and inside an I/O callback setImmediate always runs before a zero timer." (বাংলা মানে: sync কোড, nextTick, microtask, তারপর timer/setImmediate; I/O-র ভেতরে setImmediate আগে।)
+**Interview line:** "In CommonJS: synchronous code, then nextTick, then promise microtasks, then timers and setImmediate. At ES module top level, promises run before nextTick. Inside an I/O callback setImmediate always runs before a zero timer." (বাংলা মানে: CommonJS-এ sync কোড, nextTick, microtask, তারপর timer/setImmediate; ES module-এর উপরের স্তরে microtask আগে; I/O-র ভেতরে setImmediate আগে।)
 **Trap:** Claiming setTimeout(0) always before setImmediate (only timing luck at top level). `await` also schedules continuation as microtask, code after await is NOT synchronous.
 
 ### Q: What is libuv and its thread pool? Default size? What uses it?
@@ -139,7 +141,7 @@ UV_THREADPOOL_SIZE=16 node server.js   # tune for fs/crypto-heavy apps
 ```js
 // Concurrent: total ≈ slowest call, not sum
 const [user, orders, stats] = await Promise.all([
-  db.query('SELECT ...'), api.get('/stats'), cache.get('k'),
+  db.query('SELECT ... FROM users'), db.query('SELECT ... FROM orders'), api.get('/stats'),
 ]);
 // Sequential await in loop = slow (each waits previous) unless dependent.
 ```
@@ -192,14 +194,19 @@ let batch = [];
 const toBatch = new Transform({
   objectMode: true,
   async transform(row, _enc, cb) {
-    batch.push(row);
-    if (batch.length >= 1000) { await db.insertBatch(batch); batch = []; }
-    cb(); // only now ask for more = backpressure respected
+    try {
+      batch.push(row);
+      if (batch.length >= 1000) { await db.insertBatch(batch); batch = []; }
+      cb(); // only now ask for more = backpressure respected
+    } catch (err) { cb(err); } // without this: unhandledRejection, and pipeline never settles
   },
-  async flush(cb) { if (batch.length) await db.insertBatch(batch); cb(); },
+  async flush(cb) {
+    try { if (batch.length) await db.insertBatch(batch); cb(); } catch (err) { cb(err); }
+  },
 });
 await pipeline(createReadStream('big.csv'), csvParser(), toBatch);
-// Errors propagate, streams destroyed properly. Never readFile 5GB.
+// cb(err) makes pipeline reject and destroy every stream. An async transform does NOT
+// forward a rejected await by itself. Never readFile 5GB.
 ```
 **When / When NOT (kokhon):** Large files, HTTP bodies, DB cursors, log processing. NOT tiny config files, `readFile` simpler. Always handle errors; `pipe()` alone does not forward errors (use `pipeline`).
 **Real-world scenario:** CSV import OOM-killed container at 2GB. Streaming + 1,000-row batches + transaction per batch + progress/idempotent upsert → flat memory, resumable.
@@ -228,25 +235,24 @@ Buffer.concat([a, b]);   // join chunks correctly (multi-byte char may split acr
 
 ### Q: ESM vs CommonJS — differences that break real projects?
 
-> 🇧🇩 **সহজ বাংলায়:** CommonJS হলো পুরনো require পদ্ধতি, ESM হলো নতুন import পদ্ধতি। ঝামেলা বাধে দুটো মেশালে: ESM-এ __dirname নেই, আর CJS থেকে ESM-only package require করলে startup-এই crash হতে পারে।
+> 🇧🇩 **সহজ বাংলায়:** CommonJS হলো পুরনো require পদ্ধতি, ESM হলো নতুন import পদ্ধতি। ঝামেলা বাধে দুটো মেশালে: ESM-এ __dirname নেই, আর CJS থেকে ESM-only package require করলে পুরনো Node-এ (22.12-এর আগে) startup-এই crash হয়; নতুন Node-এ চলে, তবে package-এ top-level await থাকলে চলে না।
 
 **What (ki):** CJS: `require/module.exports`, synchronous, dynamic. ESM: `import/export`, static, async loading, top-level await, strict mode always.
-**Why (keno):** Interop errors (`ERR_REQUIRE_ESM`, `__dirname is not defined`) crash the process at boot after a dependency upgrade, before any request arrives.
+**Why (keno):** Interop errors (`ERR_REQUIRE_ESM` before Node 22.12, `ERR_REQUIRE_ASYNC_MODULE` when the ESM package uses top-level await, `__dirname is not defined`) crash the process at boot after a dependency upgrade, before any request arrives.
 **How (kivabe):**
 ```js
 // ESM (package.json "type":"module" or .mjs)
 import express from 'express';
 export const handler = () => {};
-import { fileURLToPath } from 'node:url';
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
+const here = import.meta.dirname; // stable since Node 22.16 / 24.0; replaces the old fileURLToPath trick
 // CJS (.cjs or no type): const express = require('express'); module.exports = {}
 // ESM can import CJS (default = module.exports). CJS require() of ESM:
-// supported in recent Node for many cases, but not top-level-await modules —
+// works without a flag since Node 22.12, but not for modules with top-level await —
 // safest: dynamic import() from CJS.
 const mod = await import('./esm-only.mjs');
 ```
-**When / When NOT (kokhon):** New projects: ESM + TypeScript `module: NodeNext/Bundler` chosen deliberately. NOT mixing randomly; file extensions in ESM imports (`.js` even for `.ts` source under NodeNext).
-**Real-world scenario:** Upgrade breaks: package becomes ESM-only, `require()` crashes at startup in production. Fix dynamic import or migrate project, test boot in CI.
+**When / When NOT (kokhon):** New projects: ESM + TypeScript `module: NodeNext/Bundler` chosen deliberately. NOT mixing randomly; file extensions in ESM imports (`.js` even for `.ts` source when `tsc` compiles under NodeNext; the real `.ts` extension when Node runs the file directly with type stripping).
+**Real-world scenario:** Upgrade breaks: package becomes ESM-only, and `require()` crashes at startup on an older Node, or on any Node if the package uses top-level await. Fix: supported Node version, dynamic import, or migrate the project; test boot in CI.
 **Interview line:** "ESM is static and async with top-level await; CommonJS is synchronous require, interop direction matters, so I choose one module system per project and test startup." (বাংলা মানে: ESM static ও async, CJS synchronous require; এক project-এ একটাই পদ্ধতি বেছে startup test করি।)
 **Trap:** Named imports from CJS that static analysis cannot detect. `__dirname`/`require` in ESM without `createRequire` shim.
 
@@ -397,8 +403,8 @@ app.use((err, req, res, _next) => { // central: log with request id, map status
   logger.error({ err, requestId: req.id });
   res.status(err.status ?? 500).json({ error: 'internal' }); // no stack to client
 });
-process.on('unhandledRejection', (err) => { logger.fatal(err); shutdown(1); });
-process.on('uncaughtException', (err) => { logger.fatal(err); shutdown(1); });
+process.on('unhandledRejection', (err) => { logger.fatal(err); shutdown('fatal', 1); });
+process.on('uncaughtException', (err) => { logger.fatal(err); shutdown('fatal', 1); });
 ```
 **When / When NOT (kokhon):** Retry only transient + idempotent operations with backoff/jitter. NOT retry validation/4xx. Timeouts on every external call (`AbortController`/client timeout), no timeout = hanging forever.
 **Real-world scenario:** Payment API hangs, requests pile up, pool exhausted, whole service down. Fix timeout + circuit breaker + queue for non-critical path.
@@ -442,12 +448,12 @@ const cache = new LRUCache({ max: 1000, ttl: 60_000 });
 ```js
 const server = app.listen(3000);
 let shuttingDown = false;
-async function shutdown(signal) {
+async function shutdown(signal, exitCode = 0) { // crash passes 1, so the supervisor sees a failure
   if (shuttingDown) return; shuttingDown = true;
   logger.info({ signal }, 'draining');
   server.close(async () => {          // stop new, wait in-flight
     await db.end(); await queue.close();
-    process.exit(0);
+    process.exit(exitCode);
   });
   setTimeout(() => process.exit(1), 25_000).unref(); // force before SIGKILL
 }
@@ -455,7 +461,7 @@ process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
 // Health endpoint: return 503 once shuttingDown so LB stops routing.
 ```
-**When / When NOT (kokhon):** Every production service + worker (finish current job or release it safely). Keep-alive connections: `server.close` waits, set timeouts / close idle connections (`server.closeIdleConnections()`).
+**When / When NOT (kokhon):** Every production service + worker (finish current job or release it safely). Keep-alive connections: since Node 19 `server.close()` also closes idle connections and waits only for active requests, so set a request timeout and a hard deadline.
 **Real-world scenario:** Kubernetes rollout drops checkout requests. Fix readiness probe + SIGTERM drain + terminationGracePeriod longer than drain timeout.
 **Interview line:** "On SIGTERM I fail readiness, stop accepting connections, drain in-flight requests and jobs, close database and queue, and force-exit before the kill deadline." (বাংলা মানে: SIGTERM-এ readiness বন্ধ, চলতি কাজ drain, DB/queue বন্ধ, kill deadline-এর আগে force-exit।)
 **Trap:** `process.exit(0)` immediately on SIGTERM. No force timeout → SIGKILL mid-write. Forgetting workers/consumers, only HTTP server.
@@ -520,7 +526,7 @@ setInterval(() => logger.info({ p99LoopMs: h.percentile(99)/1e6 }), 30_000);
 > 🇧🇩 **সহজ বাংলায়:** আগে নিজে উত্তর ভাবো, তারপর মিলিয়ে দেখো। ভুল হলে সেটাই শেখার জায়গা, উত্তর মুখস্থ করা নয়।
 
 **Drill 1, Order:** sync log, setTimeout 0, Promise.then, nextTick, setImmediate at top level.
-*Answer:* sync → nextTick → promise → timer/immediate in either order (not guaranteed at top level).
+*Answer:* CommonJS: sync → nextTick → promise → timer/immediate in either order (not guaranteed at top level). ES module: sync → promise → nextTick → timer/immediate.
 
 **Drill 2, I/O callback:** inside `fs.readFile` callback, setTimeout 0 vs setImmediate. Which first?
 *Answer:* setImmediate always, check phase follows poll phase where I/O callback ran.

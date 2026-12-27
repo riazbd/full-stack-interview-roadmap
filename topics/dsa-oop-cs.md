@@ -227,7 +227,7 @@ lists, median stream (two heaps), schedule by priority.
 K largest: min-heap size K; push, if size>K pop min. O(n log K).
 K smallest: max-heap size K. (Yes, opposite, common confusion.)
 **When / When NOT (kokhon):** K << n → heap. K ≈ n → just sort O(n log n).
-JS/PHP have no built-in heap, say "priority queue" and implement/assume.
+PHP has heaps built in: `SplMinHeap`, `SplMaxHeap`, `SplPriorityQueue`. JavaScript has none, so say "priority queue" and implement/assume.
 **Real-world scenario:** Job queue by priority; top 10 products by sales.
 **Interview line:** "Min-heap of size K for K largest: O(n log K)." (বাংলা মানে: Kটা বড়ের জন্য K আকারের min-heap: O(n log K)।)
 **Trap:** Max-heap for K largest over all n (works but O(n) space, weaker answer).

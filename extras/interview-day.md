@@ -1,70 +1,86 @@
-# Interview Day: Checklists, Calm Under Pressure, Recovery Scripts
+# Interview day: one card, then stop
 
-**Nav:** [README](../README.md) · [Mock Interviews](mock-interviews.md) · [English Phrases](english-phrases-bangla.md) · [Company Prep](company-prep-template.md)
+**Nav:** [README](../README.md) · [The plan](study-calendar-90.md) · [Company prep](company-prep-template.md) · [English phrases](english-phrases-bangla.md) · [Mock interviews](mock-interviews.md)
 
-## 🇧🇩 আগে বাংলায়: এই ফাইলটা কখন খুলবে
+> 🇧🇩 **সহজ বাংলায়:** আগের দিন আর interview-এর দিন শুধু §1-এর card-টা দেখো। এখানে নতুন কিছু শেখার নেই। Company-র তথ্য, বেতনের range, তিনটা প্রশ্ন আর AI-র নিয়ম [দিন -৪-এর মধ্যেই](company-prep-template.md) শেষ। বাকি অংশগুলো আগে একবার পড়ে রাখার জন্য।
 
-Interview-এর **আগের দিন বিকেল** থেকে **পরের দিন সকাল** পর্যন্ত এই ফাইলটাই তোমার checklist। নতুন কিছু শেখার সময় এটা নয়। আগের দিন: কাগজপত্র, রাস্তা, পোশাক, ঘুম। সকালে: হালকা review, সময়মতো বের হওয়া। Interview-এর মধ্যে মাথা ফাঁকা হলে: §4-এর recovery script: মুখস্থ থাকলে আতঙ্ক ৩০ সেকেন্ডে কাটে।
-
-একটা সত্যি কথা: একটা প্রশ্নের উত্তর না পারা মানে interview শেষ না। Interviewer দেখে তুমি আটকে গেলে কী করো: চুপ করে যাও, bluff করো, নাকি শান্তভাবে যুক্তি দিয়ে এগিয়ে যাও। শেষটাই senior-এর লক্ষণ, আর সেটা অনুশীলন করা যায়।
-
-## English summary
-
-Day-before and morning-of checklists with concrete times, a travel buffer rule for Dhaka traffic, documents, a salary one-pager, questions to ask, and follow-up email templates. The core is §4–§5: breathing, a blank-mind recovery script in English and Bangla, and exactly what to do when you do not know an answer: taught through the LEFT JOIN lesson, the classic "I use it but froze on the definition" failure.
+**Print §1.** Read §2 to §9 once, some days before. On the night before, you need only the card.
 
 ---
 
-## 1. Day-before checklist (finish by 22:00, then stop)
+## 1. The card
 
-### Confirm the facts (by 18:00)
+### The evening before
 
-- [ ] Company name, exact address/building, floor, contact person's name + phone: saved offline (screenshot), not only in chat
-- [ ] Interview time, expected duration, round type (MCQ / coding / technical / HR), and **AI policy for the round confirmed in writing**: if unconfirmed, assume no AI, no phone during the round
-- [ ] Who you will meet (names/roles if given) and 3 tailored questions prepared ([company-prep-template.md](company-prep-template.md))
-- [ ] Route checked: travel time at that hour + buffer (§3), transport money/card ready, phone charged + power bank if you have one
+| English | সহজ বাংলা |
+|---|---|
+| Last coffee about 9 hours before bed. If bed is 23:00, that is 14:00. | ঘুমের প্রায় ৯ ঘণ্টা আগে শেষ কফি। রাত ১১টায় ঘুমালে দুপুর ২টার পরে আর কফি নয়। |
+| Review for 45 minutes at most: pitch, two projects, 10 core answers. Say them aloud. | সর্বোচ্চ ৪৫ মিনিট ঝালাই: নিজের পরিচয়, দুটো project, ১০টা মূল উত্তর। মুখে বলো। |
+| Close the files by early evening. **Study is finished.** | সন্ধ্যার মধ্যেই সব ফাইল বন্ধ। **পড়া শেষ।** |
+| Eat a normal dinner. Take a short walk. | স্বাভাবিক খাবার খাও। একটু হাঁটো। |
+| In bed, write tomorrow's to-do list for 5 minutes. Put the paper away. | শোয়ার আগে ৫ মিনিটে কালকের কাজের তালিকা লেখো। তারপর কাগজ সরিয়ে রাখো। |
+| If sleep does not come: "One night does not decide this." Rest. Do not revise. | ঘুম না এলে নিজেকে বলো: "একটা রাত দিয়ে interview-এর ফল ঠিক হয় না।" চুপচাপ বিশ্রাম নাও, আবার পড়তে বসো না। |
 
-### Documents (in one folder/bag tonight, not tomorrow morning)
+### Get ready: use one of these two
 
-- [ ] Printed CV ×3 (one for you, extras for panel members who "didn't get a copy")
-- [ ] NID copy + original if asked (only share copies when the company formally asks; never send NID images to unverified contacts)
-- [ ] Certificates/transcripts only if the ad or recruiter asked for them: carrying everything signals anxiety, carrying what was asked signals preparation
-- [ ] Notebook + 2 pens (for schema/design sketching if paper is allowed: ask first in the room)
-- [ ] Salary one-pager (§7): for your eyes only, in your pocket, not handed over
+| Onsite | সামনাসামনি interview |
+|---|---|
+| Tonight: address, floor, contact name and phone saved offline. | আজ রাতে: ঠিকানা, তলা, যাঁর সঙ্গে দেখা হবে তাঁর নাম ও ফোন নম্বর offline রাখো। |
+| Tonight: clothes, 3 printed CVs, notebook, 2 pens, anything they asked you to bring. | আজ রাতে: কাপড়, ৩ কপি CV, খাতা, ২টা কলম, আর যা আনতে বলেছে, গুছিয়ে রাখো। |
+| Tomorrow: leave early, with extra time for Dhaka traffic (§3). | কাল: ঢাকার জ্যাম ধরে হাতে বাড়তি সময় নিয়ে বের হও (§3)। |
 
-### Light review only (max 90 minutes total)
+| Remote | Online interview |
+|---|---|
+| Tonight: check the start time in Dhaka time, twice. | আজ রাতে: ঢাকার সময়ে interview কখন, দুবার মিলিয়ে দেখো। |
+| Tonight: test the link, camera, microphone, light, charger and mobile data. | আজ রাতে: link, camera, microphone, আলো, charger আর mobile data পরীক্ষা করো। |
+| 30 minutes before: one screen only. Close remote-access, recording and notes apps. VPN off. Phone away. If it is your backup internet, tell them and keep it near. | ৩০ মিনিট আগে: শুধু একটা screen। Remote-access, recording আর notes app বন্ধ। VPN বন্ধ। Phone দূরে রাখো, তবে backup internet লাগলে জানিয়ে পাশে রাখো। |
+| At the start, say: "I am in Dhaka. If the line drops, I will rejoin on mobile data within two minutes." | শুরুতেই বলো যে তুমি ঢাকায় আছ, আর line কেটে গেলে দুই মিনিটের মধ্যে mobile data দিয়ে আবার যোগ দেবে। |
+| Type in their editor. Use AI only if they said yes for this round. | তাদের editor-এই লেখো। এই round-এ অনুমতি থাকলে তবেই AI ব্যবহার করো। |
 
-- [ ] 90-second pitch said aloud twice, timed
-- [ ] 4 STAR stories said aloud once each ([mock-interviews.md](mock-interviews.md) §6)
-- [ ] One-glance traps: LEFT vs INNER JOIN example (§5), GROUP BY/HAVING, index trade-off, your 2 project architectures in 7 minutes each
-- [ ] Company one-pager read once ([company-prep-template.md](company-prep-template.md))
-- [ ] **No new topics. No pressure mock tonight.** A bad mock at 23:00 costs sleep and buys nothing.
+### The last hour
 
-### Body and clothes
+| English | সহজ বাংলা |
+|---|---|
+| Normal tea or coffee. No extra. | চা বা কফি রোজ যতটুকু খাও, ততটুকুই। |
+| Walk for 10 minutes. | ১০ মিনিট হাঁটো। |
+| Say your pitch once and the LEFT JOIN example once. Then no notes. | নিজের পরিচয় একবার আর LEFT JOIN-এর উদাহরণ একবার বলো। তারপর আর notes নয়। |
+| Breathe slowly for 2-5 minutes. Breathe out longer than in. | ২-৫ মিনিট ধীরে শ্বাস নাও। শ্বাস ছাড়ো একটু বেশি সময় ধরে। |
+| "My heart is fast. That is energy. I can speak with it." | "বুক ধড়ফড় করছে, এটা শক্তি। এটা নিয়েই আমি কথা বলতে পারি।" |
 
-- [ ] Clothes laid out: clean, ironed, one level more formal than the team's daily wear; shoes cleaned. Dhaka heat: breathable fabric, arrive not sweating through your shirt if you can help it: carry a small towel/handkerchief
-- [ ] Dinner normal, no heavy/unknown food; water bottle filled
-- [ ] Alarm set ×2, phone on charger, sleep target 7–8 hours. In bed by 23:00 for a 10:00 interview; adjust backwards from your start time
-- [ ] If you cannot sleep: do not revise in bed. Get up, dim light, read the pitch once, back to bed. One short night does not ruin an interview; panicking about it does more damage.
+### In the room
 
-**বাংলা সারাংশ:** আগের দিন ২২:০০-এর মধ্যে সব শেষ: ঠিকানা+যোগাযোগ offline, CV ৩ কপি, পোশাক তৈরি, সর্বোচ্চ ৯০ মিনিট হালকা review, নতুন topic নয়, ঘুম ৭–৮ ঘণ্টা।
+**Every answer:** meaning, tiny example, when I use it, stop. **প্রতিটা উত্তর:** মানে, ছোট উদাহরণ, কখন লাগে, তারপর থামো।
+
+| If | Say in English | মনে রাখো |
+|---|---|---|
+| My mind goes blank | "Let me restate the question..." Then a tiny example, then the meaning. | মাথা ফাঁকা হলে: শ্বাস ছাড়ো, প্রশ্নটা আবার বলো, ছোট উদাহরণ দাও, তারপর মানে বলো। |
+| I need time | "Give me 30 seconds, then I will walk you through it." | সময় চাওয়া স্বাভাবিক। আগে ভাবো, পরে বলো। |
+| I do not know | "I have not used that. My understanding is ___. I would check it by ___." | না জানলে সোজা বলো। বানিয়ে বলো না। |
+| I answered badly | "Next question." (say it to yourself) | একটা উত্তর মানেই পুরো interview নয়। পরের প্রশ্নে মন দাও। |
+| My English gets stuck | Use a shorter sentence. | বাংলায় ভাবো, সহজ English-এ বলো। |
+
+**After:** write down the questions within 2 hours, choose at most 3 fixes, then rest. **পরে:** ২ ঘণ্টার মধ্যে প্রশ্নগুলো লিখে রাখো, সর্বোচ্চ ৩টা জিনিস ঠিক করার জন্য বেছে নাও, তারপর বিশ্রাম।
+
+**The card ends here.**
 
 ---
 
-## 2. Morning-of checklist
+## 2. Onsite morning times
 
-Work backwards from the interview time **T**. Example for T = 10:00, 60-minute normal travel:
+> 🇧🇩 **সহজ বাংলায়:** Interview ১০টায় আর রাস্তা ১ ঘণ্টা হলে ৮:৩০-এ বের হবে। সকালে আর পড়া নয়। ভেতরে ঢুকবে ৫-১০ মিনিট আগে, ৪০ মিনিট আগে নয়।
+
+Work backwards from the start time **T**. Example: T = 10:00, normal travel 60 minutes.
 
 | When | Do |
 |---|---|
-| T−3h (07:00) | Wake, water, light movement/shower. No phone-scrolling news/social for the first 30 min. |
-| T−2.5h (07:30) | Breakfast you know agrees with you. Tea/coffee your normal amount: not double "for energy". |
-| T−2h (08:00) | 20-minute review max: pitch once aloud, JOIN example once, your 3 questions once. Then close the files. |
-| T−1h45 (08:15) | Dress, documents in bag (check against §1 list physically, touch each item), phone ≥80% charge. |
-| T−1h30 (08:30) | Leave. This is normal travel (60 min) + 30 min buffer. See §3. |
-| T−15 min (09:45) | Arrive in the area. If early, wait at a tea stall/nearby: do not enter 40 minutes early. Enter at T−10 to T−5. |
-| T−5 min | Washroom, water sip, phone silent (not vibrate), breathing (§4). Smile at reception, state name + whom you are meeting. |
+| T-3h (07:00) | Wake, water, shower. |
+| T-2h30 (07:30) | A breakfast you know. Your normal tea or coffee. |
+| T-2h (08:00) | Dress. Check the bag: CVs, notebook, pens, documents they asked for. |
+| T-1h30 (08:30) | Leave. This is 60 minutes of travel and 30 minutes of buffer. |
+| T-30 (09:30) | You are near the building. Walk, breathe, say the pitch once. |
+| T-10 to T-5 | Go in. Phone silent. Give your name and the name of the person you will meet. |
 
-**বাংলা সারাংশ:** Interview ১০টায়, রাস্তা ১ ঘণ্টা হলে বের হবে ৮:৩০-এ। সকালে review সর্বোচ্চ ২০ মিনিট। ১০–৫ মিনিট আগে ঢুকবে, ৪০ মিনিট আগে নয়।
+Take NID or certificate copies only if they asked for them. Never send an NID photo to a contact you have not checked.
 
 ---
 
@@ -77,45 +93,34 @@ Work backwards from the interview time **T**. Example for T = 10:00, 60-minute n
 
 ---
 
-## 4. Confidence & psychology under pressure
+## 4. When your mind goes blank
 
-### What is actually happening
+> 🇧🇩 **সহজ বাংলায়:** মাথা ফাঁকা মানে তুমি জানো না, তা নয়। চাপে মনে করা কঠিন হয়। তাই একটা ছোট ধাপ মুখস্থ রাখো: শ্বাস ছাড়ো, প্রশ্নটা আবার বলো, ছোট উদাহরণ দাও, তারপর মানে বলো।
 
-A blank mind under pressure is not missing knowledge. It is your working memory being flooded: heart rate up, attention narrowed, retrieval blocked. The knowledge is still there: it returns in the rickshaw home, which proves it. So the fix is not "know more", it is a **routine that un-floods you**: breath, restate, example, concept. Routines work when thinking does not, because they are automatic.
+Stress makes it harder to find words you know. You cannot decide not to be nervous. You can decide what you do next.
 
-### Breathing (60 seconds, before entering and when blank)
+**Say this:**
 
-- Box breathing, 4 rounds: inhale 4 counts → hold 4 → exhale 4 → hold 4. Shoulders down on the exhale.
-- Or physiological sigh, faster: two short inhales through the nose, one long slow exhale through the mouth. Repeat 2–3 times.
-- In the room, you cannot close your eyes for a minute: but one slow exhale before answering is invisible and buys 5 seconds of retrieval.
+> "Let me restate the question. You are asking about ___. A small example: ___. So it means ___."
 
-### Blank-mind recovery script (memorise both versions)
+**If you need silence, announce it.** "Give me 30 seconds, then I will walk you through it." A quiet pause that you announced looks calm. A quiet pause that you did not announce looks stuck.
 
-**English (say this, word for word):**
+**Practise it.** Ask your mock partner to interrupt you once in every mock. Use the script each time. It works on the day only if you have said it before.
 
-> "Let me think about this for a moment. [pause, breathe] Let me restate the question: you are asking about ___. The concept, as I understand it, is ___. Let me take a small example: ___. So my answer is ___, and in production I would verify ___ in the documentation."
+Breathe slowly because it makes you calmer. It does not bring back a lost answer by itself. The example does that job.
 
-**বাংলা (মনে মনে নিজেকে বলবে):**
+### Four rules
 
-> "থামো। শ্বাস নাও। প্রশ্নটা নিজের ভাষায় বলো। ছোট একটা উদাহরণ বানাও। ধারণাটা বলো, exact syntax পরে। না জানলে সৎভাবে বলো কীভাবে যাচাই করবে। একটা প্রশ্নে interview শেষ হয় না।"
-
-Why each step works: restating reloads the question into working memory; an example is easier to retrieve than a definition; the concept sentence proves partial knowledge; the verification sentence proves professional habit. Interviewers score all four.
-
-### Rules that protect your calm
-
-1. **One question at a time.** While answering question 3, question 7 does not exist. If you fumbled question 2, it is already scored: carrying it poisons question 3, which is still winnable.
-2. **Slow is not weak.** A 5-second pause before answering reads as thoughtful. Instant rambling reads as panic. Native speakers pause too.
-3. **The interviewer is not an enemy.** Most are tired, have 4 more candidates, and want you to be the one who ends their search. Help them write a good feedback form: structure, numbers, summary.
-4. **No self-insult, ever.** Never say "I am not good at SQL / my English is bad / sorry, I am nervous" as a running commentary. One honest "I don't use that daily" is professional; repeated apology is a signal you do not trust yourself, so they won't either.
-5. **Energy management:** water sip between questions is normal. Asking "could I have a moment to think?" is normal. Both are in [english-phrases-bangla.md](english-phrases-bangla.md) §4.
-
-**বাংলা সারাংশ:** মাথা ফাঁকা মানে জ্ঞান নেই তা নয়: চাপে মনে করা আটকে যায়। সমাধান routine: শ্বাস → প্রশ্ন আবার বলা → ছোট উদাহরণ → ধারণা → যাচাইয়ের উপায়। মুখস্থ থাকলে আতঙ্ক কাটে।
+1. **One question at a time.** A weak answer to question 2 is finished. Question 3 is still open.
+2. **Slow is not weak.** A short pause before an answer is normal.
+3. **Do not insult yourself.** Say "I do not use that daily" once. Do not say "sorry, my English is bad".
+4. **Water and a moment to think are normal requests.** Phrases: [english-phrases-bangla.md](english-phrases-bangla.md) §4.
 
 ---
 
 ## 5. When you don't know: the LEFT JOIN lesson
 
-The classic Dhaka-interview freeze: you have written joins in production for years, the interviewer asks "LEFT JOIN vs INNER JOIN: what is the difference?", and your mind goes blank. Not because you never knew: because you retrieved it as a **definition** instead of an **example**. Definitions freeze; examples don't.
+The classic Dhaka-interview freeze: you have written joins in production for years, the interviewer asks "LEFT JOIN vs INNER JOIN: what is the difference?", and your mind goes blank. Not because you never knew: because you retrieved it as a **definition** instead of an **example**. A small example is easier to find under stress.
 
 ### The 3-row example (burn this in)
 
@@ -132,7 +137,7 @@ LEFT JOIN   → 4 rows: Rahim-101, Rahim-102, Karim-NULL, Selim-NULL
 
 Say it exactly like this: *"INNER JOIN keeps only rows that match on both sides. LEFT JOIN keeps every row from the left table, and fills NULL where the right side has no match. Example: customers with no orders disappear in an INNER JOIN, but appear with NULL order columns in a LEFT JOIN. So for a report of 'all customers and their orders if any', I use LEFT JOIN; for 'only customers who ordered', INNER JOIN."*
 
-That answer takes 25 seconds and cannot freeze, because it is a picture, not a paragraph.
+That answer takes about 25 seconds. A picture is easier to remember under stress than a definition.
 
 ### The general method for any "don't know"
 
@@ -140,11 +145,11 @@ That answer takes 25 seconds and cannot freeze, because it is a picture, not a p
 2. **Concept sentence.** One sentence of what it is for, even if details are fuzzy.
 3. **Where you have used it / seen it.** Honest adjacency: "I have used X; this sounds like the same idea for Y."
 4. **Verification sentence.** "In production I would check the docs / write a small test before relying on it."
-5. **Stop.** Do not keep talking to fill the silence. A clean partial answer + honesty beats a long bluff every time; bluffing is the only answer type that can turn a "maybe" into a "no" on trust grounds.
+5. **Stop.** Do not keep talking to fill the silence. A short, honest, partial answer is better than a long bluff.
 
 **Never do:** invent a definition, invent a metric, claim a project launched/sold when it was built-not-launched, or argue with the interviewer's correction. If corrected: "Thank you, that makes sense: so ___." Learning in the room is a senior signal.
 
-**বাংলা সারাংশ:** সংজ্ঞা মুখস্থ থাকলে freeze হয়, উদাহরণ থাকলে হয় না। LEFT JOIN-এর ৩-row উদাহরণটা ছবির মতো মনে রাখো। যেকোনো না-জানা প্রশ্নে: উদাহরণ → ধারণা → কোথায় ব্যবহার করেছ → কীভাবে যাচাই করবে → থামো। Bluff কখনো নয়।
+**বাংলা সারাংশ:** চাপের মধ্যে সংজ্ঞার চেয়ে ছোট উদাহরণ মনে করা সহজ। LEFT JOIN-এর ৩-row উদাহরণটা ছবির মতো মনে রাখো। যেকোনো না-জানা প্রশ্নে: উদাহরণ → ধারণা → কোথায় ব্যবহার করেছ → কীভাবে যাচাই করবে → থামো। Bluff কখনো নয়।
 
 ---
 
@@ -158,9 +163,9 @@ That answer takes 25 seconds and cannot freeze, because it is a picture, not a p
 
 ---
 
-## 7. Salary one-pager (prepare before, keep in your pocket)
+## 7. Salary one-pager (fill it by day -4, keep it in your pocket)
 
-Fill this in from live job ads the week of the interview: bands move, and a number without a source folds under one follow-up question. Detail and scripts: [behavioral-and-salary.md](../behavioral-and-salary.md), phrases: [english-phrases-bangla.md](english-phrases-bangla.md) §6.
+Fill this in from live job ads the week of the interview: bands move, and a number without a source folds under one follow-up question. Detail and scripts: [Behavioural and HR, Part 2](../topics/behavioral-hr.md#part-2-salary-masterclass-dhaka--remote), phrases: [english-phrases-bangla.md](english-phrases-bangla.md) §6.
 
 ```text
 SALARY ONE-PAGER: Company: ____  Role: ____  Date: ____
@@ -276,4 +281,8 @@ Best regards,
 
 ## 10. After you get home (15 minutes)
 
-Run the debrief log in [mock-interviews.md](mock-interviews.md) §7 while it is fresh: questions asked verbatim, where you froze, what you could not answer, signals, salary/process facts, max 3 fixes with drills and dates. Then rest. The interview is data now, not a verdict on you: one room, one day, one panel.
+> 🇧🇩 **সহজ বাংলায়:** দুই ঘণ্টার মধ্যে প্রশ্নগুলো লিখে রাখো। তিনটার বেশি জিনিস ঠিক করতে যেও না। তারপর বিশ্রাম।
+
+Fill in the debrief log in [mock-interviews.md](mock-interviews.md) §7 within 2 hours: the exact questions, where you got stuck, what you could not answer, and salary or process facts. Choose at most 3 fixes and give each one a date. Then rest.
+
+One interview says little about you. Look for the same problem in 3 interviews before you change your plan.

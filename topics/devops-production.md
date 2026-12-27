@@ -69,7 +69,7 @@ flowchart LR
 
 ### Q: What problem does Docker solve? ("It works on my machine")
 
-> 🇧🇩 **সহজ বাংলায়:** তোমার laptop-এ Node 20, server-এ Node 16, তাই app ভাঙে। Docker image-এর ভেতরে ঠিক version-টাই বাঁধা থাকে, তাই যেটা পরীক্ষা করলে সেটাই server-এ চলে।
+> 🇧🇩 **সহজ বাংলায়:** তোমার laptop-এ Node 24, server-এ Node 20, তাই app ভাঙে। Docker image-এর ভেতরে ঠিক version-টাই বাঁধা থাকে, তাই যেটা পরীক্ষা করলে সেটাই server-এ চলে।
 
 **What (ki):** Docker packages your app + its exact runtime (Node version, system libraries, files) into one unit called an **image**, which runs the same on your laptop, a teammate's laptop, and the server.
 **Why (keno):** Without it, "works on my machine" bugs waste days: different Node version, missing library, different OS. Docker removes the environment as a variable.
@@ -99,7 +99,7 @@ flowchart LR
 **Why (keno):** On rebuild, Docker reuses unchanged layers from cache. If you copy all source code before installing dependencies, every code change re-runs `npm install`, slow builds, slow CI.
 **How (kivabe):** Order instructions from least-changing to most-changing:
 ```dockerfile
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY package*.json ./        # changes rarely
 RUN npm ci --omit=dev        # cached unless package.json changes
@@ -119,14 +119,14 @@ CMD ["node", "dist/index.js"]
 **Why (keno):** Smaller image = faster deploy, less attack surface (no compiler/shell tools for an attacker), fewer vulnerabilities to patch.
 **How (kivabe):**
 ```dockerfile
-FROM node:20 AS build
+FROM node:24 AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
@@ -808,7 +808,7 @@ jobs:
     strategy:
       fail-fast: false           # একটা matrix পা ব্যর্থ হলেও বাকিগুলো শেষ হোক
       matrix:
-        node: [20, 22]           # এই job ২ বার চলবে, দুই Node version-এ
+        node: [24, 26]           # এই job ২ বার চলবে, দুই Node version-এ
     services:                    # job-এর পাশে আসল DB/Redis container
       postgres:
         image: postgres:16
@@ -928,7 +928,7 @@ jobs:
 
 ### Q: Matrix builds — কখন, কখন নয়?
 
-> 🇧🇩 **সহজ বাংলায়:** একই test অনেক combination-এ চালানো: Node 20 ও 22, PHP 8.2 ও 8.3, Ubuntu ও Windows। Library বানালে জরুরি; নিজের app একটাই version-এ চললে matrix শুধু সময় আর খরচ বাড়ায়।
+> 🇧🇩 **সহজ বাংলায়:** একই test অনেক combination-এ চালানো: Node 24 ও 26, PHP 8.4 ও 8.5, Ubuntu ও Windows। Library বানালে জরুরি; নিজের app একটাই version-এ চললে matrix শুধু সময় আর খরচ বাড়ায়।
 
 ```yaml
 strategy:

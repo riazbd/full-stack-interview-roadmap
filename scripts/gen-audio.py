@@ -2,7 +2,9 @@
 """Generate MP3 narration from audio/scripts/*.md using free edge-tts.
 Bangla sections [bn] -> bn-BD-PradeepNeural, English [en] -> en-GB-RyanNeural.
 No Gemini/API key needed. Usage: python3 scripts/gen-audio.py [topic ...]
-Requires: pip install edge-tts, ffmpeg.
+Requires: pip install "edge-tts>=7.4", ffmpeg. Older versions of edge-tts get error 403.
+If a line says MISSING, delete that mp3 and run the topic again: only the missing parts are fetched.
+After you edit a script, delete its /tmp/tts-<topic> folder first. Old speech is reused if you do not.
 """
 import os, asyncio, re, subprocess, sys
 import edge_tts
@@ -63,6 +65,8 @@ async def topic(name):
     res=await asyncio.gather(*[synth(l,t,o) for l,t,o in jobs])
     ok=[o for (_,_,o),r in zip(jobs,res) if r]
     print(name,"chunks",len(ok),"/",len(jobs),flush=True)
+    for (_,ch,o),r in zip(jobs,res):
+        if not r: print("MISSING",name,os.path.basename(o),ch[:60].encode("ascii","replace").decode(),flush=True)
     if len(ok)<len(jobs)*0.95: print("FAIL",name,flush=True); return
     lf=f"{tmpdir}/list.txt"; open(lf,"w").write("\n".join(f"file '{o}'" for o in ok))
     subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lf,

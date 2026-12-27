@@ -15,7 +15,7 @@ Browser-এ শোনা হলো fallback, মানে MP3 না থাক�
 
 File-এর নাম script-এর নামের সঙ্গে মিলিয়ে রাখা হয়েছে:
 
-- `audio/intro-and-plan.mp3` — ভূমিকা, পুরো system, ৯০ দিনের plan, প্রতিদিন শোনা, memory palace, interview-এর ডাক এলে কী করবে
+- `audio/intro-and-plan.mp3` — ভূমিকা, পুরো system, ১২ সপ্তাহের একটাই plan, প্রতিদিন শোনা, memory palace, interview-এর ডাক এলে কী করবে
 - `audio/devops-production.mp3` — Docker, CI/CD, Linux, deploy, Nginx, monitoring, incident, backup, Redis, pooling, scaling, খরচ
 - `audio/ai-llm.mp3` — LLM, token, prompt, embedding, RAG, agent, eval, latency, voice pipeline, provider failover, AI দিয়ে কাজ
 - `audio/real-world-scenarios.mp3` — ২২টা production scenario, drill, hostile follow-up
@@ -180,7 +180,7 @@ Browser playback is only a fallback.
 
 Files, named to match their scripts:
 
-- `audio/intro-and-plan.mp3` — welcome, the whole system, the 90-day plan, daily listening, memory palace, what to do when an interview call comes
+- `audio/intro-and-plan.mp3` — welcome, the whole system, the one 12-week plan, daily listening, memory palace, what to do when an interview call comes
 - `audio/devops-production.mp3` — Docker, CI/CD, Linux, deployment, Nginx, monitoring, incidents, backup, Redis, pooling, scaling, cost
 - `audio/ai-llm.mp3` — LLM basics, tokens, prompting, embeddings, RAG, agents, evals, latency, voice pipeline, provider failover, AI-assisted work
 - `audio/real-world-scenarios.mp3` — 22 production scenarios, drills, hostile follow-ups
@@ -271,13 +271,13 @@ Keep the naming rule: script `audio/scripts/devops-production.md` becomes `audio
 
 | Track | Duration | Size |
 |---|---|---|
-| `audio/intro-and-plan.mp3` | 15.1 min | 4.5 MB |
+| `audio/intro-and-plan.mp3` | 14.6 min | 4.4 MB |
 | `audio/software-engineering.mp3` | 42.1 min | 12.6 MB |
 | `audio/sql.mp3` | 48.9 min | 14.7 MB |
 | `audio/schema-design.mp3` | 48.1 min | 14.4 MB |
 | `audio/laravel-php.mp3` | 31.0 min | 9.3 MB |
-| `audio/node-typescript.mp3` | 30.6 min | 9.2 MB |
-| `audio/react-nextjs.mp3` | 60.6 min | 18.2 MB |
+| `audio/node-typescript.mp3` | 30.8 min | 9.2 MB |
+| `audio/react-nextjs.mp3` | 60.8 min | 18.2 MB |
 | `audio/api-auth-security.mp3` | 59.4 min | 17.8 MB |
 | `audio/system-design.mp3` | 59.3 min | 17.8 MB |
 | `audio/dsa-oop-cs.mp3` | 56.6 min | 17.0 MB |

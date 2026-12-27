@@ -132,7 +132,7 @@ Senior মানে সঠিক উত্তর না, **যুক্তিস
 
 ## 6. Salary & negotiation (82–96)
 
-নিয়ম: **প্রথম সংখ্যা তুমি বলবে না।** Band জিজ্ঞেস করবে, পুরো package নিয়ে কথা বলবে, লিখিত offer ছাড়া রাজি হবে না। বিস্তারিত: [behavioral-and-salary.md](../behavioral-and-salary.md)।
+নিয়ম: **প্রথম সংখ্যা তুমি বলবে না।** Band জিজ্ঞেস করবে, পুরো package নিয়ে কথা বলবে, লিখিত offer ছাড়া রাজি হবে না। বিস্তারিত: [topics/behavioral-hr.md](../topics/behavioral-hr.md)।
 
 | # | English phrase | বাংলা মানে | কখন বলবা | উচ্চারণ |
 |---|---|---|---|---|

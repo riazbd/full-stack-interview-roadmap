@@ -123,7 +123,7 @@ If an interviewer names a tool you have never seen, ask yourself one question: *
 | ORM | Eloquent (Active Record) | Django ORM (Active Record-ish) | JPA/Hibernate (Data Mapper) | Prisma / TypeORM (Data Mapper-ish) | ActiveRecord | EF Core (Data Mapper, DbContext) |
 | Migrations | `php artisan migrate` | `makemigrations` + `migrate` | Flyway / Liquibase (not JPA auto in prod) | Prisma Migrate / TypeORM migrations | `rails db:migrate` | EF Core migrations |
 | Validation | Form Requests, validator rules | Forms / DRF serializers | Bean Validation `@Valid` | DTOs + class-validator pipes | Model validations, strong params | Data annotations / FluentValidation |
-| Auth | Sanctum (SPA/token), Passport (OAuth2), Breeze/Jetstream | `django.contrib.auth`, DRF token/JWT (SimpleJWT) | Spring Security, OAuth2 resource server | Passport strategies + JWT guards | Devise, `has_secure_password` | Identity, JWT bearer, policy authz |
+| Auth | Sanctum (SPA/token), Passport (OAuth2), Fortify + starter kits (React/Vue/Svelte/Livewire; Breeze and Jetstream no longer get updates) | `django.contrib.auth`, DRF token/JWT (SimpleJWT) | Spring Security, OAuth2 resource server | Passport strategies + JWT guards | Devise, `has_secure_password` | Identity, JWT bearer, policy authz |
 | Queue / jobs | Queues + Horizon (Redis) | Celery + Redis/RabbitMQ | Spring AMQP/Kafka, `@Async`, Quartz | BullMQ | Sidekiq (Redis) | Hangfire, hosted services, Azure Service Bus |
 | Cache | Cache facade (Redis/file) | Cache framework (Redis) | Spring Cache (`@Cacheable`) | cache-manager (Redis) | Rails.cache (Redis/Memcached) | IMemoryCache / IDistributedCache |
 | DI container | Service container, bindings | No container; settings + imports (explicit) | IoC container, `@Autowired`/constructor injection | DI container, providers | No container; convention + gems | Built-in DI, `IServiceCollection` |
@@ -219,7 +219,7 @@ Not every backend needs a full framework. FastAPI (Python) and Express/Fastify (
 | Job | React / Next.js | Vue / Nuxt | Angular | Svelte / SvelteKit |
 |---|---|---|---|---|
 | Component | Function + JSX | Single-file `.vue` (template/script/style), Composition API | Class + decorator + template, standalone components now | `.svelte` file, HTML-first, runes (`$state`) in Svelte 5 |
-| Reactivity | Re-render + virtual DOM diff; `useState/useEffect/useMemo` | Proxy-based fine-grained tracking; `ref/reactive/computed/watch` | Zone.js change detection; signals now first-class | Compile-time: assignments are reactive; no virtual DOM |
+| Reactivity | Re-render + virtual DOM diff; `useState/useEffect/useMemo`; React Compiler 1.0 memoises automatically | Proxy-based fine-grained tracking; `ref/reactive/computed/watch` | Zone.js change detection; signals now first-class | Compile-time: assignments are reactive; no virtual DOM |
 | State (global) | Context, Redux Toolkit, Zustand, TanStack Query for server state | Pinia (official), Vuex legacy | Services + RxJS, NgRx for Redux-style | Stores, runes in modules |
 | Routing | Next file routing (App Router), React Router for SPA | Vue Router; Nuxt file routing | Angular Router, lazy modules/routes | SvelteKit file routing |
 | SSR / SSG | Next: SSR, SSG, ISR, RSC (React Server Components) | Nuxt: SSR/SSG/hybrid | Angular Universal / SSR in `@angular/ssr` | SvelteKit adapters (Node, static, edge) |
@@ -240,7 +240,7 @@ Not every backend needs a full framework. FastAPI (Python) and Express/Fastify (
 
 **Svelte/SvelteKit.** What: compiler, not runtime framework. Why: smallest bundles, least boilerplate, reactivity is plain assignment. How: compiler analyses which DOM nodes depend on which variables and generates direct update code. Trap: smaller ecosystem/hiring; some React libraries have no Svelte equivalent. When NOT: team must hire 10 frontend devs next quarter in a React market.
 
-**SSR vs SSG vs CSR vs ISR (ask in every frontend interview).** CSR: blank HTML, JS renders: bad first paint/SEO. SSR: server renders per request: fresh, costs server time (TTFB). SSG: build-time HTML: fastest, stale until rebuild. ISR (Next): SSG + background revalidation after N seconds: fresh-enough + fast. Hydration: server HTML + client JS attaching interactivity; hydration mismatch errors come from server/client rendering different output (dates, `Math.random`, window access). Streaming SSR + Suspense: send shell first, stream slow parts. Numbers: aim LCP < 2.5s, INP < 200ms, CLS < 0.1 (Core Web Vitals thresholds): quote these, they are checkable facts, not vibes.
+**SSR vs SSG vs CSR vs ISR (ask in every frontend interview).** CSR: blank HTML, JS renders: bad first paint/SEO. SSR: server renders per request: fresh, costs server time (TTFB). SSG: build-time HTML: fastest, stale until rebuild. ISR (Next): SSG + background revalidation after N seconds: fresh-enough + fast. Hydration: server HTML + client JS attaching interactivity; hydration mismatch errors come from server/client rendering different output (dates, `Math.random`, window access). Streaming SSR + Suspense: send shell first, stream slow parts. Next.js 16 with Cache Components mixes cached and request-time parts in one page. Numbers: aim LCP < 2.5s, INP < 200ms, CLS < 0.1 (Core Web Vitals thresholds): quote these, they are checkable facts, not vibes.
 
 > 🇧🇩 **সহজ বাংলায়:** SSR মানে server থেকে তৈরি page আসে, SSG মানে আগেই বানিয়ে রাখা, CSR মানে browser নিজে বানায়। দোকানের পণ্যের page-এ SEO লাগবে তাই SSR/SSG, dashboard-এ login-এর পরের page-এ CSR চলবে। কোন page-এ কোনটা: এই সিদ্ধান্তটাই interview-তে শুনতে চায়।
 
@@ -740,7 +740,7 @@ EN: "Own alone from Monday, no: that would be irresponsible in any stack, includ
 
 > 🇧🇩 **সহজ বাংলায়:** Laravel Rails-এর ধারণা থেকে অনেক নিয়েছে: ActiveRecord ধাঁচের Eloquent, migration, convention। পার্থক্য ভাষা আর ecosystem-এর আকারে।
 
-**What:** Convention over configuration, ActiveRecord, migrations, generators, Sidekiq≈Horizon, Devise≈Breeze/Fortify, Hotwire≈Livewire/Inertia spirit. **Why:** same productivity class. **How:** `resources :orders` routes, strong params for mass-assignment protection (Laravel `$fillable` equivalent). **When NOT:** hiring market without Ruby; CPU-bound work under GVL.
+**What:** Convention over configuration, ActiveRecord, migrations, generators, Sidekiq≈Horizon, Devise≈Fortify/starter kits, Hotwire≈Livewire/Inertia spirit. **Why:** same productivity class. **How:** `resources :orders` routes, strong params for mass-assignment protection (Laravel `$fillable` equivalent). **When NOT:** hiring market without Ruby; CPU-bound work under GVL.
 **Interview line:** "Laravel is Rails' ideas in PHP's ecosystem; a Rails codebase reads familiar to me within days." (বাংলা মানে: Laravel Rails-এর ধারণাই PHP-তে, তাই Rails code পড়তে সময় লাগবে না।)
 **Trap:** Callback chains (`before_save` doing five things) making save paths untraceable: service objects are the Rails-world fix, same as Laravel.
 
@@ -756,7 +756,7 @@ EN: "Own alone from Monday, no: that would be irresponsible in any stack, includ
 
 > 🇧🇩 **সহজ বাংলায়:** State বদলালে component আবার render হয়, ছেলেমেয়েরাও। দরকার হলে memo, কিন্তু আগে মেপে দেখতে হয় আসলেই ধীর কিনা।
 
-**What:** State/props/context change re-renders subtree; virtual DOM diff patches real DOM. **Why:** correctness model simple; cost appears in big lists/frequent updates. **How:** lift state only as high as needed, `React.memo`+stable props for expensive children, virtualise lists >~100 rows, keys = stable ids. **When NOT:** memoising everything: comparison cost + stale closure bugs.
+**What:** State/props/context change re-renders subtree; virtual DOM diff patches real DOM. **Why:** correctness model simple; cost appears in big lists/frequent updates. **How:** lift state only as high as needed, `React.memo`+stable props for expensive children, virtualise lists >~100 rows, keys = stable ids. **When NOT:** memoising everything by hand: comparison cost + stale closure bugs. With React Compiler (stable since October 2025) most manual memoising is unnecessary.
 **Interview line:** "I profile before memoising; most re-render problems are state placed too high or lists without virtualisation." (বাংলা মানে: আগে মাপি, তারপর optimize করি।)
 **Trap:** Index as key in reorderable list: input state sticks to position, wrong row.
 

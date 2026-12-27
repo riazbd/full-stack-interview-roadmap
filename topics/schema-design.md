@@ -759,7 +759,7 @@ CREATE POLICY tenant_isolation ON orders
 
 **Interview line:** "RLS enforces tenant isolation in the database via a per-transaction setting, so a forgotten WHERE clause can't leak data." (বাংলা মানে: Database নিজে tenant যাচাই করে, WHERE ভুললেও data ফাঁস হয় না।)
 
-**Trap:** App connecting as table owner/superuser (bypasses RLS silently without FORCE), or `SET` instead of `SET LOCAL` behind PgBouncer, tenant context leaks across requests.
+**Trap:** App connecting as table owner (bypasses RLS silently without FORCE) or as superuser/BYPASSRLS role (always bypasses, even with FORCE), or `SET` instead of `SET LOCAL` behind PgBouncer, tenant context leaks across requests.
 
 ### Q: Noisy neighbour, per-tenant backup/restore, tenant deletion?
 
@@ -936,7 +936,7 @@ Account types + tree □; debit XOR credit CHECK □; SUM(debit)=SUM(credit) enf
 Resources, bookings with time ranges, overlap prevention, status lifecycle, payments.
 <details><summary>Grading checklist</summary>
 
-Range overlap rule stated □; Postgres exclusion constraint with tstzrange + GiST (`EXCLUDE USING gist (resource_id WITH =, during WITH &&) WHERE status<>'cancelled'`) or serializable/locking alternative explained □; status lifecycle + history □; idempotency key on booking creation □; index (resource_id, start_at) □. (This pattern also fits resort/room-style SaaS design discussions in general terms.)
+Range overlap rule stated □; Postgres exclusion constraint with tstzrange + GiST (needs `CREATE EXTENSION btree_gist` for the `=` part; `EXCLUDE USING gist (resource_id WITH =, during WITH &&) WHERE status<>'cancelled'`) or serializable/locking alternative explained □; status lifecycle + history □; idempotency key on booking creation □; index (resource_id, start_at) □. (This pattern also fits resort/room-style SaaS design discussions in general terms.)
 </details>
 
 ## Rapid-fire traps
@@ -1179,7 +1179,7 @@ Lossy example. `R(A,B,C)`, `F = {A -> B}`, split into `R1(A,C)` and `R2(B,C)`. I
 
 Lossless contrast: split the same R into `R1(A,B)` and `R2(A,C)`. Intersection `{A}`, `A+ = {A,B}` contains R1, so lossless. A is the key of R1, each A matches one B.
 
-**Dependency preservation:** every original FD can be checked within a single decomposed table, without joining. Precisely, the union of the FDs projected onto each piece must imply all of F. Practical test: take a minimal cover of F and check that each FD in it fits inside one piece. If some FD spans pieces, enforcing it needs a join, a trigger, or application code, all weaker than a constraint.
+**Dependency preservation:** every original FD can be checked within a single decomposed table, without joining. Precisely, the union of the FDs projected onto each piece must imply all of F. Practical test: take a minimal cover of F and check that each FD in it fits inside one piece. If all fit, it is preserved. If one spans pieces, it may still be preserved (A→B, B→C, C→A split into AB and BC keeps C→A), so check the closure of the projected FDs. If it is really lost, enforcing it needs a join, a trigger, or application code, all weaker than a constraint.
 
 Now the Teaching decomposition from the previous question, judged on both properties. `TeacherSubject(teacher, subject)`, `StudentTeacher(student_id, teacher)`. Intersection is `{teacher}`, and `teacher+ = {teacher, subject}` contains the first piece, so the join is **lossless**. The FD `(student_id, subject) -> teacher` fits in neither piece, so the decomposition is **not dependency-preserving**. That pair of verdicts, lossless yes and preserving no, is the standard exam answer for this example, and the reason 3NF survives as a design target.
 
