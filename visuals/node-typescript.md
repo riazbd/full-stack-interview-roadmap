@@ -1,253 +1,743 @@
-# 🍵 Node.js + TypeScript — Visual Memory Sheet
+# 🍵 Node.js + TypeScript — EXTREME-DENSITY Visual Cockpit
 ### 🏠 Memory Palace: **Cha Stall** — ONE waiter, MANY tables. He never stands still waiting for water to boil.
-
-> 🟣 metaphor scene | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 interview line | 🔢 number hook | 🏠 memory-palace room
-
----
-
-## 👁️ ONE GLANCE — see this, remember everything
-
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│   🧑 WAITER = single JS thread    🪑 TABLES = 10,000 connections     │
-│   "Cha lagbe!" ─▶ note it, move on ─▶ kettle whistles ─▶ serve       │
-│        NEVER stands at one table waiting for the boil                │
-│                                                                      │
-│   🔥 KETTLES out back = libuv (OS + 4-helper thread pool)            │
-│   ⚡ VIP whisper = nextTick/microtask (served BEFORE next table)     │
-│   🐌 One waiter grinding 10kg spices by hand = CPU block = ALL wait  │
-│   🚰 Pipe, don't bucket = streams + backpressure                     │
-│   🏷️ TypeScript = labels on jars — checked at packing, GONE at shop │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-**The whole story in 1 breath:** one waiter, never waits, kettles whistle when ready — and TypeScript labels vanish before the stall opens.
+> 🟣 metaphor anchor | 🔴 trap | 🟢 use | 🟡 careful | 🔵 interview line | 🔢 number/default | ⚖️ decision tree
+> **How to read:** §0–2 = one glance. §3+ = university+10yrs cockpit. Every topic Q1–Q18 encoded; checklist at end maps Q#→§.
+> **Versions assumed:** Node 20/22 LTS, TypeScript 5.x, `strict:true`. Defaults = Node/V8 defaults, verify with `node -v`, flags, container limits.
 
 ---
 
-## 🎬 HERO DIAGRAM — the cha stall at rush hour
+## §0 👁️ ONE GLANCE — see this, remember everything
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🧑 WAITER = 1 JS thread/process   🪑 TABLES = 10,000 connections             │
+│ "Cha lagbe!" ─▶ note it, move on ─▶ kettle whistles (callback) ─▶ serve      │
+│ NEVER stands at one table waiting for the boil = non-blocking I/O           │
+│ 🔥 KETTLES out back = libuv: OS async (sockets) + 4-helper thread pool      │
+│ ⚡ VIP whisper = nextTick ▶ microtask, drained between EVERY callback        │
+│ 🐌 Waiter grinding 10kg spices = CPU block = ALL tables wait, p99 explodes   │
+│ 🚰 Pipe don't bucket = streams + backpressure, flat memory any file size    │
+│ 🏷️ TS labels checked at packing, GONE at shop = validate runtime (zod)      │
+│ 🔒 Closing: Stop ▶ Drain ▶ Close ▶ Exit (+force timeout)                     │
+│ GOLDEN ORDER: sync ▶ nextTick ▶ microtask ▶ timers/poll/check/close         │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+**1 breath:** one waiter, never waits, kettles whistle when ready — TS labels vanish before stall opens.
+**Mnemonics:** **Tea-Please-I-Poll-Check-Close** (phases) · **Sync, Whisper, VIP, Round** (race) · **unknown=sealed box, any=poison, never=impossible**.
+
+## §1 🎬 HERO DIAGRAM
 
 ```mermaid
 flowchart LR
-    A["🪑 10k tables<br/>connections"] --> B["🧑 One waiter<br/>JS thread + call stack"]
-    B --> C["📋 Order notes<br/>event loop queues"]
+    A["🪑 10k connections"] --> B["🧑 JS thread<br/>call stack"]
+    B --> C["📋 Event loop queues"]
     C --> B
-    B -.-> D["🔥 Kettles<br/>libuv: OS async I/O"]
-    B -.-> E["🧑‍🤝‍🧑 4 helpers<br/>thread pool"]
+    B -.-> D["🔥 libuv OS async<br/>epoll/kqueue/IOCP"]
+    B -.-> E["🧑‍🤝‍🧑 Thread pool ×4<br/>fs·dns.lookup·crypto·zlib"]
     D -.-> C
     E -.-> C
-    B -.-> F["⚡ VIP whisper<br/>nextTick / microtasks"]
+    B -.-> F["⚡ nextTick/microtask"]
     F -.-> B
+    B -.-> G["🌶️ Worker threads<br/>CPU JS"]
+    B -.-> H["🚰 Streams<br/>backpressure"]
 ```
+
+## §2 🟣 METAPHOR ANCHORS (only anchors — truth in §3+)
+
+| # | Concept | 🟣 Scene | ⚙️ Truth |
+|---|---|---|---|
+|1|Event loop|Waiter circling tables forever|Phases run callback queues; JS 1 thread/process|
+|2|Non-blocking I/O|Order taken, kettle on, serve next table|Waits outside JS thread; callback resumes|
+|3|Blocking|Waiter frozen watching kettle 🧊|Sync code freezes EVERY request|
+|4|libuv|Back-room burners+helpers|C lib: OS async I/O + thread pool|
+|5|Thread pool 4|Only 4 helpers; 5th job queues|fs/DNS-lookup/crypto/zlib, NOT sockets|
+|6|nextTick|Owner's whisper, before next step|Drains first, between any callbacks|
+|7|Microtask|VIP note atop order pad 📌|Promise.then/queueMicrotask, drains fully|
+|8|setImmediate|"After this round of tables"|Check phase, after poll|
+|9|setTimeout(0)|"~1ms, when bell rings"|Timers phase, clamped ≥1ms|
+|10|Starvation|Whispering non-stop, no table served|Recursive nextTick/microtask starves I/O|
+|11|CPU-bound|Grinding 10kg spices at counter 🌶️|Blocks loop → p99 explodes|
+|12|Workers|Second grinder in back room|Parallel JS, postMessage/SharedArrayBuffer|
+|13|Streams|Pipe 🚰 cup by cup, not giant bucket|Chunked, constant memory 5GB CSV|
+|14|Backpressure|Slow sipper: "slow down!" ✋|Consumer pauses producer via pipeline|
+|15|Buffer|Raw bytes, steel glass, no label 🥛|Fixed bytes off-heap; encoding→text|
+|16|ESM/CJS|Printed menu vs handwritten khata 📒|Static async vs sync dynamic require|
+|17|interface/type|Expandable guest list vs sealed card|Merge+extends vs unions/tuples|
+|18|Generics|Tiffin carrier 🍱 label says rice/curry|`<T>` + extends constraint + inference|
+|19|Discriminated union|🔴 refund token / 🟢 delivery token|Literal tag narrows branch|
+|20|Narrowing|Funnel sieves shrink possibilities|typeof/instanceof/in/equality guards|
+|21|Utility types|Photocopy: Partial faint, Pick crop, Omit cut|Derive DTOs, no duplication|
+|22|unknown/any/never|Sealed box 📦 / poison ☠️ / impossible shelf|Check-first / no-check / exhaustive|
+|23|zod|Bouncer checking real ID 🪪|Runtime validation at boundary|
+|24|Op vs programmer error|Gas finished vs menu on fire|Handle vs crash+clean restart|
+|25|Unhandled rejection|Ticket fell on floor 🧾|Modern Node crashes; handle every promise|
+|26|Leak|Unwashed glasses fill stall 🥛🥛🥛|Refs kept alive; heap baseline rises|
+|27|Shutdown|Closing: no new, finish seated, lock 🔒|SIGTERM drain + force timeout|
+|28|Cluster/replicas|4 identical stalls, one queue|Process/core or containers; state external|
+|29|p99|100th customer waited 10 min|Tail latency; averages hide pain|
 
 ---
 
-## 🟣 EVERY CONCEPT = ONE BANGLADESHI SCENE
+## §3 🎡 Q1 EVENT LOOP PHASES — the waiter's round
 
-| # | Concept | 🟣 Scene — picture it | ⚙️ Technical truth inside the scene |
-|---|---------|----------------------|-------------------------------------|
-| 1 | **Event loop** | Waiter circling tables forever: serve, check who raised a hand, serve again | Loop runs callbacks phase by phase; JS itself is single-threaded |
-| 2 | **Non-blocking I/O** | Takes order, puts kettle on, serves next table — whistle calls him back | DB/network/disk waits happen outside JS thread; callback/promise resumes later |
-| 3 | **Blocking** | Waiter stands frozen watching one kettle boil 🧊 — 50 tables wave, ignored | Sync code (`readFileSync`, huge loop) freezes EVERY request |
-| 4 | **libuv** | The back-room: gas burners + helpers who actually boil, wash, fetch | C library under Node: OS async I/O (epoll/kqueue) + thread pool |
-| 5 | **Thread pool (4)** | Only 4 helpers out back 🧑‍🤝‍🧑🧑‍🤝‍🧑 — 5th grinding job queues | Default 4 (`UV_THREADPOOL_SIZE`); used by fs, DNS lookup, crypto, zlib — NOT network sockets |
-| 6 | **nextTick** | Owner's whisper in waiter's ear — handled before he takes one more step | `process.nextTick` queue drains first, before microtasks, between any callbacks |
-| 7 | **Microtask** | VIP note slipped on top of the order pad 📌 | Promise `.then` / `queueMicrotask`; drains fully after current callback |
-| 8 | **setImmediate** | "After this round of tables, do it" | Check phase — runs after poll (I/O) phase completes |
-| 9 | **setTimeout(0)** | "In ~1ms, whenever the timer bell rings" — not "now" | Timers phase; minimum clamped ~1ms; order vs setImmediate at top level = coin flip |
-| 10 | **Starvation** | Owner whispering non-stop forever — waiter never reaches any table 😵 | Recursive `nextTick`/microtask starves I/O; yield with `setImmediate` instead |
-| 11 | **CPU-bound work** | Waiter grinding 10kg spices by hand at the counter 🌶️ | JSON parse of 100MB, bcrypt, image resize block the loop → p99 explodes |
-| 12 | **Worker threads** | Hire a second grinder in the back room | Parallel JS threads; share via `postMessage`/SharedArrayBuffer; pool them, don't spawn per request |
-| 13 | **Streams** | Water flowing through a pipe 🚰, cup by cup — not one giant bucket | Chunked processing; constant memory for a 5GB CSV |
-| 14 | **Backpressure** | Customer sipping slowly says "slow down!" ✋ — tap eases | Slow consumer pauses producer (`pipeline` handles it); ignore it = memory flood |
-| 15 | **Buffer** | Raw bytes in a steel glass 🥛 — no label saying cha or water | Fixed-size byte array outside V8 heap; encoding decides how bytes become text |
-| 16 | **ESM vs CommonJS** | New printed menu (`import`) vs old handwritten khata (`require`) 📒 | ESM: static, async, top-level await, no `__dirname` · CJS: sync, dynamic, `module.exports` |
-| 17 | **interface vs type** | interface = expandable guest list (names can be added) · type = sealed printed card | Interface merges + extends; type does unions/tuples/primitives — objects: either, be consistent |
-| 18 | **Generics** | One tiffin carrier 🍱 that holds rice OR curry — label says which | `<T>` type parameter; constrain with `extends`; infer from arguments |
-| 19 | **Discriminated union** | Token with colour: 🔴 red token = refund, 🟢 green = delivery — colour tells the story | Shared literal field (`kind: 'ok' \| 'err'`) lets TS narrow each branch safely |
-| 20 | **Narrowing** | Funnel: "is it liquid? is it hot?" — each answer shrinks possibilities | `typeof`, `instanceof`, `in`, equality checks refine union → specific type |
-| 21 | **Utility types** | Photocopy tricks: Partial = faint copy (all optional), Pick = crop, Omit = cut out | `Partial/Pick/Omit/Record/Required/Readonly/ReturnType` derive types, no duplication |
-| 22 | **unknown vs any vs never** | unknown = sealed box, open carefully 📦 · any = no label, poison ☠️ · never = empty shelf that can't exist | unknown forces check before use · any disables checking · never = impossible branch (exhaustiveness) |
-| 23 | **zod / runtime validation** | Bouncer at the door checking real ID 🪪 — jar labels don't stop fake goods | TS types erased at runtime; validate API input with zod at the boundary |
-| 24 | **Operational vs programmer error** | Operational = gas finished (expected, handle) · Programmer = waiter set menu on fire (bug, crash+restart) | Handle operational (timeout, 404 upstream); let programmer errors crash to a clean process |
-| 25 | **Unhandled rejection** | Order ticket fell on the floor, nobody noticed 🧾 | Modern Node crashes on unhandled rejection — attach handlers, use `try/catch` with await |
-| 26 | **Memory leak** | Stall slowly filling with unwashed glasses 🥛🥛🥛 until no room to move | Growing caches, forgotten listeners, closures holding refs → heap climbs, GC thrashes |
-| 27 | **Graceful shutdown** | Closing time: stop new customers, finish seated tables, then lock up 🔒 | SIGTERM → stop accepting → drain in-flight → close DB → exit; force-kill after timeout |
-| 28 | **Cluster / replicas** | Open 4 identical stalls side by side, one queue feeding all | One process per core (cluster) or containers/replicas; state must live outside (Redis/DB) |
-| 29 | **p99 latency** | 99 customers served fast, the 100th waited 10 minutes — THAT story is p99 | Tail latency; averages hide pain, p99/p999 expose it |
+```mermaid
+flowchart LR
+    S["▶ script / callback runs<br/>call stack empties"] --> NT["⚡ drain nextTick queue FULLY"]
+    NT --> MT["📌 drain microtask queue FULLY<br/>Promise.then · queueMicrotask · await cont."]
+    MT --> T["1 TIMERS<br/>setTimeout/setInterval due"]
+    T --> NT
+    MT --> P["2 PENDING<br/>deferred system cbs<br/>e.g. TCP ECONNREFUSED"]
+    P --> I["3 IDLE/PREPARE<br/>internal only"]
+    I --> PO["4 POLL<br/>wait + run I/O cbs<br/>network · fs completion"]
+    PO --> C["5 CHECK<br/>setImmediate"]
+    C --> CL["6 CLOSE<br/>socket.on close"]
+    CL --> T
+    PO -.->|"no immediate, timers pending:<br/>poll waits w/ timeout"| PO
+```
+⚠️ Diagram simplified: nextTick+microtask drain after EVERY individual callback, in every phase — not once per loop.
+
+### §3.1 Phase mega-table
+
+| # | Phase | Runs | 🔢/detail |
+|---|---|---|---|
+|0|Main script|Top-level sync code first, always|Registers timers/I/O; loop starts after script + drains|
+|⚡|nextTick queue|`process.nextTick(cb)`|Highest priority; Node-internal + emit-after-constructor pattern; recursive = starvation|
+|📌|Microtask queue|Promise reactions, `queueMicrotask`, `await` continuations|V8 queue; nextTick queue is checked BEFORE microtasks, and re-checked between microtasks queued during drain|
+|1|Timers|setTimeout/setInterval whose expiry passed|Expiry = minimum, not exact; delay clamped: <1→1ms, >2³¹−1 (2147483647≈24.8 days)→1ms + warning 🔢|
+|2|Pending|Some system callbacks deferred from prev iteration (TCP errors)|Rarely user-visible|
+|3|Idle/prepare|Internal libuv only|Skip in interviews, name it|
+|4|Poll|Retrieve new I/O events; run I/O callbacks (socket data, fs done, DNS done); block waiting if nothing else scheduled|Poll timeout computed from nearest timer; if check queue non-empty, poll doesn't block|
+|5|Check|`setImmediate(cb)`|Runs right after poll ⇒ inside I/O callback, immediate beats setTimeout(0) guaranteed|
+|6|Close|Close callbacks: `socket.on('close')`, `server.on('close')`|Abrupt close events queued here|
+|—|Exit condition|Loop runs while ref'd handles/requests remain|`unref()` timers/sockets don't keep process alive; `ref()` re-adds|
+
+### §3.2 What blocks, what doesn't
+
+| Blocks waiter 🔴 | Doesn't block 🟢 |
+|---|---|
+|`fs.readFileSync/writeFileSync`, `execSync`, sync crypto (`pbkdf2Sync`, bcrypt sync), huge `JSON.parse/stringify`, giant regex (ReDoS), long for-loop/sort, `while` busy-wait|Async fs, network/DB/cache calls, async crypto/zlib (pool), timers, streams, worker threads|
+|Rule of thumb: >~10–50ms sync in request path regularly → move/chunk/worker|Measure: `monitorEventLoopDelay`, loop delay p99, CPU profile|
+
+🔵 *"One JS thread through timers→pending→poll(I/O)→check(setImmediate)→close, draining nextTick then microtasks between every callback."*
+🔴 "Single-threaded = no parallelism" — I/O, pool, workers parallel; only JS execution serial per process.
 
 ---
 
-## 🎡 ASCII 1 — Event loop phases wheel (the waiter's round)
+## §4 🏁 Q2 ORDER PREDICTION — nextTick/microtask/immediate/timer
 
-```
-                    ┌──────────────────────────────┐
-                    │  ⚡ nextTick + microtasks     │ ◀── drained after EVERY
-                    │     (VIP whisper, always)     │     single callback!
-                    └──────────────▲───────────────┘
-                                   │ between everything
-        ┌──────────┐   ┌──────────┐│  ┌──────────┐   ┌──────────┐   ┌──────────┐
-        │ 1 TIMERS │─▶ │2 PENDING │─▶│ 3 IDLE   │─▶ │ 4 POLL   │─▶ │ 5 CHECK  │─▶ 6 CLOSE ─┐
-        │ setTimeout│  │ deferred │  │ internal │  │ wait I/O │  │setImmediate│ socket   │
-        │ setInterval│ │ TCP errs │  │  (skip)  │  │ callbacks│  │          │ 'close'  │
-        └──────────┘   └──────────┘   └──────────┘   └────┬─────┘   └──────────┘   └──────────┘
-              ▲                                            │                            │
-              └────────────────────────────────────────────┴────────────────────────────┘
-                                   loop forever ♻️
+### §4.1 Queue order table (memorise)
 
-   🔢 Mnemonic: "Tea-Please-I-Poll-Check-Close"  = Timers·Pending·Idle·Poll·Check·Close
-   🟢 Inside an I/O callback: setImmediate ALWAYS beats setTimeout(0) (check is next, timers are far)
-   🟡 At top level: setTimeout(0) vs setImmediate = race with process start-up. Never rely on it.
+| Priority | Queue | Source | Guarantee |
+|---|---|---|---|
+|1|Call stack|Sync code|Runs to completion, nothing interrupts|
+|2|nextTick|`process.nextTick`|Before microtasks; drains fully incl. newly queued|
+|3|Microtask|Promise.then/catch/finally, queueMicrotask, await resume|After nextTick; nextTick queued inside microtask runs before next microtask batch continues*|
+|4|Macrotask phases|Timers, poll I/O, check, close|One callback → back to priority 2–3 drain|
+|—|setTimeout(0) vs setImmediate top-level|Timers vs check|🔴 NOT guaranteed: depends process startup time vs 1ms clamp|
+|—|setTimeout(0) vs setImmediate in I/O cb|Poll just ran, check next|🟢 setImmediate ALWAYS first|
+
+*Precise: Node drains nextTick queue, then microtask queue; nextTicks queued during microtask drain are processed before returning to loop phases (observed in Ex.2 E after G — microtasks already queued finish first in that interleaving; interview-safe rule = nextTick before microtasks before phases).
+
+### §4.2 Worked outputs (verified patterns)
+
+```js
+// Ex.1
+console.log('sync');
+setTimeout(()=>console.log('timer'),0);
+setImmediate(()=>console.log('immediate'));
+Promise.resolve().then(()=>console.log('promise'));
+process.nextTick(()=>console.log('nextTick'));
+// sync → nextTick → promise → timer/immediate (last two order NOT guaranteed top-level)
+
+// Ex.2
+console.log('A');
+setTimeout(()=>console.log('B timer'),0);
+setImmediate(()=>console.log('C immediate'));
+Promise.resolve().then(()=>{ console.log('D promise');
+  process.nextTick(()=>console.log('E nextTick-in-promise')); });
+process.nextTick(()=>{ console.log('F nextTick');
+  Promise.resolve().then(()=>console.log('G promise-in-nextTick')); });
+console.log('H');
+// A H F D G E, then B/C either order
+// sync A,H → nextTick F (queues micro G) → microtasks D,G (D queues nextTick E) → E → phases
+
+// Ex.3 — inside I/O: guaranteed
+fs.readFile(__filename,()=>{
+  setTimeout(()=>console.log('timer'),0);
+  setImmediate(()=>console.log('immediate')); // ALWAYS first here
+});
+// Ex.4 — await is microtask
+async function f(){ console.log('1'); await null; console.log('3'); }
+f(); console.log('2');            // 1 2 3
+// Ex.5 — starvation
+(function loop(){ process.nextTick(loop); })(); // timers/I/O NEVER run, 100% CPU 🔴
+// Fix chunking: setImmediate(chunk) yields to poll between chunks 🟢
 ```
+|Tool|🟢 Use|🔴 Avoid|
+|---|---|---|
+|`queueMicrotask`/Promise|Normal defer, after-current-code|Recursive self-queue = starvation|
+|`process.nextTick`|Emit after constructor so listeners attach; Node internals|General defer (prefer microtask/immediate)|
+|`setImmediate`|Yield to I/O between CPU chunks|Assuming beats timer at top level|
+|`setTimeout(fn,ms)`|Delay ≥ms|Exact timing assumption; busy loop delays it|
+
+🔵 *"Sync, then nextTick, then promise microtasks, then loop phases; inside I/O callback setImmediate always beats zero timer."*
 
 ---
 
-## 🏁 ASCII 2 — Microtask vs macrotask race
+## §5 🔥 Q3 LIBUV + THREAD POOL
 
-```
-   console.log('1 sync')                     START 🏁
-   setTimeout(()=>log('5 timer'),0)          │
-   setImmediate(()=>log('6 immediate'))      ▼
-   Promise.resolve().then(()=>log('3 micro'))   1  sync          ← waiter speaks first
-   process.nextTick(()=>log('2 nextTick'))      2  nextTick      ⚡ owner's whisper
-   console.log('1b sync')                       3  microtask     📌 VIP note
-                                                5  timer         ⏰ next loop round…
-                                                6  immediate     (5/6 order may swap at top level!)
+| Uses pool (default **4** 🔢) | Does NOT use pool |
+|---|---|
+|`fs.*` most async file ops (open/read/write/stat…)|Network sockets TCP/UDP/HTTP — OS async epoll (Linux) / kqueue (macOS) / IOCP (Windows)|
+|`dns.lookup()` → getaddrinfo (system resolver, /etc/hosts)|`dns.resolve*()` → c-ares, network DNS queries|
+|Async crypto: `pbkdf2`, `scrypt`, `randomBytes`, `randomFill`, keygen|Timers, your JS, Promise/microtask|
+|`zlib` gzip/deflate/brotli async|Child process spawn (OS process)|
+|Some `crypto` + fs in native addons via libuv work queue|DB driver network I/O (socket) — but driver may have own pool|
 
-   RULE, carved in wood:   SYNC  ▶  nextTick  ▶  microtasks  ▶  (loop phases: timers/poll/check)
-                            └──────── drain FULLY before moving on ────────┘
-   🔴 Recursive nextTick = whisper that never ends = I/O starves, tables riot.
-   🟢 Long loop chunking: setImmediate between chunks = waiter breathes, tables get served.
+```bash
+UV_THREADPOOL_SIZE=16 node server.js   # 🔢 default 4, max 1024, MUST set before process start
+# 20 parallel scrypt/fs on default: 4 run, 16 queue in libuv — latency, not parallelism
 ```
+⚖️ Pool queueing (fs/crypto heavy, CPU idle-ish, loop delay low) → raise pool, measure · CPU-bound JS → workers (pool does NOT run your JS 🔴) · slow DB → query/pool/index, not UV size.
+Scenario: login scrypt/bcrypt-async saturates 4 threads, fs waits behind → raise pool / separate auth / rate-limit login.
+🔵 *"libuv = event loop + async I/O; fs, dns.lookup, crypto, zlib on 4-thread pool by default; network uses OS async."*
 
 ---
 
-## 🚰 ASCII 3 — Streams pipe (5GB CSV, waiter survives)
+## §6 🪑 Q4 NON-BLOCKING I/O — concurrency patterns
 
+```js
+// 🟢 Concurrent independent: total ≈ slowest, not sum
+const [user,orders,stats] = await Promise.all([db.query(...), api.get('/stats'), cache.get('k')]);
+// 🔴 Serial await loop over independent calls: total = sum
+for (const id of ids) await fetchUser(id);
+// 🟡 Unbounded Promise.all(10_000): floods DB/downstream/socket pool
+// 🟢 Bounded concurrency: p-limit / custom semaphore, e.g. limit 10–50
+// Partial success: Promise.allSettled([...]) — all results, no fail-fast
+// First wins: Promise.race (timeout pattern) · Promise.any (first fulfil)
 ```
-   🔴 BUCKET WAY                              🟢 PIPE WAY
-   readFile('5gb.csv')                        createReadStream ─▶ parse ─▶ batch 1000 ─▶ DB insert
-        │                                          │              │              │
-        ▼                                     chunk 64KB     transform      writable
-   ┌─────────┐  RAM explodes 💥               └──── pipeline() wires backpressure ────┘
-   │ 5GB in  │  GC thrash, OOM crash
-   │ memory  │                                RAM: flat line ──────────────── ✅
-   └─────────┘                                Slow DB? ✋ pipe pauses reading automatically.
+|Node 🟢 great|Node 🔴 bad alone|
+|---|---|
+|API/BFF/gateway, realtime chat/websockets, proxies, I/O aggregation, streaming|Video transcode, ML inference in JS, huge crypto/parse in-process → worker/native/queue/other service|
+|10k mostly-idle connections, small memory/conn vs thread-per-request|Sync APIs in handler; CPU per request high → replicas help throughput, not single-request latency|
 
-   🟢 pipeline() over .pipe() — errors propagate, streams cleaned up on failure.
-   🟡 Batch inserts (1000 rows/txn): one-by-one = waiter carrying one spoon at a time 🥄
-```
+🔢 Connection math: each socket buffers + TLS state; DB pool is real limit (replicas × pool ≤ DB max_connections). Backpressure + timeouts protect waiter.
+🔵 *"Node registers I/O and serves others meanwhile — excels at many connections; CPU must leave main thread."*
 
 ---
 
-## 🧠 ASCII 4 — Memory: stack of plates vs heap warehouse
+## §7 🌶️ Q5 CPU-BOUND + WORKER THREADS
 
+```mermaid
+flowchart TD
+    A{"Blocks loop >10-50ms<br/>in request path?"} -->|no| B["Keep on main thread"]
+    A -->|yes| C{"Can DB/cache do it?<br/>aggregate, index, memoise"}
+    C -->|yes| D["SQL / cache 🟢 cheapest"]
+    C -->|no| E{"Long / must survive restart /<br/>retry / schedule?"}
+    E -->|yes| F["Queue + separate process/service<br/>202 + poll/download"]
+    E -->|no| G{"JS CPU, result needed<br/>in-request?"}
+    G -->|yes| H["Worker-thread POOL (Piscina)<br/>not worker-per-request 🔴"]
+    G -->|native lib exists| I["Native addon / child_process<br/>sharp, ffmpeg, argon2"]
 ```
-        CALL STACK (plates)                 HEAP (warehouse)              OFF-HEAP
-     ┌──────────────────┐              ┌────────────────────────┐      ┌──────────────┐
-     │ serve()          │              │ objects · arrays       │      │ Buffers 🥛   │
-     │ takeOrder()      │  refs ─────▶ │ closures · strings     │      │ (raw bytes)  │
-     │ main()           │              │        ▲               │      └──────────────┘
-     └──────────────────┘              │   GC = cleaner 🧹      │
-      push/pop, LIFO, fast             │   unreachable = swept  │   🟡 heapUsed won't show
-      recursion = plate tower          └────────────────────────┘      Buffer bloat — watch RSS
-           │ too tall
-           ▼ 💥 stack overflow         🔴 LEAK = glasses never returned:
-                                         cache with no cap · listeners never removed ·
-                                         closure gripping a huge object forever.
-                                       🔍 Find: heap snapshots ×2, compare what GREW.
+```js
+import { Worker } from 'node:worker_threads';
+const w = new Worker(new URL('./hash-worker.js', import.meta.url), { workerData:{password} });
+w.on('message', hash=>res.json({hash})); w.on('error', next);
+// Worker: own V8 isolate+loop, parentPort.postMessage(result)
+// Share: structured clone (copy cost) · SharedArrayBuffer+Atomics (careful) · transfer ArrayBuffer (zero-copy move)
+// Limits: resourceLimits { maxOldGenerationSizeMb, maxYoungGenerationSizeMb, stackSizeMb }
+import { monitorEventLoopDelay } from 'node:perf_hooks'; // detect blockage, §17
 ```
+|Option|Isolation|Overhead|🟢 When|
+|---|---|---|---|
+|Worker threads|Thread, shared process memory possible|Low-medium, pool reuse|CPU JS, parse/hash/image-js|
+|child_process|Process|Higher, IPC serialize|Native binary, crash isolation, different runtime|
+|Cluster|Process/core, shared port|Process|Throughput across cores (not single heavy request 🔴)|
+|Queue+service|Full|Network/queue|Long, retryable, scalable separately|
+
+🔵 *"CPU JS blocks everyone; worker pool or queued separate process, main loop stays for I/O."*
 
 ---
 
-## 🔻 ASCII 5 — TypeScript narrowing funnel
+## §8 🚰 Q6 STREAMS + BACKPRESSURE (+Q7 buffers)
 
+```mermaid
+flowchart LR
+    R["Readable<br/>fs 64KB chunks 🔢"] --> T1["Transform<br/>csv parse"] --> T2["Transform<br/>batch 1000 rows"] --> W["Writable<br/>DB insert"]
+    W -.->|"write()=false / drain<br/>✋ slow down"| T2
+    T2 -.->|"pause upstream"| R
+    P["pipeline() = wiring + errors + cleanup 🟢"] -.-> R
 ```
-        unknown / union input  ┌─────────────────────────────┐
-                               │  string | number | Order    │  wide mouth: could be anything
-                               └──────────────┬──────────────┘
-                          typeof x==='string' │  ← guard = sieve
-                               ┌──────────────▼──────────────┐
-                               │  string                     │  narrower…
-                               └──────────────┬──────────────┘
-                          x.kind === 'paid'   │  ← discriminant = colour token 🔴🟢
-                               ┌──────────────▼──────────────┐
-                               │  PaidOrder  ✅ safe to use  │  spout: exact type
-                               └──────────────┬──────────────┘
-                          else branch         ▼  never  ← "impossible" — new variant
-                                                        added? compile ERROR here 💥 (good!)
-   🔵 "Discriminated unions plus a never check make illegal states unrepresentable."
+|Type|Examples|Key API|
+|---|---|---|
+|Readable|fs.createReadStream, req, DB cursor|`data/end/error`, `read()`, async iterator `for await (const chunk of stream)`|
+|Writable|fs.createWriteStream, res, DB sink|`write(chunk)→bool`, `drain`, `end()`, `finish`|
+|Duplex|TCP socket, websocket-ish|Readable+Writable independent|
+|Transform|gzip, CSV parse, batcher|Writable in, Readable out, `_transform(chunk,enc,cb)`, `_flush(cb)`|
+|Object mode|Row/object chunks vs bytes|`objectMode:true`, highWaterMark counts objects|
+
+```js
+import { pipeline } from 'node:stream/promises';
+import { createReadStream } from 'node:fs';
+import { Transform } from 'node:stream';
+let batch=[];
+const toBatch = new Transform({ objectMode:true,
+  async transform(row,_enc,cb){ batch.push(row);
+    if(batch.length>=1000){ await db.insertBatch(batch); batch=[]; } cb(); }, // cb = ask more
+  async flush(cb){ if(batch.length) await db.insertBatch(batch); cb(); } });
+await pipeline(createReadStream('big.csv'), csvParser(), toBatch);
+// 5GB file, flat RAM. Errors propagate, streams destroyed. 🔴 readFile 5GB / collect chunks array
 ```
+|🔢 Number|Value|
+|---|---|
+|Readable default highWaterMark|16KB (16384 bytes); object mode 16 objects|
+|fs.createReadStream chunk|64KB default highWaterMark|
+|Writable default highWaterMark|16KB; `write()` false above it → wait `drain`|
+|Batch size|500–1000 rows/txn typical CSV→DB|
+|HTTP|req/res are streams; `pipeline(req, transform, res)`; respect client disconnect `close`/AbortSignal|
+
+🔴 `.pipe()` alone: errors NOT forwarded, no cleanup → `pipeline` · ignore write() false → memory flood · `split(',')` CSV parse (quoted commas) · no error handler.
+🔵 *"Stream chunks with pipeline, batch writes, respect backpressure — memory flat at any file size."*
+
+### §8.1 Q7 Buffers
+
+```js
+const buf = Buffer.from('héllo','utf8'); buf.length; // BYTES: é=2 bytes, ≠ characters
+buf.toString('base64'); Buffer.from(str,'base64'); Buffer.from(str,'hex');
+Buffer.alloc(1024);        // zero-filled 🟢 default
+Buffer.allocUnsafe(1024);  // 🔴 may contain old memory/secrets; only if fully overwritten
+Buffer.concat([a,b]);      // join chunks; multi-byte char may split across chunks!
+import { StringDecoder } from 'node:string_decoder'; // streamed text decode 🟢
+crypto.timingSafeEqual(a,b); // secret compare, same length; 🔴 === timing leak
+```
+|Fact|Detail|
+|---|---|
+|Where|Off V8 heap (external memory); heapUsed misses buffer bloat → watch RSS/external 🔢|
+|Pool|Small allocUnsafe slices from 8KB pool (Buffer.poolSize=8192); alloc ≥ poolSize/2 gets own allocation|
+|Encodings|utf8 (default), utf16le, latin1/binary, base64, base64url, hex, ascii|
+|Bangla/emoji|`'ঢাকা'.length` = UTF-16 code units; Buffer length = UTF-8 bytes; chunk-wise toString corrupts split chars → decoder/concat|
+|Use|Binary protocols, file/network chunks, crypto, image bytes; NOT normal text logic (strings)|
+
+🔵 *"Buffers = raw bytes off-heap; length is bytes not chars; streamed text needs StringDecoder."*
 
 ---
 
-## 🔢 NUMBER HOOKS — numbers that stick
+## §9 📒 Q8 ESM vs COMMONJS
 
-| 🔢 Hook | Meaning |
-|---------|---------|
-| **1 waiter** | JS thread count. Everything async exists to protect him |
-| **4 helpers** | libuv thread-pool default — fs/DNS/crypto/zlib queue at the 5th job |
-| **6 phases** | Timers·Pending·Idle·Poll·Check·Close — "Tea-Please-I-Poll-Check-Close" |
-| **~1ms** | `setTimeout(0)` real minimum — "0" is a polite lie |
-| **p50 vs p99** | median comfort vs tail pain; interviewers ask p99, amateurs quote average |
-| **64KB chunks** | stream highWaterMark ballpark — pipe sips, never gulps |
-| **N cores = N stalls** | cluster/replicas; DB pool multiplies too: 4 replicas × pool 10 = 40 connections 🟡 |
+| Dimension | ESM `import/export` | CJS `require/module.exports` |
+|---|---|---|
+|Loading|Static analysis, async graph load, top-level await 🟢|Synchronous, dynamic `require(cond?'a':'b')`|
+|Strict mode|Always strict|`'use strict'` opt-in|
+|Globals|No `__dirname/__filename/require/module/exports`|All present|
+|File marker|`"type":"module"` or `.mjs`|No type / `"type":"commonjs"` or `.cjs`|
+|Imports|Extensions required in Node (`./x.js` even if source `.ts` under NodeNext)|Extension optional, folder index resolution|
+|Live bindings|Imported bindings live (readonly view)|Copy of exports object values at require time|
+|Interop|ESM→CJS: `import pkg from 'cjs'` default=module.exports; named imports only if statically detectable|CJS→ESM: dynamic `await import()` safest; `require(esm)` supported recent Node for graphs without top-level await, else `ERR_REQUIRE_ESM` 🔴|
+|JSON|`import data from './x.json' with {type:'json'}` (syntax evolving) / fs read|`require('./x.json')` cached object (mutation shared 🔴)|
+|TS config|`module: NodeNext` + `moduleResolution: NodeNext` (Node ESM rules) or `Bundler` (bundler apps)|`module: commonjs` legacy|
 
-**Mnemonic — race order:** **"Sync, Whisper, VIP, Round"** = sync → nextTick → microtask → macrotask.
-**Mnemonic — shutdown:** **"Stop, Drain, Close, Exit"** (+ force timeout as the lock).
-**Mnemonic — types:** **"unknown = sealed box, any = poison, never = impossible."**
-
----
-
-## 🔴 TRAPS — where candidates fall
-
-- 🔴 `await` in a loop over independent calls = waiter serving tables one-by-one, serially. `Promise.all` — but 🟡 unbounded `Promise.all(10000)` floods DB; cap concurrency.
-- 🔴 Blocking the loop: `readFileSync` in a handler, giant `JSON.parse`, regex catastrophe, bcrypt sync.
-- 🔴 Trusting TS at runtime: `req.body as User` — labels erased, attacker sends anything. zod at boundary.
-- 🔴 `any` spreading like mould: one `any` return poisons every caller. Prefer `unknown` + narrowing.
-- 🔴 `Buffer.allocUnsafe` without filling → old memory (secrets!) leaks into output. Default `alloc`.
-- 🔴 Bytes ≠ characters: `'ঢাকা'.length` counts UTF-16 units, Buffer length counts bytes — emoji/Bangla break naive slicing.
-- 🔴 ESM landmines: no `__dirname` (use `import.meta.url`), file extensions required in imports, CJS/ESM interop default-export surprises.
-- 🔴 Catching programmer errors and continuing in corrupt state. Crash, restart clean (supervisor/container).
-- 🔴 No timeouts on downstream calls → sockets pile up, pool exhausts, p99 dies. Every call gets a deadline.
-- 🔴 In-memory session/cache per replica → user hits another stall, logged out. Externalise state.
-- 🔴 SIGTERM handler that never exits / exits instantly mid-request. Drain with a force timeout.
-- 🔴 Interface-vs-type dogma. Senior answer: capabilities + consistency, not religion.
-
-## 🟢 USE WHEN — fast decisions
-
-- 🟢 **Node** for I/O-heavy: APIs, realtime, proxies, BFF. **Not** CPU-heavy in-process → worker threads / queue / another service.
-- 🟢 **Worker pool** for repeated CPU jobs; **queue + separate service** when jobs are long or must survive restarts.
-- 🟢 **Streams + pipeline** for anything file-sized; **batch** the writes.
-- 🟢 **Discriminated union** for state machines: order status, payment result, fetch state.
-- 🟢 **Pick-then-Partial**: `Partial<Pick<User,'name'|'email'>>` for safe PATCH bodies — never `Partial<User>` (id/role sneak in 🔴).
-
----
-
-## 🔵 INTERVIEW LINES — say these verbatim
-
-- 🔵 "Node is one waiter with many tables: a single JS thread, non-blocking I/O via libuv, so it scales on connections, not on CPU."
-- 🔵 "Microtasks and nextTick drain fully between callbacks; setImmediate yields to I/O, recursive nextTick starves it."
-- 🔵 "The libuv thread pool defaults to four and serves fs, DNS, crypto and zlib — network I/O doesn't use it."
-- 🔵 "For a 5GB CSV I stream with pipeline and backpressure, batching inserts — memory stays flat."
-- 🔵 "TypeScript types are erased at runtime, so I validate untrusted input with zod at the boundary."
-- 🔵 "I model states as discriminated unions and prove exhaustiveness with a never check."
-- 🔵 "Operational errors I handle; programmer errors crash the process to a clean restart."
-- 🔵 "Graceful shutdown: stop accepting, drain in-flight, close pools, exit before the force timeout."
-- 🔵 "For p99 I split time first — app, DB, downstream, loop delay, GC — then fix the biggest slice, never guess."
-
----
-
-## ⏱️ 60-SECOND RECALL DRILL — walk the cha stall 🚶
-
+```js
+import { fileURLToPath } from 'node:url';
+const __dirname = fileURLToPath(new URL('.', import.meta.url)); // ESM shim
+import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);
+const mod = await import('./esm-only.mjs'); // from CJS
 ```
- 0s  🧑 WAITER    "1 thread, never waits" + blocking = frozen waiter picture
-10s  🎡 WHEEL     Tea-Please-I-Poll-Check-Close + VIP whisper between every callback
-20s  🏁 RACE      Sync ▶ nextTick ▶ micro ▶ timer/immediate; starvation warning
-30s  🔥 BACK ROOM libuv + 4 helpers (fs/DNS/crypto/zlib, NOT sockets); CPU → workers
-40s  🚰 PIPE      streams + backpressure + pipeline; heap vs stack vs Buffer
-50s  🏷️ LABELS   funnel narrowing, unknown/any/never, zod bouncer at the door
-60s  🔒 CLOSING   Stop-Drain-Close-Exit + p99 split-the-time — stall closed, cha done 🍵
+🔴 Package flips ESM-only → prod boot crash; test startup in CI · default-export double-wrap `mod.default.default` · mixing systems randomly.
+🔵 *"ESM static+async+top-level await; CJS sync require; interop direction matters — one system per project, test boot."*
+
+---
+
+## §10 🏷️ Q9–Q13 TYPESCRIPT COCKPIT
+
+### §10.1 Q9 interface vs type
+
+| | `interface` | `type` |
+|---|---|---|
+|Shapes|Object/function/class contracts|`Anything`: union, primitive, tuple, mapped, conditional, template literal|
+|Extend|`extends A,B`; class `implements`|Intersection `A & B`|
+|Declaration merging|✅ Same name merges (lib augmentation)|🔴 Duplicate identifier error|
+|Computed|🔴 No union/mapped directly|✅ `type Keys = keyof T` etc.|
+|Error messages|Often cleaner named shape|Can expand huge inline|
+|🟢 Rule|Public object contracts, implements|Unions/compositions/DTO derivations. Consistent > dogma; runtime: BOTH erased|
+
+```ts
+interface User { id:number; name:string }
+interface Admin extends User { role:'admin' }
+interface User { email:string } // merging adds email
+type Id = string|number;
+type Result<T> = {ok:true;data:T}|{ok:false;error:string};
+type Pair = [string,number];
 ```
 
-**Pass =** you saw the waiter, the wheel and the pipe without reading a paragraph. Stuck at a table? That table is today's revision. 🔁
+### §10.2 Q10 Generics
+
+```ts
+function first<T>(items:T[]): T|undefined { return items[0]; }
+first([1,2,3]); // T=number inferred      first(['a']); // T=string
+function getProp<T,K extends keyof T>(obj:T,key:K): T[K] { return obj[key]; }
+getProp({id:1,name:'R'},'name'); // string; 'nope' compile error
+async function apiGet<T>(url:string): Promise<T> { /* fetch; cast inside = trust, validate runtime */ }
+class Repository<T extends {id:number}> { /* constrained */ }
+type Box<T=string> = { value:T };            // default type param
+const id = <T,>(x:T)=>x;                     // .tsx generic arrow comma
+```
+🔴 `<T>` only in return + cast inside = fake safety · generic everything unreadable · `any` instead of generic.
+🔵 *"Generics preserve type relationships; `K extends keyof T` constrains without any."*
+
+### §10.3 Q11 Unions, discriminated unions, narrowing funnel
+
+```
+ unknown/union  ┌──────────────────────────┐  string|number|Payment
+                └────────────┬─────────────┘
+        typeof / in / instanceof / Array.isArray / equality / discriminant
+                ┌────────────▼─────────────┐  Payment narrowed by status tag
+                └────────────┬─────────────┘
+                     switch(p.status) cases…
+                else ▼ never ← new variant unhandled = COMPILE ERROR 💥 good
+```
+```ts
+type Payment =
+  | { status:'pending' }
+  | { status:'paid'; paidAt:Date; txnId:string }
+  | { status:'failed'; reason:string };
+function label(p:Payment):string { switch(p.status){
+  case 'pending': return 'Waiting';
+  case 'paid': return `Paid ${p.txnId}`;       // narrowed
+  case 'failed': return p.reason;
+  default: { const _exhaustive:never=p; return _exhaustive; } } }
+function isUser(x:unknown): x is User {        // type guard (you vouch for logic!)
+  return typeof x==='object' && x!==null && 'email' in x; }
+function assertUser(x:unknown): asserts x is User { if(!isUser(x)) throw new Error('bad'); }
+```
+|Narrowing tool|Narrows|
+|---|---|
+|`typeof x==='string'`|Primitives (null is 'object' 🔴 check separately)|
+|`instanceof Error/Date/class`|Class instances; cross-realm/worker copies fail|
+|`'key' in obj`|Property presence union|
+|`Array.isArray(x)`|Array vs other|
+|Equality `x===null`, discriminant `x.kind==='ok'`|Literal union members|
+|Truthiness `if(x)`|Removes null/undefined/''/0/false 🟡 0/'' may be valid|
+|Custom guard `x is T`, assertion `asserts x is T`|Anything — compiler trusts you 🔴 wrong guard = lie|
+|Control flow|Assignment, early return, `?.`/`??` chains narrow; closure capture can lose narrowing (let vs const)|
+
+🔴 Optional-everything mega-interface (`paidAt?;reason?` allows invalid combos) · `as Payment` bypass · `!` non-null assertion everywhere.
+🔵 *"Discriminated unions + never check: illegal states unrepresentable, exhaustiveness compile-proven."*
+
+### §10.4 Q12 Utility types mega-grid
+
+| Utility | Transform | Example |
+|---|---|---|
+|`Partial<T>`|All props optional|PATCH body (after Pick!)|
+|`Required<T>`|All props required|Undo Partial|
+|`Readonly<T>`|All props readonly (shallow 🔴 nested mutable)|Config object|
+|`Record<K,V>`|Map type|`Record<'admin'\|'member',string[]>`|
+|`Pick<T,K>`|Keep keys|`Pick<User,'id'\|'name'>` public view|
+|`Omit<T,K>`|Drop keys|`Omit<User,'id'\|'passwordHash'>` create DTO|
+|`Exclude<U,X>`|Remove union members|`Exclude<Status,'draft'>`|
+|`Extract<U,X>`|Keep union members|`Extract<Payment,{status:'paid'}>`|
+|`NonNullable<T>`|Strip null/undefined|After guard|
+|`Parameters<F>` / `ReturnType<F>`|Function args tuple / return|Derive from handler|
+|`ConstructorParameters<C>` / `InstanceType<C>`|Class ctor args / instance|Factories|
+|`Awaited<T>`|Unwrap Promise recursively|`Awaited<ReturnType<typeof fetchUser>>`|
+|`Uppercase/Lowercase/Capitalize/Uncapitalize<S>`|String literal transforms|Event name mapping|
+|`ThisParameterType/OmitThisParameter/ThisType`|this-typing|Library authoring|
+|`NoInfer<T>` (TS 5.4)|Block inference site|Generic defaults safety|
+|Mapped/conditional (build own)|`{ [K in keyof T]: T[K]\|null }`, `T extends U ? X : Y`, `infer`|DeepPartial, DeepReadonly, Flatten|
+|`keyof T`, `T[K]`, `typeof value`|Keys, indexed access, value→type|Single source of truth derivations|
+
+```ts
+interface User { id:number; name:string; email:string; passwordHash:string }
+type CreateUser = Omit<User,'id'|'passwordHash'>;
+type UpdateUser = Partial<Pick<User,'name'|'email'>>; // 🟢 Pick-then-Partial
+type PublicUser = Pick<User,'id'|'name'>;
+// 🔴 Partial<User> update allows id/isAdmin-shaped fields to slip review
+```
+🔵 *"Derive create/update/public DTOs from one source; pick safe fields before Partial."*
+
+### §10.5 Q13 unknown/any/never, strict, zod boundary
+
+| Type | Meaning | Use |
+|---|---|---|
+|`any`|Checking OFF, contagious to callers ☠️|Temporary migration escape + comment only|
+|`unknown`|Anything, prove before use 📦|External input, catch variable (strict), JSON.parse result|
+|`never`|Impossible/empty|Exhaustiveness, function never returns (throw/loop)|
+|`void`|No useful return|Callbacks; ≠ undefined exactly|
+|`object` / `{}`|Non-primitive / almost anything 🔴|Prefer Record<string,unknown> for dictionaries|
+
+```ts
+import { z } from 'zod';
+const CreateOrder = z.object({
+  customerId: z.number().int().positive(),
+  items: z.array(z.object({ productId:z.number(), qty:z.number().min(1) })).min(1),
+  note: z.string().max(500).optional(),
+});
+type CreateOrderInput = z.infer<typeof CreateOrder>; // schema = source of truth
+const data = CreateOrder.parse(req.body);  // throws ZodError → 422; data typed+trusted
+const safe = CreateOrder.safeParse(req.body); // {success,data|error} no throw
+// env: z.object({PORT:z.coerce.number(), DATABASE_URL:z.string().url()}).parse(process.env)
+```
+|tsconfig strict family 🔢|`strict:true` enables: strictNullChecks, noImplicitAny, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, noImplicitThis, alwaysStrict, useUnknownInCatchVariables. Add: `noUncheckedIndexedAccess` (arr[i] → T\|undefined 🟢), `exactOptionalPropertyTypes`, `noFallthroughCasesInSwitch`, `forceConsistentCasingInFileNames`|
+|---|---|
+|Boundary rule|req.body/params/query, env, queue msg, webhook, DB JSON, third-party API = `unknown` → zod/valibot/ajv validate → typed inside. `as User` on input = lying 🔴|
+|Catch|`catch(e)` e:unknown → `e instanceof Error ? e.message : String(e)`|
+
+🔵 *"Types erased at runtime: external input is unknown, zod validates, TS type inferred from schema."*
+
+---
+
+## §11 💥 Q14 ERROR HANDLING
+
+```mermaid
+flowchart TD
+    E["Error occurs"] --> Q{"Operational?<br/>expected: 404·validation<br/>timeout·downstream 5xx"}
+    Q -->|yes| H["Handle: map status/code<br/>log w/ requestId, retry if<br/>transient+idempotent+backoff+jitter"]
+    Q -->|no: programmer bug<br/>TypeError·invariant broken| C["Log fatal → graceful shutdown<br/>exit 1 → supervisor restarts clean<br/>🔴 do NOT continue corrupt"]
+    H --> R["Client: safe error shape<br/>no stack/SQL/secrets"]
+```
+```js
+app.get('/orders/:id', async (req,res,next)=>{ try{
+  const order = await getOrder(req.params.id);
+  if(!order) return res.status(404).json({error:'not_found'});
+  res.json(order);
+} catch(err){ next(err); } });                 // Express4: async reject NOT auto-caught 🔴
+app.use((err,req,res,_next)=>{ logger.error({err,requestId:req.id});
+  res.status(err.status??500).json({error:'internal'}); });
+process.on('unhandledRejection', err=>{ logger.fatal(err); shutdown(1); }); // default: crash (Node15+)
+process.on('uncaughtException', err=>{ logger.fatal(err); shutdown(1); });
+// Every external call: timeout — AbortController / client timeout; no timeout = hang forever 🔴
+const res = await fetch(url,{ signal: AbortSignal.timeout(3000) }); // 🔢 3s example budget
+```
+|Rule|Detail|
+|---|---|
+|Error types|Throw `Error` subclasses w/ code/status/cause (`new Error('x',{cause})`); 🔴 throw string (no stack)|
+|Retry|Transient (timeout, 502/503, ECONNRESET) + idempotent only; exponential backoff+jitter, max attempts, deadline; 🔴 retry 4xx/validation, retry non-idempotent POST w/o idempotency key|
+|Circuit breaker|Downstream failing → open fast-fail, half-open probe; prevents pile-up/pool exhaustion|
+|Promise combinators|`all` fail-fast · `allSettled` partial success · `race` timeout · `any` first success|
+|Domains/ALS|AsyncLocalStorage for requestId context across awaits (logging/tracing), not global vars|
+|Client shape|Stable `error.code`, message safe, requestId for support; stack server-log only|
+
+🔵 *"Operational handled+mapped; programmer = log+restart; every external call timed out."*
+
+---
+
+## §12 🧠 Q15 MEMORY — stack/heap/off-heap, leaks, flags
+
+```
+ CALL STACK (plates)        HEAP (warehouse, GC 🧹)          OFF-HEAP
+ serve()                    objects·arrays·closures          Buffers, ArrayBuffers
+ takeOrder()  ──refs──▶     strings·Maps                     native addon memory
+ main()                     ▲ unreachable = swept            heapUsed misses this 🔴
+ LIFO, recursion tower      │ baseline rising = LEAK         watch RSS + external
+ too tall → RangeError 💥   sawtooth up/down = healthy GC
+```
+### §12.1 🔢 Memory numbers + flags
+
+| Knob | Default / typical | Note |
+|---|---|---|
+|`--max-old-space-size=MB`|V8 heap limit; 64-bit Node default ~2–4GB depending version/RAM, container-aware in modern Node|Set explicitly in containers: e.g. 75% of memory limit; raising ≠ leak fix 🔴|
+|`--max-semi-space-size`|Young gen sizing|GC tuning only with measurement|
+|Stack size|~984KB default thread stack (`--stack-size` KB)|Deep recursion → RangeError: Maximum call stack|
+|`process.memoryUsage()`|`rss, heapTotal, heapUsed, external, arrayBuffers`|Trend baseline, not single sample|
+|GC|Scavenge (young, frequent, short) + Mark-Compact (old, longer pauses)|`--expose-gc` manual gc() debugging only; `--trace-gc`|
+|Container OOM|RSS > cgroup limit → SIGKILL (exit 137 🔢)|Heap limit must respect cgroup, leave room off-heap+overhead|
+
+### §12.2 Leak causes + hunt
+
+| Cause | Fix |
+|---|---|
+|Unbounded Map/cache/array growing per request|Bounded LRU max+TTL (`lru-cache {max:1000,ttl:60_000}`) or Redis|
+|Event listeners added per request/connection, never removed|Remove on close; `setMaxListeners` warning = symptom not fix; check `listenerCount`|
+|Closures capturing large scope, timers/intervals never cleared|Clear interval, scope narrow, WeakMap/WeakRef for caches keyed by object|
+|Global request data, accumulating logs/queues in memory|Bound queues, stream logs, backpressure|
+|Streams/sockets not destroyed on error/disconnect|pipeline cleanup, AbortSignal, close handlers|
+|Hunt method|Monitor heapUsed/RSS trend → reproduce → `--inspect` heap snapshots ×2–3, compare retained/grew → allocation timeline; clinic/heapdump; fix → flat baseline proof|
+
+🔵 *"Leaks = unbounded caches/listeners/timers holding refs; heap snapshot diff proves, bound every cache."*
+
+---
+
+## §13 🔒 Q16 GRACEFUL SHUTDOWN
+
+```mermaid
+sequenceDiagram
+    participant K as K8s/orchestrator
+    participant LB as Load balancer
+    participant A as App
+    participant DB as DB/Queue
+    K->>A: SIGTERM (terminationGracePeriod starts, e.g. 30s 🔢)
+    A->>LB: readiness 503 (stop new traffic)
+    A->>A: server.close() stop accepting
+    A->>A: drain in-flight (keep-alive idle: closeIdleConnections)
+    A->>DB: finish/release jobs, close pools
+    A->>K: exit 0 before deadline
+    Note over A: force timeout 25s → exit 1<br/>before SIGKILL 🔴 mid-write
+```
+```js
+let shuttingDown=false;
+async function shutdown(signal){ if(shuttingDown) return; shuttingDown=true;
+  logger.info({signal},'draining');
+  server.close(async()=>{ await db.end(); await queue.close(); process.exit(0); });
+  server.closeIdleConnections?.();
+  setTimeout(()=>process.exit(1),25_000).unref(); } // < grace period
+process.on('SIGTERM',()=>shutdown('SIGTERM'));
+process.on('SIGINT',()=>shutdown('SIGINT'));
+// health: /healthz liveness (process up) vs /readyz readiness (503 when draining/deps down)
+```
+🔴 Instant exit(0) drops requests · no force timeout → SIGKILL · forget workers/consumers/websockets · readiness=liveness conflated (kills draining pod).
+🔵 *"SIGTERM: fail readiness, stop accepting, drain in-flight+jobs, close pools, exit before kill deadline."*
+
+---
+
+## §14 🏪 Q17 CLUSTER vs REPLICAS + HTTP defaults
+
+| | Cluster (1 machine) | Containers/replicas (cloud 🟢 default) | Worker threads |
+|---|---|---|---|
+|Unit|Forked processes, shared port (round-robin Linux)|N pods/instances behind LB|Threads in 1 process|
+|Cores|1 process/core JS|Scale horizontal, rolling deploy|Parallel CPU in-process|
+|Crash|Primary reforks worker|Orchestrator restarts replica|Worker error ≠ process death (handle)|
+|State|🔴 In-process state per worker|🔴 Same: externalise Redis/DB/object storage|SharedArrayBuffer possible|
+|Use|Single VM, PM2 cluster mode|K8s/compose/cloud; readiness+SIGTERM §13|CPU tasks §7|
+
+```js
+import cluster from 'node:cluster'; import os from 'node:os';
+if(cluster.isPrimary){ for(let i=0;i<os.availableParallelism();i++) cluster.fork();
+  cluster.on('exit',()=>cluster.fork()); } else startServer();
+```
+|🔢 Math/trap|Rule|
+|---|---|
+|DB connections|replicas × pool-per-replica ≤ DB max. 10×20=200 > limit → queue/timeout. Budget pool small (e.g. 5–10/replica) + PgBouncer|
+|Rate limit/session/cache in memory|4 replicas = 4× limit / random logout → Redis|
+|Local uploads|Lost on other replica → S3/object storage|
+|Sticky sessions|Only if unavoidable; websockets + Redis adapter preferred|
+|HTTP server defaults|keepAliveTimeout 5s 🔢, headersTimeout 60s, requestTimeout 300s (Node 18+), maxHeaderSize 16KB; tune vs LB idle timeout (LB > app keep-alive or race 502s)|
+|Socket/pool client|Undici/fetch Agent connections per origin; set timeouts connect/headers/body|
+
+🔵 *"Replicas behind LB, state in Redis/DB, DB connections budgeted across replicas."*
+
+---
+
+## §15 📈 Q18 p99 DEBUGGING — split the time
+
+```
+p50 median ──────●          average hides tail 🔴
+p95 ────────────────●       p99: 1% slower than this
+p99 ──────────────────────● 4s ← users remember THIS
+p999 ─────────────────────────────●
+```
+|Step|Check|Tool/signal|
+|---|---|---|
+|1 Confirm|Which route, since when, deploy/traffic correlation, p50 vs p99 gap|APM, logs requestId, deploy markers|
+|2 Split|App vs DB vs downstream vs queue-wait time|OpenTelemetry tracing spans|
+|3 Loop delay|High → CPU block/sync/huge JSON/regex|`monitorEventLoopDelay({resolution:20})`, percentile(99)/1e6 ms; CPU prof `--cpu-prof`, clinic flame|
+|4 GC|Pauses, heap growth, allocation churn, leak|memoryUsage trend, `--trace-gc`, heap snapshot|
+|5 DB|Slow query, lock waits, pool queue|Slow log, EXPLAIN ANALYZE, pool metrics active/idle/waiting|
+|6 Downstream|Timeouts, retry multiplication, no breaker|Span times, retry counts, deadline budgets|
+|7 Infra|CPU throttling cgroup, noisy neighbour, DNS/TLS, LB|Container CPU metrics, dns timing|
+|8 Verify|Fix biggest slice, re-measure p99 under load|Load test realistic data/concurrency|
+
+```js
+import { monitorEventLoopDelay } from 'node:perf_hooks';
+const h=monitorEventLoopDelay({resolution:20}); h.enable();
+setInterval(()=>logger.info({p99LoopMs:h.percentile(99)/1e6}),30_000);
+```
+🔴 Optimise from average · add cache/cluster blindly · retry storm client×server · no timeout = tail ∞ · load-test happy path only.
+Scenario: p99 spike every minute = cron/report in same process blocks loop+pool → separate worker.
+🔵 *"Split p99 across app/DB/downstream with tracing; check loop delay, GC, locks, pools — then fix biggest slice."*
+
+---
+
+## §16 ⚖️ DECISION TREES
+
+```
+SLOW? loop delay high→CPU/sync→worker/chunk · DB span high→query/index/pool ·
+ downstream high→timeout/breaker/cache · GC high→allocations/leak · queue wait→scale workers
+PARALLEL? independent I/O→Promise.all bounded · partial ok→allSettled · CPU→worker pool ·
+ cores→replicas · long/retryable→queue service
+DATA SIZE? file-sized→stream pipeline · row set→batch/cursor · tiny→readFile/JSON fine
+TYPE? state→discriminated union · DTO→Pick/Omit/Partial · boundary→unknown+zod ·
+ reusable relation→generic · contract→interface
+ERROR? operational→handle/map/retry-if-idempotent · programmer→crash+restart
+SCALE? state external? pool math done? SIGTERM drain? readiness separate? → replicas
+```
+
+## §17 🔴 TRAP WALL
+
+- 🔴 Serial `await` loop independent calls; unbounded `Promise.all(10000)` floods DB.
+- 🔴 Blocking handler: readFileSync, giant JSON.parse, sync bcrypt, ReDoS regex.
+- 🔴 Recursive nextTick/microtask starves I/O; setTimeout(0)>setImmediate claim top-level.
+- 🔴 Thread pool runs my JS / raise UV for CPU JS / dns.lookup vs resolve confusion.
+- 🔴 Collect stream chunks into array; ignore write()=false; pipe w/o error forwarding.
+- 🔴 `allocUnsafe` leak; bytes≠chars; chunk toString splits Bangla/emoji.
+- 🔴 ESM `__dirname`, missing extensions, ERR_REQUIRE_ESM boot crash.
+- 🔴 `req.body as User`; any contagion; Partial<User> PATCH; guard that lies.
+- 🔴 Empty catch; throw string; leak stack; retry 4xx/non-idempotent; no timeouts.
+- 🔴 Raise heap as leak fix; unbounded Map cache; listeners never removed.
+- 🔴 SIGTERM instant-exit or never-exit; readiness=liveness.
+- 🔴 In-memory session/rate-limit per replica; pool multiplication; local uploads.
+- 🔴 Average latency; cluster fixes single CPU request; worker-per-request.
+
+## §18 🔵 INTERVIEW LINES (verbatim bank)
+
+- 🔵 "One waiter, many tables: single JS thread, non-blocking I/O via libuv — scales connections, not CPU."
+- 🔵 "nextTick/microtasks drain between callbacks; setImmediate yields to I/O, recursive nextTick starves it."
+- 🔵 "Thread pool default 4: fs, dns.lookup, crypto, zlib — not network sockets."
+- 🔵 "5GB CSV: pipeline stream, batch 1000, backpressure, flat memory."
+- 🔵 "Buffers raw bytes off-heap; decoder for streamed text."
+- 🔵 "ESM static/async vs CJS sync; interop direction, one system, test boot."
+- 🔵 "Interface contracts merge; type does unions — consistent, not religion."
+- 🔵 "Generics preserve relationships, keyof constraints keep safety."
+- 🔵 "Discriminated union + never exhaustiveness."
+- 🔵 "Pick safe fields, then Partial." · "unknown+zod at boundary; types erased."
+- 🔵 "Operational handle, programmer crash-restart, timeouts everywhere."
+- 🔵 "Bounded caches, snapshot-diff leak proof." · "Stop-Drain-Close-Exit."
+- 🔵 "Replicas, external state, pool math." · "p99: split time first, never guess."
+
+## §19 ⏱️ 60-SECOND RECALL + DRILLS
+
+```
+0s 🧑 WAITER 1 thread never waits; blocking=frozen waiter
+10s 🎡 WHEEL Tea-Please-I-Poll-Check-Close + whisper between callbacks
+20s 🏁 RACE sync▶nextTick▶micro▶timer/immediate; I/O-cb immediate wins; starvation
+30s 🔥 BACK ROOM libuv 4 helpers fs/dns.lookup/crypto/zlib NOT sockets; CPU→workers
+40s 🚰 PIPE pipeline+backpressure+batch; heap/stack/Buffer; leak=glasses
+50s 🏷️ LABELS funnel, discriminated union+never, unknown/any/never, zod bouncer
+60s 🔒 Stop-Drain-Close-Exit + p99 split-time. Stall closed 🍵
+```
+|Drill|Answer|
+|---|---|
+|Top-level order sync/timer/promise/nextTick/immediate|sync→nextTick→promise→timer/immediate either|
+|I/O cb timer0 vs immediate|Immediate always (check after poll)|
+|Recursive nextTick|Starves timers/I/O 100% CPU; yield setImmediate|
+|20 parallel scrypt+fs default|Pool 4 queues rest; UV_THREADPOOL_SIZE pre-start|
+|5GB CSV row-by-row await|Stream+pipeline+batch 500–1000+idempotent upsert|
+|`req.body as User` safe?|No, assertion lie; unknown+zod|
+|Add refunded variant, forget case|never check compile-fails|
+|Deploy drops requests|SIGTERM+readiness503+drain+close+force timeout<grace|
+|Heap baseline rises, Map cache|Bounded LRU/TTL or Redis; snapshot diff proof|
+|Avg fine p99 5s loop-delay p99 2s|Main thread blocked; CPU profile→worker/queue|
+
+## §20 ✅ COVERAGE CHECKLIST Q#→§ (all 18 encoded)
+
+| Q | Topic question | § | Q | Topic question | § |
+|---|---|---|---|---|---|
+|Q1|Event loop phases|§3|Q10|Generics constrain/infer|§10.2|
+|Q2|nextTick/micro/immediate predict|§4|Q11|Union/discriminated/narrowing|§10.3|
+|Q3|libuv thread pool default|§5|Q12|Utility types|§10.4|
+|Q4|Non-blocking I/O good/bad|§6|Q13|unknown/any/never/strict/zod|§10.5|
+|Q5|CPU-bound + worker threads|§7|Q14|Error handling/rejection|§11|
+|Q6|Streams/backpressure 5GB CSV|§8|Q15|Memory leaks finding|§12|
+|Q7|Buffers/encoding traps|§8.1|Q16|Graceful shutdown SIGTERM|§13|
+|Q8|ESM vs CommonJS|§9|Q17|Cluster/containers/replicas|§14|
+|Q9|interface vs type|§10.1|Q18|p99 latency debugging|§15|
+|—|Drills/exit/interview lines|§16–19|—|Memory limits/flags|§12.1|
+
+- [ ] Phases in order + drain rule; predict Ex.1–5 outputs cold.
+- [ ] Pool 4 users/non-users; resize pre-start; starvation fix.
+- [ ] Promise.all bounded vs serial vs allSettled; CPU decision tree.
+- [ ] Pipeline CSV design; buffer bytes/decoder/allocUnsafe.
+- [ ] ESM/CJS interop + __dirname shim.
+- [ ] interface/type, generics, union+never, utility grid, Pick-then-Partial.
+- [ ] unknown+zod boundary; strict flags; catch unknown.
+- [ ] Operational vs programmer; timeouts/retry/breaker.
+- [ ] Leak hunt + heap flags; shutdown sequence; pool math; p99 split.
+- [ ] Said every 🔵 line aloud without reading.

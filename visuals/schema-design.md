@@ -1,329 +1,708 @@
-# 📜 Schema Design — Visual Memory Sheet
-🏠 **Memory Palace: LAND REGISTRY OFFICE (dolil / khatian)** — every table is a registered deed. A schema = promises the registry enforces forever, even when the clerk (app code) is rushed or bypassed. Walk: enquiry desk (access patterns) → deed shelves (entities) → map room (relationships) → seal desk (constraints) → index cabinet → archive vault (audit) → renovation wing (migrations).
-> Legend: 🟣 metaphor scene | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 interview line (say aloud) | 🔢 number hook | 🏠 memory-palace room
+# 📜 Schema Design — COCKPIT / PERIODIC TABLE (answer ANY schema question from this sheet alone)
+🏠 **Memory Palace: LAND REGISTRY OFFICE** (small anchor only) — table=registered deed, schema=promises DB enforces forever even when app clerk is rushed/bypassed.
+> Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud | 🔢 number | S# = coverage map at end (S1–S25 = every topic Q, in order)
+> **GOLDEN RULE: correct facts ONCE · invalid states IMPOSSIBLE · top queries FAST by construction.** PG first, MySQL noted.
 
-## 👁️ ONE GLANCE — whole schema design on one registry wall
+## 👁️ ONE GLANCE — whole schema design in one wall
 ```
-┌──────────────────── LAND REGISTRY OFFICE ────────────────────┐
-│ ENQUIRY DESK      DEED SHELVES       MAP ROOM      SEAL DESK │
-│ access patterns   entities +         1:N FK many   PK/UNIQUE │
-│ FIRST (top 3-5    lifecycle status   N:N junction  FK/CHECK  │
-│ queries, volume)  identity           qty on link   NOT NULL  │
-│ INDEX CABINET     ARCHIVE VAULT      TENANT FLOORS RENOVATE  │
-│ index per query   audit + approval   shared/schema expand→   │
-│ equality→range    ledger, soft-del   /DB-per-tenant contract │
-└──────────────────────────────────────────────────────────────┘
-   GOLDEN RULE: correct facts ONCE · invalid states IMPOSSIBLE · top queries FAST by construction
+┌──────────────────────── LAND REGISTRY COCKPIT ────────────────────────┐
+│ RITUAL   patterns→entities/lifecycle→cardinality→constraints→indexes  │
+│          →audit/soft-delete→migration   (narrate aloud, never silent) │
+│ KEYS     bigint surrogate PK · business UNIQUE · FK CASCADE owned /   │
+│          RESTRICT history · CHECK/NOT NULL · status TEXT+CHECK        │
+│ TYPES    money NUMERIC(12,2) never float · TIMESTAMPTZ UTC / DATE     │
+│ ERP      RBAC codes+branch scope · stock ledger+balance same txn ·    │
+│          order≠invoice≠payment+allocations · journal Dr=Cr reversal  │
+│          payroll snapshot+effective-dated · approval/audit append-only│
+│ TENANCY  shared+tenant_id+RLS many-small · DB-per-tenant few-large    │
+│ EVOLVE   expand→dual-write batch→contract · CONCURRENTLY · lock_timeout│
+└────────────────────────────────────────────────────────────────────────┘
 ```
-| Registry object | Schema | One-line truth |
+| Anchor | Schema | One-line truth |
 |---|---|---|
 | 🗣️ Enquiry desk | Access patterns | Design for real screens/queries first |
-| 📜 Deed (dolil) | Entity + lifecycle | Identity + legal status transitions |
-| 🗺️ Mouza map | Relationships/cardinality | FK on many side; N:N = junction deed |
-| 🔏 Official seal | Constraints | Bad data impossible, even under race |
-| 💰 Taka in ledger book | NUMERIC money | Exact paisa; float drifts |
-| 🕐 Registry clock (UTC) | TIMESTAMPTZ / DATE | Instants UTC, calendar facts DATE |
-| 🎫 Pass counter | RBAC | Users→roles→permissions; check codes |
-| 📒 Stock khata | Movements ledger | Append-only history + cached balance |
-| 🧾 Order/invoice/payment | Money flow | Intent / receivable / cash + allocations |
-| ⚖️ Double-entry khata | Journal Dr = Cr | Books prove themselves |
+| 📜 Deed | Entity+lifecycle | Identity + legal transitions |
+| 🗺️ Mouza map | Cardinality | FK many side; N:N junction, qty on link |
+| 🔏 Seal | Constraints | Bad data impossible under race |
+| 📒 Khata | Ledger | Append-only history + cached balance |
 | 🏢 Tenant floors | Multi-tenancy | tenant_id + composite FK + RLS |
-| 🏗️ Renovation wing | Expand–contract | Old + new code both work, always |
+| 🏗️ Renovation | Expand–contract | Old+new code both work always |
 
-## 🗺️ HERO MAP — the schema ritual (run aloud, every time)
+## 🗺️ HERO MAP — schema ritual (run aloud every time)
 ```mermaid
 flowchart LR
-    A["1 Access patterns<br/>top queries and volume"] --> B["2 Entities<br/>identity and lifecycle"]
-    B --> C["3 Relationships<br/>1 to N and N to N junction"]
-    C --> D["4 Keys and constraints<br/>make invalid impossible"]
-    D --> E["5 Indexes<br/>one per access pattern"]
-    E --> F["6 Audit and soft delete<br/>who changed what"]
-    F --> G["7 Migration<br/>evolve without downtime"]
+    A["1 Access patterns<br/>top 3 to 5 reads and writes<br/>frequency, latency, growth"] --> B["2 Entities<br/>identity, business key<br/>lifecycle and transitions"]
+    B --> C["3 Relationships<br/>1 to 1, 1 to N, N to N junction<br/>attributes on the link"]
+    C --> D["4 Keys and constraints<br/>PK, FK actions, UNIQUE, CHECK<br/>invalid states impossible"]
+    D --> E["5 Indexes<br/>one per access pattern<br/>equality then range or order"]
+    E --> F["6 Audit and soft delete<br/>who changed what, recovery<br/>append-only where money"]
+    F --> G["7 Migration and evolution<br/>expand contract, backfill batches<br/>no downtime, no data loss"]
 ```
-🔢 **Ritual hook: "Ask, Name, Link, Seal, Index, Archive, Renovate"** — 7 rooms, same order, narrate it. 🔴 Drawing 15 tables in silence for 10 min = fail signal. Asking 3 clarifying questions first = senior signal ✔.
+🔢 **"Ask, Name, Link, Seal, Index, Archive, Renovate"** · 🔴 15 tables in silence 10 min = fail · 🟢 3 clarifying questions first = senior signal.
 
-## 1️⃣ 🗣️ The ritual rooms — what happens in each
-| # | Room | Decide here | 🟣 Scene |
+## 1️⃣ RITUAL ROOMS + ACCESS PATTERNS (S1–S2)
+| # | Room | Decide | Concrete output |
 |---|---|---|---|
-| 1 | Enquiry desk | Top 3–5 reads/writes, frequency, latency, growth | "Branch pending orders, newest, 20/page, 500×/day" |
-| 2 | Deed shelves | Entity vs attribute; surrogate id + business key; status lifecycle + legal transitions | Order: pending→paid→shipped→delivered / cancelled |
-| 3 | Map room | 1:1 / 1:N / N:N; relationship attributes | qty lives on the link, not order/product |
-| 4 | Seal desk | PK, FK delete actions, UNIQUE, CHECK, NOT NULL, DEFAULT | Seal refuses invalid deed |
-| 5 | Index cabinet | One index per hot pattern, equality→range/order | `(branch_id, status, created_at DESC)` |
-| 6 | Archive vault | Audit, history, soft-delete, recovery, proof | Who changed price, when, old→new |
-| 7 | Renovation | 6-month evolution, no downtime/data loss | Expand–contract (see §9) |
-
-🔵 *"I start from access patterns — top reads/writes with frequency and latency — then derive entities, keys, and indexes."*
-🔵 *"For each entity I decide identity, lifecycle states, and legal transitions, then encode them as constraints."*
-
-### 🗺️ ER picture — the ERP mouza map (crow's foot in ASCII)
+| 1 | Enquiry desk | top 3–5 reads/writes, who, frequency, latency, page size, growth, retention | "branch pending orders newest 20/page 500×/day" · "order detail+items+customer hot" · "daily revenue/branch report" |
+| 2 | Deed shelves | entity vs attribute; surrogate id + business key; status lifecycle + legal transitions | order pending→paid→shipped→delivered/cancelled |
+| 3 | Map room | 1:1/1:N/N:N/self; relationship attributes | qty+unit_price on order_items |
+| 4 | Seal desk | PK/FK delete/UNIQUE/CHECK/NOT NULL/DEFAULT | invalid impossible |
+| 5 | Index cabinet | index per hot pattern equality→range/order; FK indexes PG | `(branch_id,status,created_at DESC)` |
+| 6 | Archive vault | audit/history/soft-delete/recovery/proof | who changed price old→new |
+| 7 | Renovation | 6-month evolution, downtime, backfill, rollback | expand–contract §9 |
 ```
- branches 1 ───< N orders N >─── 1 customers        orders 1 ───< N order_items N >─── 1 products
-    │                 │  ▲                              (junction: qty, unit_price snapshot)
-    │                 │  └── manager_id (self-FK)       orders 1 ───< N invoices 1 ───< N invoice_items
- employees N >── 1 departments                          invoices N >──< M payments  via payment_allocations
- users N >──< M roles N >──< M permissions              products 1 ───< N stock_movements (ledger)
-    └── user_branches (scope)                           accounts 1 ───< N journal_lines N >─── 1 journal_entries
- 1 ───< N  = one-to-many (FK on N side)   N >──< M = many-to-many (junction table, two FKs)
- 1 ─── 1   = FK + UNIQUE, or same PK (user_profiles.user_id is PK and FK)
+Entity-first failure: "correct" tables slow/awkward for every screen; booking system no index path for available-rooms-by-date (the one query).
+Pattern-first: shape+indexes serve real queries; report pattern may aggregate/summary/replica instead of OLTP index.
+Ask: main screens? volume now/+12mo? read:write ratio? consistency (money strict vs feed eventual)? tenancy/branch scope? retention/audit/legal? integrations?
 ```
-| Cardinality | 🟣 Scene | Build it as |
+| Entity decision | Options | Rule |
 |---|---|---|
-| 1:N | 🏠 One house, many rooms | FK on many side: `orders.customer_id` |
-| N:N | 👰 Wedding: many guests × many dishes | Junction table; link attributes ON junction (`qty`, `assigned_at/by`) |
-| 1:1 | 🪪 Person ↔ NID card | FK+UNIQUE or shared PK |
-| Self | 👔 Employee→manager, category→parent | FK to own table |
+| Entity vs attribute | own identity/lifecycle/relations → table; snapshot value → column | delivery address snapshot on order ✔ column; customer entity ✔ table |
+| Identity | surrogate BIGINT identity PK + business UNIQUE (`order_no 'ORD-2026-000123'`, email, SKU, employee_code) | mutable natural value never PK (email change poisons FKs) |
+| Lifecycle | one status TEXT+CHECK + transition rules app + history table | 🔴 boolean soup is_paid/is_shipped/is_cancelled allows cancelled+shipped; 🔴 free text 'Paid'/'paid '/'PAID' splits reports; ENUM rigid add/remove → CHECK or lookup table if admin-editable |
+| Timestamps | created_at/updated_at TIMESTAMPTZ DEFAULT now() every table | updated_at owner: trigger PG / ON UPDATE MySQL / ORM — pick one |
+| Ownership/scope | branch_id/tenant_id/created_by where scoped | scope from auth never body |
+```sql
+CREATE TABLE orders (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  order_no TEXT NOT NULL UNIQUE, customer_id BIGINT NOT NULL REFERENCES customers(id),
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','paid','shipped','delivered','cancelled')),
+  total NUMERIC(12,2) NOT NULL CHECK (total>=0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+```
+🔵 *"Access patterns first — top reads/writes, frequency, latency — then entities, keys, indexes."* 🔵 *"Per entity: identity, lifecycle, legal transitions, encoded as constraints."*
 
-🔴 Comma-list `product_ids='3,5,9'` ☠️ unqueryable, `LIKE '%1%'` matches 10, 21… → junction + indexed join.
-🔴 qty on products/orders — quantity belongs to the **pairing**. Interviewers plant this exact test.
-🟡 Junction own surrogate PK if others reference the link or pair duplicates allowed; else composite PK `(order_id, product_id)` + UNIQUE pair = one line per product.
-🔵 *"Many-to-many becomes a junction table, and relationship attributes like quantity live on that junction."*
+## 2️⃣ CARDINALITY + JUNCTIONS (S3)
+```
+branches 1─<N orders N>─1 customers · orders 1─<N order_items N>─1 products (junction qty,unit_price snapshot)
+orders 1─<N invoices 1─<N invoice_items · invoices N>─<M payments via payment_allocations(amount)
+users N>─<M roles N>─<M permissions · employees N>─1 departments, manager_id self-FK · accounts 1─<N journal_lines N>─1 journal_entries
+products/variants 1─<N stock_movements · 1─1 user_profiles(user_id PK+FK)
+```
+| Cardinality | Build | Link attributes | 🔴 Trap |
+|---|---|---|---|
+| 1:N | FK on many side `orders.customer_id` + index FK (PG manual) | — | FK on one side / comma list |
+| N:N | junction 2 FKs | qty, unit_price, assigned_at/by, amount — **on junction** | qty on order/product (planted test); `product_ids='3,5,9'` unqueryable, LIKE '%1%' matches 10,21 |
+| 1:1 | FK+UNIQUE or shared PK | — | two tables w/o unique = accidental 1:N |
+| Self | FK own table manager_id/category parent_id | — | cycle possible → recursive guard; CEO NULL |
+| Polymorphic | entity_type+entity_id, NO FK | attachments/audit/approval generic | orphans, no integrity → cleanup jobs or per-entity tables |
+| Junction PK choice | composite PK (a_id,b_id) self-documenting, one pair once | surrogate id if others reference link or pair duplicates allowed (+no UNIQUE pair) | NULL in PK impossible (scoped user_roles branch NULL problem) |
+```sql
+CREATE TABLE order_items (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id BIGINT NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+  qty INT NOT NULL CHECK (qty>0), unit_price NUMERIC(12,2) NOT NULL CHECK (unit_price>=0),
+  UNIQUE(order_id,product_id));  -- merge qty, one line/product/order
+CREATE INDEX idx_order_items_product ON order_items(product_id);
+```
+🔵 *"N:N is a junction table; relationship attributes like quantity live on the junction."*
 
-### 🔏 Seal desk — keys, constraints, money, time
-| Decision | 🟣 Scene | Rule |
+## 3️⃣ CONSTRAINTS / MONEY / TIME (S4–S6)
+| Seal | Rule | Example |
 |---|---|---|
-| PK | 🏷️ Registry serial, never changes | Surrogate bigint identity default; business key (`order_no 'ORD-2026-000123'`, email, SKU) = UNIQUE |
-| Status | 🚦 One traffic light | TEXT+CHECK `IN ('pending','paid',…)`; 🔴 boolean soup `is_paid,is_shipped,is_cancelled` allows cancelled+shipped; ENUM rigid to change |
-| FK delete | 🗑️ | CASCADE owned children only · RESTRICT history/money · SET NULL truly optional |
-| UNIQUE/CHECK/NOT NULL | 🔏 Seal | `UNIQUE(employee_id, work_date)`, `CHECK(check_out>check_in)`, NOT NULL by default (nullable = "unknown is real") |
-| 💰 Money | 📒 Khata exact to paisa | `NUMERIC(12,2)`/DECIMAL or integer paisa BIGINT; 🔴 FLOAT 0.1+0.2≠0.3, phantom dues; currency `CHAR(3) DEFAULT 'BDT'`; rounding rule documented; 🔴 MySQL `DECIMAL` alone = (10,0) eats paisa |
-| 🕐 Time | 🌍 Registry clock UTC, Dhaka wall clock for reports | `TIMESTAMPTZ` instants (UTC) + created/updated_at everywhere; `DATE` birth/due/work_date; report `(created_at AT TIME ZONE 'Asia/Dhaka')::date` |
+| PK | surrogate bigint default; business key UNIQUE | §1 orders |
+| FK delete | CASCADE owned children only · RESTRICT money/history · SET NULL truly optional | items cascade, sold product restrict, manager set null |
+| UNIQUE composite | combination once | `UNIQUE(employee_id,work_date)` double-tap attendance impossible + upsert; `UNIQUE(tenant_id,email)` |
+| Partial unique PG | live rows only | `UNIQUE(sku) WHERE deleted_at IS NULL`; `lower(email) WHERE deleted_at IS NULL` |
+| CHECK row rules | single-row boolean; UNKNOWN passes → pair NOT NULL | `check_out>check_in`, `total=subtotal-discount+tax`, `qty_delta<>0`, `(debit>0)<>(credit>0)` |
+| NOT NULL default | nullable only "unknown is real" | optional FK deliberate |
+| DEFAULT | status/timestamps/qty | `'pending'`, now(), 0 |
+| Cross-row invariant | plain CHECK ✘ | Dr=Cr / stock≥0 across ledger → txn + atomic update / deferred trigger / maintained balance+CHECK backstop |
+| App validation | UX only | two concurrent requests both pass app check; constraint decides |
+| Money (S5) | Type | Range/notes |
+|---|---|---|
+| ERP/accounting 🟢 | `NUMERIC(12,2)` PG / `DECIMAL(12,2)` MySQL | exact; max 9,999,999,999.99 |
+| Large ledger | `NUMERIC(14,2)` | max 999,999,999,999.99 |
+| Payment systems 🟢 | integer minor units `amount_paisa BIGINT` | exact, fast; app formats; multi-currency exponents differ |
+| Currency | `currency CHAR(3) DEFAULT 'BDT'` if multi-currency | never assume |
+| Rounding | half-up at line vs total — pick, document | line rounding sum ≠ total rounding 🟡 |
+| 🔴 FLOAT/DOUBLE | 0.1+0.2≠0.3 binary approx | sums 99999.999998, phantom due 0.000002, reconciliation/audit fail |
+| 🔴 bare DECIMAL MySQL | defaults DECIMAL(10,0) | silently rounds paisa away; always (p,s) |
+| 🔴 formatted string | '1,000.00' | unqueryable |
+| Time (S6) | Type | Rule |
+|---|---|---|
+| Instant/event | TIMESTAMPTZ PG (stored UTC, display session zone) / DATETIME UTC MySQL | created/paid/punched; report `(created_at AT TIME ZONE 'Asia/Dhaka')::date` |
+| Calendar fact | DATE | birth/due/work_date/joined_on/entry_date; no zone games |
+| 🔴 naive local string | breaks midnight boundary (18:00 UTC=midnight Dhaka), DST elsewhere, sorting | old rows zone unknown = unfixable |
+| 🔴 epoch int | only interop | unreadable, zone/unit bugs |
+| MySQL TIMESTAMP | 4 B, 1970–2038, auto-tz | 🟡 avoid for business instants |
+| Duration | INTERVAL PG | SLA/ageing math |
+🔵 *"Constraints are the design."* 🔵 *"Money NUMERIC/minor units never float + currency + rounding."* 🔵 *"Instants timestamptz UTC, calendar DATE, reports Asia/Dhaka explicit."*
 
-🔵 *"Constraints are the design: unique business keys, deliberate FK actions, checks, not-null by default."*
-🔵 *"Money is NUMERIC or integer minor units, never float, with explicit currency and rounding rule."*
-🔵 *"Instants are timestamptz in UTC, calendar facts are DATE, reports convert to Asia/Dhaka explicitly."*
-🟡 Cross-row invariants (Dr=Cr, stock≥0 across ledger) can't be plain CHECK → transaction + atomic update / deferred trigger / maintained balance + CHECK backstop.
-
-### 🧹 Normalization before/after — one fact, one deed
+## 3b️⃣ NORMALIZATION IN SCHEMA DESIGN (supporting)
 ```
-BEFORE (one messy deed, facts copied):                AFTER (each fact once):
-┌ order │ customer │ cust_city │ product │ price │ qty ┐   customers(id,name,city)
-│  10   │ Rahim    │ Dhaka     │ Rice    │  80   │  2  │   products(id,name,price)
-│  11   │ Rahim    │ Dhaka     │ Oil     │ 180   │  1  │   orders(id,customer_id)
-└ Rahim moves to Khulna → update EVERY row or lie ─────┘   order_items(order_id,product_id,qty,unit_price*)
-1NF atomic: no 'Rice,Oil' list in a cell                   *snapshot price at sale = history, NOT a sin ✔
-2NF whole-key: qty depends on (order+product), not product alone
-3NF nothing-but-key: city depends on customer, not on order → transitive copy removed
-🔢 "Atomic · Whole-key · Nothing-but-the-key"   🟢 Denormalize only measured: cached total/summary + refresh plan.
+BEFORE orders(id,customer,cust_city,product,price,qty) Rahim Dhaka ×N rows → moves Khulna update EVERY row or lie
+AFTER customers(id,name,city) products(id,name,price) orders(id,customer_id) order_items(order_id,product_id,qty,unit_price*)
+1NF atomic no 'Rice,Oil' cell · 2NF qty depends whole (order,product) · 3NF city depends customer not order
+*unit_price snapshot at sale = history ✔ not denormalization sin. Denormalize measured: cached total/summary + refresh plan.
 ```
 
-## 2️⃣ 🎫 RBAC — pass counter (users → roles → permissions)
+## 4️⃣ ERP MODULE GRIDS — tables + keys (S7–S14 core)
+### 4a RBAC + branch scope (S7–S8) 🎫
+| Table | Columns / keys | Notes |
+|---|---|---|
+| users | id PK, email UNIQUE, password_hash, name, is_active BOOL DEFAULT true, created_at | soft-delete/inactivate, never hard with history |
+| roles | id PK, name UNIQUE, description | bundles, reconfigurable data |
+| permissions | id PK, code UNIQUE | 'invoice.create' 'invoice.approve' 'stock.adjust' 'branch.view_all' |
+| user_roles | user_id FK CASCADE, role_id FK CASCADE, branch_id FK NULL=all branches | NULL-in-PK 🔴 → surrogate id + partial uniques, or sentinel; scope assignment |
+| role_permissions | PK(role_id,permission_id) FKs CASCADE | |
+| user_branches | PK(user_id,branch_id) FKs CASCADE | allowed branches alternative/complement |
+| user_permissions (optional) | PK(user_id,permission_id) | exceptions sparingly |
 ```
- users N >──< M roles N >──< M permissions        codes: 'invoice.create' 'invoice.approve' 'stock.adjust'
-   │           (user_roles, maybe +branch_id scope)   (role_permissions)
-   └── user_branches: manager sees ONLY own branch
- ✔ code checks can('invoice.approve') SERVER-side, every request
- 🔴 if(role=='manager') scattered = permission change needs deploy; role explosion admin/super/branch_admin2
- 🔴 UI hides button but API doesn't check → cashier approves own discount ☠️
+Effective: SELECT DISTINCT p.code FROM user_roles ur JOIN role_permissions rp ON rp.role_id=ur.role_id
+ JOIN permissions p ON p.id=rp.permission_id WHERE ur.user_id=$1;  (+ branch scope predicate)
+✔ code checks can('invoice.approve') SERVER-side every request · cache session/token short TTL/version, invalidate role change
+🔴 if(role=='manager') scattered → permission change = deploy · role explosion admin/super/branch_admin2 · UI hides button API doesn't check → cashier self-approves discount ☠️
+🟢 honesty: single-admin small app → simple role column may suffice, say so don't over-build
+SCOPE: branch_id on transactional tables; allowed set from AUTH never body/query; shared query layer/policy;
+ list AND detail/update/delete scoped; outside → 404 don't confirm existence (IDOR: change id in URL see other branch invoice);
+ head office explicit branch.view_all; automated test per endpoint (security not cosmetics)
 ```
-| Rule | Detail |
+🔵 *"Users→roles→permissions, code checks permission codes server-side, scoped per branch, 404 outside scope."*
+### 4b Inventory ledger + variants (S9–S10) 📒
+| Table | Columns / keys | Notes |
+|---|---|---|
+| products | id PK, name, category_id FK, unit DEFAULT 'pcs', is_active | parent shared description; no variants→sku/price here, don't build machinery speculatively |
+| product_variants | id PK, product_id FK, sku UNIQUE, barcode UNIQUE, attributes JSONB DEFAULT '{}', sale_price NUMERIC(12,2) CHECK≥0 | sellable unit: size L/black; stock/price/barcode here; JSONB sparse traits, columns filtered/reported traits |
+| categories | id PK, parent_id self-FK, name | tree recursive CTE |
+| stock_movements (ledger) | id PK, product/variant_id FK, branch_id FK, qty_delta INT CHECK<>0, movement_type CHECK(purchase,sale,return_in,return_out,adjustment,transfer_in,transfer_out,damage), ref_type/ref_id, note, created_by FK, created_at; INDEX(product,branch,created_at) | append-only truth; per-location never global-only |
+| stock_balances (cache) | PK(product_id,branch_id), qty INT CHECK≥0 | fast POS read |
+| units/conversions | unit code, base_unit, factor NUMERIC | sell kg stock gram etc when real |
+```
+Qty column only: stock_qty=37 shelf 40 "why?" 🤷 dispute. Ledger: +100 purchase −60 sale#10 −3 damage +5 return = SUM(delta) auditable who/when/doc.
+SELL same txn: UPDATE stock_balances SET qty=qty-$n WHERE product/branch AND qty>=$n (atomic, check rows) + INSERT movement −n.
+🔴 UPDATE/DELETE movement → correction = compensating adjustment + note. Transfer A→B: 2 movements out+in one txn same ref.
+Reconcile periodic SUM(ledger) vs balance alert drift. Duplicate movement from retry explains −2 in minutes.
+```
+🔵 *"Append-only movements ledger + cached balance same transaction — auditable and fast; stock/price on sellable variant."*
+### 4c Orders / invoices / payments + numbering (S11–S12) 🧾
+| Table | Columns / keys | Job |
+|---|---|---|
+| orders | id PK, order_no UNIQUE, customer_id FK, branch_id FK, status CHECK, total NUMERIC, created/updated | INTENT "want 10 sacks", stock reserved |
+| order_items | §2 junction qty/unit_price snapshot UNIQUE(order,product) | lines |
+| invoices | id PK, invoice_no UNIQUE, order_id FK NULL, customer_id FK, branch_id FK, status CHECK(draft,issued,partially_paid,paid,cancelled), subtotal/discount/tax/total NUMERIC, issued_at, due_date DATE, CHECK(total=subtotal-discount+tax) | legal RECEIVABLE "pay ৳50,000 VAT due date" |
+| invoice_items | id PK, invoice_id FK CASCADE, product_id FK, description, qty NUMERIC(12,3), unit_price, line_total | description snapshot prints forever |
+| payments | id PK, customer_id FK, amount NUMERIC CHECK>0, method CHECK(cash,card,bank,mobile_banking), reference, idempotency_key UNIQUE, received_at, received_by FK | CASH received |
+| payment_allocations | PK(payment_id,invoice_id), amount CHECK>0 | which payment settled which invoice how much |
+| document_counters | PK(branch_id,doc_type,year), last_no INT | gapless numbering |
+```
+Cardinality: order 1:N invoices (partial delivery) · invoice N:M payments via allocations (installments; 1 transfer settles many; 60% now 40% later 2 invoices exact)
+due = invoice.total − SUM(allocations) DERIVED · status derived from allocations maintained txn/computed, never free-edit
+🔴 editable paid_amount/due column no payment rows = dispute no evidence · POS cash: all 3 created one txn, still 3 records
+Cancelled invoice: status + reversal, never DELETE.
+NUMBERING: 🔴 MAX(no)+1 app race two cashiers duplicate · gapless legal: UPDATE document_counters SET last_no=last_no+1
+ WHERE branch/doc/year RETURNING last_no inside issue txn (row lock serializes, fine ERP scale) format INV-2026-000123 + UNIQUE backstop
+ gaps OK internal: SEQUENCE/identity unique faster gaps on rollback — state trade-off per doc type aloud.
+```
+🔵 *"Order intent, invoice receivable, payment cash, allocations connect; due derived."* 🔵 *"Gapless = locked counter/branch/year; else sequence."*
+### 4d Double-entry accounting (S13) ⚖️
+| Table | Columns / keys | Notes |
+|---|---|---|
+| accounts | id PK, code UNIQUE, name, type CHECK(asset,liability,equity,income,expense), parent_id self-FK tree, is_active | chart of accounts |
+| journal_entries | id PK, entry_no UNIQUE, entry_date DATE, description, ref_type/ref_id ('invoice',55), status CHECK(draft,posted,reversed), created_by, created_at; INDEX(entry_date) | one financial event |
+| journal_lines | id PK, entry_id FK CASCADE, account_id FK, debit NUMERIC(14,2) DEFAULT0 CHECK≥0, credit same, CHECK((debit>0)<>(credit>0)); INDEX(account_id) | exactly one side positive |
+| periods (closing) | year/month, status open/closed, closed_by/at | period lock: no posting ≤ closed date |
+```
+Sale credit: Dr Accounts Receivable 10,000 / Cr Sales Income 10,000 · Payment: Dr Cash/Bank / Cr AR · Assets=Liabilities+Equity
+Invariant SUM(debit)=SUM(credit) per entry: posting txn validate / deferred trigger (plain CHECK can't see other rows)
+Reports SUM(lines) by account type/period: trial balance · P&L (income−expense) · balance sheet (asset/liability/equity)
+Posted IMMUTABLE → reversal mirror Dr/Cr, never edit/delete · 🔴 signed amount+account = single-entry disguise, errors hide
+🟢 simple shop due-only may skip full accounting IF explicit lives elsewhere/export, don't fake it.
+```
+🔵 *"Dr=Cr across typed accounts, posted immutable, corrections reversals, period lock."*
+### 4e HR / attendance / payroll (S14) 👥
+| Table | Columns / keys | Notes |
+|---|---|---|
+| departments | id PK, name UNIQUE | |
+| employees | id PK, employee_code UNIQUE, name, department_id FK, manager_id self-FK, joined_on DATE, left_on DATE, status CHECK(active,on_leave,resigned,terminated), CHECK(left_on≥joined_on) | |
+| attendance_punches | id PK, employee_id FK, punched_at TIMESTAMPTZ, device_id | raw biometric many/day |
+| attendance | id PK, employee_id FK, work_date DATE, check_in/out TIMESTAMPTZ, status CHECK(present,absent,late,half_day,leave,holiday), UNIQUE(employee_id,work_date) | daily rollup; double-tap can't duplicate |
+| leave_types / leave_requests | type id/name/days · request employee FK,type FK,from/to DATE,status,reason | approval §5 approver≠submitter |
+| salary_structures | id PK, employee_id FK, effective_from DATE, basic/house_rent/medical/transport NUMERIC(12,2), UNIQUE(employee,effective_from) | EFFECTIVE-DATED history rows |
+| payroll_runs | id PK, period_year, period_month CHECK 1..12, status CHECK(draft,approved,paid), UNIQUE(year,month) | monthly batch lifecycle |
+| payslips | id PK, payroll_run_id FK, employee_id FK, gross,total_deduction,net_pay NUMERIC, CHECK(net=gross−deduction), UNIQUE(run,employee) | SNAPSHOT amounts |
+| payslip_items | id PK, payslip_id FK CASCADE, label, kind CHECK(earning,deduction), amount CHECK≥0 | snapshot lines |
+```
+🔴 employees.salary overwritten June increment rewrites April payslips/arrears uncomputable → effective-dated + snapshot items.
+Paid run immutable → correction adjustment next run. History never rewrites itself.
+```
+🔵 *"Monthly run of snapshot payslips; salary effective-dated."*
+
+## 5️⃣ APPROVAL / AUDIT / SOFT DELETE (S15–S17) ✅🗄️
+| Table/pattern | Columns / keys | Rules |
+|---|---|---|
+| document workflow cols | status + current_step + submitted_by/at | steps manager→finance config table or code; legal transitions + who-may-act app + permission |
+| approval_history | id PK, entity_type, entity_id, step, action CHECK(submitted,approved,rejected,returned,cancelled), actor_id FK, comment, created_at; INDEX(entity_type,entity_id,created_at) | append-only chain who/when/comment each step |
+| per-entity approvals alt | leave_approvals FK leave_request_id … | stricter FK vs generic polymorphic flexible no FK — choose consciously, core ERP prefer per-entity |
+| audit_logs | id PK, actor_id FK NULL=system, action 'invoice.cancel', entity_type/id, old_values JSONB, new_values JSONB, ip_address INET, created_at; INDEX(entity,created DESC), INDEX(actor,created DESC) | append-only |
+| soft delete col | deleted_at TIMESTAMPTZ NULL | filter IS NULL everywhere ORM global scope |
+```
+APPROVAL guard: UPDATE leave_requests SET status='approved' WHERE id=$1 AND status='pending' AND current_step=$2
+ 0 rows = already acted (double-approval impossible) · 🔴 approved_by/at overwritten = chain lost · 🔴 self-approval money docs
+ (discount self-approved 2am found in history → segregation approver≠submitter)
+AUDIT: SAME txn as change (crash between = change w/o audit ☠️; after-commit separate request 🔴)
+ app-level = business context · triggers = catch direct SQL, actor via session var · choose consciously
+ 🔴 passwords/secrets in old/new · audit every read volume · app role NO update/delete on audit · partition/archive monthly scale
+ price −40% before big sale restored after → audit identified account/time.
+SOFT DELETE 🟢 master data customers/products/users hide+retain, old invoice print joins ✔, partial UNIQUE email live reuse
+ 🔴 ledger/audit/journal NEVER soft-delete append-only reversals · 🟡 status='archived/inactive' clearer when inactive is meaning
+ costs: every query/index remembers filter (one report forgets→deleted in totals; centralize scope/view/RLS+test), tables grow,
+ unique needs partial index, privacy erasure → true delete/anonymize path. Deleted product vanished invoice print → soft+historical join.
+```
+🔵 *"Status + append-only approval history, guarded transitions."* 🔵 *"Audit old/new JSONB same txn."* 🔵 *"Soft-delete master data, partial uniques."*
+
+## 6️⃣ MULTI-TENANCY — FULL MATRIX (S18–S21) 🏢 tenant data NEVER mixes
+| Dimension | Shared schema + tenant_id | Schema-per-tenant | Database-per-tenant |
+|---|---|---|---|
+| Layout | 1 table set, every row tenant_id=42 | 1 DB, namespace/tenant, tables ×N | DB A/B/C separate, own backup |
+| Isolation | app scoping + RLS (must build right) | namespace boundary, still shared server | strongest, per-tenant restore/custom |
+| Cost/tenant | lowest, 1 modest DB for 500 small shops | medium | highest, connections/migrations ×N |
+| Migrations | 1 ✔ | ×N schemas 🐌 | ×N DBs, orchestration |
+| Cross-tenant analytics | easy ✔ | painful unions | painful ETL |
+| Noisy neighbour | 🐘 shared CPU/IO/locks | shared server still | isolated (if separate resources) |
+| Per-tenant backup/restore | row extraction slow/fiddly, no PITR promise | schema dump possible | ✔ native |
+| Customization per tenant | config/JSONB only | schema drift possible 🟡 | full |
+| Tenant count fit | many small (100s–100k) 🟢 default SaaS | middle, often both pains | few large/regulated (bank isolated backup) |
+| Ops maturity needed | RLS/testing/export tooling | migration automation | fleet automation |
+| 🔴 Wrong choice | compliance enterprise w/o RLS story | default middle w/o reason | 10,000-tenant consumer SaaS ops nightmare |
+Hybrid evolution: shared small + dedicated DB enterprise, same codebase, tenant→connection routing.
+```mermaid
+flowchart TD
+    A["How many tenants and how large?"] -->|"Many small, similar needs"| B["Shared schema plus tenant_id<br/>composite FKs plus RLS"]
+    A -->|"Few large or regulated<br/>isolated backup required"| C["Database per tenant<br/>same codebase, routed connections"]
+    A -->|"Mixed: many small plus<br/>enterprise outliers"| D["Hybrid<br/>shared default, dedicated DB for enterprise"]
+    A -->|"Moderate count, strong<br/>namespace separation wanted"| E["Schema per tenant<br/>accept migrations times N"]
+    B --> F["Noisy neighbour controls<br/>timeouts, rate limits, report replica"]
+    B --> G["Tested per-tenant export<br/>offboard export disable purge audit"]
+    C --> H["Fleet migration automation<br/>connection and backup per tenant"]
+```
+### Shared-schema rules (S19)
+```
+tenant_id NOT NULL FK tenants on EVERY tenant-owned table, LEADS keys/uniques/indexes:
+ PK(tenant_id,id) or PK(id)+UNIQUE(tenant_id,id) · UNIQUE(tenant_id,email/sku) 🔴 global UNIQUE(email) blocks tenant#2
+ INDEX(tenant_id,status,created_at DESC) · global tables countries/currencies no tenant_id, name explicitly
+composite FK orders(tenant_id,customer_id)→customers(tenant_id,id): cross-tenant ref IMPOSSIBLE
+ (simple FK bug attaches A order to B customer undetectable; support script email-no-tenant touched 3 tenants)
+tenant from AUTH token/session 🔴 NEVER body/query param attacker edits · every query scoped + RLS net
+```
+### RLS safety net (S20)
+```sql
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders FORCE ROW LEVEL SECURITY;  -- owner subject too 🔴 owner/superuser bypass silently w/o FORCE
+CREATE POLICY tenant_isolation ON orders
+  USING (tenant_id=current_setting('app.tenant_id')::bigint)
+  WITH CHECK (tenant_id=current_setting('app.tenant_id')::bigint);
+-- app role NO BYPASSRLS/superuser · per txn SET LOCAL app.tenant_id='42' inside BEGIN…COMMIT
+-- 🔴 plain SET behind PgBouncer txn pooling leaks next pooled request ☠️ SET LOCAL dies with txn ✔
+-- RLS+app scoping belt+suspenders · cross-tenant admin separate role/policy heavily audited never default
+-- test: as tenant A read B ids → empty/404 · new report forgot filter, RLS made bug harmless not breach
+```
+### Noisy neighbour / backup / deletion (S21)
+| Pain | Mitigation |
 |---|---|
-| Scope | `user_roles(user_id, role_id, branch_id)` NULL=all branches (🟡 NULL-in-PK problem → surrogate id + partial uniques); head office = explicit `branch.view_all` |
-| Branch leak | Scope from **auth**, never request body; apply in shared query layer; detail/update/delete too, not just lists; outside scope → **404** (don't confirm existence) — IDOR defence |
-| Cache | Effective permissions in session/token, short TTL/version stamp, invalidate on role change |
-| Honesty | Single-admin small app → simple role column may suffice; say so, don't over-build |
+| One tenant year-end export saturates peak sales | statement_timeout, per-tenant rate limit, report replica, export queue, tenant-leading indexes, partition very large by tenant/list |
+| Per-tenant restore | export tooling dump WHERE tenant_id=? per table TESTED before needed; don't promise PITR shared |
+| Offboard/delete | export → soft-disable → scheduled hard purge FK order + audit record; legal retention check |
+| Hard requirement day one | per-tenant restore/compliance → argue DB-per-tenant at design, not after incident |
+🔵 *"Many small shared+RLS; few large/regulated DB-per-tenant."* 🔵 *"tenant_id leads keys/uniques/indexes, composite FK, auth tenant, RLS FORCE+SET LOCAL."*
 
-🔵 *"Users get roles, roles get permissions, code checks permission codes server-side, assignments scoped per branch."*
-
-## 3️⃣ 📒 Inventory — ledger khata vs single number on the wall
+## 7️⃣ SAFE MIGRATIONS (S22–S23) 🏗️ renovate while office open
+```mermaid
+flowchart LR
+    A["EXPAND<br/>add mobile nullable<br/>old code ignores it"] --> B["DUAL-WRITE<br/>app writes phone and mobile<br/>both versions work"]
+    B --> C["BACKFILL<br/>batches of 5k rows<br/>watch lag and locks"]
+    C --> D["VERIFY<br/>counts, nulls, checksums<br/>read new in shadow"]
+    D --> E["CONTRACT deploy 1<br/>app reads mobile only"]
+    E --> F["CONTRACT deploy 2<br/>drop phone later<br/>rollback plan ready"]
 ```
-QUANTITY COLUMN only:   products.stock_qty = 37        "Why 37?" → 🤷 nobody knows. Shelf says 40. Dispute!
-LEDGER (append-only):   stock_movements: +100 purchase │ −60 sale#10 │ −3 damage │ +5 return_in …
-                        current stock = SUM(qty_delta) = 42 → every step: who, when, which document ✔
-BEST = LEDGER (truth/history) + CACHED BALANCE (fast POS read), updated in SAME transaction:
-   sell: UPDATE stock_balances SET qty=qty-n WHERE … AND qty>=n  (atomic, check rows)  +  INSERT movement
-```
-| Ledger rule | Why |
-|---|---|
-| Signed `qty_delta <> 0`, type CHECK (purchase/sale/return/adjustment/transfer_in/out/damage), `ref_type/ref_id`, `created_by`, branch dimension | Stock is per location, never global-only |
-| 🔴 Never UPDATE/DELETE movement | Correction = new compensating adjustment + note; history preserved |
-| Transfer A→B | Two movements (out+in), one transaction, same transfer reference |
-| Reconcile | Periodic SUM(ledger) vs balance, alert on drift |
-| Variants | Stock/price/barcode on **sellable variant** (size L, black), parent = shared description; 🔴 variant machinery if business has none; JSONB attrs for sparse traits, columns for filtered/reported traits |
-
-🔵 *"Inventory is an append-only movements ledger with a cached balance in the same transaction — auditable and fast."*
-
-## 4️⃣ 🧾 Money flow — three documents, three jobs
-```
- ORDER (intent) ──1:N──► INVOICE (legal receivable) ──N:M via allocations── PAYMENT (cash received)
- "I want 10 sacks"        "Pay ৳50,000, VAT, due date"                     "৳30,000 bKash, ref…"
- partial delivery → many invoices │ installments → many payments │ one transfer settles many invoices
- due = invoice.total − SUM(allocations)   ← DERIVED, never an editable paid_amount column with no rows behind it
- POS cash sale: all three created together in ONE transaction — still three records.
- Invoice status derived from allocations (issued→partially_paid→paid); cancelled = status + reversal, never DELETE.
- CHECK (total = subtotal − discount + tax) on the deed itself.
-```
-### 🔢 Document numbering — token counter at the counter
-```
-🔴 MAX(invoice_no)+1 in app → two cashiers, same number 💥 race
-✔ Gapless legal: document_counters(branch_id, doc_type, year, last_no) — UPDATE … RETURNING last_no
-   inside issue transaction (row lock serializes; fine at ERP scale) + UNIQUE(invoice_no) backstop
-✔ Gaps OK (internal orders): plain SEQUENCE/identity — unique, faster, gaps on rollback. State trade-off aloud.
-```
-🔵 *"Order is intent, invoice is the receivable, payment is cash, allocations connect payments to invoices."*
-🔵 *"Gapless numbering uses a locked counter row per branch and year; otherwise a sequence is simpler."*
-
-## 5️⃣ ⚖️ Double-entry — the balanced khata (Dr = Cr, always)
-```
- accounts (chart, tree via parent_id): type ∈ asset │ liability │ equity │ income │ expense
- journal_entries 1 ───< N journal_lines   each line: debit XOR credit  CHECK ((debit>0) <> (credit>0))
- ┌─ Sale on credit ৳10,000 ─────────┐  ┌─ Payment received ──────────────┐
- │ Dr Accounts Receivable  10,000   │  │ Dr Cash/Bank            10,000  │
- │    Cr Sales Income      10,000   │  │    Cr Accounts Receivable 10,000│
- └─ SUM(debit) = SUM(credit) ✔ ─────┘  └─ Assets = Liabilities + Equity ✔┘
- Reports = SUM(lines) by account type/period: trial balance · P&L · balance sheet
- Posted entry IMMUTABLE → fix by REVERSAL entry (mirror Dr/Cr), never edit/delete. Period lock after closing.
- Invariant Dr=Cr per entry: validate in posting transaction / deferred trigger (plain CHECK can't see other rows).
- ref_type/ref_id → source document ('invoice', 55).  🔴 signed-amount-only = single-entry in disguise.
- 🟡 Simple shop due-tracking may skip full accounting — say explicitly it lives elsewhere (export), don't fake it.
-```
-🔵 *"Every journal entry's debits equal its credits across typed accounts; posted entries are immutable, corrections are reversals."*
-
-## 6️⃣ 👥 HR / payroll — attendance register + snapshot payslip
-```
- departments 1─<N employees (manager_id self-FK, employee_code UNIQUE, status CHECK, joined/left dates)
- attendance: UNIQUE(employee_id, work_date) ← double-tap check-in can't duplicate; biometric punches separate
-             attendance_punches(employee, punched_at, device) → daily rollup summary
- leave_types + leave_requests → approval history (§7), approver ≠ submitter
- salary_structures: EFFECTIVE-DATED rows (employee, effective_from, basic/house/medical/transport)
-             🔴 one employees.salary overwritten → June increment rewrites April payslips ☠️
- payroll_runs (year,month UNIQUE; draft→approved→paid) 1─<N payslips (run+employee UNIQUE)
-             payslips SNAPSHOT gross/deduction/net CHECK(net=gross−deduction) + payslip_items lines
-             paid run immutable → correction = adjustment in next run. History never rewrites itself.
-```
-🔵 *"Payroll is a monthly run of snapshot payslips; salary structures are effective-dated so history never rewrites itself."*
-
-## 7️⃣ ✅ Approval + audit + soft delete — archive vault
-```
-APPROVAL: document status + current_step  +  approval_history (append-only chain)
-  submitted → approved(step1 manager) → rejected/returned → approved(step2 finance)  who/when/comment each
-  guarded transition: UPDATE … WHERE id=? AND status='pending' AND current_step=?  (0 rows = already acted)
-  🔴 approved_by/at columns overwritten each step = chain lost. 🔴 self-approval on money docs.
-  generic (entity_type,entity_id) flexible, no FK │ per-entity table stricter — choose consciously.
-AUDIT: audit_logs(actor, action, entity_type/id, old_values JSONB, new_values JSONB, ip, created_at) append-only
-  ✔ SAME transaction as change (crash between = change without audit ☠️) · app-level knows context / triggers catch all
-  🔴 passwords/secrets in old/new · audit every read (volume) · app role gets NO update/delete on audit
-SOFT DELETE: deleted_at TIMESTAMPTZ; queries filter IS NULL (ORM global scope); partial UNIQUE(email) WHERE deleted_at IS NULL
-  🟢 master data (customers/products/users): hide + retain history, old invoice prints still join ✔
-  🔴 ledger/audit/journal: NEVER soft-delete — append-only, reversals.  🟡 status='archived' clearer when inactive is the meaning.
-  Costs: every query/index remembers filter · tables grow · privacy erasure needs true-delete/anonymize path.
-```
-🔵 *"Workflow is status plus append-only approval history; guarded updates make double-approval impossible."*
-🔵 *"Audit is append-only with actor, action, entity, old/new JSONB — same transaction as the change."*
-🔵 *"Soft delete hides master data preserving history, with partial uniques so emails can be reused."*
-
-## 8️⃣ 🏢 Multi-tenancy — tenant floors (data must NEVER mix)
-```
-SHARED SCHEMA + tenant_id          SCHEMA-PER-TENANT            DATABASE-PER-TENANT
-┌─────────────────────────┐       ┌────────────────────┐       ┌─────┐ ┌─────┐ ┌─────┐
-│ one table set,          │       │ one DB, namespace  │       │ DB A│ │ DB B│ │ DB C│
-│ every row: tenant_id=42 │       │ per tenant, tables │       │own  │ │own  │ │own  │
-│ 1 migration, cheap ✔    │       │ duplicated ×N      │       │bkup │ │bkup │ │bkup │
-│ isolation = app + RLS   │       │ migrations ×N 🐌   │       │isol.│ │isol.│ │isol.│
-│ noisy neighbour 🐘      │       │ both pains often   │       │cost │ │cost │ │cost │
-└─────────────────────────┘       └────────────────────┘       └─────┘ └─────┘ └─────┘
- many small tenants → SHARED ✔     middle, beware               few large/regulated → DB ✔
- Hybrid evolution: shared for small + dedicated DB for enterprise, same codebase, tenant→connection routing.
-```
-### 🔐 Shared-schema rules + RLS safety net
-```
-tenant_id NOT NULL on EVERY tenant-owned table, LEADS keys/uniques/indexes:
-  PK (tenant_id, id) │ UNIQUE(tenant_id, email) 🔴 global UNIQUE(email) blocks tenant #2 │ INDEX(tenant_id,status,created_at)
-composite FK: orders(tenant_id, customer_id) → customers(tenant_id, id)  = cross-tenant reference IMPOSSIBLE
-tenant from AUTH token/session 🔴 NEVER request body/query param (attacker edits it)
-global tables (countries, currencies): no tenant_id — name them explicitly.
-RLS: ENABLE + FORCE row security; policy USING/WITH CHECK (tenant_id = current_setting('app.tenant_id')::bigint)
-  per txn: SET LOCAL app.tenant_id='42'  🔴 plain SET behind PgBouncer leaks to next pooled request ☠️
-  app role: no BYPASSRLS/superuser (owner bypasses silently without FORCE). RLS + app scoping = belt + suspenders.
-  cross-tenant admin path: separate role/policy, heavily audited. Test: as tenant A read B's ids → empty/404.
-Ops: statement timeouts, rate limits, report replica (noisy neighbour) · per-tenant export tooling TESTED before needed
-  (shared restore = row extraction, slow/fiddly — don't promise point-in-time per tenant) · offboard: export→disable→purge+audit.
-```
-🔵 *"Many small tenants: shared schema + tenant_id + RLS; few large/regulated: database-per-tenant."*
-🔵 *"Tenant_id leads keys, uniques, indexes; composite FKs make cross-tenant references impossible; tenant comes from auth."*
-🔵 *"RLS enforces isolation in the database, so a forgotten WHERE can't leak data."*
-
-## 9️⃣ 🏗️ Safe migrations — renovate while office is open
-```
-EXPAND ──────────► MIGRATE/BACKFILL ──────────► CONTRACT
-add mobile (nullable)  dual-write phone+mobile,   read mobile only,
-old code ignores it    backfill batches of 5k     DROP phone later deploy
-🔴 ALTER RENAME in one deploy → old instances query old name → 500s 💥
-Rule: old + new app versions BOTH work at every moment. Rename/type-change/NOT NULL/drop = expand–contract.
-NOT NULL safely: add nullable → backfill → CHECK NOT VALID → VALIDATE → SET NOT NULL (no long lock/scan)
-INDEX on big table: CREATE INDEX CONCURRENTLY (no write block; not in txn; failure leaves INVALID → drop, retry)
-FK on big table: ADD … NOT VALID → VALIDATE CONSTRAINT.  lock_timeout set → fail fast, don't queue-block everyone.
-🔴 backfill millions in ONE update = giant txn, locks, replication lag. Batch it. Always rollback plan + watch pg_stat_activity.
-```
-### 🧩 JSONB vs columns · attachments · EAV · scale exits
-| Choice | 🟣 Scene | Rule |
+| Change | Safe path | 🔴 Danger |
 |---|---|---|
-| Columns | 📜 Printed deed fields | Known + queried + constrained attributes |
-| JSONB (+GIN) | 📎 Sticky notes on deed | Variable/sparse (variant traits, payloads, settings); promote hot keys to columns; 🔴 JSONB-for-everything loses FK/types/reporting |
-| Attachments | 🗄️ File in godown, slip in registry | Object storage holds file; row = path/mime/size/owner/uploader; signed URLs; 🔴 BLOB in txn DB bloats backup/replication; polymorphic owner = no FK → cleanup jobs |
-| EAV | 🧩 One row per attribute | Last resort: filters become 6-way self-join hell |
-| Partitioning | 📚 Deed books by month | Huge append-only (audit/movements/orders), prune by key, detach old; PK/unique include partition key; 🔴 early/wrong key = overhead |
-| Read replica | 📖 Reading-room copy | Reports/reads; lag → read-your-own-write hits primary |
-| Archiving | 🏚️ Cold deeds to storage | Detach/archive cold partitions when volume justifies |
+| Add nullable col / new table | direct expand | — |
+| Rename phone→mobile | expand–contract above | ALTER RENAME one deploy → old instances 500s 💥 |
+| Type change | new col, dual-write cast, backfill, swap, drop old | in-place rewrite+lock big table |
+| NOT NULL existing | add nullable→backfill→CHECK NOT VALID→VALIDATE→SET NOT NULL | direct SET NOT NULL long scan/lock |
+| Drop column | stop reads/writes deploy → drop later deploy | drop while old code reads |
+| Add FK big table | ADD CONSTRAINT NOT VALID → VALIDATE CONSTRAINT (scan no write block) | direct FK validation lock |
+| Add index big hot | CREATE INDEX CONCURRENTLY PG (no write block, longer, not in txn, failure INVALID→drop retry; Laravel DB::statement + disable txn wrap) / MySQL ALGORITHM=INPLACE,LOCK=NONE online DDL | plain CREATE INDEX blocks checkout writes 4 min peak |
+| Backfill millions | batches 5k, pause/throttle, idempotent WHERE new IS NULL | one UPDATE giant txn locks+replication lag |
+| DDL queue | set lock_timeout fail fast; watch pg_stat_activity lock waits | DDL waits lock, new queries pile behind → table effectively down before DDL starts |
+| Every migration | rollback/forward-fix plan, test prod-size copy, deploy old+new compatible | mega-migration hoping short downtime |
+🔵 *"Expand, dual-write backfill batches, contract; concurrent indexes, validate separately, lock_timeout."*
 
-🔵 *"Zero-downtime change is expand, backfill with dual-write, then contract."*
-🔵 *"Large tables: concurrent indexes, separate constraint validation, batched backfills, lock timeout."*
-🔵 *"Known attributes get columns, variable ones JSONB+GIN, files in object storage, EAV is a last resort."*
+## 8️⃣ JSONB / ATTACHMENTS / EAV / SCALE EXITS (S24–S25)
+| Choice | 🟢 Use | Structure/index | 🔴 Cost |
+|---|---|---|---|
+| Columns | known+queried+constrained attrs | types/FK/CHECK/index | migration per new field (expand safe) |
+| JSONB PG | variable/sparse: variant traits, integration payload, settings, audit old/new | GIN index containment `@>`; promote hot keys→columns when filtered/reported/constrained | no FK/type inside; JSONB-everything loses reporting/integrity |
+| Attachments | files | object storage S3/disk file; row metadata path/mime/size/owner/uploader/created; signed URLs, validate mime/size, virus scan | BLOB txn DB backup/replication bloat; polymorphic owner no FK→orphans cleanup/per-entity tables core docs |
+| EAV | last resort truly arbitrary attrs | entity/attribute/value rows | filter = 6-way self-join 10s report (custom fields → JSONB+GIN+2 hot cols fixed) |
+| Partitioning | huge append-only audit/movements/orders tens of millions+, access/archive by key | RANGE(created_at) monthly partitions, prune queries, detach old cheap; PK/unique include partition key | early/wrong key: all-partition scans+overhead; unique constraints restricted |
+| Read replica | reports/read scale, noisy tenant exports | async copy | lag: read-your-own-write→primary; replica failover |
+| Archiving | cold rows/partitions | detach→archive table/object storage, retention policy | restore path untested |
+| Summary/materialized | measured report pain | refresh schedule+staleness label | drift w/o owner |
+| Sharding (mention) | beyond single DB write scale, tenant key natural | tenant→shard routing | cross-shard joins/txn pain; last resort |
+```sql
+CREATE TABLE attachments (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  entity_type TEXT NOT NULL, entity_id BIGINT NOT NULL, file_name TEXT NOT NULL,
+  storage_path TEXT NOT NULL, mime_type TEXT NOT NULL, size_bytes BIGINT NOT NULL,
+  uploaded_by BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX idx_attach_entity ON attachments(entity_type,entity_id);
+CREATE TABLE audit_logs (...) PARTITION BY RANGE (created_at);  -- monthly partitions; 80M rows detach >2yr sane
+```
+🔵 *"Known columns, variable JSONB+GIN, files object storage, EAV last resort; partition/replica/archive when volume justifies."*
 
-## 🎯 Design drills — 5 deeds to redraw from memory (30 min, aloud)
-| Drill | Must show |
+## 9️⃣ DECISION TREES — delete action / storage shape / history
+```mermaid
+flowchart TD
+    A["Parent row deleted, child exists?"] -->|"Child is owned part<br/>order items, invoice lines"| B["ON DELETE CASCADE"]
+    A -->|"Child is money or history<br/>orders, journal, movements"| C["RESTRICT plus soft-delete parent<br/>or status cancelled and reversal"]
+    A -->|"Link genuinely optional<br/>manager_id"| D["SET NULL, column nullable"]
+    A -->|"Master data hidden<br/>customer, product, user"| E["Soft delete deleted_at<br/>partial unique live rows"]
+    A -->|"Ledger, audit, journal"| F["Never delete<br/>compensating or reversal entry"]
+```
+```mermaid
+flowchart TD
+    A["New attribute or data shape"] -->|"Known, queried, constrained"| B["Real column<br/>type, CHECK, FK, index"]
+    A -->|"Variable, sparse, payload"| C["JSONB plus GIN<br/>promote hot keys later"]
+    A -->|"File or image"| D["Object storage<br/>metadata row plus signed URL"]
+    A -->|"Many-to-many with attributes"| E["Junction table<br/>qty and price on link"]
+    A -->|"History must be provable"| F["Append-only ledger or history<br/>plus cached balance if hot"]
+    A -->|"Arbitrary user fields"| G["JSONB first<br/>EAV only last resort"]
+```
+
+## 🔢 NUMBERS / THRESHOLDS GRID
+| Hook | Value |
 |---|---|
-| 1 ERP inventory+sales | Patterns first · ledger+balance same-txn · order/invoice/payment+allocations · RBAC codes+branch scope · NUMERIC · `(branch,status,created_at)` + FK indexes · atomic decrement+CHECK · audit/approval · soft-delete partial uniques |
-| 2 Multi-tenant SaaS | Shared justified · tenant_id leads PK/unique/index · composite FK · auth tenant · RLS FORCE+SET LOCAL+NOBYPASSRLS · per-tenant email · export/purge · audited admin path |
-| 3 HR+payroll 500 staff | Manager self-FK · punches vs UNIQUE(employee,day) · approval approver≠submitter · effective-dated salary · run lifecycle + snapshot payslips · paid immutable |
-| 4 Accounting | Account types+tree · Dr XOR Cr CHECK · Dr=Cr in posting txn/trigger · immutable+reversal · ref to source · trial balance GROUP BY · period lock |
-| 5 Booking, no double-book | Overlap rule · exclusion constraint `EXCLUDE USING gist (resource WITH =, during WITH &&) WHERE status<>'cancelled'` or locking alternative · lifecycle+history · idempotency key · `(resource, start_at)` index |
+| Money NUMERIC(12,2)/(14,2) max | 9,999,999,999.99 / 999,999,999,999.99 |
+| Backfill batch | ~5k rows/batch starting point, throttle by lag/locks |
+| Partition trigger | tens of millions rows + key-aligned access/archive (audit 80M example) |
+| Access patterns | top 3–5, latency/page/frequency stated |
+| Document number | INV-2026-000123 6-digit pad; counter/branch/doc/year |
+| Payroll scale drill | 500 employees, UNIQUE(run,employee), UNIQUE(employee,day) |
+| Tenancy example | 500 small shops shared 1 DB; 1 bank DB-per-tenant |
+| Index per pattern | (branch,status,created_at DESC), FK indexes, (tenant,status,created), (entity,created), (product,branch,created) movements |
+| Retention | audit partition detach >2 years example; legal decides real |
+| BIGINT/UUID | 8 B sequential vs 16 B public/merged |
 
-## 🔴 TRAP WALL — red stamps in the registry
-| # | ☠️ Trap | ✔ Antidote |
+## 🎯 DESIGN DRILLS — 5 deeds redraw 30 min aloud
+| Drill | Must show (grading checklist) |
+|---|---|
+| 1 ERP inventory+sales | patterns first □ ledger+balance same-txn □ order/invoice/payment+allocations □ RBAC codes+branch scope □ NUMERIC □ (branch,status,created)+FK indexes □ atomic decrement+CHECK □ audit/approval □ soft-delete partial uniques □ |
+| 2 Multi-tenant SaaS | shared justified □ tenant_id leads PK/unique/index □ composite FK □ auth tenant □ RLS FORCE+SET LOCAL+NOBYPASSRLS+PgBouncer □ per-tenant email □ export/purge □ audited admin □ |
+| 3 HR+payroll 500 | manager self-FK □ punches vs UNIQUE(employee,day) □ approval approver≠submitter □ effective-dated salary □ run lifecycle+snapshot payslips □ paid immutable □ |
+| 4 Accounting | account types+tree □ Dr XOR Cr CHECK □ Dr=Cr posting txn/trigger □ immutable+reversal □ ref source □ trial balance GROUP BY □ period lock □ |
+| 5 Booking no double-book | overlap rule □ exclusion `EXCLUDE USING gist (resource WITH =, during WITH &&) WHERE status<>'cancelled'` or locking/serializable alt □ lifecycle+history □ idempotency key □ (resource,start_at) index □ |
+
+## 🔴 TRAP WALL (15+)
+| # | ☠️ | ✔ |
 |---|---|---|
-| 1 | Comma-separated ids | Junction table |
-| 2 | Float money / bare DECIMAL | NUMERIC(12,2) / paisa BIGINT |
-| 3 | MAX(no)+1 numbering | Counter row / sequence |
-| 4 | Boolean status soup | One status + CHECK + history |
-| 5 | Editable paid_amount, no payment rows | Payments + allocations, derive due |
-| 6 | Stock quantity column only | Ledger + cached balance |
-| 7 | Salary overwritten | Effective-dated + snapshot payslips |
-| 8 | Global UNIQUE(email) multi-tenant | UNIQUE(tenant_id, email) |
-| 9 | Tenant id from request body | Auth + RLS |
-| 10 | Rename column one deploy | Expand–contract |
-| 11 | Plain CREATE INDEX huge table | CONCURRENTLY + lock_timeout |
-| 12 | Soft-delete journal/audit | Append-only + reversals |
-| 13 | Check role names in code | Permission codes, server-side |
-| 14 | Branch-filter lists, not detail | Scope everywhere, 404 outside |
-| 15 | JSONB for everything | Columns known/queried/constrained |
-| 16 | qty on order/product; ENUM status; local-time strings | qty on junction; TEXT+CHECK; TIMESTAMPTZ UTC |
+| 1 | comma ids | junction |
+| 2 | float money / bare DECIMAL | NUMERIC(12,2)/paisa |
+| 3 | MAX(no)+1 | counter row/sequence |
+| 4 | boolean status soup / free-text status | one status TEXT+CHECK+history |
+| 5 | editable paid_amount no rows | payments+allocations derive due |
+| 6 | stock qty column only | ledger+balance |
+| 7 | salary overwritten | effective-dated+snapshot |
+| 8 | global UNIQUE(email) tenant | UNIQUE(tenant_id,email) |
+| 9 | tenant/branch from body | auth + RLS/scope, 404 outside |
+| 10 | rename one deploy | expand–contract |
+| 11 | plain CREATE INDEX huge hot | CONCURRENTLY+lock_timeout |
+| 12 | soft-delete journal/audit | append-only reversals |
+| 13 | check role names / UI-only check | permission codes server-side |
+| 14 | list scoped, detail not | scope everywhere IDOR |
+| 15 | JSONB everything / EAV first / BLOB files | columns known, JSONB variable, object storage |
+| 16 | qty order/product; ENUM status; local time strings | qty junction; TEXT+CHECK; TIMESTAMPTZ UTC/DATE |
 
-## 🔵 INTERVIEW LINES — say aloud, walking the office
-1. *"Access patterns first: top reads/writes, frequency, latency — then entities, keys, indexes."*
-2. *"Each entity: identity, lifecycle, legal transitions — encoded as constraints."*
-3. *"Many-to-many is a junction table; quantity lives on the junction."*
-4. *"Constraints make invalid states impossible under concurrency where app checks race."*
-5. *"Money NUMERIC, never float; instants timestamptz UTC, calendar facts DATE, reports in Asia/Dhaka."*
-6. *"Users→roles→permissions; code checks permission codes server-side, scoped per branch."*
-7. *"Inventory: append-only ledger + cached balance, same transaction."*
-8. *"Order intent, invoice receivable, payment cash, allocations connect them; due is derived."*
-9. *"Double-entry Dr=Cr, posted immutable, corrections are reversals."*
-10. *"Snapshot payslips, effective-dated salary — history never rewrites itself."*
-11. *"Approval history append-only; audit old/new JSONB in the same transaction; soft-delete master data only."*
-12. *"Shared schema + tenant_id + composite FKs + RLS for many small tenants; DB-per-tenant for few large/regulated."*
-13. *"Expand, dual-write backfill in batches, contract; concurrent indexes with lock timeout."*
+## 🔵 INTERVIEW LINES
+1. *"Patterns first: top reads/writes frequency latency, then entities keys indexes."*
+2. *"Entity identity, lifecycle, legal transitions as constraints; status TEXT+CHECK not boolean soup."*
+3. *"N:N junction, qty on junction; comma lists never."*
+4. *"Constraints make invalid impossible under concurrency; app validation is UX."*
+5. *"Money NUMERIC never float; timestamptz UTC, DATE calendar, Dhaka reports."*
+6. *"RBAC permission codes server-side, branch scope auth, 404 outside."*
+7. *"Inventory ledger+balance same txn, corrections compensating; variant holds stock/price."*
+8. *"Order intent, invoice receivable, payment cash, allocations; due derived; gapless counter."*
+9. *"Double-entry Dr=Cr immutable reversal period lock."*
+10. *"Snapshot payslips, effective-dated salary, UNIQUE(employee,day)."*
+11. *"Approval append-only guarded; audit same txn; soft-delete master only partial uniques."*
+12. *"Shared+tenant_id+composite FK+RLS many small; DB-per-tenant few large/regulated; noisy/export plan."*
+13. *"Expand dual-write batch contract; CONCURRENTLY lock_timeout; JSONB variable, columns known, partition when huge."*
 
-## ⏱️ 60-SECOND RECALL DRILL — close eyes, walk the registry
+## ⏱️ 60-SECOND DRILL
 ```
-0–10s  ENQUIRY→SEAL: chant Ask-Name-Link-Seal-Index-Archive-Renovate. ER map: 1:N FK many side,
-       N:N junction, qty on link. Money NUMERIC, time TIMESTAMPTZ/DATE, status TEXT+CHECK.
-10–25s PASS COUNTER + KHATA: users→roles→permission codes, branch scope 404. Ledger+balance
-       same txn, compensating corrections. Order/invoice/payment/allocations, due derived.
-25–40s BALANCED KHATA + PAYROLL: Dr=Cr, reversal not edit, period lock. Effective-dated salary,
-       snapshot payslip, UNIQUE(employee,day). Approval chain, audit same-txn, soft-delete partial unique.
-40–55s TENANT FLOORS: shared/schema/DB picture. tenant_id leads, composite FK, auth not body,
-       RLS FORCE + SET LOCAL (PgBouncer leak!). Noisy neighbour + export path.
-55–60s RENOVATION: expand→dual-write batch→contract; CONCURRENTLY + lock_timeout. Open eyes, say 3 🔵 lines.
+0-10 ritual Ask-Name-Link-Seal-Index-Archive-Renovate, cardinality qty-on-link, money/time/status
+10-25 RBAC codes+scope404 · ledger+balance · order/invoice/payment/allocations due derived numbering
+25-40 Dr=Cr reversal · payroll snapshot/effective · approval/audit/soft-delete
+40-55 tenancy matrix tenant-leads composite FK RLS FORCE SET LOCAL PgBouncer noisy/export
+55-60 expand-contract CONCURRENTLY lock_timeout JSONB/partition. Say 3 🔵 lines.
 ```
+
+## 🗂️ ACCESS-PATTERN → INDEX CATALOG (design from queries, S1/S4)
+| Pattern (screen/report) | Shape | Index / structure |
+|---|---|---|
+| Branch pending orders newest 20 | branch=, status=, ORDER BY created DESC LIMIT 20 | `(branch_id,status,created_at DESC)` INCLUDE(order_no,total,customer_id) |
+| Order detail + items + customer | order PK, items by order, customer PK | PKs + `order_items(order_id)` FK index |
+| Customer order history | customer= ORDER BY created DESC page | `(customer_id,created_at DESC,id DESC)` keyset |
+| Daily revenue branch | status=paid, created range, GROUP BY branch/day | `(status,created_at,branch_id)` or summary/materialized |
+| Product search name/SKU/barcode | sku=, barcode=, name ILIKE %x% | UNIQUE(sku), UNIQUE(barcode), trigram GIN name |
+| Stock at POS product+branch | balance PK lookup | PK(product_id,branch_id) |
+| Movement history product branch | product=,branch= ORDER BY created | `(product_id,branch_id,created_at DESC)` |
+| Low stock list | balance qty<reorder | partial/index qty + join reorder; small scan OK |
+| Due invoices ageing | status≠cancelled, due_date order, allocations sum | `(status,due_date)`, allocations(invoice_id) |
+| Payment by reference/idempotency | reference=, key= | UNIQUE(idempotency_key), INDEX(reference) |
+| Journal by account period | account=, entry_date range | journal_lines(account_id), entries(entry_date), join |
+| Trial balance | posted lines GROUP BY account | `(account_id)` + status/date on entries; summary if huge |
+| Attendance day roster | work_date=, department | UNIQUE(employee,work_date), INDEX(work_date) |
+| Payroll run payslips | run= | UNIQUE(run,employee) |
+| Approval inbox step/actor | status=pending,current_step= | `(status,current_step,created_at)` per doc table |
+| Audit entity timeline | entity_type/id ORDER BY created DESC | `(entity_type,entity_id,created_at DESC)` |
+| Tenant list screen | tenant=,status= ORDER BY created DESC | `(tenant_id,status,created_at DESC)` |
+| Booking availability | resource=, range overlap | GiST exclusion + `(resource_id,start_at)` |
+| Soft-deleted excluded lists | deleted_at IS NULL + filters | partial index WHERE deleted_at IS NULL |
+
+## 🚦 STATUS LIFECYCLE CATALOG (legal transitions, S2)
+| Entity | States | Legal flow | Terminal / guard |
+|---|---|---|---|
+| Order | pending,paid,shipped,delivered,cancelled | pending→paid→shipped→delivered; pending/paid→cancelled (refund/stock reversal) | delivered/cancelled terminal; ship only paid (or COD rule explicit) |
+| Invoice | draft,issued,partially_paid,paid,cancelled | draft→issued→partially_paid→paid; issued→cancelled reversal | paid/cancelled terminal; status from allocations |
+| Payment | pending,completed,failed,refunded (if modelled) | pending→completed/failed; completed→refunded via refund record | idempotency key; never delete completed |
+| Payroll run | draft,approved,paid | draft→approved→paid | paid immutable, adjustment next run |
+| Leave/purchase/discount | draft,pending,approved,rejected,returned,cancelled | pending→approved/rejected/returned→pending | approver≠submitter, guarded step |
+| Employee | active,on_leave,resigned,terminated | active↔on_leave→resigned/terminated | left_on≥joined_on |
+| Attendance | present,absent,late,half_day,leave,holiday | daily rollup from punches, correction audited | UNIQUE(employee,day) |
+| Tenant | active,suspended,offboarded | active→suspended→active; →offboarded export/purge | suspended blocks login not data |
+| Journal entry | draft,posted,reversed | draft→posted→reversed (by reversal entry) | posted immutable, period lock |
+| Booking | pending,confirmed,cancelled,completed,no_show | pending→confirmed→completed/no_show; →cancelled frees range | exclusion WHERE status<>'cancelled' |
+| Stock movement | type not status: purchase/sale/return/adjustment/transfer/damage | append-only, correction compensating | no update/delete |
+| Attachment | active,quarantined,deleted (if scan) | upload→scan→active | signed URL only active |
+
+## 🔏 CONSTRAINT CATALOG PER MODULE (seal desk checklist, S4)
+| Module | UNIQUE | CHECK | FK action |
+|---|---|---|---|
+| Users/RBAC | email, role name, permission code, PK junctions | is_active default | user_roles CASCADE, audit actor RESTRICT/SET NULL deliberate |
+| Products | sku, barcode, UNIQUE(order,product) items | price≥0, qty>0 | product RESTRICT if sold, items CASCADE from order |
+| Inventory | PK balance(product,branch) | qty_delta<>0, balance qty≥0, type list | product/branch RESTRICT |
+| Money docs | order_no, invoice_no, idempotency_key, PK allocations | amounts>0 payments, total formula, due_date sane | invoice items CASCADE, customer RESTRICT |
+| Accounting | account code, entry_no | type list, Dr XOR Cr, amounts≥0 | lines CASCADE entry, account RESTRICT |
+| HR | employee_code, UNIQUE(employee,day), UNIQUE(employee,effective), UNIQUE(year,month), UNIQUE(run,employee) | month 1..12, net=gross−ded, left≥joined, amount≥0 | payslip items CASCADE |
+| Approval/audit | — append-only | action list, step≥1 | actor RESTRICT |
+| Tenancy | UNIQUE(tenant,email/sku), PK(tenant,id) | tenant NOT NULL everywhere | composite FK same tenant |
+| Booking | idempotency_key | end>start, EXCLUDE overlap | resource RESTRICT |
+| Soft delete | partial UNIQUE live email/sku | deleted_at NULL or timestamp | history joins include deleted |
+
+## 🧱 TYPE CHOICE GRID FOR SCHEMA (S5–S6 extended)
+| Data | Choose | Bytes/range | 🔴 |
+|---|---|---|---|
+| PK/FK | BIGINT identity | 8 B ±9.22e18 | INT overflow, UUID internal fragmentation |
+| Public id | UUID v7/v4 beside bigint or PK | 16 B | CHAR(36) |
+| Money | NUMERIC(12,2)/(14,2) or paisa BIGINT | exact | FLOAT, bare DECIMAL(10,0) |
+| Qty count | INT; weighed qty NUMERIC(12,3) | kg/litre 3dp | float qty |
+| Percent/rate | NUMERIC(5,2) or basis points INT | VAT/discount explicit | float rate |
+| Email/sku/name | TEXT + UNIQUE/CHECK length app | PG no varchar penalty | VARCHAR(255) cargo cult MySQL index bytes |
+| Status/code | TEXT+CHECK / CHAR(3) currency | flexible | ENUM rigid, boolean soup |
+| Instant | TIMESTAMPTZ UTC | 8 B | naive local |
+| Calendar | DATE | 4 B PG | datetime due date |
+| Bool flag | BOOLEAN NOT NULL DEFAULT | 1 B PG | nullable bool 3-state |
+| JSON attrs/audit | JSONB+GIN | binary queryable | JSON text, EAV |
+| IP | INET PG | 7/19 B | text |
+| File | object storage + metadata | size BIGINT, mime TEXT | BLOB |
+| Geo | NUMERIC lat/lng or PostGIS geography | precision explicit | float coords for billing distance |
+
+## 🏗️ MIGRATION SAFETY MATRIX (S22–S23 full)
+| Operation | PG lock/risk | Safe method | Verify |
+|---|---|---|---|
+| Add nullable column | brief metadata lock | direct, DEFAULT constant fast PG11+ | old app ignores |
+| Add column NOT NULL+default | PG11+ fast if constant default | still expand if volatile/backfill | row counts |
+| Rename column/table | breaks old code | expand–contract dual-write | both versions test |
+| Drop column | breaks old code | stop use deploy, drop later | search code/queries |
+| Change type | rewrite+lock | new col dual-write backfill swap | checksum cast failures |
+| Add CHECK | scan validation | NOT VALID→VALIDATE | invalid rows report |
+| Add FK | scan+lock | NOT VALID→VALIDATE, index FK first | orphan query |
+| Add UNIQUE | index build lock | CREATE UNIQUE INDEX CONCURRENTLY→ADD CONSTRAINT USING INDEX | dup query first |
+| Add index | write block plain | CONCURRENTLY, lock_timeout, INVALID cleanup | pg_stat_progress_create_index |
+| Backfill | giant txn/lag | batches 5k idempotent, throttle | remaining NULL count, replica lag |
+| Partition existing huge | complex rewrite | new partitioned table dual-write/backfill/swap or pg_partman plan | prune EXPLAIN |
+| Seed/reference data | dup on rerun | upsert ON CONFLICT, versioned | idempotent rerun |
+| Rollback | destructive contract irreversible | forward-fix preferred, backup/PITR point | restore drill |
+MySQL: online DDL ALGORITHM=INPLACE,LOCK=NONE many ops; some COPY; check per operation/version, gh-ost/pt-osc for huge risky alters.
+
+## 🏢 TENANCY OPS CHECKLIST (S18–S21 extended)
+| Area | Shared-schema must-have |
+|---|---|
+| Onboarding | tenant row + admin user/roles seed txn, default branch/settings, plan limits |
+| Auth context | tenant_id in token/session, middleware SET LOCAL, background jobs carry tenant explicitly |
+| Queries | ORM global scope + RLS, raw SQL review, reports scoped, cache keys include tenant 🔴 cache leak |
+| Files/search | storage prefix tenant/, signed URLs, search index tenant filter |
+| Limits | statement_timeout, rate limit, storage/row quotas, export queue |
+| Backup | whole DB PITR + tested tenant export; restore tenant = extraction runbook |
+| Offboard | export→disable→retention→purge+audit, legal hold exception |
+| Admin/support | separate role, reason ticket, audit every cross-tenant read, time-boxed |
+| Tests | A cannot read/update/delete B by id/list/report/cache/file; RLS on, app role NOBYPASSRLS |
+| Metrics | per-tenant query time/rows/storage to find noisy neighbour |
+
+## 📦 ERP ENTITY CATALOG (what tables exist, one glance)
+```
+CORE      branches, users, roles, permissions, user_roles, role_permissions, user_branches, audit_logs, attachments
+CATALOG   categories(parent), products, product_variants(sku/barcode/price), units
+INVENTORY stock_movements(ledger), stock_balances(cache), purchase_orders/items (mirror sales, supplier FK)
+SALES     customers, orders, order_items, invoices, invoice_items, payments, payment_allocations, document_counters
+ACCOUNT   accounts(tree,type), journal_entries, journal_lines, periods
+HR        departments, employees(manager), attendance_punches, attendance, leave_types, leave_requests,
+          salary_structures(effective), payroll_runs, payslips(snapshot), payslip_items
+WORKFLOW  approval_history / per-entity approvals, document status+current_step
+SAAS      tenants, tenant_id+composite FK+RLS on tenant tables, plans/subscriptions if billing modelled
+BOOKING   resources, bookings(tstzrange, exclusion), booking payments/idempotency
+```
+Purchase side mirror: suppliers, purchase_orders (intent), goods_receipts (stock in movements), supplier_invoices (payable), supplier_payments+allocations — same intent/document/cash separation as sales.
+
+
+## 🎙️ 30-MINUTE INTERVIEW NARRATION SCRIPT (what to say when)
+| Minute | Say / draw |
+|---|---|
+| 0–3 | Clarify: users/branches/tenants, top screens, volume now/+1yr, money/audit/legal, integrations. State assumptions aloud. |
+| 3–6 | Access patterns top 3–5 with frequency/latency/page; mark hot vs report. |
+| 6–12 | Entities + identity/business key + lifecycle status; ER map cardinality, junction attributes. |
+| 12–18 | Keys/constraints per table: PK, FK actions, UNIQUE, CHECK, NOT NULL, money/time types. |
+| 18–22 | Indexes per pattern equality→range, FK indexes, partial/covering where justified. |
+| 22–26 | Hard parts: ledger/allocations/Dr=Cr/snapshot/approval/audit/tenancy/race (atomic, idempotency). |
+| 26–29 | Migration/evolution, partition/replica/archive triggers, backup/restore, testing isolation. |
+| 29–30 | Trade-offs recap + what you'd measure first in production. |
+🔴 Silent drawing, jumping to tables, naming frameworks instead of invariants, "app will handle it" for races.
+
+## 🧪 SCHEMA TESTING / VERIFICATION CHECKLIST
+| Test | Prove |
+|---|---|
+| Constraint tests | duplicate SKU/email/attendance rejected; CHECK price/qty/status; FK orphan rejected; Dr≠Cr posting rejected |
+| Race tests | parallel stock decrement exactly N succeed; parallel invoice numbering unique/gapless; double approval one wins; idempotent retry one payment |
+| Scope tests | branch/tenant A list/detail/update/delete/report/cache/file cannot touch B; 404 outside |
+| Ledger tests | SUM(movements)=balance after sale/return/transfer/adjustment; correction compensating not edit |
+| Money tests | due after partial/multi-invoice allocation; rounding line vs total; NUMERIC no paisa drift |
+| History tests | salary increment doesn't change old payslip; price change doesn't change old invoice; deleted product prints old invoice |
+| Migration tests | old+new app against expanded schema; backfill idempotent/resumable; CONCURRENTLY invalid-index cleanup; rollback/forward-fix |
+| Audit tests | change+audit same txn; actor/action/old/new present; no secrets; app role cannot update audit |
+| Performance tests | EXPLAIN top patterns at prod-like volume; index used, no seq scan hot path, keyset page deep |
+| Restore tests | backup restore drill; tenant export reimport; partition detach/archive retrieval |
+
+## ☠️ ANTI-PATTERN CATALOG (name → symptom → fix)
+| Anti-pattern | Symptom | Fix |
+|---|---|---|
+| God table | orders has customer/product/payment/shipment cols, NULLs everywhere | split entities/documents |
+| Comma list / JSON array of ids | LIKE scans, no FK | junction |
+| EAV everything | 6 self-joins per filter | columns+JSONB boundary |
+| Boolean soup status | impossible combos | status+CHECK+history |
+| Editable derived total/due/balance | drift, dispute no evidence | derive or txn-maintained cache+reconcile |
+| Quantity-only stock | mismatch unexplainable | ledger+balance |
+| Salary/price overwrite | history rewrites | effective-dated/snapshot |
+| MAX+1 numbering | duplicate under concurrency | counter/sequence |
+| Global unique in tenancy | tenant#2 blocked | UNIQUE(tenant_id,…) |
+| Tenant/branch from request | IDOR leak | auth scope+RLS, 404 |
+| Role-name checks | deploy per permission change | permission codes |
+| Soft-delete everything | ledger history mutable, filters everywhere | master only, append-only money |
+| Audit after commit | crash = unaudited change | same txn |
+| BLOB files | backup/replication bloat | object storage metadata |
+| Index every column | write amplification, planner confusion | index per pattern, measure |
+| Partition/shard day one | complexity, wrong key | triggers: volume+access shape |
+| Float money / local time | paisa drift, midnight reports | NUMERIC, TIMESTAMPTZ UTC |
+| No PK / natural PK | ambiguous rows, FK poison | surrogate PK+business UNIQUE |
+| CASCADE everywhere | delete test customer wipes orders | CASCADE owned, RESTRICT history |
+
+## 🔐 DATA PROTECTION / RETENTION BY TABLE CLASS
+| Class | Examples | Rule |
+|---|---|---|
+| Money/legal | invoices, payments, journal, payroll | immutable/reversal, long retention legal, restricted roles, audit |
+| Master | customers, products, employees | soft-delete/inactivate, PII minimisation, erasure/anonymize path vs legal hold |
+| Ledger/audit | movements, audit_logs, approval_history | append-only, app role no update/delete, partition/archive |
+| Auth secrets | password_hash, tokens | hash only, never audit old/new, rotate/revoke |
+| Files | attachments | signed URLs, mime/size validation, scan, tenant prefix |
+| Operational | jobs, sessions, cache | TTL/purge, tenant in cache key |
+| Reports/summary | materialized, exports | staleness label, scope+expiry on export files |
+
+## 📈 SCALE TRIGGERS — when to add what (numbers, not vibes)
+| Signal | Add | Not before |
+|---|---|---|
+| Hot query seq scan / p95 breach at prod volume | composite/covering/partial index, sargable rewrite | index fear without EXPLAIN |
+| Report aggregation seconds on OLTP | summary/materialized/replica | denormalize day one |
+| Append table tens of millions, time-pruned | monthly partition+detach archive | small table partition |
+| Read load saturates primary, reports | read replica, read-your-write primary | replica for write problem |
+| Tenant noisy / export saturates | timeouts, rate limits, replica, queue | DB-per-tenant for all |
+| Single DB write/CPU ceiling, tenant key | shard by tenant / dedicated enterprise DB | premature sharding |
+| Deep pagination slow/drift | keyset cursor index | OFFSET page 5000 |
+| Queue double-process | SKIP LOCKED / idempotency | app lock check-then-act |
+| Search substring slow | trigram GIN/full-text | LIKE %x% seq scan |
+
+
+## 🧩 WORKED MINI-SCHEMAS (booking + purchase + subscription)
+```sql
+-- Booking no double-book (drill 5): range + exclusion, cancelled frees slot, idempotent create
+CREATE TABLE resources (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name TEXT NOT NULL, branch_id BIGINT REFERENCES branches(id));
+CREATE TABLE bookings (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  resource_id BIGINT NOT NULL REFERENCES resources(id), customer_id BIGINT NOT NULL REFERENCES customers(id),
+  during TSTZRANGE NOT NULL, status TEXT NOT NULL DEFAULT 'confirmed'
+    CHECK (status IN ('pending','confirmed','cancelled','completed','no_show')),
+  idempotency_key TEXT UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (lower(during) < upper(during)),
+  EXCLUDE USING gist (resource_id WITH =, during WITH &&) WHERE (status <> 'cancelled'));
+CREATE INDEX idx_bookings_resource_start ON bookings(resource_id, lower(during));
+-- needs btree_gist extension for bigint = in GiST; alt: serializable txn + overlap check, or lock resource row FOR UPDATE then check.
+-- Purchase mirror: suppliers, purchase_orders(intent), purchase_items, goods_receipts(+stock movements),
+-- supplier_invoices(payable), supplier_payments, supplier_allocations — same separation as sales.
+-- SaaS billing if modelled: plans(id,name,price NUMERIC,interval), subscriptions(tenant_id FK,plan_id FK,
+-- status CHECK(trialing,active,past_due,cancelled), current_period_start/end TIMESTAMPTZ), invoices/payments reuse §4c.
+```
+
+## 💥 FAILURE SCENARIOS — schema answer in one line each
+| Incident | Root schema cause | Design answer |
+|---|---|---|
+| Two cashiers same invoice_no | MAX+1 race | counter row lock+UNIQUE |
+| Stock −1 flash sale | read-then-write | atomic UPDATE+CHECK |
+| Branch report missing new branch | LEFT+WHERE status | status in ON, COUNT(o.id) |
+| Revenue 2.7× after items join | row multiplication | pre-aggregate child |
+| Customer email blocks tenant#2 | global UNIQUE | UNIQUE(tenant_id,email) |
+| Manager sees other branch invoice | detail unscoped IDOR | auth scope everywhere 404 |
+| April payslip changed in June | salary overwrite | effective-dated+snapshot |
+| Due 0.000002 forever | float money | NUMERIC |
+| Deleted product blank invoice print | hard delete | soft-delete master, historical join |
+| Rename deploy 500s | one-step rename | expand–contract |
+| Index creation blocks checkout | plain CREATE INDEX | CONCURRENTLY+lock_timeout |
+| Tenant context leaks pooled conn | SET not SET LOCAL PgBouncer | SET LOCAL per txn+FORCE RLS |
+| Discount self-approved | no segregation/history | approval history approver≠submitter |
+| Price drop before big sale unknown | no audit | audit same txn old/new |
+| Audit table 80M slow backup | no partition/archive | monthly partition detach |
+
+## 🧭 FINAL SELF-CHECK BEFORE PRESENTING A SCHEMA
+```
+□ patterns+volume stated □ every entity identity+lifecycle □ cardinality+qty-on-link □ PK/business UNIQUE
+□ FK actions deliberate □ UNIQUE/CHECK/NOT NULL □ money NUMERIC time TIMESTAMPTZ/DATE □ index per pattern+FK
+□ race: atomic/idempotency/guarded transition □ history: ledger/snapshot/audit/approval □ scope tenant/branch auth+RLS
+□ migration expand-contract+CONCURRENTLY □ scale trigger named □ trade-off said aloud □ test isolation+restore
+```
+
+## ✅ COVERAGE CHECKLIST — every topic Q → where encoded (25/25)
+| S# | Topic question | Encoded in |
+|---|---|---|
+| S1 | Access patterns before entities | §1 ritual+pattern catalog |
+| S2 | Entities identity lifecycle | §1 entity table, lifecycle catalog |
+| S3 | Cardinality junction | §2 matrix+order_items code |
+| S4 | Keys constraints design | §3 seal table, constraint catalog |
+| S5 | Money NUMERIC never float | §3 money table, type grid |
+| S6 | Timestamps dates timezones | §3 time table |
+| S7 | RBAC design | §4a grid+effective query |
+| S8 | Branch scoping | §4a scope block IDOR 404 |
+| S9 | Ledger vs quantity | §4b grid+sell txn |
+| S10 | Products SKU variants units | §4b variants/units rows |
+| S11 | Order invoice payment | §4c grid+due derived |
+| S12 | Document numbering | §4c counter vs sequence |
+| S13 | Double-entry | §4d grid Dr=Cr reversal |
+| S14 | HR attendance payroll | §4e grid snapshot/effective |
+| S15 | Approval workflow | §5 approval rows+guard |
+| S16 | Audit log | §5 audit row same-txn |
+| S17 | Soft delete costs | §5 soft-delete block |
+| S18 | Tenancy models compare | §6 full matrix+decision tree |
+| S19 | Shared rules composite keys | §6 shared rules block |
+| S20 | RLS safety net | §6 RLS code SET LOCAL PgBouncer |
+| S21 | Noisy neighbour backup deletion | §6 table+ops checklist |
+| S22 | Expand–contract | §7 flow+matrix |
+| S23 | Indexes w/o locking DDL | §7 matrix CONCURRENTLY lock_timeout |
+| S24 | JSONB attachments EAV | §8 table+attachments code |
+| S25 | Partitioning replica archiving | §8 table+partition code |
+| + | 5 drills + 15 traps + exit checklist | drills, trap wall, 🔵 lines |
 🏠 Next rooms: SQL = Kitchen · Laravel = Restaurant Brigade · Node = Cha Stall · React = Theatre Stage · API/Auth = Embassy Gate

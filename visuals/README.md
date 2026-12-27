@@ -1,6 +1,8 @@
 # 👁️ VISUAL MEMORY — Look. Remember. For Life.
 
-> **The promise:** No topic lives as text alone. Every topic is a **room**, every room has **objects**, every object **does something absurd**. In the interview you don't recall a paragraph — you **walk into the room and describe what you see**.
+> **The promise:** Not concepts — **EVERYTHING**. Each cheat-sheet is a cockpit-density poster compressing the entire topic (every fact, number, default, threshold, command, decision rule, trade-off and trap from its masterclass file, coverage-checklisted Q by Q) into matrices, ladders, decision trees and annotated diagrams. University + 10 years of experience, readable in one glance. Metaphors are only small memory anchors on top; the content underneath is reference-grade. Test: you can answer any interview question on the topic from the visual alone, without opening the text file.
+>
+> And every topic is also a **room** in one memory palace: in the interview you don't recall a paragraph — you **walk into the room and describe what you see**.
 
 ```
    📄 TEXT ALONE              🖼️ TEXT + SCENE

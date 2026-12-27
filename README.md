@@ -25,7 +25,7 @@ How to use a masterclass file: read one section → close it → say the intervi
 
 ## 👁️ Visual Masterclass — look, don't read, remember for life
 
-Paragraphs fade. Pictures stay. [`visuals/`](visuals/README.md) turns every topic into a scene you can see with your eyes closed: a 12-room **memory palace** (SQL = Kitchen, Node = Cha Stall with one waiter, JWT = stamped wristband at the Embassy Gate, system design = the whole city of Dhaka traffic), one-glance cheat-sheets, Mermaid maps, ASCII pictures, number hooks and trap walls.
+Paragraphs fade. Pictures stay. [`visuals/`](visuals/README.md) is extreme-density visual engineering: each cheat-sheet compresses its **entire** masterclass — every fact, number, default, threshold, command, decision rule and trap, coverage-checklisted question by question — into cockpit-grade matrices, ladders, decision trees and annotated diagrams. University + 10 years of experience in one glance; metaphors (12-room **memory palace**: SQL = Kitchen, Node = Cha Stall, JWT = Embassy wristband, system design = Dhaka traffic) are only the anchors that make the density stick.
 
 - 🏠 Start: [Visual system + memory palace + 60-second method](visuals/README.md)
 - 🗺️ Whole universe on one map: [master-map.md](visuals/master-map.md)

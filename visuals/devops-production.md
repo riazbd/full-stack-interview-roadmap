@@ -1,338 +1,767 @@
-# 🔧 DevOps & Production — Visual Memory
-## 🏠 Room: The Building Caretaker's Room
+# 🔧 DevOps & Production — EXTREME DENSITY Visual
+## 🏠 Room: The Building Caretaker's Room · Source: [topics/devops-production.md](../topics/devops-production.md) · 46 Qs, ALL encoded · [master map](master-map.md)
 
-> 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 interview line | 🔢 number hook | 🏠 room
-> Palace: SQL=Kitchen · Schema=Land Registry · Laravel=Restaurant Brigade · Node=Cha Stall · React=Theatre Stage · API/Auth=Embassy Gate · System Design=Whole City · DSA=Toolbox Room · **DevOps=Building Caretaker Room** · AI=Library · Real Scenarios=Emergency Room · Behavioral=Tea Adda
-> Walk the room clockwise: **door (Nginx) → tiffin boxes (Docker) → assembly line (CI/CD) → fuse box (Linux) → diary+health chart (observability) → fire drill (incident) → safe (backup) → pocket notebook (Redis) → water pipes (pool/scale)**. That walk IS the syllabus.
-
----
-
-## 👁️ ONE GLANCE — see this, remember everything
-
-```
-                 🏢 YOUR BUILDING (production)
-   visitor ──▶ 🚪 DOOR Nginx/TLS ──▶ 🍱 TIFFIN BOXES containers (stateless, disposable)
-                    │                        │              │
-                    │                 📓 pocket notebook  🗄️ vault Postgres
-                    │                    Redis            (source of truth)
-   🔨 assembly line CI/CD ships ONE sealed box:  build once → test → staging → prod
-   📔 diary=logs  ❤️ health chart=metrics  🧵 thread=traces   🚨 alarm=alerts (symptoms!)
-   🔥 fire?  MITIGATE first (rollback/flag-off) → talk → diagnose → postmortem
-   🛟 safe copy OFFSITE + restore DRILLED        📈 scale: fix query→cache→pool→bigger→replica→more boxes
-   🔑 secrets in manager, never in box/git        ♻️ rollback = yesterday's sealed box (git-SHA tag)
-```
-**One breath:** *Sealed box, shipped by assembly line, watched by diary+chart, rescued by rollback, state in vault/notebook — never in the box.*
+> 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say this line | 🔢 number hook
+> Walk clockwise: **🚪door Nginx → 🍱tiffin Docker → 🔨assembly CI/CD → 🔌fuse-box Linux → 🚦lift-switch deploy → 🔑key-cabinet secrets → 📔diary observability → 🔥fire incident → 🛟safe backup → 📓notebook Redis → 🚰pipes pool/scale → 💸meter cost**. Walk = syllabus. Numbers marked `~`/`e.g.` = design targets/typical ranges, not claims about your system.
 
 ---
 
-## 🗺️ HERO MAP — the caretaker's whole job
+## 👁️ ONE GLANCE — university + 10 years in one picture
+
+```
+                    🏢 PRODUCTION BUILDING
+ visitor ─▶ 🚪 Nginx 443 TLS·static·gzip·rate-limit·LB ─▶ 🍱 stateless containers ×N
+              X-Forwarded-For/Proto            │  non-root·readiness·SIGTERM-drain
+                                               ├─▶ 📓 Redis (SEPARATE: cache/session/queue)
+                                               ├─▶ 🚰 PgBouncer ─▶ 🗄️ Postgres=TRUTH
+                                               └─▶ 📦 object storage (uploads)
+ 🔨 CI/CD: PR[lint·type·unit]─▶ image:gitSHA ONCE ─▶ scan ─▶ staging[same img·migrate·smoke]
+        ─▶ 🚦approval/canary1–5% ─▶ prod rolling/blue-green/canary ─▶ watch 15–30m ─▶ rollback=old SHA
+ 📔logs=WHY · ❤️metrics=WRONG? · 🧵traces=WHERE · 🚨alert symptoms+runbook · SLO 99.9%=43m/mo budget
+ 🔥 incident: CONFIRM▶MITIGATE(rollback/flag-off)▶COMMUNICATE▶DIAGNOSE▶FIX▶POSTMORTEM
+ 🛟 backup: 3-2-1·offsite·encrypted·PITR(WAL) · RPO=data-loss · RTO=downtime · RESTORE DRILLED
+ 📈 scale ORDER: measure▶index/query▶cache▶pool▶vertical▶replica▶queue▶horizontal▶shard(LAST)
+ 🔑 secrets: manager▶inject runtime·600·rotate · NEVER git/image/log/frontend
+```
+**One breath:** *Sealed box, assembly-line shipped, diary+chart watched, rollback-rescued, state in vault/notebook — never in the box.*
+
+## 🗺️ HERO MAP
+
+```mermaid
+flowchart TB
+    DEV["commit / PR"] --> CI["CI: lint + typecheck + unit<br/>branch protection: red = no merge"]
+    CI --> BUILD["build image ONCE<br/>tag = git SHA, immutable"]
+    BUILD --> SCAN["vuln scan Trivy<br/>integration tests: real PG + Redis"]
+    SCAN --> STG["STAGING same image<br/>migrate + smoke: login, tenant, key API"]
+    STG --> GATE{"approval gate<br/>or canary 1-5%"}
+    GATE --> PROD["PROD deploy same image<br/>expand-contract migration"]
+    PROD --> LB["Nginx / LB<br/>TLS, rate-limit, health gate"]
+    LB --> A1["app container 1<br/>stateless, non-root"]
+    LB --> A2["app container 2<br/>stateless, non-root"]
+    A1 --> REDIS["Redis separate instances<br/>cache / session / queue"]
+    A2 --> REDIS
+    A1 --> POOL["PgBouncer pool<br/>instances x pool = bounded"]
+    A2 --> POOL
+    POOL --> PG[("Postgres<br/>source of truth")]
+    PG --> BKP["offsite backup + WAL PITR<br/>restore drilled, timed"]
+    A1 --> OBS["logs + metrics + traces<br/>shared request-id"]
+    OBS --> ALERT["alert: errors, p95, saturation<br/>every alert has runbook"]
+    ALERT --> INC["incident: mitigate first<br/>rollback SHA or flag OFF"]
+    INC --> PROD
+    PROD --> FLAG["feature flags<br/>deploy is not release"]
+    FLAG --> LB
+```
+
+---
+
+## 🍱 1. DOCKER — sealed tiffin box [Q1–Q8]
+
+🟣 Image=sealed tiffin/recipe-frozen · Container=box opened, being eaten · Dockerfile=recipe · Registry=warehouse shelf · Volume=locker outside flat.
+🔵 *"Docker makes the environment part of the deliverable — the artifact I test is the artifact I deploy."*
+🟢 Every backend + local DB/Redis. 🟡 Tiny static CDN site / managed serverless may not need it.
+
+### Container vs VM — memorise the drawing
+
+```
+ VM = separate houses                  CONTAINERS = flats, ONE building
+┌─────────┐ ┌─────────┐               ┌───────┬───────┬───────┐
+│app+libs │ │app+libs │               │ app   │ app   │worker │
+│Guest OS │ │Guest OS │ own kernel    ├───────┴───────┴───────┤
+├─────────┤ ├─────────┤ each          │  SHARED HOST KERNEL   │
+│   hypervisor        │               │  Docker engine        │
+├─────────────────────┤               ├───────────────────────┤
+│ host hardware       │               │ host / VPS (= a VM!)  │
+└─────────────────────┘               └───────────────────────┘
+boot ~minutes · GBs · strong walls    start ~ms · MBs · thinner walls
+```
+| | Image | Container | VM |
+|---|---|---|---|
+| Is | read-only template (class) | running instance (object) | fake computer, own kernel |
+| Count | 1 → many containers | many per image | few per host |
+| Start/RAM | — | ~ms / MBs, shared kernel | ~min / GBs, guest OS each |
+| 🟢 | ship this artifact | own services ×N on 1 VPS | different kernel, untrusted code, VPS itself |
+| 🔴 | only `latest` tag | state on its disk | "Docker is a VM" (say shared-kernel!) |
+
+### Layers = paratha stack; cache busts downward from first change
+
+```dockerfile
+FROM node:20-alpine        # L1 base — changes ~never      ┐
+WORKDIR /app               # L2                            │ CACHED ✓
+COPY package*.json ./      # L3 changes rarely             │
+RUN npm ci --omit=dev      # L4 cached unless pkg changes  ┘
+COPY . .                   # L5 changes EVERY commit ← top, volatile
+USER node                  # non-root! root-in-box = building owner if breached
+CMD ["node","dist/index.js"]   # exec form: PID1 gets SIGTERM (shell form swallows it 🔴)
+```
+🔴 `COPY . .` BEFORE `npm ci` → every commit = full reinstall (minutes). Fix order = least→most volatile.
+🔴 No `.dockerignore` (`node_modules .git .env *.log`) → slow context + **secret baked into layer forever** (deleting later layer ≠ erased).
+🔢 Cache hit: rebuild ~seconds; miss at `npm ci`: ~minutes. That gap is the whole lesson.
+
+### Multi-stage = messy kitchen → clean plate; image-size tactics
+
+```dockerfile
+FROM node:20 AS build          # stage1: compiler + devDeps (thrown away)
+WORKDIR /app
+COPY package*.json ./ && RUN npm ci
+COPY . . && RUN npm run build
+FROM node:20-alpine            # stage2: runtime only
+WORKDIR /app
+COPY package*.json ./ && RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=build /app/dist ./dist
+USER node
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/health/ready || exit 1
+CMD ["node","dist/index.js"]
+```
+| Tactic | Typical effect (~, varies) | Why senior cares |
+|---|---|---|
+| `node:20` → `node:20-slim` → `node:20-alpine` | ~1.1GB → ~240MB → ~180MB base | pull/deploy/rollback speed in incident |
+| Multi-stage (drop tsc/devDeps) | app image ~1GB+ → few 100MB | no compiler/shell tools = less attack surface |
+| `--omit=dev`, prune cache, one `RUN`+cleanup same layer | −10s–100s MB | deleted-in-later-layer still ships in earlier layer 🔴 |
+| `.dockerignore` + copy only `dist` | context GB→MB | build speed, no `.env` leak |
+| Distroless/scratch (Go/static) | ~10–30MB | minimal CVEs; 🟡 no shell to debug |
+| Pin digest/version `node:20.11-alpine` | reproducible | `latest` base = surprise breakage 🔴 |
+| BuildKit cache mount `--mount=type=cache` | CI deps reused | fast CI without bloating image |
+
+### Docker command grid — know cold
+
+| Job | Command | Job | Command |
+|---|---|---|---|
+| build/tag | `docker build -t api:$(git rev-parse --short HEAD) .` | list | `docker images` · `docker ps -a` |
+| run | `docker run -d --name api -p 3000:3000 --env-file .env api:SHA` | logs | `docker logs -f --tail 100 api` |
+| shell in | `docker exec -it api sh` | inspect | `docker inspect api` (IP, mounts, health) |
+| stop/remove | `docker stop api` (SIGTERM→grace→SIGKILL) · `docker rm api` | stats | `docker stats` CPU/RAM live |
+| push/pull | `docker push ghcr.io/org/api:SHA` | prune | `docker system df` · `docker image prune` 🟡 |
+| compose | `docker compose up -d --build` · `ps` · `logs -f api` · `down` (🔴 `-v` deletes volumes!) | volumes | `docker volume ls/inspect` |
+| network | `docker network ls` (service name `db`=hostname) | copy | `docker cp api:/app/x ./x` |
+
+### Compose / volumes / tags / health [Q5–Q8]
+
+```yaml
+services:
+  api: {build: ., ports: ["3000:3000"], restart: unless-stopped,
+        environment: {DATABASE_URL: postgres://app:secret@db:5432/app},
+        depends_on: [db, redis]}        # 🟡 start-order ≠ DB-ready → app retries boot
+  db:  {image: postgres:16, volumes: ["pgdata:/var/lib/postgresql/data"]}
+  redis: {image: redis:7}
+volumes: {pgdata:}                      # named volume survives container death
+```
+| Storage | Lives | 🟢 | 🔴 |
+|---|---|---|---|
+| container writable layer | dies with container | scratch | DB, uploads, sessions |
+| named volume `pgdata:` | Docker-managed, survives | DB data in Compose | ≠ backup! same disk |
+| bind mount `./src:/app/src` | host folder | dev hot-reload | prod code drift |
+| tmpfs | RAM only | secrets/scratch | anything to keep |
+| object storage S3-like | external service | user uploads, multi-server | — (2nd server 404s local files 🔴) |
+
+| Concept | Rule | 🔴 trap |
+|---|---|---|
+| Tag | immutable `api:gitSHA`/`v1.4.2`; deploy=pull exact tag; rollback=previous SHA | `latest` only; build on prod server (untested artifact) |
+| Compose | 🟢 local dev + small 1-server prod, 1 command = identical stack | calling it orchestration: no cross-machine heal/rolling = K8s territory, usually unneeded |
+| Health | `/health/live`=process exists · `/health/ready`=deps OK, can serve; LB/deploy trust **ready** | hardcoded 200; heavy query q5s = self-load |
+| Restart | `unless-stopped`/`always` + healthcheck | crash-loop with no alert |
+🔵 *"Containers are disposable, so state lives in volumes or external services — never only inside the container."*
+🔵 *"Liveness says the process exists, readiness says it can serve traffic."*
+
+---
+
+## 🔨 2. CI/CD — assembly line [Q9–Q12]
+
+| | CI | CD-Delivery | CD-Deployment |
+|---|---|---|---|
+| Trigger | every push/PR | merge to main | merge to main |
+| Does | build+lint+type+test | auto-prepare release | auto-deploy prod if green |
+| Human | review PR | **clicks deploy** | watches dashboards |
+| 🟢 | always, even solo | ERP/fintech/regulated, client data | mature tests+monitoring+fast rollback |
+🔴 CI builds but runs no tests = automation theatre. 🔴 Pipeline 30+min → devs stop trusting/waiting. Target: PR feedback ~<10min (parallelise, cache deps).
 
 ```mermaid
 flowchart LR
-    DEV["👨‍💻 commit"] --> CI["🔨 CI: lint · typecheck · tests"]
-    CI --> IMG["🍱 image tagged git-SHA<br/>build ONCE"]
-    IMG --> STG["🧪 staging: same image<br/>migrate + smoke test"]
-    STG --> GATE{"🚦 approval /<br/>canary 1-5%"}
-    GATE --> PROD["🏢 prod: rolling replace<br/>readiness gate"]
-    PROD --> NGINX["🚪 Nginx: TLS · static<br/>rate-limit · balance"]
-    NGINX --> APP["🍱 app containers<br/>stateless · non-root"]
-    APP --> REDIS["📓 Redis: cache · session<br/>queue · lock · limit"]
-    APP --> PG["🗄️ Postgres via pool<br/>source of truth"]
-    APP --> OBS["📔 logs · ❤️ metrics · 🧵 traces<br/>one request-ID"]
-    OBS --> ALERT["🚨 alert on symptoms<br/>+ runbook link"]
-    ALERT --> INC["🔥 mitigate: rollback SHA<br/>or flag OFF"]
-    INC --> PROD
-    PG --> BKP["🛟 offsite backup + PITR<br/>restore drilled"]
+    PR["PR: lint, typecheck, unit<br/>review, branch protection"] --> MERGE["merge main"]
+    MERGE --> IMG["build image:SHA once<br/>push registry, Trivy scan"]
+    IMG --> INT["integration tests<br/>real Postgres + Redis containers"]
+    INT --> STG["staging: SAME image<br/>migrate, smoke login/tenant/API"]
+    STG --> GATE{"approval or<br/>canary 1-5%"}
+    GATE --> PROD["prod: SAME image never rebuild<br/>expand migration, restart workers"]
+    PROD --> WATCH["watch errors + p95<br/>15-30 min"]
+    WATCH -->|"bad"| RB["rollback previous SHA<br/>or flag OFF"]
+    WATCH -->|"good"| DONE["done, flag cleanup scheduled"]
 ```
+| Stage | Gate / proof | 🔴 classic miss |
+|---|---|---|
+| PR | red = no merge; review required | merge on red "just this once" |
+| Build | 1 image, git-SHA tag, vuln scan | rebuild for prod ≠ tested artifact |
+| Staging | same image, tenant-like data, smoke tests | staging config/data nothing like prod |
+| Prod | approval/canary, health gate, dashboard watch | Friday-evening deploy, nobody watching |
+| Workers | restart queue workers (`queue:restart` Laravel; Node worker restart) | workers run OLD code after deploy 🔴 |
+| Rollback | previous SHA 1 click/command, rehearsed | rollback path invented during incident |
+🔵 *"Build once, test the exact image, promote that same image through staging to production, with a tested rollback path."*
+Scale ceremony: 2-person startup = PR checks + simple deploy; fintech/ERP client data = staging+approval+audit.
+
+### Migrations = expand–contract (old+new code run together mid-deploy)
+
+```
+RENAME customer_name→full_name safely:
+ ① EXPAND   add full_name (nullable)          old code still works ✓
+ ② DEPLOY   code writes BOTH, reads new w/ fallback to old
+ ③ BACKFILL copy old→new in batches (not 1 giant UPDATE lock)
+ ④ CONTRACT later release: drop customer_name
+INDEX on big table: CREATE INDEX CONCURRENTLY (no long write lock)
+Rule: schema backward-compatible ≥1 version. Backup before risky migration.
+```
+🟡 Small app + acceptable brief downtime → simple migrate-then-deploy is honest. Zero-downtime/multi-instance → expand–contract mandatory.
+🔴 Destructive migration + code change same release; long lock at peak hour.
+
+### Feature flags = light switch separate from wiring [Q12]
+🟣 Deploy ≠ release: ship dark → enable 1 tenant → watch → 1%→10%→100%. Kill-switch in seconds, no rollback deploy.
+`flags.isEnabled('new-invoice', tenantId)` — DB table fine to start; LaunchDarkly/Unleash/Flagsmith at scale.
+🔴 Flags everywhere, no owner/cleanup date = untestable paths. 🔴 Flag ≠ substitute for tests.
+🔵 *"Feature flags separate deploying code from releasing behaviour."*
 
 ---
 
-## 🍱 1. DOCKER — the sealed tiffin box
+## 🔌 3. LINUX — fuse box [Q13–Q16]
 
-🟣 **Image = sealed tiffin box / recipe card frozen.** Read-only template: app + exact Node/PHP + libraries.
-🟣 **Container = box opened & being eaten.** A running instance. One image → many containers (class → objects).
-🟣 **Dockerfile = recipe.** `docker build` cooks the box; `docker run` serves it — same taste on every table.
-🟣 **"Works on my machine" = "tasted fine in my kitchen."** Docker ships the kitchen corner with the food.
-🟢 Use almost every backend + local DB/Redis. 🟡 Tiny static site on CDN / managed serverless may not need it.
+### Triage first, change later: disk→RAM→process→port→logs (5 checks, ~2 min)
+| Question | Command | Reading it |
+|---|---|---|
+| disk full? (classic outage) | `df -h` · `du -sh /var/log/*` | 100% = unrotated logs; fix rotation |
+| RAM/swap | `free -m` | swap thrashing = OOM coming |
+| who eats CPU/RAM | `top`/`htop` · `ps aux \| grep node` | runaway process, zombie |
+| ports listening | `ss -tlnp` | app up? wrong port? DB exposed 🔴 |
+| logs live / search | `tail -f app.log` · `grep -i error app.log \| tail -50` | error start time = change time? |
+| service state/logs | `systemctl status nginx` · `journalctl -u myapp -n 100 --no-pager` | crash loop, restart count |
+| app alive locally | `curl -i http://localhost:3000/health/ready` | bypasses Nginx: app vs proxy fault split |
+| files/perms | `ls -la` · `chmod`/`chown` | owner wrong → app can't write |
+| remote/copy | `ssh user@server` (key) · `scp`/`rsync -avz` | rsync resumes, scp simple |
+| network/DNS | `ping` · `dig app.example.com` · `curl -v https://…` | DNS vs TLS vs app |
+| load/uptime | `uptime` (load avg vs core count) | load > cores sustained = saturation |
+| open files/conns | `lsof -i :3000` · `ss -s` | connection leak, TIME_WAIT pile |
+🔴 `kill -9` first (no cleanup) · edit prod files untracked by git · `chmod 777` "fix".
+🔵 *"My first checks on a sick server are disk, memory, processes, ports, and the last hundred log lines."*
 
-### 🏠 Container vs VM — house picture (memorise this drawing)
-
+### Signals = knocking vs demolishing
+| Signal | No. | Means | App duty |
+|---|---|---|---|
+| SIGTERM | 15 | please stop cleanly (deploy, `docker stop`, systemd) | stop accepting → drain in-flight → close DB/Redis → exit |
+| SIGINT | 2 | Ctrl+C | same graceful path |
+| SIGHUP | 1 | terminal closed / reload config (Nginx) | reload or ignore, per app |
+| SIGKILL | 9 | die NOW, uncatchable, no cleanup | only truly hung process |
+| SIGSTOP/CONT | 19/18 | pause/resume | debugging, rarely prod |
 ```
-   VIRTUAL MACHINE = separate houses          CONTAINERS = flats in ONE building
- ┌─────────────┐ ┌─────────────┐             ┌────────┬────────┬────────┐
- │ app         │ │ app         │             │ app    │ app    │ worker │  ← flats
- │ libs        │ │ libs        │             ├────────┴────────┴────────┤
- │ Guest OS 🐧 │ │ Guest OS 🐧 │  ← own      │   shared building slab   │
- │ kernel      │ │ kernel      │    kitchen  │   HOST kernel (one!)     │
- ├─────────────┤ ├─────────────┤    each     ├──────────────────────────┤
- │  hypervisor (landlord's agent)  │         │  Docker engine           │
- ├─────────────────────────────────┤         ├──────────────────────────┤
- │  host hardware                  │         │  host hardware / VPS     │
- └─────────────────────────────────┘         └──────────────────────────┘
-  boots minutes · GBs · strong walls        starts ms · MBs · thinner walls
+deploy: LB drains ─▶ SIGTERM ─▶ grace ~10–30s ─▶ still alive? SIGKILL
+Node: process.on('SIGTERM', shutdown) + hard timeout (hang-forever 🔴)
+Laravel worker: queue:restart = finish current job, then exit
 ```
-🔴 "Docker is a VM." → **Shared host kernel** is the whole point. VM 🟢 when: different kernel, untrusted code, the VPS itself (containers live *inside* your VM-flat-building).
+🔵 *"On SIGTERM the app drains in-flight work and closes connections, so deploys do not drop requests."*
 
-🟣 **Layers = stacked paratha layers / lasagne.** Each Dockerfile line = one cached layer. Change a layer → it + everything above re-cooks.
+### Permissions numbers: r=4 w=2 x=1, per owner/group/others
 ```
-  COPY . .              ← changes every commit  (TOP, volatile)
-  RUN npm ci            ← cached ✓ (package.json unchanged)
-  COPY package*.json    ← changes rarely
-  FROM node:20-alpine   ← base (BOTTOM, stable)
-  rule: least-changing at bottom, most-changing on top
+-rwxr-xr-x = 755  owner rwx(7) group r-x(5) others r-x(5)   dirs/executables
+-rw-r--r-- = 644  files        -rw------- = 600  secrets/.env/SSH private key
+drwxr-x--- = 750  app dir      777 = EVERYONE writes 🔴 never the fix
 ```
-🔴 `COPY . .` before `npm install` = re-cooking the whole meal for a garnish change. 🔴 No `.dockerignore` → `node_modules/.git/.env` stuffed in the box: slow + secret leak.
+| Rule | How |
+|---|---|
+| app runs non-root | `USER node` / systemd `User=app` / `sudo` only for admin |
+| SSH key-only | `chmod 600 ~/.ssh/id_ed25519`, public key on server, disable password+root login |
+| firewall minimal | open only 22/80/443 (ufw/security group); DB/Redis/app port private |
+| secrets 600 + app-owner | leaked `.env` 644 = any local user reads it |
+🔴 Private key/`.env` committed "temporarily" → **rotate immediately**, git history remembers forever.
+🔵 *"Non-root app user, key-only SSH, minimal open ports, and 600 on secrets."*
 
-🟣 **Multi-stage = cook in messy kitchen, serve on clean plate.** Stage 1: compiler+dev deps. Stage 2: tiny runtime, only `dist/` copied over. Smaller box, faster ship, no knives left for attackers.
-🟡 Run as `USER node`, never root — if the flat is broken into, they don't own the building.
-
-🟣 **Compose = caretaker's floor plan.** One YAML: api+db+redis+worker, ports, volumes, network. `docker compose up` = whole floor furnished in one command. Service name `db` = room name = hostname.
-🟢 Local dev + small single-server prod. 🔴 Not Kubernetes: no cross-machine healing/rolling at scale — and most products don't need K8s. 🟡 `depends_on` = "flat exists", NOT "tenant awake" — app must retry DB on boot.
-
-🟣 **Volume = locker outside the flat.** Container filesystem dies with the container; volume survives. Bind mount = your own bag through the window (dev hot-reload). tmpfs = pocket scratch in RAM.
-🔴 Uploads/sessions on container disk → add 2nd server, half the files "vanish". 🟢 Object storage (S3-like) for user files. 🟡 A volume is **not** a backup.
-
-🟣 **Tag = date-label on the tiffin.** `api:abc1234` (git SHA), immutable. Rollback = serve yesterday's labelled box.
-🔴 Only `latest` = unlabelled boxes, no way back. 🔴 Building on the prod server = cooking untested food at the customer's table.
-
-🟣 **Healthcheck = knocking: "alive? ready?"** Liveness = person exists. Readiness = dressed & can serve. Load balancer/deploys trust **readiness**.
-🟡 `/health` hardcoded 200 = knocking on a painting. Keep checks cheap; heavy query every 5s = self-inflicted load.
-
-🔵 *"Docker makes the environment part of the deliverable — the artifact I test is the artifact I deploy."*
-🔵 *"Image is template, container is running instance; unlike a VM it shares the host kernel, so it starts fast and stays light."*
+### systemd / PM2 = caretaker who restarts the generator [Q16]
+```ini
+[Service]
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+User=app
+EnvironmentFile=/etc/app.env
+[Install]
+WantedBy=multi-user.target
+# systemctl enable --now myapp · status · restart · journalctl -u myapp -f
+```
+🔴 `node server.js &` dies on reboot/logout, no restart, logs lost. Supervise workers+scheduler too (`schedule:run`, queue), not only web. Docker: restart policy+orchestrator does this job instead.
+🔵 *"Production processes run under a supervisor that restarts them on crash and boot."*
 
 ---
 
-## 🔨 2. CI/CD — the assembly line
+## 🚦 4. DEPLOY STRATEGIES — lift-switch matrix [Q17–Q18]
 
-🟣 **CI = inspector at every station.** Every push/PR: lint → typecheck → tests → build. Bad part caught while cheap.
-🟣 **CD Delivery = packed box, human presses ship.** **CD Deployment = line ships itself** if all green. Match gate to risk (ERP/fintech = human gate).
-🔴 CI that only builds, no tests = automation theatre. 🔴 30-min pipeline = workers stop trusting the line.
-
-### 🛤️ Deploy pipeline journey (draw this in the interview)
-
+```mermaid
+flowchart TB
+    subgraph ROLL["ROLLING: replace 1 by 1"]
+        R1["v1 v1 v1"] --> R2["v2 v1 v1"] --> R3["v2 v2 v2"]
+    end
+    subgraph BG["BLUE-GREEN: 2 full envs, flip switch"]
+        B1["BLUE v1 live"] -->|"LB switch"| G1["GREEN v2 live"]
+        G1 -->|"switch back = instant rollback"| B1
+    end
+    subgraph CAN["CANARY: small percent first"]
+        C1["1-5 percent v2"] --> C2["watch errors + p95"] --> C3["25 - 50 - 100 percent"]
+        C2 -->|"metrics bad: auto-rollback"| C1
+    end
 ```
- commit ─▶ PR ─▶ [lint·types·unit] ─▶ merge ─▶ build image:SHA ─▶ scan (Trivy)
-   │         🔴 red = no merge (branch protection + review)
-   ▼
- staging: SAME image ─▶ migrate ─▶ smoke (login·create tenant·key API)
-   ▼
- 🚦 approval / canary ─▶ prod: SAME image (never rebuild!) ─▶ migrate (expand)
-   ▼
- health gate ─▶ watch errors+latency 15–30 min ─▶ 😖 bad? rollback SHA / flag OFF
-   └─ don't forget: restart queue workers (old code still running jobs!)
-```
+|  | Rolling | Blue-green | Canary |
+|---|---|---|---|
+| Traffic shift | instance by instance | 100% at once (LB/DNS/Nginx upstream) | 1–5% → 25 → 50 → 100% |
+| Downtime | none (if readiness+drain) | none (switch) | none |
+| Rollback | re-roll old version, ~minutes | **instant** switch back | stop/reroute, ~seconds–minutes |
+| Cost/capacity | ~1× (+1 instance headroom) | **2× infra** during switch | ~1× + routing/metrics machinery |
+| Blast radius | grows as rollout proceeds | all users at flip moment | smallest: few % see bug |
+| Real-traffic test | partial | none before flip | **yes, the point** |
+| Complexity | low (K8s/Compose replicas default) | medium (2 envs, DB shared!) | high (weighted routing, metric compare, auto-rollback) |
+| 🟢 | **default, most services** | instant rollback worth 2× briefly | high-traffic/risky, staging can't mimic prod (voice calls!) |
+| 🟡 | old+new coexist → schema compat | DB migration still shared both colours | needs enough traffic for signal |
+🔴 Any strategy + non-backward-compatible migration or in-memory sessions = broken. Single small VPS brief restart may be acceptable — say trade-off honestly.
+🔵 *"Rolling is my default, canary when the change is risky, blue-green when instant rollback is worth double capacity."*
 
-🟣 **Expand–contract migration = widen the door before moving furniture.**
+### Zero-downtime prerequisites checklist [Q18] — slogan vs engineered
 ```
- 1 EXPAND   add new column (old+new code both happy)
- 2 BACKFILL copy data in batches · code writes both / reads new+fallback
- 3 CONTRACT later release: drop old column
+☐ stateless instances (sessions→Redis/DB/JWT, uploads→object storage)
+☐ expand–contract migrations (old+new share 1 DB)
+☐ readiness gate before traffic + LB connection draining
+☐ SIGTERM graceful shutdown with timeout
+☐ ≥2 instances (1 instance restart = downtime, whatever you call it 🔴)
+☐ rollback = previous SHA, rehearsed
 ```
-Why: during rolling deploy old+new code share ONE database. Rename-in-one-step = old flats crash. 🟡 `CREATE INDEX CONCURRENTLY` — don't lock a huge table at peak hour.
-🔵 *"Migrations are expand–contract so old and new code run side by side during the deploy."*
-
-🟣 **Feature flag = light switch separate from wiring.** Deploy code dark → enable 1 tenant → watch → expand. Incident? Switch off in seconds, no rollback.
-🟡 Stale flags = mystery switches nobody dares touch. Owner + cleanup date, always. Not a substitute for tests.
-
-🔵 *"Build once, test the exact image, promote that same image staging→prod, with a tested rollback."*
+ERP office-hours 9–6 → night window pragmatic. Global SaaS → true zero-downtime. Know which you are.
+🔵 *"Zero downtime is stateless instances plus compatible migrations plus readiness checks — the deploy tool is the easy part."*
 
 ---
 
-## 🧰 3. LINUX — the fuse box & caretaker's toolkit
+## 🔑 5. ENV / SECRETS — key cabinet [Q19–Q20]
 
-🟣 **Process = running appliance. Signal = note slipped under door.** `SIGTERM`="please finish & switch off cleanly". `SIGKILL (kill -9)`="cut the mains" — no cleanup, mid-payment death.
-🟣 **Graceful shutdown = restaurant last-orders:** stop seating new guests, finish current plates, close till, lights out. Orchestrator waits grace period → then SIGKILL.
-🟣 **systemd/PM2 = night guard.** Starts at boot, restarts on crash, keeps logbook (`journalctl`). `node server.js &` = leaving appliance on with a sticky note — dies on reboot/logout.
-🟣 **Permissions `rwxr-xr-x`=755 = who may enter/read/rearrange.** Secrets `600` (only owner), files `644`, dirs `755`. 🔴 `chmod 777` = removing the door to fix a stuck lock.
-🟣 **SSH key = paired lock & key** (public on server, private with you). Password SSH = lock that gets guessed within hours. Key-only, no root login, firewall open only 22/80/443.
+🟣 12-factor: same sealed box everywhere, different label per building. Config from env, never hard-coded, never rebuild to reconfigure.
+| Rule | Detail |
+|---|---|
+| read | `process.env.DATABASE_URL` / Laravel `.env`; validate required at startup, **fail fast** loud |
+| repo | `.env.example` dummy values only |
+| frontend 🔴 | `NEXT_PUBLIC_*` ships to browser = public; secret there = published |
+| not env | large/frequently-changing config → DB/admin panel |
+| branches 🔴 | no per-environment code branches; 1 artifact, N configs |
+Scenario: staging env → staging DB + sandbox payment keys; identical image, zero "staging charged real cards".
 
-🔢 **Sick-server first five — D-M-P-P-L:** `df -h` Disk · `free -m` Memory · `ps aux/top` Processes · `ss -tlnp` Ports · `tail/journalctl` Logs. (+ `curl -i localhost:3000/health`)
-🟡 Classic outage: disk 100% from unrotated logs — no code bug at all. Rotate logs!
-🔵 *"My first checks: disk, memory, processes, ports, last hundred log lines."*
-
----
-
-## 🚪 4. DEPLOY STRATEGIES + NGINX DOOR
-
-```
- ROLLING      flats renovated one by one    [new][old][old] → [new][new][old] → all new
- BLUE-GREEN   two whole buildings, flip sign BLUE(old)⇄GREEN(new)  instant flip-back, 2× rent
- CANARY       1–5% guests taste new menu     95% old ─┬─ 5% new → watch → grow or kill
-```
-🟢 Rolling = default. Canary = risky/high-traffic (voice release: small share of calls). Blue-green = instant rollback worth double capacity. Single small VPS: honest brief restart can be fine — say the trade-off.
-🔴 Any strategy dies if migration isn't backward-compatible or sessions live in local memory.
-🔵 *"Zero downtime = stateless instances + compatible migrations + readiness checks. The tool is the easy part."*
-
-🟣 **Nginx reverse proxy = building doorman/reception.** Visitors → doorman (80/443); he forwards inside (3000/8000), terminates TLS, serves static fast, gzip, rate-limit, size limits, balances flats, hides floor plan. (Forward proxy = doorman in front of *visitors* — opposite.)
-🟡 Forward `X-Forwarded-For/Proto` or app thinks everyone is 127.0.0.1 over http — rate-limit/logging/URLs break. Never expose app port publicly past the doorman.
-🟣 **TLS = sealed envelope + ID card** (certificate proves identity; Let's Encrypt = free auto-renewing ID). 🔴 `rejectUnauthorized:false` = accepting any ID. 🟡 Alert *before* cert expiry — expired cert = self-inflicted outage.
-
-🟣 **Env/config (12-factor) = same tiffin, different spice per city.** Same image dev/staging/prod; config via env vars; validate at startup, fail fast; `.env.example` with dummy values.
-🔴 Secret in `NEXT_PUBLIC_*` = printed on the menu (shipped to browser). 🔴 Secret in git/image/logs — layers & history remember forever; "deleted commit" ≠ safe, **rotate it**.
-🟣 **Secret manager = caretaker's key safe:** injected at runtime, scoped per env/service, rotatable, masked in CI logs, scanned (gitleaks). 🟡 Leaked AI key → bots drain it in minutes: rotation + spend limits.
+| Secrets lifecycle | Do | 🔴 Never |
+|---|---|---|
+| store | manager/platform secrets (GH Actions, cloud SM, Doppler/Vault at scale) | git, image layer, Slack/email |
+| inject | runtime env/file, 600 perms | baked at build |
+| scope | least-privilege key per service × environment | 1 shared key everywhere |
+| rotate | on exit/leak/schedule; deleting commit ≠ safe | "we deleted it, fine" |
+| guard | mask in CI logs, gitleaks scan, spending limits on AI keys | log Authorization headers |
+🔢 Leaked AI key in public repo → bots abuse in **minutes**, bill explodes. Rotation+limits+scanning soften it.
+🔵 *"Secrets live in a manager, injected at runtime, scoped per environment, rotated — never in git, images, or logs."*
 
 ---
 
-## 📔❤️🧵 5. OBSERVABILITY — diary, health chart, thread
+## 🚪 6. NGINX / TLS — front door [Q21–Q22]
 
-### 🏛️ Three pillars picture
+🟣 Reverse proxy = doorman: public talks 80/443 to Nginx, Nginx forwards to app internal 3000/8000. (Forward proxy = in front of *clients*, opposite.)
+```nginx
+server {
+  listen 443 ssl;  server_name app.example.com;
+  client_max_body_size 20m;                     # upload limit at door
+  location / {
+    proxy_pass http://127.0.0.1:3000;           # app NOT public 🔴 if exposed
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  # real IP!
+    proxy_set_header X-Forwarded-Proto $scheme;                    # https!
+    proxy_set_header Upgrade $http_upgrade;     # WebSocket trio:
+    proxy_set_header Connection "upgrade";      # + proxy_http_version 1.1
+  }
+  location /static/ { alias /var/www/static/; expires 30d; }  # Nginx serves, app rests
+}
+# Laravel: Nginx + PHP-FPM → public/index.php, static direct
+```
+| Nginx job | Without it |
+|---|---|
+| TLS termination, 80→443 redirect, HSTS | passwords/tokens readable on wire |
+| static files, gzip/brotli, caching headers | app CPU wasted on PNGs |
+| rate-limit, body-size limit, security headers | abuse hits app/DB/AI bill directly |
+| load-balance upstream ×N, health-aware | 1 instance = 1 point of failure |
+| hide topology, single entry | every internal port attackable |
+🔴 Forget `X-Forwarded-For/Proto` → all IPs look 127.0.0.1 (rate-limit/log broken), app generates `http://` URLs behind https.
+🟢 Almost always on VPS. Cloud LB/platform (Render/Fly/Vercel) may already do it — still know concept.
+🔵 *"Nginx is the front door: TLS, static files, rate limits, load balancing; app stays on an internal port."*
 
+| TLS fact | Interview form |
+|---|---|
+| encrypts + proves identity | cert (Let's Encrypt free) → key exchange → symmetric encryption |
+| renewal | Certbot/platform auto-renew **+ expiry alert**; expired cert = self-inflicted outage, app healthy |
+| internal | private network plain HTTP possible w/ controls; strict = mTLS |
+| 🔴 | `rejectUnauthorized:false` "fix" = man-in-the-middle invited |
+🔵 *"TLS everywhere public, automated renewal, alert before expiry."*
+
+---
+
+## 📔 7. OBSERVABILITY — diary, health chart, thread [Q23–Q25]
+
+| Pillar | 🟣 | Answers | Tooling shape | Must contain |
+|---|---|---|---|---|
+| Logs | diary | WHY exactly | structured JSON, shipped off-box, rotated | ts, level, request-id, tenant-id, event, error |
+| Metrics | health chart | WRONG? how much | Prometheus/Grafana or platform | req/s, error %, p50/p95/p99, CPU, queue depth |
+| Traces | thread through rooms | WHERE time went | OpenTelemetry spans | API→DB→Redis→AI provider timings |
+| Errors | alarm bell | new crash? | Sentry-like tracker | stack, release SHA, tenant, count |
 ```
-        📔 LOGS              ❤️ METRICS            🧵 TRACES
-     caretaker's diary     health checkup chart   thread through rooms
-  "14:32 tenant 7 payment   error-rate ▂▅█▂        req ─▶ nginx ─▶ api ─▶ db
-   failed: card declined"   p95 latency ──╱‾‾          └─▶ redis (slow here!)
-  discrete events, detail   numbers over time      one request's journey
-        EXPLAIN ◀────────── LOCATE ◀────────── DETECT
-  🔑 all three tied by ONE request-ID threaded through every line/span
+voice slow? metric p95↑ ─▶ trace: LLM span fat, STT/TTS normal ─▶ log: provider timeouts ─▶ targeted fix
 ```
+🔴 `console.log` soup, no levels/IDs · secrets/PII in logs · logs only on container disk (die with it).
+Start simple: good logs + uptime + error tracker > fancy unused stack. Full tracing pays with multi-service/external AI calls.
 🔵 *"Metrics detect, traces locate, logs explain — instrumented with a shared request ID."*
-🔴 `console.log` soup: no levels/structure/IDs, secrets/PII inside, only on container disk (dies with box). Ship logs out + rotate.
 
-🟣 **SLO = promise on the noticeboard** ("99.9% requests succeed/month"). Alert on **user symptoms**: error rate, p95/p99 latency, queue depth/age, DB connections, disk, cert expiry, failed jobs/payments.
-🔴 200 alerts nobody reads = alarm that cries wolf. Every paging alert → runbook link, or delete the alert.
+### Golden signals + alert design
+| Signal | Watch | Page (wake) vs ticket |
+|---|---|---|
+| Latency | p95/p99 vs SLO | page if user-facing breach sustained |
+| Traffic | req/s, calls/min anomaly | ticket/page if collapse (maybe upstream down) |
+| Errors | 5xx %, failed jobs, payment/webhook fails | **page** |
+| Saturation | CPU, RAM, disk %, DB conns, queue depth/age | disk 70% ticket · 90% page · queue age page |
+| Expiry | TLS cert days left, backup success | ticket at ~14d, page ~3d (e.g.) |
+Rule: **alert on user symptoms, not CPU alone**; every alert = severity + runbook link + owner, or delete it. 200 unread alerts = no monitoring. Watch dashboards during/after every deploy.
+🔵 *"I alert on user-facing symptoms — errors, latency, saturation — and every alert has a runbook, or it gets deleted."*
 
-🟣 **p95 = "95 of 100 guests served within X".** Average hides the suffering tail:
+### Percentiles: average is a liar
 ```
- 99 requests × 10ms  +  1 request × 10,000ms   →  average ≈ 110ms "fine!" 😇
- p50=10ms   p95=10ms   p99=10ms…→ tail visible only at p99.5+   ← quote p95/p99
+100 requests: 99 × 100ms + 1 × 10,000ms → average ≈199ms "fine!" 🔴
+p50=100ms typical · p95=100ms · p99=100ms · max=10s ← tail = real suffering users
+p95=950ms means 95% ≤950ms, 5% slower. At 1M req/day, p99 tail = 10,000 users/day.
+Report p50+p95+p99 · SLO on p95 · tail causes: GC pause, lock wait, cold start, provider slowness
+Average OK only for throughput/cost totals, never latency.
 ```
-🔵 *"I judge latency by p95/p99 — averages hide exactly the users who are suffering."*
+🔵 *"I judge latency by p95 and p99, because averages hide exactly the users who are suffering."*
+
+### 🔢 SLO / error-budget math — burn it or freeze
+| SLO (success, 30d) | Allowed downtime/mo | Allowed bad req @1M/mo | Feel |
+|---|---|---|---|
+| 99% | ~7.2 h | 10,000 | internal tool |
+| 99.5% | ~3.6 h | 5,000 | small SaaS |
+| **99.9%** | **~43.2 min** | **1,000** | serious SaaS target |
+| 99.95% | ~21.6 min | 500 | strong |
+| 99.99% | ~4.3 min | 100 | expensive, multi-AZ+on-call |
+| 99.999% | ~26 s | 10 | telecom-grade money |
+```
+error budget = 100% − SLO. 99.9% ⇒ 0.1% budget.
+burn rate = observed error% ÷ budget%   (1% errors vs 0.1% budget = 10× burn → budget gone in ~3 days)
+budget healthy → ship features fast · budget burnt → freeze risky releases, fix reliability
+SLI = measured thing (success %, p95) · SLO = target · SLA = contract + penalty (don't promise > SLO)
+```
 
 ---
 
-## 🔥 6. INCIDENT — fire drill
+## 🔥 8. INCIDENT — fire drill [Q26–Q27]
 
-### ⏱️ Incident timeline (this order, always)
-
+```mermaid
+flowchart LR
+    D["1 CONFIRM scope<br/>who, what, since when<br/>recent deploy?"] --> M["2 MITIGATE first<br/>rollback / flag OFF<br/>scale / failover"]
+    M --> C["3 COMMUNICATE<br/>known, impact<br/>next update time"]
+    C --> DG["4 DIAGNOSE<br/>logs metrics traces<br/>hypothesis, test it"]
+    DG --> F["5 FIX smallest safe<br/>verify metrics normal"]
+    F --> P["6 POSTMORTEM blameless<br/>timeline, root cause<br/>owned action items"]
 ```
- t0 🚨 alert fires (symptom)      t1 📣 communicate: "investigating, impact X"
- t2 🧯 MITIGATE: rollback SHA / flag OFF / scale / drain   ← before root cause!
- t3 🔍 diagnose with evidence (logs·metrics·traces·recent deploys)
- t4 🛠️ fix properly → verify symptoms normal → 📣 all-clear
- t5 📝 blameless postmortem: impact·timeline·cause·actions (owner+date)
-```
-🟣 **Runbook = fire-exit map** for known failures ("queue stuck → check worker → restart → verify"), linked from the alert.
-🟣 **Postmortem = fire report, not blame trial.** "Human error" is never the end — the system allowed it; add guardrail/test/alert.
-🔴 Hero-debugging live on prod, editing code on server, blaming a person, no action items → same fire next month.
-🔵 *"Mitigate first, communicate early, diagnose with evidence, blameless postmortem."*
+| 🔴 anti-pattern | ✅ senior move |
+|---|---|
+| debug-forward hours while rollback exists | restore first, reproduce in staging calmly |
+| many untested changes at once | 1 change, observe; know what fixed/broke it |
+| edit code live on prod, hero mode | previous SHA / flag; no blame, no silence |
+| postmortem ends "human error" | system allowed it → guardrail/test/alert action, owner+date |
+| alert with no instructions | **runbook** linked in alert: "queue stuck→check worker→restart→verify" |
+🔢 Most incidents follow a change: first question = "what deployed/changed just before start time?"
+🔵 *"Mitigate first — rollback or flag off — communicate early, then diagnose with evidence and write a blameless postmortem."*
+🔵 *"Every paging alert links a runbook; every major incident ends in a blameless postmortem with owned action items."*
 
 ---
 
-## 🛟 7. BACKUP — the offsite safe
+## 🛟 9. BACKUP — the safe [Q28–Q30]
 
-🟣 **Backup = photocopy of vault ledger kept in another building.** Automatic, offsite (object storage, other region/account), encrypted, retention (daily 7–30d + weekly/monthly), **monitored** (silent failure = no backup).
-🟣 **PITR = time-machine rewind:** base backup + replay WAL/transaction log to 14:32, just before the bad `DELETE`.
-🔢 **RPO = how much memory you may lose** (data-loss window, e.g. 5 min). **RTO = how long building stays closed** (restore time, e.g. 1 h). *RPO=Past, RTO=Time-to-reopen.*
-🟣 **Restore drill = fire drill for the safe:** actually restore to staging, check row counts/app boots/login, **time it**. 🟢 Schedule it.
-🔴 Backup on same disk as DB. 🔴 "We have backups" never restored = red flag. 🔴 Replica ≠ backup (replica faithfully copies your `DELETE` too).
-🔵 *"Untested backups do not count — RTO is a measured number, not a guess."*
+```
+3-2-1:  3 copies · 2 media/types · 1 OFFSITE (different region/account)
+        automatic · encrypted · retention e.g. daily 7–30d + weekly/monthly longer
+        alert if backup job FAILS · restrict who can DELETE backups (ransomware)
+        managed DB backups or pg_dump cron → S3-compatible storage
+🔴 backup on same disk · silently failing for months · volume called "backup" · replica called "backup" (DELETE replicates!)
+```
+### 🔢 RPO / RTO / PITR — two numbers drive architecture+cost
+| Term | Is | e.g. target | Bought with |
+|---|---|---|---|
+| RPO | acceptable **data loss** (time) | 5 min / 24 h | backup frequency, WAL archiving |
+| RTO | acceptable **downtime** to restore | 1 h / 4 h | restore speed, standby, drills |
+| PITR | restore to exact moment 14:32 pre-DELETE | RPO ~minutes | base backup + WAL replay (Postgres) |
+| Daily dump only | RPO up to 24h | cheap | internal ERP maybe OK, say so |
+| Near-zero RPO | bank-like | expensive | synchronous replication + PITR + budget |
+Scenario: bad script deletes orders 15:00 → PITR 14:59 loses ~1 min vs daily backup loses a day.
+🟡 No PITR needed for rebuildable data (cache, search index). 🔴 Promise zero loss/downtime without architecture+budget.
+### Restore drills = fire drill for the safe
+Monthly/quarterly: restore into temp/staging → row counts, app boots, login works → **time it = true RTO**. Drill single-tenant restore too (harder than full). Drill finds: missing new table, corrupt file, unknown steps — in peacetime.
+🔵 *"Backups are automatic, offsite, encrypted, monitored — and I have actually restored one."*
+🔵 *"RPO is acceptable data loss, RTO is acceptable downtime, PITR buys small RPO by replaying transaction logs."*
 
 ---
 
-## 📓 8. REDIS — caretaker's pocket notebook (RAM-fast, sub-ms)
+## 📓 10. REDIS — pocket notebook, sub-ms, atomic [Q31–Q39]
 
-🟣 Redis = notebook in pocket vs vault (Postgres) across town. **Postgres = source of truth; losing notebook must never lose business data.** Optional persistence RDB snapshot / AOF log; replication for copies.
+🟣 RAM store: ~sub-ms, single-threaded command execution = each command atomic. Postgres=truth, Redis=speed/coordination. Losing Redis must never lose business data 🔴.
+Persistence: RDB snapshot (point-in-time) · AOF log (append every write, safer/slower) · replication for HA. Know your durability before queueing money jobs.
 
-### 🧺 Data structures as objects
+### Structures × commands × use — the mega-grid
+| Structure | Commands (core) | 🟢 use | 🟡/🔴 |
+|---|---|---|---|
+| String | `SET k v EX 60` `GET` `INCR` `SET NX EX` | cache value, counter, rate-limit, lock | huge MB values 🔴 |
+| Hash | `HSET user:1 name x` `HGETALL` `HINCRBY` | session/object fields, tenant settings | whole-object cache simpler as JSON string |
+| List | `LPUSH` `RPOP`/`BRPOP` `LLEN` | simple queue, recent-items | no ack/retry/DLQ built-in → BullMQ/Laravel |
+| Set | `SADD` `SISMEMBER` `SINTER` | unique visitors, tags, dedupe | unordered |
+| Sorted set ZSET | `ZADD k score member` `ZRANGEBYSCORE` `ZREMRANGEBYSCORE` | sliding-window limit, leaderboard, delayed jobs | trim old scores or grows forever |
+| Stream | `XADD` `XREADGROUP` `XACK` | durable log, consumer groups, replay | more ops than list-queue |
+| Pub/Sub | `PUBLISH ch msg` `SUBSCRIBE ch` | live fan-out, WS adapter, invalidation broadcast | **fire-and-forget: offline=subscriber loses msg** 🔴 |
+| Bitmap/HyperLogLog/Geo | `SETBIT` `PFADD/PFCOUNT` `GEOADD` | flags, approx uniques, nearby | approx ≠ exact billing count |
+| Key admin | `EXPIRE k 60` `TTL k` `DEL` `SCAN` (🔴 `KEYS *` blocks prod) | TTL everywhere on cache | no TTL = stale forever |
 
+### Use-case map: pattern → design → trap
+| Use | Design | 🔢/key shape | 🔴 trap |
+|---|---|---|---|
+| Cache-aside | check Redis→miss→DB→store+TTL→return; delete-on-write invalidate | `tenant:{id}:dashboard` TTL 30s–1h + jitter | **key without tenant_id = cross-tenant leak**; cache balance w/o invalidation |
+| Stampede guard | hot key expires, 100s miss→DB crush | TTL jitter ±10–20%, rebuild lock, stale-while-revalidate, pre-warm | "just raise TTL" delays, doesn't solve |
+| Sessions | cookie=ID only, data in Redis, TTL=expiry, DEL=logout everywhere | `session:{id}` | in-memory + LB no sticky = random logouts; JWT alt = hard revoke |
+| Queue | producer→queue→worker; retry exp backoff→**DLQ**; monitor depth/age | Laravel/BullMQ; job **idempotent** (unique business key) | retry sends email/charges twice; `retry_after`<runtime=duplicates |
+| Pub/sub | publish once, every instance pushes to its WS clients (Socket.IO adapter) | `tenant:5:events` | payment work on pub/sub 🔴 → queue/stream |
+| Rate limit | fixed `INCR+EXPIRE` atomic (Lua) / sliding ZSET / token bucket (burst-friendly) | `rl:{ip}:{account}` e.g. 100/min → `429`+`Retry-After` | per-instance memory limit (3 inst=3× limit); shared NAT/carrier IPs: key IP+account |
+| Dist. lock | `SET lock:billing token NX EX 60`; release only if token matches (Lua) | expiry mandatory | no expiry=locked forever; delete other's lock; money correctness = DB constraint+idempotency, lock only coordinates |
+| Leaderboard/delay | ZSET score=points/time | trim + TTL | unbounded growth |
+
+### Eviction: RAM finite, policy = who gets thrown out
+| Policy | Evicts | 🟢 instance |
+|---|---|---|
+| `noeviction` | nothing; writes error | sessions, queue (monitor+RAM headroom) |
+| `allkeys-lru` / `allkeys-lfu` | least-recently / least-frequently used, any key | pure cache |
+| `volatile-lru/lfu/ttl` | only keys with TTL | mixed, carefully |
+| (default no maxmemory) | Linux OOM-kills Redis 🔴 | never: set `maxmemory` explicitly |
 ```
- STRING      🏷️ sticky note        "otp:123" → "4821"  (cache, counter, lock)
- HASH        🗂️ index card         user:7 → {name, plan, tenant}  fields inside
- LIST        📥 in-tray queue      jobs pushed right, workers pop left (FIFO)
- SET         🎒 bag of unique tags  online users, dedupe — no duplicates allowed
- SORTED SET  🏆 leaderboard        member + score → rank, rate-limit windows, delays
- STREAM      📜 append-only ledger  events with IDs, consumer groups, replayable
- PUB/SUB     📢 shouting in hallway  live fan-out, offline listener hears NOTHING
+SEPARATE instances: cache(allkeys-lru) ≠ session(noeviction) ≠ queue(noeviction)
+one Redis for all → cache pressure evicts sessions → random logouts (drill 5!)
+monitor: used_memory, evicted_keys, hit rate = hits/(hits+misses), connected clients
 ```
-
-🟣 **Cache-aside = check notebook → miss → walk to vault → copy into notebook with expiry (TTL) → answer.** Invalidate = tear out page on write (delete-on-write).
-🔴 Key without `tenant_id` in multi-tenant app = reading another tenant's page — **data leak**. 🔴 No TTL = stale forever. 🟢 Tenant-scoped keys, short TTLs.
-🟣 **Stampede/thundering herd = hot page expires, 500 people sprint to vault at once** → DB falls. Fix: TTL **jitter** (pages expire at scattered times) + rebuild **lock** (one person fetches, others read slightly stale).
-🟣 **Sessions in Redis = coat-check tickets:** cookie holds only ID; any flat can serve you → stateless, deploys invisible. 🔴 In-memory sessions + LB = random logouts.
-🟣 **Queue = in-tray + workers** (Laravel queues/BullMQ): email, reports, webhooks — slow/retryable work off request path. 🟡 Idempotent jobs (run twice ≠ charge twice), backoff, dead-letter queue, monitor depth. 🟡 Laravel `retry_after` < job runtime → duplicate processing.
-🟣 **Pub/sub = hallway shout:** 🟢 live fan-out where loss OK. 🔴 Payments on pub/sub — consumer restarts, message gone. Must-not-lose → queue/stream.
-🟣 **Rate limit = bouncer with clicker:** atomic counter per user/IP/key per window → `429 + Retry-After`. 🔴 Per-instance memory limit: 3 instances = 3× limit. 🟡 Fixed window allows 2× burst across boundary — mention sliding window.
-🟣 **Distributed lock = one caretaker holds the master key** (`SET NX PX` + random token; delete only if token matches; always expiry or crashed holder locks forever). 🟡 Money correctness still rests on DB constraints + idempotency, never lock alone.
-🟣 **Eviction = notebook full, which pages tear out?** `allkeys-lru` least-recently-used · `allkeys-lfu` least-frequently · `volatile-*` only TTL pages · `noeviction` refuse writes.
-🔴 One Redis for cache+sessions+queues with defaults. 🟢 Separate instances: cache may evict, queue/session must not. 🔴 MB-sized values in notebook.
-
-🔵 *"Redis is my fast atomic in-memory layer for cache and coordination — Postgres remains source of truth."*
+🔵 *"Redis is my fast, atomic, in-memory layer for cache and coordination — Postgres remains the source of truth."*
+🔵 *"Cache, sessions, queues get separate Redis instances with different eviction policies — loss tolerance differs completely."*
 🔵 *"Pub/sub for live fan-out where loss is acceptable; queues/streams for work that must not be lost."*
 
 ---
 
-## 🚰 9. POOLING, SCALING, COST — water pipes & rent
+## 🚰 11–12. POOLING + SCALING — water pipes [Q40–Q44]
 
-🟣 **Connection pool = shared taps, not a private pipe per guest.** Postgres connection = expensive (process per connection). Pool keeps N reusable; requests borrow/return. **PgBouncer = water tank** between many app instances and Postgres.
-🔴 Bigger pool ≠ faster past a point (contention). 🔴 Leaking connections (not released on error) → pool empty, everything times out.
-🔵 *"Pooling bounds DB connections to what Postgres can serve; PgBouncer protects it as instances multiply."*
+### Pooling math: Postgres process-per-connection is expensive
+```
+app pool/instance ~ (cores×2) … few dozen.  TOTAL = instances × pool  <  max_connections − headroom(admin/migrations)
+🔢 10 instances × pool 50 = 500 conns → Postgres chokes (memory, context-switch) even on light queries
+✅ PgBouncer transaction-pooling in front: 500 app-side → ~50 real DB conns, brief queue, survives spike
+   timeouts everywhere: fail fast > queue forever · release on error (leak = pool empty = all timeout 🔴)
+   bigger pool ≠ faster past point (contention) · serverless many-instance ⇒ pooler mandatory
+```
+🔵 *"Pooling bounds DB connections to what Postgres can actually serve; PgBouncer protects it when instances multiply."*
 
-```
- VERTICAL  = taller building (more CPU/RAM, one box)     🟢 first, simple, has ceiling
- HORIZONTAL= more buildings + doorman (LB)               needs STATELESS flats
- STATELESS = hotel room, nothing personal left behind → any instance, any request
- LB L4 = directs by building address (TCP, fast/dumb) · L7 = reads letter (HTTP path/host, TLS, sticky)
-```
-🔢 **Scaling order — cheapest first, sharding LAST:**
-```
- 1 measure → 2 indexes/query fix → 3 cache → 4 pool → 5 vertical
- → 6 read replica → 7 queue offload → 8 horizontal instances → 9 partition/shard
-```
-🟣 **Read replica = photocopied ledger for readers; lag = copyist seconds behind.** 🟢 Scale reads. 🟡 Read-after-write → primary (user must see own update). 🔴 Replica ≠ backup; name failover/promotion story.
-🔴 Kafka/K8s/sharding in minute one, no numbers. 🔴 Sticky sessions as permanent crutch.
-🔵 *"Scale vertically first, stateless from day one — horizontal later is adding instances, not rewriting."*
+### Vertical vs horizontal; stateless is the unlock
+| | Vertical ⬆ | Horizontal ➡ |
+|---|---|---|
+| Move | bigger server CPU/RAM | more instances behind LB |
+| Pros | simple, cheapest start, no code change | scales, survives instance loss, rolling deploy |
+| Cons | ceiling + single point of failure | needs stateless design |
+| 🟢 | early SaaS first | CPU/availability demands it |
+Stateless from day 1: sessions→Redis · files→object storage · cache→Redis · jobs→queue · DB→shared/managed. Then horizontal = add instances, not rewrite. 🔴 K8s-scale for 100 users; sticky sessions as permanent crutch.
+🔵 *"Scale vertically first, keep app stateless from day one, so horizontal later is adding instances, not rewriting."*
 
-🟣 **Cost = rent + utilities per tenant.** Know unit costs: server, managed DB, bandwidth, storage, AI call, log ingestion. Estimate $/month **and $/tenant**.
+### Load balancer
+| | L4 (TCP) | L7 (HTTP) |
+|---|---|---|
+| Sees | IP/port, fast, dumb | path/host/header, TLS termination, sticky cookie |
+| 🟢 | raw throughput, non-HTTP | web routing, canary %, Nginx/ALB/HAProxy |
+Algorithms: round-robin · least-connections · weighted. Health `/health/ready` q~seconds, remove sick, drain on deploy. 🔴 Heavy health endpoint; LB itself SPOF unmentioned (managed LB solves).
+🔵 *"LB plus readiness checks turn instance failure into a non-event."*
+
+### 🔢 Scaling order at 10× — cheapest first, shard LAST
+```mermaid
+flowchart LR
+    M["0 MEASURE<br/>metrics, EXPLAIN, APM<br/>name the bottleneck"] --> Q["1 query + index<br/>kill N+1, full scans"]
+    Q --> CA["2 cache<br/>Redis, TTL, stampede guard"]
+    CA --> PO["3 pool<br/>PgBouncer, timeouts"]
+    PO --> V["4 vertical<br/>bigger box"]
+    V --> RR["5 read replica<br/>reads off primary"]
+    RR --> QU["6 queue offload<br/>slow work async"]
+    QU --> H["7 horizontal<br/>stateless instances + LB"]
+    H --> SH["8 partition / shard<br/>LAST resort, rare"]
 ```
- VM/VPS        rent whole house, you maintain it      steady + control
- Containers    rent serviced flat, ship your box      steady services
- Serverless    pay-per-visit hotel, scales to zero    spiky short jobs 🟡 cold starts, limits
-```
-🔴 "Cloud is cheap, just scale" (no numbers) · optimising by deleting backups/monitoring · K8s/serverless for every problem.
-🔵 *"I spend on reliability where data loss would cost more."*
+Threshold thinking (e.g., tune to yours): CPU sustained >~70% / p95 SLO breach / queue age growing / DB conns near cap / disk >80% → next step. Month-end slow = report full-scan + no cache → index+cached aggregate+queued report, zero new servers.
+🔴 Kafka/K8s/sharding in minute 1, no numbers. Most SaaS pain: N+1, missing index, uncached dashboard, sync slow work.
+🔵 *"I scale in order of cost: queries, cache, pooling, vertical, replicas, then horizontal — sharding is last, not first slide."*
+
+### Read replica + lag
+Replica serves reads, primary writes. Lag ~ms–s, worse under load. Route read-your-own-write (post-payment balance, just-edited profile) → primary, else "bug" = stale replica. Monitor lag, alert growing. 🔴 Replica ≠ backup (deletes replicate); know failover/promotion story.
+🔵 *"Replicas scale reads, but read-after-write goes to primary because lag is real."*
 
 ---
 
-## 🔢 NUMBER HOOKS — pin these to the door
+## 💸 13. COST — the meter [Q45–Q46]
 
-| Hook | Means |
+| Know unit costs | Senior moves | 🔴 |
+|---|---|---|
+| server size, managed DB, bandwidth, object storage, AI/call, log ingestion | right-size from actual CPU/RAM; autoscale down nights; cache expensive calls; AI spend alerts+rate limits; log level+retention; delete dead volumes/snapshots; reserved discount only stable baseline | "cloud is cheap, just scale" no numbers; save money by cutting backups/monitoring |
+Scenario: debug logs in prod → log bill ×3 + disk full outage. Retention policy fixes cost AND reliability. Spend where data-loss cost dwarfs saving.
+🔵 *"I can estimate monthly and per-tenant cost, and spend on reliability where data loss costs more."*
+
+|  | VM/VPS | Containers on platform | Serverless functions |
+|---|---|---|---|
+| Rent | whole server, you patch OS | ship image, platform runs | per-request, scale-to-zero |
+| 🟢 | steady traffic, workers, WS, **voice sessions** | most services, predictable | spiky/rare: webhook, nightly job |
+| 🟡/🔴 | ops burden | platform limits | cold starts hurt voice/API latency; long-lived conns fit poorly; lock-in/debug |
+🔵 *"Steady stateful on containers, spiky short jobs on serverless — choose by traffic shape and latency."*
+
+---
+
+## 🎤 60-SECOND STORIES (voice receptionist / multi-tenant SaaS, no invented metrics)
+| Prompt | Walk |
 |---|---|
-| **3 pillars** | logs explain · metrics detect · traces locate |
-| **5 first checks** | Disk · Memory · Processes · Ports · Logs |
-| **755 / 644 / 600** | dirs / files / secrets |
-| **22·80·443** | only open ports: SSH · HTTP · HTTPS |
-| **1–5%** | canary traffic slice |
-| **15–30 min** | watch dashboard after prod deploy |
-| **p95 / p99** | latency truth; average lies |
-| **99.9%** | example SLO (success/month) |
-| **RPO=Past, RTO=Reopen** | data loss vs downtime |
-| **7–30 days** | daily backup retention example |
-| **429** | rate-limited (+ `Retry-After`) |
-| **build 1×, tag SHA** | same image staging→prod; rollback = old tag |
-| **expand→backfill→contract** | 3-step safe migration |
-| **scale 1→9** | measure…cache…replica…horizontal…shard last |
+| "Deploy safely?" | image:SHA once → staging same image → expand migration → canary/approval → readiness rolling → watch p95/errors 15–30m → rollback old SHA / flag off |
+| "2am down?" | confirm scope+recent change → rollback/flag mitigate → communicate → logs/metrics/traces diagnose → fix → blameless postmortem+runbook |
+| "10× users?" | measure → index/N+1 → Redis cache → PgBouncer → vertical → replica → queue → horizontal stateless → shard last |
+| "Data safety?" | 3-2-1 offsite encrypted, PITR WAL, RPO/RTO with business, restore drilled+timed, tenant-scoped keys everywhere |
+| "Redis why?" | cache-aside tenant keys, sessions stateless, queue+DLQ+idempotent, rate-limit 429, locks coordinate, separate instances/eviction |
 
-## 🔴 TRAP WALL — say these and you sound junior
-Docker=VM · `latest` only · build on prod · root in container · `.env` in git/image · `chmod 777` · `kill -9` first · rebuild for prod · destructive migration+code same release · forget worker restart · hardcoded `/health` 200 · average latency · 200 unread alerts · debug-forward instead of rollback · backup same disk / never restored · replica=backup · cache key without tenant · pub/sub for payments · lock without expiry/token · one Redis for everything · bigger pool=faster · shard/K8s first · secret in frontend bundle · "deleted commit = safe key".
+---
 
-## 🔵 INTERVIEW LINES — say out loud (pick by question)
-1. *"Artifact I test is artifact I deploy; rollback is running the previous SHA tag."*
-2. *"CI proves safe to merge; CD proves safe to ship, gate matched to risk."*
-3. *"Flags separate deploying code from releasing behaviour."*
-4. *"On SIGTERM: drain in-flight, close connections — deploys drop zero requests."*
-5. *"Nginx is the front door; app stays on an internal port."*
-6. *"Alert on symptoms, every alert has a runbook or gets deleted."*
-7. *"Cache-aside, tenant-scoped keys, short TTL, delete-on-write — never cache across tenants."*
-8. *"Stampede fix: TTL jitter + rebuild lock, serve slightly stale over crushing DB."*
-9. *"Separate Redis per loss-tolerance: cache evicts, queues/sessions don't."*
-10. *"I can estimate cost per month and per tenant."*
+## 🧱 APPENDIX A — Annotated production shapes (draw/say these)
 
-## ⏱️ 60-SECOND RECALL DRILL (cover page, walk the room aloud)
-**0–10s Door+boxes:** Nginx doorman/TLS → stateless tiffin containers, shared kernel vs VM houses, layers cached bottom-stable, volume=locker, tag=SHA.
-**10–25s Assembly line:** PR checks → build once → staging same image → approval/canary 1–5% → rolling+readiness → watch 15–30m → rollback/flag. Expand–contract. Workers restart!
-**25–40s Diary+fire:** logs/metrics/traces + request-ID; p95 not average; alert symptoms+runbook; incident: communicate→mitigate→diagnose→postmortem. Backup offsite+PITR, RPO/RTO, drill restore.
-**40–55s Notebook+pipes:** Redis structures (note/card/tray/bag/leaderboard/ledger/shout), cache-aside+tenant key, stampede jitter+lock, queue idempotent+DLQ, pub/sub lossy, lock token+expiry, eviction split. Pool/PgBouncer.
-**55–60s Scale+rent:** measure→index→cache→pool→vertical→replica(lag!)→queue→horizontal→shard last. Cost per tenant.
-✅ Pass = whole walk, no notes, under 60s, each stop named with its metaphor. Repeat tomorrow from the door.
+### A1. Compose production-ish single server (small prod done honestly)
+```yaml
+services:
+  nginx:   {image: nginx:1.27-alpine, ports: ["80:80","443:443"], depends_on: [api],
+            volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro","certs:/etc/letsencrypt:ro"]}
+  api:     {image: ghcr.io/org/api:abc1234, restart: unless-stopped, expose: ["3000"],
+            env_file: [.env], depends_on: [db, redis-cache, redis-queue],
+            healthcheck: {test: ["CMD","wget","-qO-","http://127.0.0.1:3000/health/ready"],
+                          interval: 15s, timeout: 3s, retries: 3}}
+  worker:  {image: ghcr.io/org/api:abc1234, command: ["node","dist/worker.js"],
+            restart: unless-stopped, env_file: [.env]}   # SAME image, different command
+  db:      {image: postgres:16, restart: unless-stopped,
+            volumes: ["pgdata:/var/lib/postgresql/data"], expose: ["5432"]}  # NOT ports: 🔴 public DB
+  redis-cache: {image: redis:7, command: ["redis-server","--maxmemory","256mb","--maxmemory-policy","allkeys-lru"]}
+  redis-queue: {image: redis:7, command: ["redis-server","--maxmemory","256mb","--maxmemory-policy","noeviction","--appendonly","yes"],
+                volumes: ["redisq:/data"]}
+volumes: {pgdata:, redisq:, certs:}
+# deploy: docker compose pull && docker compose up -d   rollback: set previous SHA tag, up -d again
+# secrets in .env 600 on server / platform secrets, NEVER committed; DB/Redis ports never published
+```
+
+### A2. CI pipeline skeleton (GitHub Actions shape)
+```yaml
+on: [pull_request]
+jobs:
+  test:   {steps: [checkout, setup-node cache:npm, "npm ci", "npm run lint",
+                    "npm run typecheck", "npm test"]}        # red = no merge
+  build:  {needs: test, steps: [docker build -t api:$GITHUB_SHA .,
+                    "trivy image api:$GITHUB_SHA", push registry]}   # build ONCE
+  staging:{needs: build, environment: staging,
+           steps: [deploy SAME api:$GITHUB_SHA, migrate, smoke-test]}
+  prod:   {needs: staging, environment: production,   # manual approval on environment
+           steps: [deploy SAME image, expand-migrate, restart workers, health-gate]}
+```
+
+### A3. Nginx load-balance upstream + canary weights
+```nginx
+upstream api_pool {
+  least_conn;
+  server 127.0.0.1:3001 max_fails=3 fail_timeout=10s;   # v2 canary instance
+  server 127.0.0.1:3002; server 127.0.0.1:3003;         # v1 majority
+  keepalive 32;
+}
+# canary by weight: server ...:3001 weight=1; others weight=49;  => ~2% to v2, watch, raise weight
+# blue-green: two upstreams, flip proxy_pass target, reload nginx (graceful, no dropped conns)
+```
+
+### A4. Observability dashboard layout (one screen, deploy day)
+```
+┌ req/s ──────┬ error % (SLO line) ┬ p50/p95/p99 latency ┐  ← user symptoms top row
+├ queue depth/age ┬ DB conns/active ┬ Redis hit% + evicted ┤
+├ CPU/RAM/disk% ──┴ deploy markers ─┴ top errors (Sentry) ─┘  ← saturation + change correlation
+alerts: error%>budget burn 10x/1h page · p95>SLO 15m page · disk>85% page/70% ticket
+        queue age>5m page · backup failed page · cert<14d ticket · evicted_keys rising ticket
+every panel/alert: runbook link + owner. deploy marker on every graph = "what changed?" answered visually.
+```
+
+### A5. Incident timeline (say it like this)
+```
+14:02 deploy api:abc1234 canary 5%   14:05 error% 0.1→4% on canary, alert fires w/ runbook
+14:06 MITIGATE: canary weight→0 (users safe, ~4 min blast, 5% only)   14:07 status msg to team
+14:20 diagnose: trace+log → new code null tenant config path   15:00 fix+test+eval in staging
+next day postmortem: root cause, why tests missed it, action: contract test + canary auto-rollback (owner, date)
+```
+
+### A6. Backup retention + restore runbook shape
+```
+schedule e.g.: PITR WAL continuous (RPO minutes) · daily snapshot keep 14d · weekly 8w · monthly 12m
+restore drill: pick snapshot → restore temp instance → row-count checks → boot app → login smoke
+               → time it (RTO evidence) → record date/result → destroy temp
+single-tenant: restore full to temp → extract tenant rows → merge back with FK care → verify counts
+```
+
+### A7. Redis persistence/replication choices
+| Config | Durability | Cost | 🟢 |
+|---|---|---|---|
+| no persistence | restart = empty | fastest | pure cache |
+| RDB snapshot periodic | lose since last snapshot | low | cache/session tolerant |
+| AOF everysec | lose ~1s | moderate | queue/session |
+| AOF always | minimal loss | slowest | rare, measure |
+| replica + failover (Sentinel/managed) | HA, small lag | 2× RAM | prod session/queue |
+🔴 Queue durability assumed, never configured. State it explicitly in interview.
+
+### A8. Scaling thresholds cheat-table (e.g. triggers, tune to SLO)
+| Signal | Watch threshold | Next move |
+|---|---|---|
+| DB CPU / slow queries | sustained high, p95 query↑ | index, rewrite, cache aggregate |
+| cache hit rate | <~80–90% hot paths | key/TTL design, pre-warm |
+| DB connections | >~70% max | pool shrink, PgBouncer |
+| app CPU | >~70% sustained | vertical, then horizontal |
+| read:write ratio | reads dominate, primary hot | read replica, lag-aware routing |
+| queue age | growing minutes | more workers, split queues by priority |
+| disk | >70% plan, >85% act | retention, bigger volume, archive |
+| single DB saturated despite all | measured, not guessed | partition, then shard (last) |
+
+### A9. Cost worked example shape (illustrative, say "roughly")
+```
+1 VPS/app+worker ~$20–40/mo · managed Postgres ~$25–60 · Redis small ~$10–25
+object storage+bandwidth ~$5–20 · logs/monitoring ~$0–30 (retention-capped) · backups storage ~$5
+⇒ early SaaS infra order ~$70–180/mo before AI calls; per-tenant = total ÷ active tenants
+senior point: know the order of magnitude + which line grows with users (AI/log/bandwidth) vs fixed
+```
+
+---
+
+## ⚡ DRILLS — cover answers, say aloud
+| # | Drill | Answer in one line |
+|---|---|---|
+| 1 | `COPY . .` then `npm ci`? | cache bust every commit; pkg→ci→source + `.dockerignore` |
+| 2 | 2nd instance: logouts + file 404s? | local sessions/files → Redis + object storage, stateless |
+| 3 | rename column breaks old instances? | expand–contract dual-write/backfill, drop next release |
+| 4 | errors spike 5m post-deploy, first 3? | confirm scope, rollback/flag-off, communicate; diagnose after |
+| 5 | cache+session+queue one Redis, random logouts? | eviction eating sessions; separate instances/policies, maxmemory |
+| 6 | `too many connections`, 10 instances? | shrink pools, PgBouncer txn pooling, timeouts, leak check |
+| 7 | hot dashboard crushes DB at expiry? | stampede: jitter + rebuild lock + stale-while-revalidate |
+| 8 | site down, process running, 5 checks? | `df -h`, `free -m`, `ps/top`, `ss -tlnp`, logs + `curl localhost/health` |
+| 9 | risky pricing/high traffic · normal 3 inst · instant rollback budget OK? | canary/flag · rolling · blue-green |
+| 10 | backup same server, never restored: 3 problems? | same-disk/ransomware, untested corrupt?, no measured RTO |
+| 11 | login rate-limit, 3 instances, 4 lines? | Redis atomic INCR+EXPIRE/sliding, IP+account key, 429+Retry-After, alert |
+| 12 | worker crash mid-email, retry = 2 emails? | idempotency unique key + sent-flag in DB txn before send |
+
+---
+
+## ✅ COVERAGE CHECKLIST — 46/46 Qs encoded (tick when you can say it cold)
+- [ ] Q1 Docker solves env drift · Q2 image/container/VM shared kernel · Q3 layers+cache order · Q4 multi-stage+non-root+size
+- [ ] Q5 Compose scope vs K8s, depends_on≠ready · Q6 volumes/bind/tmpfs/object storage · Q7 SHA tags+rollback · Q8 live vs ready+restart
+- [ ] Q9 CI vs delivery vs deployment · Q10 pipeline PR→staging→prod build-once · Q11 expand–contract+CONCURRENTLY · Q12 flags deploy≠release
+- [ ] Q13 Linux triage commands · Q14 signals/SIGTERM drain · Q15 perms 755/644/600+SSH keys · Q16 systemd/PM2 supervision
+- [ ] Q17 rolling/blue-green/canary matrix · Q18 zero-downtime prerequisites
+- [ ] Q19 env/12-factor/NEXT_PUBLIC trap · Q20 secrets manager/rotate/never git-image-log
+- [ ] Q21 Nginx reverse proxy+forwarded headers+WS · Q22 TLS/renewal/expiry alert
+- [ ] Q23 logs/metrics/traces · Q24 golden signals+SLO+runbook alerts · Q25 p50/p95/p99 vs average (+SLO budget math)
+- [ ] Q26 incident mitigate-first flow · Q27 runbook+blameless postmortem
+- [ ] Q28 backup 3-2-1 offsite · Q29 PITR/RPO/RTO · Q30 restore drills timed
+- [ ] Q31 Redis what/atomic/persistence · Q32 cache-aside/TTL/tenant keys · Q33 stampede · Q34 sessions · Q35 queue/DLQ/idempotent
+- [ ] Q36 pub/sub limits vs streams · Q37 rate-limit algorithms/429 · Q38 locks NX EX token · Q39 eviction policies/separate instances
+- [ ] Q40 pooling+PgBouncer math · Q41 vertical/horizontal/stateless · Q42 LB L4/L7/health · Q43 scaling order thresholds · Q44 replica lag
+- [ ] Q45 cost per month/tenant · Q46 VM/container/serverless fit
+- [ ] Drills 1–12 aloud · 60-second story per row · every 🔵 line without notes
