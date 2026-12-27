@@ -1,13 +1,19 @@
-# SQL & Schema Design — Weighted Heaviest
+# SQL & Schema Design: Weighted Heaviest
+
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+
+**Contents:** [Must-know checklist](#must-know-checklist) · [Schema design method (memorize the ritual)](#schema-design-method-memorize-the-ritual) · [ERP drills (30 min each, timed, defended aloud)](#erp-drills-30-min-each-timed-defended-aloud) · [Multi-tenancy](#multi-tenancy) · [P1 / P2](#p1--p2) · [Daily drill format](#daily-drill-format)
 
 This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and senior deep dives all hit SQL. Drill timed, write queries by hand, speak the reasoning.
 
 ## Must-know checklist
 
+> 🇧🇩 সহজ বাংলায়: SQL-এর যা যা না জানলেই নয়, এক তালিকায়। প্রতিটা না দেখে লিখতে/বলতে পারলে টিক।
+
 ### Querying
 - [ ] Execution order: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
 - [ ] WHERE (row filter, pre-aggregation) vs HAVING (group filter, post-aggregation)
-- [ ] NULL semantics: `IS NULL` (never `= NULL`), COUNT(*) vs COUNT(col), `NOT IN` + NULL trap (returns no rows — use NOT EXISTS), COALESCE/NULLIF
+- [ ] NULL semantics: `IS NULL` (never `= NULL`), COUNT(*) vs COUNT(col), `NOT IN` + NULL trap (returns no rows: use NOT EXISTS), COALESCE/NULLIF
 - [ ] DISTINCT cost; conditional aggregation `SUM(CASE WHEN … THEN amount ELSE 0 END)` for pivot-style ERP reports
 - [ ] UNION (dedupes, sorts) vs UNION ALL (keeps duplicates, faster); INTERSECT/EXCEPT
 - [ ] Pagination: LIMIT/OFFSET degrades on deep pages; keyset/cursor (`WHERE (created_at, id) < (?, ?) ORDER BY … LIMIT n`) stays fast
@@ -27,7 +33,7 @@ This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and s
 
 ### Keys, constraints, normalization
 - [ ] PK: surrogate vs natural; UUID (distributed-friendly, index-unfriendly if random) vs bigint identity (compact, sequential)
-- [ ] FK + ON DELETE/UPDATE actions (RESTRICT/CASCADE/SET NULL) — choose deliberately
+- [ ] FK + ON DELETE/UPDATE actions (RESTRICT/CASCADE/SET NULL): choose deliberately
 - [ ] UNIQUE incl. composite and partial (`WHERE deleted_at IS NULL`); CHECK; NOT NULL; defaults
 - [ ] DELETE (row-wise, triggers fire) vs TRUNCATE (fast, resets) vs DROP (schema gone)
 - [ ] 1NF atomic values → 2NF no partial-key dependency → 3NF no transitive dependency; anomalies each prevents
@@ -40,18 +46,18 @@ This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and s
 - [ ] Covering index / INCLUDE: answer from index alone (index-only scan)
 - [ ] Partial index (hot subset), expression index (`lower(email)`), GIN for JSONB/full-text/trigram
 - [ ] Index ignored when: function on column, low selectivity, implicit type cast, leading-wildcard LIKE
-- [ ] Postgres does **not** auto-index FK columns — add them; MySQL InnoDB does
+- [ ] Postgres does **not** auto-index FK columns: add them; MySQL InnoDB does
 
 ### Optimization method (recite this)
 1. Reproduce with realistic data volume.
-2. `EXPLAIN (ANALYZE, BUFFERS)` — seq vs index/bitmap scan, estimated vs actual rows (big gap = stale stats → ANALYZE), sort/hash nodes, heap fetches.
+2. `EXPLAIN (ANALYZE, BUFFERS)`: seq vs index/bitmap scan, estimated vs actual rows (big gap = stale stats → ANALYZE), sort/hash nodes, heap fetches.
 3. Fix in order: missing index → rewrite (avoid N+1, select only needed columns, sargable predicates) → stats → cache/pool.
 4. Re-measure. Never guess-fix.
 - [ ] pg_stat_statements / slow-query log to find the real top offenders; PgBouncer for connection pooling
 
 ### Transactions & concurrency
 - [ ] ACID; isolation levels: Read Uncommitted → Read Committed (Postgres default, MVCC) → Repeatable Read (MySQL InnoDB default) → Serializable
-- [ ] Dirty read / non-repeatable read / phantom — which level prevents which
+- [ ] Dirty read / non-repeatable read / phantom: which level prevents which
 - [ ] Optimistic locking (version column, retry on conflict) vs pessimistic (`SELECT … FOR UPDATE`)
 - [ ] Deadlocks: consistent lock order, short transactions, retry with backoff
 - [ ] Oversell prevention: atomic `UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?` + check affected rows; or FOR UPDATE; or version column
@@ -59,22 +65,26 @@ This is the #1 gap and the #1 lever. Dhaka MCQ gates, ERP-firm interviews, and s
 
 ## Schema design method (memorize the ritual)
 
-1. **Access patterns first** — top 3–5 reads/writes, frequency, latency need, who runs them.
-2. **Entities** — identity, lifecycle (created → approved → posted → cancelled), ownership.
-3. **Relationships/cardinality** — 1:1, 1:N, N:N via junction table; attributes on the relationship live on the junction (quantity/price on order_item, not on order or product).
-4. **Keys/constraints** — PKs, FKs, unique rules that encode business invariants, CHECKs (money as DECIMAL, never float; debit = credit).
-5. **Indexes per access pattern** — tenant/branch/company scoping first where relevant.
-6. **Audit/history** — created_by/at, updated_by/at, soft delete, status history table, audit log for money/permission changes.
-7. **Migration/evolution** — expand-contract, concurrent index creation, backfill in batches.
+> 🇧🇩 সহজ বাংলায়: Schema বানানোর নির্দিষ্ট order: আগে access pattern, তারপর entity, সম্পর্ক, key/index, constraint। এই order মুখস্থ রাখো, live design-এ এটাই বাঁচাবে।
+
+1. **Access patterns first**: top 3–5 reads/writes, frequency, latency need, who runs them.
+2. **Entities**: identity, lifecycle (created → approved → posted → cancelled), ownership.
+3. **Relationships/cardinality**: 1:1, 1:N, N:N via junction table; attributes on the relationship live on the junction (quantity/price on order_item, not on order or product).
+4. **Keys/constraints**: PKs, FKs, unique rules that encode business invariants, CHECKs (money as DECIMAL, never float; debit = credit).
+5. **Indexes per access pattern**: tenant/branch/company scoping first where relevant.
+6. **Audit/history**: created_by/at, updated_by/at, soft delete, status history table, audit log for money/permission changes.
+7. **Migration/evolution**: expand-contract, concurrent index creation, backfill in batches.
 
 Interview line: *"Access patterns first, then entities and relationships, keys and constraints to encode invariants, indexes per query pattern, audit trail, then migration safety."*
 
 ## ERP drills (30 min each, timed, defended aloud)
 
+> 🇧🇩 সহজ বাংলায়: ERP-র schema ৩০ মিনিটে, timer দিয়ে, মুখে যুক্তি বলতে বলতে। RBAC, inventory, accounting, payroll, approval।
+
 - [ ] RBAC: users, roles, permissions, role_permissions, user_roles (+ branch scoping)
 - [ ] Tenant/company/branch hierarchy with data isolation on every table
 - [ ] Products/SKU, categories (recursive), units, price lists
-- [ ] Inventory: stock **movements ledger** (in/out/adjustment with reference) beats a quantity column — audit + reconciliation; current stock = derived/cached
+- [ ] Inventory: stock **movements ledger** (in/out/adjustment with reference) beats a quantity column: audit + reconciliation; current stock = derived/cached
 - [ ] Purchase/sales orders + items, status workflow + history, partial delivery/invoicing
 - [ ] Invoices/payments, partial payments, due tracking, payment allocation
 - [ ] Double-entry accounting: accounts (chart), journal entries + lines, debit = credit constraint, period closing
@@ -84,19 +94,29 @@ Interview line: *"Access patterns first, then entities and relationships, keys a
 
 ## Multi-tenancy
 
+> 🇧🇩 সহজ বাংলায়: এক সিস্টেমে অনেক কোম্পানি, ডেটা মিশবে না। tenant_id, RLS, আর এক tenant অন্যের ডেটা দেখে ফেললে কী হবে।
+
 - [ ] Shared schema + tenant_id: default for many small tenants; cheapest, needs discipline
 - [ ] Schema-per-tenant / DB-per-tenant: stronger isolation, costlier ops, for few large/regulated tenants
 - [ ] tenant_id leads PKs/indexes; composite FKs (tenant_id, id) so cross-tenant references are impossible at DB level
 - [ ] Postgres RLS: ENABLE + FORCE, policy on current_setting, app role NOBYPASSRLS, SET LOCAL per transaction, PgBouncer transaction-mode caution
-- [ ] Tenant identity comes from the auth token/session — never from request body
+- [ ] Tenant identity comes from the auth token/session: never from request body
 - [ ] Cross-tenant admin path, noisy-neighbour limits, per-tenant backup/restore/export
-- [ ] Tests: cross-tenant access must fail — write them explicitly
+- [ ] Tests: cross-tenant access must fail: write them explicitly
 
 ## P1 / P2
+
+> 🇧🇩 সহজ বাংলায়: জানা উচিত আর জানলে ভালো বিষয়গুলো। P0 শেষ না হলে এখানে সময় নয়।
 
 - [ ] P1: partitioning, read replicas + replication lag (read-your-writes problem), sharding keys, JSONB vs columns, full-text search, large-table migrations, backup/PITR, MySQL vs Postgres differences
 - [ ] P2: CDC, materialized view refresh strategies, pgvector HNSW/IVFFlat for RAG
 
 ## Daily drill format
 
-10 queries, timer on, no reference: 2 joins (one anti-join), 1 self-join, 2 GROUP BY/HAVING reports, 2 window (nth-per-group, running total), 1 recursive CTE, 1 dedupe, 1 conditional-aggregation pivot. Then check, log misses, Anki the pattern — not the answer.
+> 🇧🇩 সহজ বাংলায়: প্রতিদিনের SQL drill-এর ধরন: timer, না দেখে লেখা, তারপর মেলানো, ভুল notebook-এ।
+
+10 queries, timer on, no reference: 2 joins (one anti-join), 1 self-join, 2 GROUP BY/HAVING reports, 2 window (nth-per-group, running total), 1 recursive CTE, 1 dedupe, 1 conditional-aggregation pivot. Then check, log misses, Anki the pattern: not the answer.
+
+---
+
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

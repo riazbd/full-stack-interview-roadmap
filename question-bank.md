@@ -1,6 +1,10 @@
 # Question Bank
 
-Most-asked questions per topic (consensus across sources, December 2026 — no company publishes its full rubric).
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+
+**Contents:** [SQL / database](#sql--database) · [Backend — Laravel / Node / APIs](#backend--laravel--node--apis) · [Frontend — JS/TS/React/Next](#frontend--jstsreactnext) · [CS / DSA / OOP](#cs--dsa--oop) · [System design](#system-design) · [DevOps / security](#devops--security) · [Behavioral / HR](#behavioral--hr) · [AI-assisted workflow (2025–26 rounds)](#ai-assisted-workflow-202526-rounds)
+
+Most-asked questions per topic (December 2026 sources; no company publishes its full rubric).
 
 **Universal strong-answer shape:** direct answer (1 sentence) → how it works → trade-off/failure mode → example from own project with a number → what you'd do differently.
 **Weak:** definition only, buzzwords, "we" with no personal action, no numbers, absolute claims.
@@ -8,6 +12,8 @@ Most-asked questions per topic (consensus across sources, December 2026 — no c
 Practice rule: answer aloud, timed, then check against the strong shape. Every miss → mistake notebook + Anki card.
 
 ## SQL / database
+
+> 🇧🇩 সহজ বাংলায়: SQL অনুশীলনের সাইট আর ডেটাবেসের ভেতরের কাজ বোঝার resource। প্রতিদিন timer দিয়ে query লেখা।
 
 - [ ] Types of joins; write a LEFT JOIN anti-join
 - [ ] WHERE vs HAVING; query execution order
@@ -25,6 +31,8 @@ Practice rule: answer aloud, timed, then check against the strong shape. Every m
 Strong: writes the query, discusses NULL/row multiplication, index + plan, concurrency. Weak: recites join names, can't write GROUP BY + window, "add index" for every slow query.
 
 ## Backend — Laravel / Node / APIs
+
+> 🇧🇩 সহজ বাংলায়: Lifecycle, container, Eloquent, event loop, REST, auth। 'কেন এই সিদ্ধান্ত' জাতীয় follow-up-এর জন্য তৈরি থাকো।
 
 - [ ] N+1: detect + fix (eager loading, preventLazyLoading)
 - [ ] Queued job runs twice — why, and how to make it safe (retry_after, idempotency)
@@ -45,6 +53,8 @@ Strong: failure modes + production story. Weak: framework feature list.
 
 ## Frontend — JS/TS/React/Next
 
+> 🇧🇩 সহজ বাংলায়: JS output prediction, hooks, state কোথায় থাকবে, SSR/SSG/ISR বাছাই। কোড লিখে দেখানোর প্রশ্নও আছে।
+
 - [ ] Closure loop output (var vs let); event-loop order 1,4,3,2; `this` binding cases
 - [ ] Implement debounce (and throttle)
 - [ ] React re-render causes; keys; useEffect stale closure; when useMemo/useCallback hurt
@@ -60,6 +70,8 @@ Strong: mechanism + performance/accessibility + library-vs-handroll judgment. We
 
 ## CS / DSA / OOP
 
+> 🇧🇩 সহজ বাংলায়: Big-O, pattern বাছাই, SOLID, OS/networking-এর ভিত্তি। MCQ gate-এর প্রশ্ন এখান থেকে আসে।
+
 - [ ] Two Sum → hashing; longest substring → sliding window; merge intervals
 - [ ] Course schedule → topological sort; number of islands → BFS/DFS; coin change → DP
 - [ ] LRU cache design
@@ -67,6 +79,8 @@ Strong: mechanism + performance/accessibility + library-vs-handroll judgment. We
 - [ ] Hash map internals (collisions, resizing); TCP vs UDP; process vs thread
 
 ## System design
+
+> 🇧🇩 সহজ বাংলায়: ফ্রি বই, primer আর অনুশীলনের জায়গা। আগে কাঠামো, তারপর drill।
 
 - [ ] URL shortener / notification system / chat / rate limiter
 - [ ] Multi-tenant ERP/SaaS
@@ -77,12 +91,16 @@ Strong: clarifies, quantifies, simple first, deep-dives the chosen bottleneck, f
 
 ## DevOps / security
 
+> 🇧🇩 সহজ বাংলায়: Docker, CI/CD, monitoring, OWASP। Production ভাঙলে প্রথম ১৫ মিনিটে কী করবে, সেটা বলতে পারা।
+
 - [ ] Walk your Dockerfile; layer caching; multi-stage; secrets
 - [ ] CI pipeline design; zero-downtime deploy + rollback; DB migration in deploy
 - [ ] OWASP top 3 with concrete fixes; IDOR example
 - [ ] XSS vs CSRF; SQL injection prevention; CORS vs CSRF distinction
 
 ## Behavioral / HR
+
+> 🇧🇩 সহজ বাংলায়: নিজের পরিচয়, ব্যর্থতা, দ্বন্দ্ব, salary। STAR কাঠামোতে, প্রতিটা ৩ মিনিটের নিচে।
 
 - [ ] Tell me about yourself (90s: present → past proof → why this role)
 - [ ] Hardest project; failure/mistake; disagreement with manager/client
@@ -94,7 +112,13 @@ Strong: STAR, metrics, reflection. Weak: team-only story, blame, no result. See 
 
 ## AI-assisted workflow (2025–26 rounds)
 
+> 🇧🇩 সহজ বাংলায়: কাজে AI কীভাবে ব্যবহার করো, কোথায় বিশ্বাস করো না, AI-এর কোড কীভাবে যাচাই করো। Round অনুযায়ী AI-এর নিয়ম আগে জেনে নাও।
+
 - [ ] How do you use AI coding tools at work? (frame → decompose → test → own)
 - [ ] Where do you *not* trust AI? (auth, money, migrations, secrets/PII)
 - [ ] How do you catch AI mistakes? (tests, review, small diffs)
 - [ ] Policy check: ask the recruiter per round; assume AI banned unless explicitly allowed
+
+---
+
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

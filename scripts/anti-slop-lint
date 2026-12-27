@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Anti-slop linter for this repo. Stdlib only, no network.
+
+Scans Markdown and HTML for the mechanical tells listed in ANTI-SLOP.md
+and DESIGN.md: ban-list vocabulary, hype adjectives, negative
+parallelism, em-dash density, rule-of-three proxy, bold-bullet soup,
+emoji density, and purple/violet gradients in HTML.
+
+A hit is a review trigger, not a verdict. Legitimate technical senses
+pass after a human reads them in context (mutex unlock, negotiating
+leverage, noise-robust with a stated condition). Density and clustering
+are the signal; one word proves nothing.
+
+Excluded from scanning: ANTI-SLOP.md and DESIGN.md (they quote the
+banned patterns as examples), this script, and .git/.
+
+Exit codes: 0 = no file crossed a flag threshold, 1 = flags raised,
+2 = usage or IO error.
+
+Usage:
+    scripts/anti-slop-lint [path] [--json] [--max-examples N]
+"""
+
+import argparse
+import colorsys
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+EXCLUDE_NAMES = {"ANTI-SLOP.md", "DESIGN.md"}
+EXCLUDE_DIRS = {".git", "node_modules", "__pycache__"}
+
+# Ban-list: decorative vocabulary, corporate verbs, stock connectors.
+# Source: research report 2026-12-27 (excess-vocabulary studies and
+# Wikipedia "Signs of AI writing" distillations) plus ANTI-SLOP.md.
+BAN_WORDS = [
+    "delve", "tapestry", "testament", "landscape", "realm", "myriad",
+    "plethora", "leverage", "utilize", "utilise", "harness", "unlock",
+    "elevate", "streamline", "empower", "foster", "underscore",
+    "showcase", "additionally", "moreover", "furthermore",
+]
+
+# Hype adjectives: praise with no measurable property attached.
+HYPE_WORDS = [
+    "pivotal", "crucial", "intricate", "meticulous", "vibrant", "robust",
+    "seamless", "holistic", "transformative", "revolutionary",
+    "innovative", "comprehensive", "cutting-edge", "game-changing",
+    "game-changer", "world-class", "state-of-the-art", "unparalleled",
+    "best-in-class",
+]
+
+NEGATIVE_PARALLELISM = re.compile(
+    r"\b(?:not|isn'?t|aren'?t|never)\s+(?:just|only|simply|merely)\b"
+    r"[^.\n]{0,80}?\bbut\b"
+    r"|\bnot\s+(?:just|only|simply|merely)\b[^.\n]{0,60}?(?:,|—|–|-)\s*"
+    r"(?:it'?s|it is|this is|that'?s)\b",
+    re.IGNORECASE,
+)
+
+# Rule-of-three proxy: "alpha, beta, and gamma" comma triads.
+TRIAD = re.compile(
+    r"\b[\w'-]+(?: [\w'-]+)?, [\w'-]+(?: [\w'-]+)?, (?:and|or) [\w'-]+",
+    re.IGNORECASE,
+)
+
+BOLD_BULLET = re.compile(r"^\s*[-*+]\s+\*\*[^*]+\*\*")
+BULLET = re.compile(r"^\s*[-*+]\s+\S")
+EMOJI = re.compile(
+    "[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]"
+)
+GRADIENT = re.compile(
+    r"(?:linear|radial|conic)-gradient\([^)]*\)", re.IGNORECASE
+)
+HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
+PURPLE_NAMES = ("purple", "violet", "indigo", "fuchsia", "magenta")
+
+# Flag thresholds (review triggers, per ANTI-SLOP.md audit method).
+THRESHOLDS = {
+    "em_dash_per_1000": 8.0,        # prose files with >= 500 words
+    "ban_hype_per_1000": 1.5,       # ban-list + hype combined
+    "negative_parallelism_per_file": 3,
+    "triad_per_1000": 6.0,
+    "bold_bullet_share": 0.50,      # with >= 20 bullets in the file
+    "emoji_per_1000": 20.0,
+    # any purple/violet gradient in HTML flags immediately
+}
+
+
+def word_re(words):
+    parts = [re.escape(w).replace(r"\-", r"[- ]") for w in words]
+    return re.compile(r"\b(?:" + "|".join(parts) + r")\b", re.IGNORECASE)
+
+
+BAN_RE = word_re(BAN_WORDS)
+HYPE_RE = word_re(HYPE_WORDS)
+
+
+def strip_code(text):
+    """Blank fenced code and inline code, preserving line numbers."""
+    text = re.sub(r"```.*?```",
+                  lambda m: "\n" * m.group(0).count("\n"),
+                  text, flags=re.DOTALL)
+    text = re.sub(r"`[^`\n]*`", lambda m: " " * len(m.group(0)), text)
+    return text
+
+
+def html_to_text(text):
+    text = re.sub(r"<script\b.*?</script>", " ", text,
+                  flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<style\b.*?</style>", " ", text,
+                  flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return text
+
+
+def is_purple_hex(hexcode):
+    if len(hexcode) == 3:
+        hexcode = "".join(c * 2 for c in hexcode)
+    r, g, b = (int(hexcode[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, _light, sat = colorsys.rgb_to_hls(r, g, b)
+    degrees = hue * 360
+    return 235 <= degrees <= 325 and sat > 0.25
+
+
+def purple_gradients(raw):
+    hits = []
+    for m in GRADIENT.finditer(raw):
+        decl = m.group(0)
+        named = any(name in decl.lower() for name in PURPLE_NAMES)
+        hexed = any(is_purple_hex(h) for h in HEX.findall(decl))
+        if named or hexed:
+            line = raw.count("\n", 0, m.start()) + 1
+            hits.append((line, decl[:100]))
+    return hits
+
+
+def area_of(rel):
+    parts = rel.parts
+    if len(parts) == 1:
+        return "root"
+    return parts[0]
+
+
+def scan_file(path, rel):
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    is_html = path.suffix.lower() in {".html", ".htm"}
+    prose = html_to_text(raw) if is_html else strip_code(raw)
+    words = len(re.findall(r"\S+", prose))
+
+    def hits(pattern, text):
+        found = []
+        for i, line in enumerate(text.splitlines(), 1):
+            for m in pattern.finditer(line):
+                found.append((i, m.group(0).lower(), line.strip()[:110]))
+        return found
+
+    ban = hits(BAN_RE, prose)
+    hype = hits(HYPE_RE, prose)
+    neg = hits(NEGATIVE_PARALLELISM, prose)
+    triads = len(TRIAD.findall(prose))
+    em_dashes = prose.count("—")
+    emoji = len(EMOJI.findall(prose))
+    lines = raw.splitlines()
+    bullets = sum(1 for ln in lines if BULLET.match(ln))
+    bold_bullets = sum(1 for ln in lines if BOLD_BULLET.match(ln))
+    gradients = purple_gradients(raw) if is_html else []
+
+    per1000 = (lambda n: round(1000 * n / words, 2)) if words else (lambda n: 0.0)
+    result = {
+        "file": str(rel),
+        "area": area_of(rel),
+        "words": words,
+        "ban": len(ban),
+        "ban_words": dict(Counter(h[1] for h in ban)),
+        "hype": len(hype),
+        "hype_words": dict(Counter(h[1] for h in hype)),
+        "ban_hype_per_1000": per1000(len(ban) + len(hype)),
+        "negative_parallelism": len(neg),
+        "triads": triads,
+        "triad_per_1000": per1000(triads),
+        "em_dashes": em_dashes,
+        "em_dash_per_1000": per1000(em_dashes),
+        "emoji": emoji,
+        "emoji_per_1000": per1000(emoji),
+        "bullets": bullets,
+        "bold_bullets": bold_bullets,
+        "bold_bullet_share": round(bold_bullets / bullets, 3) if bullets else 0.0,
+        "purple_gradients": len(gradients),
+        "examples": {
+            "ban": ban[:5], "hype": hype[:5], "negative_parallelism": neg[:5],
+            "purple_gradients": gradients[:5],
+        },
+        "flags": [],
+    }
+
+    t = THRESHOLDS
+    if words >= 500 and result["em_dash_per_1000"] > t["em_dash_per_1000"]:
+        result["flags"].append(
+            f"em-dash density {result['em_dash_per_1000']}/1000 words "
+            f"(> {t['em_dash_per_1000']})")
+    if words >= 500 and result["ban_hype_per_1000"] > t["ban_hype_per_1000"]:
+        result["flags"].append(
+            f"ban+hype density {result['ban_hype_per_1000']}/1000 words "
+            f"(> {t['ban_hype_per_1000']})")
+    if len(neg) >= t["negative_parallelism_per_file"]:
+        result["flags"].append(
+            f"negative parallelism x{len(neg)} "
+            f"(>= {t['negative_parallelism_per_file']})")
+    if words >= 500 and result["triad_per_1000"] > t["triad_per_1000"]:
+        result["flags"].append(
+            f"rule-of-three proxy {result['triad_per_1000']}/1000 words "
+            f"(> {t['triad_per_1000']})")
+    if bullets >= 20 and result["bold_bullet_share"] > t["bold_bullet_share"]:
+        result["flags"].append(
+            f"bold-bullet soup {bold_bullets}/{bullets} bullets "
+            f"({result['bold_bullet_share']:.0%} > {t['bold_bullet_share']:.0%})")
+    if words >= 500 and result["emoji_per_1000"] > t["emoji_per_1000"]:
+        result["flags"].append(
+            f"emoji density {result['emoji_per_1000']}/1000 words "
+            f"(> {t['emoji_per_1000']})")
+    if gradients:
+        result["flags"].append(f"purple/violet gradient x{len(gradients)}")
+    return result
+
+
+def collect(root):
+    files = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.suffix.lower() not in {".md", ".html", ".htm"}:
+            continue
+        if path.name in EXCLUDE_NAMES:
+            continue
+        if any(part in EXCLUDE_DIRS for part in path.parts):
+            continue
+        files.append(path)
+    return files
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Anti-slop linter (see ANTI-SLOP.md).")
+    parser.add_argument("path", nargs="?", default=None,
+                        help="repo root (default: parent of scripts/)")
+    parser.add_argument("--json", action="store_true",
+                        help="machine-readable output")
+    parser.add_argument("--max-examples", type=int, default=8,
+                        help="example hits to print per category")
+    args = parser.parse_args(argv)
+
+    if args.path:
+        root = Path(args.path).resolve()
+    else:
+        root = Path(__file__).resolve().parent.parent
+    if not root.is_dir():
+        print(f"error: not a directory: {root}", file=sys.stderr)
+        return 2
+
+    results = [scan_file(p, p.relative_to(root)) for p in collect(root)]
+    flagged = [r for r in results if r["flags"]]
+
+    totals = Counter()
+    for r in results:
+        for key in ("words", "ban", "hype", "negative_parallelism",
+                    "triads", "em_dashes", "emoji", "bullets",
+                    "bold_bullets", "purple_gradients"):
+            totals[key] += r[key]
+    ban_words = Counter()
+    hype_words = Counter()
+    for r in results:
+        ban_words.update(r["ban_words"])
+        hype_words.update(r["hype_words"])
+
+    areas = defaultdict(Counter)
+    for r in results:
+        a = areas[r["area"]]
+        a["files"] += 1
+        for key in ("words", "ban", "hype", "negative_parallelism",
+                    "triads", "em_dashes", "emoji", "bold_bullets",
+                    "bullets", "purple_gradients"):
+            a[key] += r[key]
+
+    if args.json:
+        print(json.dumps({
+            "root": str(root), "files": len(results),
+            "totals": dict(totals),
+            "ban_words": dict(ban_words.most_common()),
+            "hype_words": dict(hype_words.most_common()),
+            "areas": {k: dict(v) for k, v in sorted(areas.items())},
+            "flagged": [{"file": r["file"], "flags": r["flags"]}
+                        for r in flagged],
+            "per_file": results,
+        }, ensure_ascii=False, indent=2))
+        return 1 if flagged else 0
+
+    w = totals["words"] or 1
+    print(f"anti-slop-lint  root={root}")
+    print(f"files scanned: {len(results)}  words (prose): {totals['words']}")
+    print("excluded: ANTI-SLOP.md, DESIGN.md (examples), .git/")
+    print()
+    print("Totals (density per 1,000 prose words):")
+    rows = [
+        ("ban-list words", totals["ban"]),
+        ("hype adjectives", totals["hype"]),
+        ("negative parallelism", totals["negative_parallelism"]),
+        ("rule-of-three proxy (comma triads)", totals["triads"]),
+        ("em dashes", totals["em_dashes"]),
+        ("emoji", totals["emoji"]),
+        ("bold-first bullets", totals["bold_bullets"]),
+        ("purple/violet gradients (HTML)", totals["purple_gradients"]),
+    ]
+    for label, n in rows:
+        print(f"  {label:<38} {n:>6}   {1000 * n / w:6.2f}/1000")
+    if totals["bullets"]:
+        print(f"  {'bold share of all bullets':<38} "
+              f"{totals['bold_bullets']}/{totals['bullets']} "
+              f"({totals['bold_bullets'] / totals['bullets']:.0%})")
+    print()
+    print("Ban-list hits by word: " +
+          (", ".join(f"{k}={v}" for k, v in ban_words.most_common()) or "none"))
+    print("Hype hits by word:     " +
+          (", ".join(f"{k}={v}" for k, v in hype_words.most_common()) or "none"))
+    print()
+    print("By area (words | ban+hype | neg-parallel | triads | "
+          "em-dash/1000 | emoji | bold-bullets | purple-grad):")
+    for name in sorted(areas):
+        a = areas[name]
+        aw = a["words"] or 1
+        print(f"  {name:<10} files={a['files']:<3} words={a['words']:<7} "
+              f"ban+hype={a['ban'] + a['hype']:<4} neg={a['negative_parallelism']:<3} "
+              f"triads={a['triads']:<4} em/1000={1000 * a['em_dashes'] / aw:5.2f} "
+              f"emoji={a['emoji']:<5} bold={a['bold_bullets']}/{a['bullets']:<5} "
+              f"purple={a['purple_gradients']}")
+    print()
+    if flagged:
+        print(f"FLAGGED files ({len(flagged)}) - review trigger, not verdict:")
+        for r in flagged:
+            for flag in r["flags"]:
+                print(f"  {r['file']}: {flag}")
+    else:
+        print("No file crossed a flag threshold.")
+    print()
+    shown = 0
+    for cat in ("ban", "hype", "negative_parallelism"):
+        examples = [(r["file"], e) for r in results
+                    for e in r["examples"][cat]]
+        if examples:
+            print(f"Example {cat} hits (read in context before cutting):")
+            for fname, (line, word, text) in examples[:args.max_examples]:
+                print(f"  {fname}:{line} [{word}] {text}")
+            if len(examples) > args.max_examples:
+                print(f"  ... and {len(examples) - args.max_examples} more "
+                      f"(use --json for all counts)")
+            shown += 1
+    print()
+    print("Result: " + ("FLAGS RAISED (exit 1)" if flagged else "CLEAN (exit 0)"))
+    return 1 if flagged else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

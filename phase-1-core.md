@@ -1,8 +1,12 @@
 # Phase 1 — Core Depth (Days 15–35)
 
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+
 Goal: survive stack deep-dives ("why / how it breaks in prod", not definitions) and design a correct schema under time pressure. Deep material: [sql-and-schema.md](sql-and-schema.md), [question-bank.md](question-bank.md).
 
 ## Database depth (P0)
+
+> 🇧🇩 সহজ বাংলায়: Index, EXPLAIN, transaction গভীরে। Slow query দেখলে ধাপে ধাপে কারণ বের করা, অনুমান নয়। Schema drill timer দিয়ে।
 
 - [ ] Indexes: B-tree internals, clustered vs non-clustered (MySQL InnoDB vs Postgres heap), composite column order (equality → range/order), covering/INCLUDE, partial, expression (lower(email)), GIN (JSONB/full-text), selectivity, write/storage cost, when an index is ignored, Postgres FKs not auto-indexed
 - [ ] Query optimization method: reproduce → EXPLAIN (ANALYZE, BUFFERS) → seq vs index/bitmap scan, estimated vs actual rows → fix → re-measure; pg_stat_statements / slow-query log; PgBouncer pooling
@@ -15,6 +19,8 @@ Goal: survive stack deep-dives ("why / how it breaks in prod", not definitions) 
 - [ ] P1: partitioning, read replicas + lag, JSONB vs columns, full-text search, large-table migrations (concurrent index, expand-contract), backup/PITR, MySQL vs Postgres differences
 
 ## Backend (P0)
+
+> 🇧🇩 সহজ বাংলায়: Laravel আর Node গভীরে, REST/auth/cache/queue/WebSocket হাতে-কলমে। প্রতিটা সিদ্ধান্তের 'কেন' বলতে পারা।
 
 - [ ] REST: resources, safe/idempotent/cacheable methods, status codes (201/202/204, 400/401/403/404/409/422/429), error format, validation, filter/sort whitelist, offset vs cursor pagination, versioning, idempotency keys, rate limiting (429 + Retry-After), OpenAPI
 - [ ] Auth: session cookie vs JWT (short access + refresh rotation/reuse detection, HttpOnly/Secure/SameSite), OAuth2 authorization-code+PKCE, client-credentials, OIDC, hashed API keys, RBAC/ABAC, IDOR/object-level authorization, bcrypt/Argon2id, MFA/password reset
@@ -29,6 +35,8 @@ Goal: survive stack deep-dives ("why / how it breaks in prod", not definitions) 
 
 ## Frontend (P0)
 
+> 🇧🇩 সহজ বাংলায়: React/Next/TypeScript: state কোথায় থাকবে, SSR/SSG/ISR কোন page-এ, performance মাপা। JS-এর ভিত্তি এখানেও লাগে।
+
 - [ ] TypeScript: interface vs type, generics, discriminated unions, narrowing, utility types, unknown vs any, strict mode, typing API responses, zod runtime validation (types ≠ runtime safety)
 - [ ] React: rendering/reconciliation, keys, controlled vs uncontrolled, hooks rules, useEffect deps/cleanup + stale closures, useMemo/useCallback (when *not*), state colocation, context vs server-state (TanStack Query) vs client-state (Zustand/Redux), forms, error boundaries, Suspense, accessibility
 - [ ] Next.js: App vs Pages router, Server vs Client Components, SSR/SSG/ISR/streaming, data fetching + cache/revalidation, route handlers/server actions, middleware, metadata/SEO, image/font optimization, auth cookies/CSRF with a Laravel API
@@ -39,11 +47,15 @@ Goal: survive stack deep-dives ("why / how it breaks in prod", not definitions) 
 
 ## DSA patterns (continue)
 
+> 🇧🇩 সহজ বাংলায়: Pattern-এর তালিকা শেষ করা, মিশিয়ে অনুশীলন। কোন problem-এ কোন pattern, সেটা বাছাই করাই আসল দক্ষতা।
+
 - [ ] Linked list fast-slow/reversal, trees BFS/DFS, heap top-K, intervals merge
 - [ ] Graphs BFS/DFS/topological/union-find, backtracking, DP 1D/2D basics, greedy, monotonic stack
 - [ ] Cumulative ~50–75 problems; redo misses after 3/7/21 days
 
 ## DevOps + security
+
+> 🇧🇩 সহজ বাংলায়: Docker, CI/CD, deploy, OWASP-এর ঝুঁকি আর সমাধান। Production-এ চালানোর চিন্তা senior পদের শর্ত।
 
 - [ ] Docker (P0 story): image vs container, layer caching (manifest before source), multi-stage, .dockerignore, non-root, secrets not in image, compose, volumes/networks, tag = git SHA, rollback
 - [ ] CI/CD: lint → typecheck → unit → build → scan → staging → approval → prod; canary/blue-green; health checks; DB migration in deploy; queue worker restart; secrets/OIDC; branch protection
@@ -53,7 +65,13 @@ Goal: survive stack deep-dives ("why / how it breaks in prod", not definitions) 
 
 ## Exit test
 
+> 🇧🇩 সহজ বাংলায়: ৩০ মিনিটে ERP schema, slow query live ঠিক করা, rate limiter আর autocomplete বানিয়ে বোঝানো। প্রমাণ ছাড়া টিক নয়।
+
 - [ ] ERP schema designed in 30 min with indexes + constraints, defended aloud
 - [ ] Slow query debugged live with EXPLAIN, fix verified by re-measure
 - [ ] Rate limiter + autocomplete + queue/idempotency demo built and explainable
 - [ ] 2 mocks/week running; mistake notebook reviewed weekly
+
+---
+
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)

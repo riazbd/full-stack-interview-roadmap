@@ -1,8 +1,14 @@
 # System Design
 
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
+
+**Contents:** [Timed framework (45–60 min)](#timed-framework-4560-min) · [Building blocks checklist](#building-blocks-checklist) · [Canonical drills](#canonical-drills) · [Drill: multi-tenant ERP/SaaS (own edge)](#drill-multi-tenant-erpsaas-own-edge) · [Drill: real-time voice AI receptionist (own edge)](#drill-real-time-voice-ai-receptionist-own-edge) · [Drill: RAG / AI agent system](#drill-rag--ai-agent-system) · [Estimation cheat sheet (practice aloud)](#estimation-cheat-sheet-practice-aloud)
+
 Senior bar: drive the round, quantify, choose and defend, name failure modes, cover operability/monitoring/rollout. Commonest failure = running out of time without one coherent design.
 
 ## Timed framework (45–60 min)
+
+> 🇧🇩 সহজ বাংলায়: ৪৫-৬০ মিনিটের কাঠামো: requirement পরিষ্কার করা, হিসাব, API ও data model, বড় ছবি, একটা অংশ গভীরে, trade-off বলে শেষ।
 
 | Minutes | Step |
 |---|---|
@@ -17,6 +23,8 @@ Rules: never jump to Kafka/microservices/sharding first; every component earns i
 
 ## Building blocks checklist
 
+> 🇧🇩 সহজ বাংলায়: Load balancer, cache, queue, CDN, replica: কোনটা কখন, কোনটা আগে নয়। সহজটা দিয়ে শুরু, চাপের সংখ্যা দেখিয়ে তবেই জটিলটা।
+
 - [ ] Vertical vs horizontal scaling; stateless app tier (sessions/state in Redis/DB)
 - [ ] Load balancing: algorithms, health checks, L4 vs L7
 - [ ] CDN + caching layers: client → CDN → app cache (Redis) → DB buffer pool
@@ -30,6 +38,8 @@ Rules: never jump to Kafka/microservices/sharding first; every component earns i
 
 ## Canonical drills
 
+> 🇧🇩 সহজ বাংলায়: চেনা design প্রশ্নগুলো: URL shortener, notification, chat, file upload, payment, autocomplete। প্রতিটা timer দিয়ে।
+
 - [ ] URL shortener (hash/ID generation, redirect cache, analytics)
 - [ ] Rate limiter (Redis, sliding window, distributed counters)
 - [ ] Notification system (channels, preferences, retries, dedupe, quiet hours)
@@ -41,6 +51,8 @@ Rules: never jump to Kafka/microservices/sharding first; every component earns i
 - [ ] Autocomplete (trie/prefix index, caching, debounce, race handling)
 
 ## Drill: multi-tenant ERP/SaaS (own edge)
+
+> 🇧🇩 সহজ বাংলায়: তোমার নিজের কাজের কাছের design: tenant আলাদা রাখা, RBAC, audit, report। এটা সবচেয়ে ভালো করে রক্ষা করতে পারা চাই।
 
 Requirements to clarify: tenant count/size spread, modules (inventory, accounting, HR/payroll), reporting load, customization per client vs product, compliance/audit, offline needs.
 
@@ -54,6 +66,8 @@ Design spine:
 - Operability: per-tenant metrics, slow-query log, migration safety (expand-contract), backups + per-tenant export/restore.
 
 ## Drill: real-time voice AI receptionist (own edge)
+
+> 🇧🇩 সহজ বাংলায়: ফোনের AI: streaming pipeline, দেরির বাজেট ধাপে ধাপে, barge-in, provider পড়লে বিকল্প, double-booking ঠেকানো।
 
 Requirements to clarify: concurrent calls, languages, booking/calendar integration, latency target, human handoff, recording/consent, cost per call ceiling.
 
@@ -69,6 +83,8 @@ Design spine:
 
 ## Drill: RAG / AI agent system
 
+> 🇧🇩 সহজ বাংলায়: সহজ থেকে জটিলের সিঁড়ি: prompt, structured output, RAG, tool/workflow, agent, fine-tune। প্রতিটা ধাপে ওঠার যুক্তি।
+
 Simplest-first ladder: prompt → structured output → RAG → tools/workflow → agent → fine-tune. Justify each step up.
 
 - [ ] Ingestion: chunking strategy, embeddings, metadata (tenant/ACL), re-index on change, freshness
@@ -80,7 +96,13 @@ Simplest-first ladder: prompt → structured output → RAG → tools/workflow �
 
 ## Estimation cheat sheet (practice aloud)
 
+> 🇧🇩 সহজ বাংলায়: মোটামুটি হিসাবের তৈরি সংখ্যা: QPS, storage, bandwidth। মুখে বলার অনুশীলন করো, নিখুঁত হওয়া লাগবে না, ধারণা পরিষ্কার হলেই হবে।
+
 - 1M requests/day ≈ 12 QPS avg; peak ≈ 2–5× avg.
 - Text row ~1KB → 1M rows ≈ 1GB before indexes.
 - Image ~200KB, 1 min audio ~1MB (compressed) — state assumptions.
 - Always: avg → peak → read:write → storage/year → bandwidth. Rough and spoken beats precise and silent.
+
+---
+
+**Nav:** [README](README.md) · [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
