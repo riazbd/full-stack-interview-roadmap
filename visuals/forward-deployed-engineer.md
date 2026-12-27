@@ -6,7 +6,7 @@
 > সংখ্যা বানাবে না। Company-র বর্তমান পদ, location, eligibility তাদের নিজের careers page-এ যাচাই করবে।
 > 🔵 লাইনগুলো জোরে বলো; বাংলায় মানে topic ফাইলে আছে।
 
-**সূচি / Contents:** [👁️ ONE GLANCE](#one-glance-one-picture) · [🗺️ HERO MAP](#hero-map) · [⚖️ Role comparison](#role-comparison-one-table) · [🔍 Discovery](#discovery-questions) · [🧱 Frame](#one-page-frame) · [⚡ Prototype](#prototype-rules) · [🗄️ Data + ontology](#data--ontology) · [🏭 Production](#productionising-checklist) · [🤖 AI + evals](#ai-deployment--evals) · [👥 Stakeholders](#stakeholders-three-languages) · [✈️ Reality](#travel-remote-visa-reality) · [🎤 Interview loop](#interview-loop) · [🧪 Sample case](#sample-case-spine) · [✅ Fit + gaps](#riaz-fit--gaps-honest) · [⚠️ Traps](#career-traps) · [⚡ Drills](#drills-cover-answers-say-aloud) · [🚫 Do-not-say](#do-not-say) · [✅ Exit](#exit-checklist)
+**সূচি / Contents:** [👁️ ONE GLANCE](#️-one-glance--one-picture) · [🗺️ HERO MAP](#️-hero-map) · [⚖️ Role comparison](#️-role-comparison--one-table) · [🔍 Discovery](#-discovery-questions) · [🧱 Frame](#-one-page-frame) · [⚡ Prototype](#-prototype-rules) · [🗄️ Data + ontology](#️-data--ontology) · [🏭 Production](#-productionising-checklist) · [🤖 AI + evals](#-ai-deployment--evals) · [👥 Stakeholders](#-stakeholders--three-languages) · [✈️ Reality](#️-travel-remote-visa-reality) · [🎤 Interview loop](#-interview-loop) · [🧪 Sample case](#-sample-case-spine) · [✅ Fit + gaps](#-riaz-fit--gaps-honest) · [⚠️ Traps](#️-career-traps) · [⚡ Drills](#-drills--cover-answers-say-aloud) · [🚫 Do-not-say](#-do-not-say) · [✅ Exit](#-exit-checklist)
 
 > 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say this line
 > 🟣 FDE = সেনাবাহিনীর সামনের সারির engineer: ঘাঁটির product নিয়ে customer-এর মাঠে, তাদের data, তাদের নিয়ম, তাদের মানুষের পাশে।
@@ -426,6 +426,8 @@ Length ≠ trap; stagnation is. Short go-live pushes normal; permanent intensity
 
 ## 🚫 Do-not-say
 
+> 🇧🇩 সহজ বাংলায়: এই লাইনগুলো বললে কাজটা বোঝোনি মনে হবে; বদলে পাশের কলামের লাইন বলো।
+
 | Never | Instead |
 |---|---|
 | "Support/pre-sales, fancy title" | Accountability definition |
@@ -463,3 +465,195 @@ Length ≠ trap; stagnation is. Short go-live pushes normal; permanent intensity
 - [ ] Four traps + fixes
 
 > 🇧🇩 **শেষ কথা:** আগে discovery, তারপর frame, তারপর ছোট slice, তারপর production, শেষে metric — আর প্রতিটা ধাপে সৎ হিসাব। এটাই FDE।
+
+## 🧱 Q-by-Q wall: 43 questions, one row each
+
+> 🇧🇩 সহজ বাংলায়: Topic ফাইলের প্রতিটা প্রশ্নের সিদ্ধান্তের নিয়ম এক সারিতে। সারি ধরে মুখে বলো, আটকালে ওই অংশের table আবার দেখো।
+
+| প্রশ্ন | সিদ্ধান্তের নিয়ম | 🔴 ফাঁদ |
+|---|---|---|
+| What is an FDE? | Embedded engineer, outcome-এর দায়, product-এ feedback ফেরত | "Support-এর fancy নাম" |
+| FDE vs SWE/SE/sales/consultant | দায় কার আর code কোথায় চলে, এই দুই অক্ষে ভাগ করো | সবাইকে customer-facing বলা |
+| Why AI companies hire FDEs | Model ভাড়া সহজ; integration, private data, eval, adoption প্রতি customer-এ আলাদা কাজ | "AI কঠিন তাই" অস্পষ্ট উত্তর |
+| FDE week | Access আগে schedule, build block রক্ষা, প্রতিদিন লিখিত update | নীরবতা; সপ্তাহ শেষে surprise |
+| Earn trust as outsider | ছোট প্রতিশ্রুতি রাখো, সীমা আগেই বলো, তাদের system-কে সম্মান | Legacy নিয়ে ঠাট্টা |
+| First discovery questions | শেষ ব্যর্থতার গল্প, কে/কতবার/খরচ, workaround, মালিক, metric, never-do | Feature-এর তালিকা চাওয়া |
+| Shadow users | অনুমতি, পুরো cycle দেখো, handoff/wait/copy-paste নোট, সেদিনই playback | অনুমতি ছাড়া screenshot/record |
+| Worth solving? | Frequency গুণ pain cost গুণ বদলের ইচ্ছা গুণ named owner | সবচেয়ে জোরে বলা মানুষের সমস্যা |
+| Frame ambiguous problem | এক পাতা: user, pain, metric, data, non-goals, owner, first slice | Build শুরু করে frame খোঁজা |
+| Conflicting success definitions | Metric পাশাপাশি, primary + guardrail, আসল সংঘাতে sponsor-এর লিখিত সিদ্ধান্ত | দুই পক্ষকে আলাদা আলাদা হ্যাঁ |
+| Prototype in days | Thinnest slice, আসল data, shortcut তালিকা লিখিত, আসল user দেখো | ভুয়া output দিয়ে demo |
+| Build vs configure vs glue | ক্রম: product feature, config, glue, শেষে custom build | প্রথম দিনেই custom সবকিছু |
+| Feedback loop | জিজ্ঞেস মঙ্গলবার, ঠিক বৃহস্পতিবার; আচরণ মাপো, প্রশংসা নয় | Demo-র হাততালিকে adoption ভাবা |
+| Messy client data | Inventory, profile, source of truth লিখিত, pipeline-এ নিয়ম, quarantine | হাতে ঠিক করা, নীরবে ফেলে দেওয়া |
+| Ontology-ish modelling | Objects, links, permitted actions; এক workflow-এ সীমাবদ্ধ | পুরো enterprise model আগে |
+| Client pipelines | Guest হিসেবে: তাদের vault, least privilege, idempotent rerun, alert মালিকের কাছে | নিজের cloud-এ তাদের data "সাময়িক" |
+| Productionising | SSO/roles, boundary, logs/alerts, backup, training, support owner, rollback | Demo চললেই production ভাবা |
+| VPC/private deployment | Data কোথায় থাকে, কোথায় process হয়, log কে দেখে: সপ্তাহ ১-এই ঠিক | "Encrypted, তাই residency ব্যাপার না" |
+| Security review fast | সম্পূর্ণ package একবারে: data flow, inventory, access, retention, subprocessor | অর্ধেক কাগজ বারবার পাঠানো |
+| Change management | Phased rollout, champion, office hours, সাপ্তাহিক usage মাপ | Big-bang launch, slide webinar |
+| Evaluate AI with client | তাদের case-এ eval set, expert label, baseline মানব প্রক্রিয়া, gate প্রতিটা বদলে | Demo-বাছাই উদাহরণ, বানানো শতাংশ |
+| Guardrails/human review | ভুলের খরচ অনুযায়ী tier; model প্রস্তাব, backend যাচাই, মানুষ অনুমোদন | Prompt-কেই authorization ভাবা |
+| Success metrics | Launch-এর আগে baseline, outcome + adoption + quality + cost + guardrail | Vanity: মোট prompt সংখ্যা |
+| Executive sponsor | Outcome, ঝুঁকি, একটা সিদ্ধান্তের অনুরোধ; খারাপ খবর আগেভাগে | Feature demo, দেরিতে খারাপ খবর |
+| Daily users + IT | User-এর workflow fit; IT-র জন্য no surprise, least privilege | Sponsor দিয়ে IT-কে পাশ কাটানো |
+| Saying no | দাম বলো frame-এর বিপরীতে, sponsor বাছুক, লিখিত change | বন্ধুসুলভ হ্যাঁ যা পরে মারে |
+| Travel/on-site | Posting আক্ষরিক পড়ো, recruiter-কে আসল practice জিজ্ঞেস করো | না জেনে "travel সমস্যা না" |
+| Visa/authorisation | Eligibility gate সবার আগে; প্রথম call-এই স্পষ্ট জিজ্ঞেস | লুকানো বা ধরে নেওয়া |
+| Remote FDE | সাধারণত regional/timezone-বাঁধা, kickoff আর go-live-এ on-site | "Remote" মানেই যেকোনো দেশ ভাবা |
+| Interview loop | Recruiter, coding, design, case, product sense, behavioural: চওড়া পরীক্ষা | শুধু coding তৈরি করা |
+| Coding round difference | Clarifying প্রশ্নই নমুনা দক্ষতা; messy data practical হতে পারে | নীরবে optimize করা |
+| System design FDE style | Constraints আগে: permission, residency, integration; scale পরে | প্রথম মিনিটে Kafka/sharding |
+| Customer case scoring | Discovery, framing, prioritisation, ঝুঁকি, যোগাযোগ, পরের ধাপ | সরাসরি architecture-এ লাফ |
+| Product sense loop | Workaround log থেকে missing primitive, সংখ্যা আর খরচসহ | এক customer-এর চাওয়া মানেই roadmap |
+| Honest fit story | প্রমাণ: client কাজ, ERP-ধাঁচের system, real-time voice, end-to-end delivery | বানানো metric, launched দাবি |
+| Gaps + closing | নিজে আগে বলো: FDE title নেই, enterprise review board চালাওনি, hyperscale নয় | "দুর্বলতা: বেশি পরিশ্রম করি" |
+| Why FDE not pure SWE | Ambiguity, stakeholder, production দায়: এগুলোই স্বাভাবিক কাজ | "শুধু code লিখতে চাই" |
+| Who hires | Data/AI platform, model company, জটিল product-এর startup; careers page যাচাই | গুজবের opening ধরে আবেদন |
+| Pay reality | প্রায়ই SWE-এর চেয়ে premium, কিন্তু band company/city/level অনুযায়ী; সংখ্যা বানাবে না | Social media screenshot |
+| Trap: support drift | Ticket queue আর 1-off report-এ আটকে যাওয়া; boundary আর handover শুরুতে | অপরিহার্য হওয়াকে নিরাপত্তা ভাবা |
+| Trap: scope creep | Outcome, review date, exit ছাড়া endless যোগ | Frame ছাড়া হ্যাঁ বলতে থাকা |
+| Trap: no product loop | Pattern generalize না হলে দক্ষতা সরু হয়; field note, pattern memo | এক customer-এর ভেতরে হারিয়ে যাওয়া |
+| Trap: travel burnout | সৎ capacity offer-এর আগে; recovery রক্ষা; heroics নয় | সবসময় on থাকা |
+
+> 🇧🇩 সহজ বাংলায় মনে রাখো: প্রতিটা সারির একই মেরুদণ্ড: আগে discovery, তারপর frame, তারপর ছোট slice, তারপর production, শেষে metric।
+
+## 📅 Engagement calendar: week by week, deliverable by deliverable
+
+> 🇧🇩 সহজ বাংলায়: কোন সপ্তাহে কী হাতে দেবে, সেটা আগেই জানা থাকলে scope creep ধরা পড়ে। তারিখ নয়, deliverable-ই প্রতিশ্রুতি।
+
+| সময় | Deliverable | কার অনুমোদন | থামার শর্ত |
+|---|---|---|---|
+| দিন 1–2 | Access তালিকা, shadow schedule, data inventory শুরু | Sponsor + IT | Access-এর মালিক কেউ নেই |
+| সপ্তাহ 1 শেষ | এক পাতার frame, baseline মাপের পরিকল্পনা | Sponsor + user lead + IT | Metric নিয়ে মতভেদ অমীমাংসিত |
+| সপ্তাহ 2 | Eval set v1 (তাদের case, expert label), slice prototype | User lead | Eval-এ baseline-এর নিচে, কারণ অজানা |
+| সপ্তাহ 3 | Prototype আসল user-এর হাতে, friction log, security package জমা | IT/security | Data boundary অমীমাংসিত |
+| সপ্তাহ 4 | Metric রিপোর্ট: outcome, adoption, worst failure, cost/case | Sponsor | প্রমাণ দুর্বল হলে reframe/stop লিখিত |
+| Productionise | SSO/roles, alerts, runbook, training, support owner, rollback test | IT + support lead | Go-live criteria আগে ঠিক হয়নি |
+| Handover | Champion প্রশিক্ষিত, পুরনো পথ বন্ধের তারিখ, product feedback memo | Sponsor | মালিক ছাড়া system রেখে যাওয়া |
+
+## 🧮 Eval আর cost-এর হিসাব: উদাহরণ, সংখ্যা বানানো নয়
+
+> 🇧🇩 সহজ বাংলায়: নিচের সংখ্যাগুলো কাল্পনিক উদাহরণ, হিসাবের ধরন শেখার জন্য। Interview-তে নিজের মাপা সংখ্যা ছাড়া কোনো শতাংশ বলবে না; ধরনটা বলবে।
+
+| হিসাব | ধরন | উদাহরণ (কাল্পনিক) |
+|---|---|---|
+| Eval pass rate | সঠিক case ÷ মোট case, category অনুযায়ী ভাগ | 200 case-এ 172 সঠিক = 86%, কিন্তু refund category-তে 60% হলে সেটাই headline |
+| Baseline তুলনা | একই set-এ মানব প্রক্রিয়ার ফল | মানুষ 92%, model+review 94% হলে দাবি সীমিত আর সৎ |
+| Override rate | Reviewer বদলেছে ÷ মোট draft | 30% override মানে draft কাজে লাগছে কিনা প্রশ্ন ওঠে |
+| Cost per case | (Model + infra + review মিনিটের খরচ) ÷ case | Review সময়ই প্রায়ই সবচেয়ে বড় খরচ, token নয় |
+| Adoption | সক্রিয় user ÷ যোগ্য user, সাপ্তাহিক | Registered সংখ্যা vanity; সাপ্তাহিক ব্যবহারই সত্য |
+| Handling time | Median, গড় নয়; pilot scope-এ, baseline সময়ের সঙ্গে | গড় একটা লম্বা case-এ বিকৃত হয় |
+
+🔵 *"I report averages next to worst failures, and cost per case with the review time included."*
+🔴 একটা শতাংশ বলে category ভাগ লুকানো।
+
+## 🗣️ Stakeholder scripts: তিন ভাষায় একই সত্য
+
+> 🇧🇩 সহজ বাংলায়: একই খবর তিনজনকে তিনভাবে: sponsor-কে ফল আর ঝুঁকি, user-কে কাজের সুবিধা, IT-কে নিয়ন্ত্রণ। সত্য একটাই, জোর আলাদা।
+
+| পরিস্থিতি | Sponsor-কে | User-কে | IT/security-কে |
+|---|---|---|---|
+| দেরি হচ্ছে | "Metric ঝুঁকিতে, কারণ access; সিদ্ধান্ত লাগবে বৃহস্পতিবার।" | "তোমাদের কাজ আটকাবে না, পুরনো পথ চলছে।" | "নতুন access চাই না, বিদ্যমান scope-এই থাকছি।" |
+| Eval দুর্বল | "Launch পেছাচ্ছি, প্রমাণ তৈরি নয়; নতুন তারিখ এই।" | "তোমাদের উপর পরীক্ষা চালাব না।" | "Production data-তে যাচ্ছি না এখনো।" |
+| Scope বাড়ছে | "এটা যোগ করলে frame-এর এই অংশ পেছাবে; বেছে নিন।" | "তোমাদের চাওয়াটা তালিকায়, sponsor-এর সিদ্ধান্তের অপেক্ষা।" | "নতুন data source লাগবে, review আবার লাগতে পারে।" |
+| Go-live | "Criteria পূরণ, metric এই, ঝুঁকি এই।" | "Champion পাশে থাকবে, office hour এই সময়ে।" | "Rollback পরীক্ষিত, alert এই মালিকের কাছে।" |
+
+## 🚫 Do-not-say: বাংলায় কারণসহ
+
+> 🇧🇩 সহজ বাংলায়: এই লাইনগুলো বললে interviewer বুঝে যান কাজটা বোঝোনি। বদলে কী বলবে, সেটা পাশের table-এ আগেই আছে; এখানে কারণটা মনে রাখো।
+
+| বলবে না | কেন মারে |
+|---|---|
+| "Requirements দিন, ঠিক সেটাই বানাব" | Discovery-ই কাজের অর্ধেক; requirements প্রায়ই ভুল সমস্যার |
+| "Security review তো কাগজপত্র" | Customer-এর ঝুঁকি; অবজ্ঞা মানেই অবিশ্বাস |
+| "Model যথেষ্ট smart" | Authorization code-এ থাকে, prompt-এ নয় |
+| "অন্য customer মেনে নিয়েছে" | তাদের ঝুঁকি তাদের; গোপনীয়তাও ভাঙে |
+| "যা চাইবেন তাই হবে" | দাম না বলা হ্যাঁ scope creep-এর বীজ |
+| "Users বদল চায় না" | Friction-এর diagnosis না করে দোষ দেওয়া |
+
+## 🔢 Numbers box: FDE মুখস্থ সংখ্যা
+
+> 🇧🇩 সহজ বাংলায়: সংখ্যাগুলো ধরন হিসেবে মনে রাখো, প্রতিশ্রুতি হিসেবে নয়।
+
+```text
+Discovery প্রশ্ন 8টা · frame 1 পাতা · slice 1 user, 1 workflow
+Eval set: common + hard + failure + refuse/escalate, expert-labelled
+Guardrail tier 4টা: low / medium / high / never (model tool-ই পায় না)
+Stakeholder ভাষা 3টা: sponsor / user / IT · trap 4টা
+Review date ছাড়া engagement নয় · baseline ছাড়া metric নয়
+```
+
+## ⚡ Extra drills: hostile follow-up, শান্ত জবাব
+
+> 🇧🇩 সহজ বাংলায়: চাপের প্রশ্নে গতি নয়, কাঠামো। প্রতিটা জবাবে ঝুঁকির দাম, ছোট নিরাপদ slice, আর লিখিত সিদ্ধান্ত।
+
+| চাপ | জবাবের কাঠামো |
+|---|---|
+| "দুই সপ্তাহে auto-send চাই" | ঝুঁকির দাম বলো, agent-approved slice দুই সপ্তাহে, autonomy ধাপে ধাপে, জোর করলে লিখিত risk acceptance |
+| "আমাদের data বাইরে যাবে না" | Boundary-র ভেতরে design, product support যাচাই করে তারপর তারিখ |
+| "Eval মাঝারি, তবু launch করো" | Customer launch নয়; internal + human approval; retrieval/data/scope ঠিক করো |
+| "Fine-tune করলেই হবে" | Style বনাম live data/permission আলাদা; grounding আর workflow আগে |
+| "Agent-রা ব্যবহার করছে না" | আবার shadow, সেরা friction ঠিক করো, champion; সত্যিই খারাপ হলে সৎ রিপোর্ট |
+| "IT access দিচ্ছে না" | সম্পূর্ণ package, least privilege, sponsor escalation; পাশ কাটানো নয় |
+
+## 🏗️ Deployment shapes: কোথায় code চলবে, সিদ্ধান্তের ছক
+
+> 🇧🇩 সহজ বাংলায়: Deployment-এর জায়গা ঠিক করা technical পছন্দের আগে ঝুঁকির সিদ্ধান্ত। Data কোথায় থাকে, কে দেখে, update কীভাবে আসে: এই তিন প্রশ্নের উত্তরই shape ঠিক করে।
+
+| Shape | Data থাকে | Update আসে | কখন | 🔴 ঝুঁকি |
+|---|---|---|---|---|
+| Vendor SaaS | Vendor cloud | Vendor-এর ছন্দে | Data সংবেদনশীল নয়, গতি আগে | Residency শর্ত পরে জানা |
+| SaaS + private networking/customer keys | Vendor, কিন্তু চাবি customer-এর | Vendor-এর ছন্দে, চাবি ঘোরানো customer-এর হাতে | মাঝারি সংবেদনশীলতা | চাবি হারালে data অচল, দায় কার লিখিত |
+| Customer VPC-র ভেতরে | Customer-এর boundary | পরিকল্পিত window-তে | Regulated data, residency শর্ত | Support ধীর, log দেখা সীমিত |
+| On-prem | Customer-এর ভবনে | হাতে, ধীরে | সবচেয়ে কঠিন শর্ত | Version পেছিয়ে পড়া, patch দেরি |
+
+1. সপ্তাহ ১-এ জিজ্ঞেস করো: data কোথায় থাকবে, কোথায় process হবে, log কে দেখবে, update কীভাবে আসবে।
+2. Model provider-এর কাছে কী text যাবে, retention শর্ত কী: লিখিত ছাড়া প্রতিশ্রুতি নয়।
+3. Shape বদলালে তারিখ বদলায়; sponsor-কে দামসহ বলো, নীরবে মেনে নিও না।
+
+## 🧪 Data quality checks: pipeline-এ লেখা নিয়ম
+
+> 🇧🇩 সহজ বাংলায়: Data খারাপ হলে চিৎকার নয়, check। প্রতিটা check-এর মালিক আছে, alert যায় তার কাছে, খারাপ record quarantine-এ দৃশ্যমান থাকে।
+
+| Check | ধরন | ব্যর্থ হলে |
+|---|---|---|
+| Freshness | শেষ সফল load কত পুরনো | Alert মালিককে, dashboard-এ পুরনো চিহ্ন |
+| Completeness | প্রত্যাশিত row সংখ্যার সঙ্গে তুলনা | Load থামাও বা চিহ্ন দাও, নীরবে এগিও না |
+| Key uniqueness | Primary key duplicate আছে কিনা | Duplicate quarantine, source-এ রিপোর্ট |
+| Referential integrity | Foreign key-র লক্ষ্য আছে কিনা | Orphan তালিকা, merge-এর আগে সিদ্ধান্ত |
+| Range/format | তারিখ, টাকার অঙ্ক, status-এর মান বৈধ তালিকায় | অবৈধ মান আলাদা, নিয়ম source-এর সঙ্গে ঠিক |
+| Distribution shift | আজকের বণ্টন গত সপ্তাহের থেকে হঠাৎ আলাদা | মানুষ দেখুক; upstream বদল হতে পারে |
+
+🔵 *"Bad records are quarantined visibly with counts, never silently dropped and never hand-fixed."*
+
+## 📝 Product feedback memo: field থেকে product-এ
+
+> 🇧🇩 সহজ বাংলায়: এক customer-এর চাওয়া roadmap নয়; বারবার দেখা pattern, সংখ্যা আর খরচসহ, সেটাই product-এর খাবার। Memo ছোট, প্রমাণসহ।
+
+| অংশ | কী থাকবে |
+|---|---|
+| Pattern | Workaround-টা কী, এক বাক্যে |
+| প্রমাণ | কয়টা customer, কতবার, সময়/খরচের হিসাব |
+| আজকের workaround | Spreadsheet, হাতে করা ধাপ, নিজের বানানো glue |
+| Missing primitive | Product-এ কোন ছোট ক্ষমতা থাকলে workaround মরে |
+| ঝুঁকি | না বানালে কী হয়: churn, support চাপ, ভুল সিদ্ধান্ত |
+| প্রস্তাব | সবচেয়ে ছোট product বদল, কাদের জন্য |
+
+- Customer-এর গোপন তথ্য memo-তে নয়; pattern যাবে, তাদের data নয়।
+- Memo পাঠিয়ে চুপ নয়; product দলের সিদ্ধান্ত জেনে customer-কে সৎ অবস্থা জানাও।
+
+## 🎤 Case round-এর মিনিট ধরে ছক
+
+> 🇧🇩 সহজ বাংলায়: Case round-এ সময়ই কাঠামো। প্রথম পাঁচ মিনিটে সমাধান নয়, প্রশ্ন। শেষ পাঁচ মিনিটে পরের ধাপ আর ঝুঁকি।
+
+| মিনিট | কাজ |
+|---|---|
+| 0-5 | Clarify: কে সই করেছে, কে ব্যবহার করবে, কে না বলতে পারে, metric কী, never-do কী |
+| 5-15 | Discovery প্রশ্ন: শেষ ব্যর্থতা, ঘনত্ব, খরচ, workaround, data কোথায় |
+| 15-20 | Frame এক পাতায় মুখে: user, pain, metric, non-goals, first slice |
+| 20-35 | Slice, data, eval, guardrail, deployment boundary |
+| 35-40 | ঝুঁকি, stakeholder পরিকল্পনা, পরের ধাপ তারিখসহ |
+| শেষে | প্রশ্ন: "আমার frame-এ কোন জায়গাটা সবচেয়ে দুর্বল মনে হলো?" |
+
+🔴 প্রথম মিনিটে architecture, "it depends" বলে থেমে যাওয়া, সংখ্যা বানানো।

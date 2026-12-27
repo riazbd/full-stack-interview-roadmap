@@ -4,15 +4,15 @@
 
 ## সূচিপত্র (Contents)
 
-- [Part 0: How behavioral interviews actually work](#part-0--how-behavioral-interviews-actually-work)
-- [Part 1: Core Q&A bank](#part-1--core-qa-bank)
-- [Part 2: Salary masterclass (Dhaka + remote)](#part-2--salary-masterclass-dhaka--remote)
-- [Part 3: Red flags in offers & companies](#part-3--red-flags-in-offers--companies)
-- [Part 4: Questions to ask the employer](#part-4--questions-to-ask-the-employer)
-- [Part 5: Closing the interview & follow-up](#part-5--closing-the-interview--follow-up)
-- [Part 6: Drills (try aloud first, then check skeleton)](#part-6--drills-try-aloud-first-then-check-skeleton)
-- [Part 7: Common traps summary](#part-7--common-traps-summary)
-- [Exit checklist: tick only when practised aloud](#exit-checklist--tick-only-when-practised-aloud)
+- [Part 0: How behavioral interviews actually work](#part-0-how-behavioral-interviews-actually-work)
+- [Part 1: Core Q&A bank](#part-1-core-qa-bank)
+- [Part 2: Salary masterclass (Dhaka + remote)](#part-2-salary-masterclass-dhaka--remote)
+- [Part 3: Red flags in offers & companies](#part-3-red-flags-in-offers--companies)
+- [Part 4: Questions to ask the employer](#part-4-questions-to-ask-the-employer)
+- [Part 5: Closing the interview & follow-up](#part-5-closing-the-interview--follow-up)
+- [Part 6: Drills (try aloud first, then check skeleton)](#part-6-drills-try-aloud-first-then-check-skeleton)
+- [Part 7: Common traps summary](#part-7-common-traps-summary)
+- [Exit checklist: tick only when practised aloud](#exit-checklist-tick-only-when-practised-aloud)
 
 
 ```mermaid

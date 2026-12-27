@@ -2,6 +2,18 @@
 
 > 🇧🇩 সহজ বাংলায়: Riaz ja ja bolse, shob ekhane list kora. Prottek tar pashe proman: kon file, koyta, kothay. Shesh e 10 bar review er result. Kichu bad porle ekhane dhora porbe.
 
+## Final audit (2026-12-27, instruction 39)
+
+Counts verified on disk: 18 topics, 20 visual posters (12 core posters inside the HTML page + 8 linked Markdown posters), 12 memory-palace rooms, 28 flip cards, 84 matrices, 629 decision rows, 20 audio tracks / 20 MP3s / 20 scripts, 328 glossary terms, 415 Anki cards, 240 MCQs. README and HTML count claims corrected to these numbers.
+
+HTML features verified in code: poster nav generated from the 12 core posters plus 5 section links, live search (rooms/cards/cheat/poster rows/more-posters, empty states, live count), print CSS with beforeprint expand, dark/light toggle persisted with prefers-color-scheme start, keyboard `/` `j` `k` `Esc` (Enter is native on summary/button), ARIA labels/pressed/live/progressbar, prefers-reduced-motion, progress + streak in localStorage (96 checks: 84 blocks + 12 posters), 28 flip cards with topic filters, 60-second timer, audio player with speed/seek/resume/media keys. Fixed: 7 appended playlist tracks stored `mp3` as a string and would have tried single characters as file paths; broken more-posters links; duplicate roles link; missing audio progressbar role; Bangla text under the 17px floor; violet hue outside the semantic palette; hero row count 713 counting header rows.
+
+Links: 86 Markdown files, 2090 links checked, 1469 relative file links 0 broken, 621 same-file anchors with 270 broken on GitHub slug rules fixed to 0 broken. HTML: 31 href/src 0 broken, all 20 MP3 paths exist.
+
+Anti-slop lint (85 files scanned, ANTI-SLOP/DESIGN excluded): ban 18, hype 2, negative parallelism 0, purple gradients 0, triads 542, em dashes 1301, emoji 3113, bold bullets 739/4007. Real hits fixed: `additionally`, `stateless is the unlock`. Remaining ban/hype hits are legitimate technical senses. 18 files still cross density triggers (13 emoji in visuals, 3 em-dash, 2 bold-bullet): emoji are mapped memory anchors by design, bold bullets are What/Why/script labels, em dashes are heading/list separators; recorded as residual flags, not silently passed.
+
+Residual honest list: only 12 of 20 posters are full in-page HTML posters, the other 8 are linked Markdown; memory palace/search/progress cover the 12 core posters, not the 8 linked ones; eyebrow labels remain a recorded design debt; density flags above remain; MP3 binaries still need the parent GitHub push.
+
 Nav: [README](README.md) · [ANTI-SLOP](ANTI-SLOP.md) · [DESIGN](DESIGN.md) · [Glossary](glossary-bangla.md) · [Audio](audio/README.md)
 
 ## Instructions 1-22 + missing-things hunt
@@ -10,9 +22,9 @@ Nav: [README](README.md) · [ANTI-SLOP](ANTI-SLOP.md) · [DESIGN](DESIGN.md) · 
 |---|---|---|---|
 | 1 | Comprehensive research, online tonno tonno, ready for full stack / senior full stack / senior software engineer interview in every way | Done | Research reports: interview roadmap report + world-best learning UX/anti-slop report (38KB); sources cited in [resources.md](resources.md), [ANTI-SLOP.md](ANTI-SLOP.md) |
 | 2 | Roadmap, everything there, don't miss anything, push to GitHub | Done | github.com/riazbd/full-stack-interview-roadmap, phases 0-3, README index |
-| 3 | Every topic: ki, keno, kivabe, kokhon + all question-answers | Done | topics/ 14 files, What/Why/How/When per Q, 500+ Q&A total |
+| 3 | Every topic: ki, keno, kivabe, kokhon + all question-answers | Done | topics/ 18 files, What/Why/How/When per Q, 500+ Q&A total |
 | 4 | All kinds of real-world situations | Done | topics/real-world-scenarios.md 22 incidents, visuals poster, audio script with hostile follow-ups |
-| 5 | Complete masterclass solution | Done | 14 topics + 14 visuals + extras practice system + audio course |
+| 5 | Complete masterclass solution | Done | 18 topics + 20 visual posters + extras practice system + 20-track audio course |
 | 6 | Extraordinary visual magic, engineering masterpiece, looking alone remembers for life | Done | visuals/ posters, memory palace, master-map, HTML interactive page |
 | 7 | Visual: more than university + 5-10 years in one glance, everything not just concepts | Done | Extreme-density posters, Q-by-Q coverage checklists in each visual |
 | 8 | Text stays, masterpiece text, not dry book language | Done | Plain English, numbers/examples per claim, cha-adda Bangla layer |
@@ -47,6 +59,7 @@ Nav: [README](README.md) · [ANTI-SLOP](ANTI-SLOP.md) · [DESIGN](DESIGN.md) · 
 | 36 | Independent gap audit, Riaz not gap-finder | Done | GAP-AUDIT.md 61 items 16 deep/28 shallow/17 missing pre-fill; roles-and-domains fill |
 | 37 | BD and Intl strictly separate, never mix | Done | Separate modules/posters/tracks; comparison labelled only |
 | 38 | Piecemeal must not corrupt: consolidate, additive, verify, 10-pass | Done | This checklist single source; additive only; final verification below |
+| 39 | Final audit: HTML/design/links/anti-slop/counts, fix what is broken, report honestly | Done | Final audit section below: JS 3/3 node --check, 1469 relative md links 0 broken, 621 anchors 270 fixed to 0 broken, HTML 31 href/src 0 broken, 20-track playlist string-mp3 bug fixed, Bangla 17px floor, violet hue removed, anti-slop lint classified |
 
 Earlier today, handled outside repo: daily 10 job applications + freelance/contract applications running; CV job/freelance circular-wise, MHS Planet ending Dec 2026.
 
@@ -57,13 +70,13 @@ Each pass checks all 25 instructions plus gap hunt. Fix applied in same pass whe
 | Pass | Focus | Result |
 |---|---|---|
 | 1 | Instruction list completeness vs voice directions | PASS: 25 instructions listed, each mapped to evidence file; none dropped |
-| 2 | File existence: every topic has topic+visual+audio script+MP3 | PASS: 14 topics, 14 visuals + master-map, 16 audio scripts, 16 MP3s verified on disk |
+| 2 | File existence: every topic has topic+visual+audio script+MP3 | PASS (final audit): 18 topics, 20 visual posters + master-map, 20 audio scripts, 20 MP3s, 20 playlist tracks verified on disk |
 | 3 | Bangla coverage: blocks per heading, glossary, audio Bangla | PASS: 692 Bangla blocks in topics, 317 in visuals, 328-term glossary, Bangla audio narration |
 | 4 | Links: all relative links resolve | PASS: link checker 0 broken relative links across all md |
-| 5 | Anti-slop lint run + counts | PASS: anti-slop-lint run; ban words 17 total all legitimate senses (leverage=negotiating/seniority term), negative parallelism 0, purple gradients 0, em-dash density cut from flagged files; emoji in visuals = mapped memory anchors (legend), documented in ANTI-SLOP |
+| 5 | Anti-slop lint run + counts | PASS with flags recorded: final lint ban 18 + hype 2, all legitimate senses after fixing additionally/unlock (leverage=negotiating/seniority/product, unlock=mutex, realm=cross-realm, robust=noise-robust, comprehensive=quoted instruction), negative parallelism 0, purple gradients 0; 18 files still flag emoji/em-dash/bold density, classified in final audit below |
 | 6 | Stack coverage 24 named + any-stack table | PASS: all 24 named stacks present in any-stack, 31-row coverage table |
-| 7 | HTML: player, MP3 paths, search, progress, accessibility, JS check | PASS: HTML node --check 3/3 scripts OK, 16-track playlist, MP3-first + speech fallback, search/progress/keyboard/print/aria |
-| 8 | Audio: MP3 durations, sizes, playlist order, fallback | PASS locally: 16 MP3s, total 11.53 hours, 208MB at 40kbps mono, ffprobe verified. GitHub upload of MP3 binaries pending: connector snapshot is UTF-8-only/16MiB, SSH blocked; needs browser upload to repo audio/ or release assets. HTML falls back to browser voice until MP3s land on GitHub |
+| 7 | HTML: player, MP3 paths, search, progress, accessibility, JS check | PASS (final audit): node --check 3/3 OK, 20-track playlist (7 appended string-mp3 tracks fixed), MP3-first + speech fallback, search/progress/streak/keyboard/print/aria/dark-light/reduced-motion verified in code |
+| 8 | Audio: MP3 durations, sizes, playlist order, fallback | PASS locally: 20 MP3s in audio/, playlist order intro + 19 topics, speech fallback if an MP3 is missing. GitHub upload of MP3 binaries is the parent push step; HTML falls back to browser voice until MP3s land on GitHub |
 | 9 | Missing-things hunt beyond list | PASS: beyond-technical 26 sections added (dress/documents/offer/probation/references/rejection/multiple offers etc.) |
 | 10 | Final read: README standalone test, clone-open-play path | PASS: standalone path clone -> open visuals/masterclass-visual.html -> press পুরো কোর্স শুনুন; README Bangla-first explains without Monty |
 

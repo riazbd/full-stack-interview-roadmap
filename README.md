@@ -6,7 +6,7 @@
 
 1. GitHub থেকে repo টা download/clone করো: `git clone https://github.com/riazbd/full-stack-interview-roadmap`
 2. Folder খুলে `visuals/masterclass-visual.html` file টা double-click করো, browser এ খুলবে, internet লাগবে না।
-3. শুনতে চাইলে **পুরো কোর্স শুনুন** চাপ দাও। চোখ বন্ধ করে শোনা যাবে।
+3. শুনতে চাইলে **পুরো কোর্স শুনুন** চাপ দাও (মোট ২০টা track)। চোখ বন্ধ করে শোনা যাবে।
 4. Poster দেখতে চাইলে `visuals/` folder, পড়তে চাইলে `topics/` folder, MP3 শুনতে `audio/` folder।
 5. 🇧🇩 Bangladesh module আর 🌍 Global module **সম্পূর্ণ আলাদা** — আলাদা topic, poster, audio track। একটার tactic অন্যটায় মেশাবে না। তুলনা শুধু পার্থক্য বোঝার জন্য।
 
@@ -14,14 +14,14 @@
 
 এটা ৯০ দিনের interview প্রস্তুতির পুরো সিস্টেম। লক্ষ্য ৩টা পদের interview: Full Stack Developer, Senior Full Stack Developer, Senior Software Engineer। জায়গা: ঢাকার onsite/hybrid কোম্পানি আর remote কাজ। সব resource ফ্রি।
 
-সংখ্যায় যা আছে: ১২টা topic masterclass ([`topics/`](topics/sql.md)), ১২টা visual cheat-sheet + [master map](visuals/master-map.md) + [interactive HTML](visuals/masterclass-visual.html) ([`visuals/`](visuals/README.md)), ৩২৮টা শব্দের [বাংলা glossary](glossary-bangla.md), ৪টা phase ফাইল, আর root-এ ৭টা drill/defence ফাইল।
+সংখ্যায় যা আছে: ১৮টা topic masterclass ([`topics/`](topics/sql.md)), ২০টা visual poster (HTML পেজে ১২টা core poster + শেষে link করা আরো ৮টা) + [master map](visuals/master-map.md) + [interactive HTML](visuals/masterclass-visual.html) ([`visuals/`](visuals/README.md)), ২০টা audio track ([`audio/`](audio/README.md)), ৩২৮টা শব্দের [বাংলা glossary](glossary-bangla.md), ৪টা phase ফাইল, আর root-এ ৬টা drill/defence ফাইল।
 
 প্রতিটা topic ফাইলে প্রতিটা ধারণা একইভাবে সাজানো: **কী (What), কেন (Why), কীভাবে (How), কখন / কখন নয় (When / When NOT)**, একটা বাস্তব উদাহরণ, মুখে বলার মতো ১ লাইনের interview উত্তর, সাধারণ ফাঁদ (trap), drill উত্তরসহ, শেষে exit checklist।
 
 ### পড়ার পদ্ধতি (এটাই আসল জিনিস)
 
 1. **একটা অংশ পড়ো, তারপর ফাইল বন্ধ করো।** না দেখে মুখে বলো। আটকে গেলে শুধু আটকানো জায়গাটা খুলে দেখো। আবার বন্ধ করে বলো। বারবার পড়লে চেনা লাগে, মনে থাকে না। মুখে বলতে পারলেই শেখা হলো।
-2. **৬০ সেকেন্ডের visual পদ্ধতি:** [`visuals/`](visuals/README.md)-এর একটা cheat-sheet ৬০ সেকেন্ড শুধু দেখো, পড়ো না। ঢেকে ফেলো। ঘরটা মনে মনে হেঁটে প্রতিটা জিনিসের নাম মুখে বলো, তারপর interview লাইনটা বলো। ১২টা topic = মনে মনে একটা বাড়ির ১২টা ঘর (memory palace), প্রতিটা ঘরের জায়গা বদলায় না।
+2. **৬০ সেকেন্ডের visual পদ্ধতি:** [`visuals/`](visuals/README.md)-এর একটা cheat-sheet ৬০ সেকেন্ড শুধু দেখো, পড়ো না। ঢেকে ফেলো। ঘরটা মনে মনে হেঁটে প্রতিটা জিনিসের নাম মুখে বলো, তারপর interview লাইনটা বলো। ১২টা core topic = মনে মনে একটা বাড়ির ১২টা ঘর (memory palace), প্রতিটা ঘরের জায়গা বদলায় না। বাকি ৮টা poster (software engineering, any-stack, Bangladesh, global, FDE, roles/domains, beyond-technical, extras) এই বাড়ির বাইরের আলাদা module।
 3. **Spaced review (ফাঁক দিয়ে আবার দেখা):** Day 0 শেখো, Day 1 আবার, Day 3, Day 7, Day 21। Interview-এর সকালে শুধু one-glance বাক্স আর ফাঁদগুলো, নতুন কিছু না।
 4. **অচেনা শব্দে আটকালে** [glossary-bangla.md](glossary-bangla.md)-তে Ctrl+F দিয়ে খোঁজো। ৩২৮টা শব্দ, সহজ বাংলায় মানে + ১ লাইনের উদাহরণ।
 5. **Checkbox তখনই টিক দেবে** যখন না দেখে প্রমাণ করতে পারবে: খালি পাতায় লেখা, timer দিয়ে drill, বা মুখে উত্তর। পড়া শেষ হলেই টিক নয়।
@@ -108,14 +108,14 @@ Senior মানে বেশি trivia নয়। Senior interview-তে দ
 
 A 90-day interview preparation system for Full Stack Developer, Senior Full Stack Developer, and Senior Software Engineer roles: Dhaka onsite/hybrid companies and remote roles. All resources are free.
 
-By the numbers: 12 topic masterclasses in [`topics/`](topics/sql.md), 12 visual cheat-sheets plus a [master map](visuals/master-map.md) and an [interactive HTML page](visuals/masterclass-visual.html) in [`visuals/`](visuals/README.md), a [328-term Bangla glossary](glossary-bangla.md), 4 phase files, and 7 root drill/defence files.
+By the numbers: 18 topic masterclasses in [`topics/`](topics/sql.md), 20 visual posters (12 core posters inside the HTML page plus 8 more linked at its end) plus a [master map](visuals/master-map.md) and an [interactive HTML page](visuals/masterclass-visual.html) in [`visuals/`](visuals/README.md), 20 audio tracks in [`audio/`](audio/README.md), a [328-term Bangla glossary](glossary-bangla.md), 4 phase files, and 6 root drill/defence files.
 
 Every topic file teaches each concept the same way: **What, Why, How, When / When NOT**, a real-world scenario, a one-line interview answer to say aloud, the common trap, drills with answers, and an exit checklist.
 
 ### The study system
 
 1. **Read one section, close the file, say it aloud from memory.** Open it only for the part you missed, then close and repeat. Re-reading builds recognition, not recall.
-2. **60-second visual method:** look at a [`visuals/`](visuals/README.md) cheat-sheet for 60 seconds without reading, cover it, walk its memory-palace room (12 topics, 12 fixed rooms) naming every object aloud, then say the interview line.
+2. **60-second visual method:** look at a [`visuals/`](visuals/README.md) cheat-sheet for 60 seconds without reading, cover it, walk its memory-palace room (12 core topics, 12 fixed rooms; the other 8 posters are separate modules outside the palace) naming every object aloud, then say the interview line.
 3. **Spaced review:** Day 0, Day 1, Day 3, Day 7, Day 21. On the interview morning, only one-glance boxes and traps. Nothing new.
 4. **Stuck on a word:** search [glossary-bangla.md](glossary-bangla.md) with Ctrl+F. 328 terms, plain Bangla meaning plus a one-line example.
 5. **Tick a checkbox only when you can prove it** without looking: blank-page recall, timed drill, or spoken answer. Finishing reading is not proof.
@@ -135,7 +135,7 @@ Timeline: 30 days at 2-3 h/day on P0 is Dhaka-ready; 60 days is senior-remote cr
 | Phase 2: Senior / design | 36-60 | [phase-2-senior.md](phase-2-senior.md) |
 | Phase 3: Mock + negotiation | 61-90 | [phase-3-mock.md](phase-3-mock.md) |
 
-### Topic masterclasses (14, in this order: foundation first, any-stack last)
+### Topic masterclasses (18, in this order: foundation first, then Bangladesh/global/FDE/roles)
 
 | # | Masterclass | What it makes you able to do |
 |---|---|---|
@@ -158,16 +158,16 @@ Timeline: 30 days at 2-3 h/day on P0 is Dhaka-ready; 60 days is senior-remote cr
 | 16 | [Forward Deployed Engineer (FDE)](topics/forward-deployed-engineer.md) | FDE role: customer-embedded, discovery, prototype, AI deployment |
 | 17 | [Roles & Domains](topics/roles-and-domains.md) | Gap-audit fill: staff/principal, SRE, data, security, distributed, product |
 
-### Visuals (14 cheat-sheets + map + HTML)
+### Visuals (20 posters + map + HTML: 12 core in-page, 8 more linked)
 
-Start at [visuals/README.md](visuals/README.md) for the 60-second method and the 12-room memory palace. Whole syllabus on one page: [visuals/master-map.md](visuals/master-map.md). Interactive page (open locally, no internet needed): [visuals/masterclass-visual.html](visuals/masterclass-visual.html) with an animated request journey, clickable palace rooms, 28 metaphor flip-cards, live search, a 60-second recall timer, and a printable cheat-sheet.
+Start at [visuals/README.md](visuals/README.md) for the 60-second method and the 12-room memory palace (core posters; 8 more posters are linked at the end of the HTML page). Whole syllabus on one page: [visuals/master-map.md](visuals/master-map.md). Interactive page (open locally, no internet needed): [visuals/masterclass-visual.html](visuals/masterclass-visual.html) with an animated request journey, clickable palace rooms, 28 metaphor flip-cards, live search, a 60-second recall timer, and a printable cheat-sheet.
 
-Cheat-sheets: [sql](visuals/sql.md) · [schema-design](visuals/schema-design.md) · [laravel-php](visuals/laravel-php.md) · [node-typescript](visuals/node-typescript.md) · [react-nextjs](visuals/react-nextjs.md) · [api-auth-security](visuals/api-auth-security.md) · [system-design](visuals/system-design.md) · [dsa-oop-cs](visuals/dsa-oop-cs.md) · [devops-production](visuals/devops-production.md) · [ai-llm](visuals/ai-llm.md) · [real-world-scenarios](visuals/real-world-scenarios.md) · [behavioral-hr](visuals/behavioral-hr.md) · [software-engineering](visuals/software-engineering.md) · [any-stack](visuals/any-stack.md)
+Cheat-sheets: [sql](visuals/sql.md) · [schema-design](visuals/schema-design.md) · [laravel-php](visuals/laravel-php.md) · [node-typescript](visuals/node-typescript.md) · [react-nextjs](visuals/react-nextjs.md) · [api-auth-security](visuals/api-auth-security.md) · [system-design](visuals/system-design.md) · [dsa-oop-cs](visuals/dsa-oop-cs.md) · [devops-production](visuals/devops-production.md) · [ai-llm](visuals/ai-llm.md) · [real-world-scenarios](visuals/real-world-scenarios.md) · [behavioral-hr](visuals/behavioral-hr.md) · [software-engineering](visuals/software-engineering.md) · [any-stack](visuals/any-stack.md) · [bangladesh-interviewer](visuals/bangladesh-interviewer.md) · [global-interview](visuals/global-interview.md) · [forward-deployed-engineer](visuals/forward-deployed-engineer.md) · [roles-and-domains](visuals/roles-and-domains.md) · [beyond-technical](visuals/beyond-technical.md) · [extras](visuals/extras.md)
 
 
 ### 🎧 Audio course: শুনুন, পড়া লাগবে না (listen, no reading needed)
 
-Open [visuals/masterclass-visual.html](visuals/masterclass-visual.html) and press **পুরো কোর্স শুনুন / Play full course**. Real MP3 narration is inside [audio/](audio/README.md): Bangla explanation plus English interview lines, hostile follow-up drills included, continuous playlist, speed control, resume where you stopped. Scripts: [audio/scripts/](audio/README.md). No internet, no API key, no asking anyone: clone, open, press play, listen eyes-closed.
+Open [visuals/masterclass-visual.html](visuals/masterclass-visual.html) and press **পুরো কোর্স শুনুন / Play full course** (20 tracks: intro + 19 topics). Real MP3 narration is inside [audio/](audio/README.md): Bangla explanation plus English interview lines, hostile follow-up drills included, continuous playlist, speed control, resume where you stopped. Scripts: [audio/scripts/](audio/README.md). No internet, no API key, no asking anyone: clone, open, press play, listen eyes-closed.
 
 ### Extras (practice system)
 
@@ -208,8 +208,8 @@ Benchmarks: Linear and Stripe docs for structure, Apple HIG for clarity, Duoling
 - **Scannable blocks over paragraphs.** Tables for comparisons, checklists for actions, one idea per bullet, numbers instead of adjectives: "20 MCQ at 80%+", "Day 0/1/3/7/21", "60 seconds". (Notion-style blocks; Stripe-style specifics.)
 - **Recall built into the layout.** Cover-and-say steps, blank-page checks, exit checklists you tick only on proof, spaced review dates. Progress is visible: phase exit tests and dated checkboxes. (Duolingo: short loops, visible progress, streak-friendly daily routine of 2-3 hours split into 15/45/45/30 blocks.)
 - **Bangla first where it removes friction.** Glossary and README lead in Bangla; every root-file section opens with a one-to-three-line Bangla summary, then the English detail you will say in the interview.
-- **Density with anchors.** Visual cheat-sheets pack matrices, decision trees, thresholds, and commands, anchored to 12 fixed memory-palace rooms with metaphors (SQL = kitchen, Node = cha stall, JWT = embassy wristband, system design = Dhaka traffic).
-- **HTML page:** live search, keyboard access, ARIA labels, dark mode, print stylesheet, 60-second timer, flip-cards. Opens locally with no internet.
+- **Density with anchors.** Visual cheat-sheets pack matrices, decision trees, thresholds, and commands, anchored to 12 fixed memory-palace rooms with metaphors (SQL = kitchen, Node = cha stall, JWT = embassy wristband, system design = Dhaka traffic), plus 8 further posters outside the palace (software engineering, any-stack, Bangladesh, global, FDE, roles/domains, beyond-technical, extras).
+- **HTML page:** live search, keyboard access, ARIA labels, dark/light toggle, print stylesheet, 60-second timer, 28 flip-cards, 12 core posters (84 matrices, 629 decision rows) plus 8 linked posters, 20-track audio playlist. Opens locally with no internet.
 
 ---
 

@@ -20,9 +20,9 @@
 - [6 Company prep: one company, one page](#6-company-prep-one-company-one-page)
 - [7 Study calendar 90/60/30 + Anki](#7-study-calendar-906030--anki)
 - [8 Root drill files map: phase / question-bank / project-defence](#8-root-drill-files-map-phase--question-bank--project-defence)
-- [🔴 TRAP WALL](#trap-wall)
+- [🔴 TRAP WALL](#-trap-wall)
 - [60-SECOND DRILL](#60-second-drill)
-- [✅ COVERAGE CHECKLIST: every extras + root drill file](#coverage-checklist-every-extras--root-drill-file)
+- [✅ COVERAGE CHECKLIST: every extras + root drill file](#-coverage-checklist-every-extras--root-drill-file)
 
 ## ONE GLANCE: পুরো training ground এক দেয়ালে
 > 🇧🇩 সহজ বাংলায়: পড়া প্রমাণ নয় — না দেখে বলা/লেখা, timer-এ gate পাশ, record শোনা: এগুলোই প্রমাণ।
@@ -334,6 +334,260 @@ LEFT JOIN  → 4 rows (সব customer; order না থাকলে NULL)
 | system-design.md (root) | §8 map |
 | glossary-bangla.md | §8 map |
 | resources.md | §8 map |
+
+
+## 9 Pattern ব্যর্থ হলে: কোন signal মিথ্যা ছিল
+
+> 🇧🇩 সহজ বাংলায়: Pattern চেনা অর্ধেক কাজ; কখন pattern ভাঙে সেটা জানাই senior-এর চিহ্ন। প্রতিটা pattern-এর ব্যর্থতার শর্ত মুখস্থ রাখো।
+
+| Pattern | ভাঙে যখন | তখন কী |
+|---|---|---|
+| Hash map | Order লাগে বা জোড়া গুনতে হয় duplicate সহ | Sort + two pointers, বা count আলাদা রাখো |
+| Two pointers | Array sorted নয় আর sort করলে index হারায় | Hash map, বা index জোড়া রেখে sort |
+| Sliding window | Negative সংখ্যা থাকলে window একদিকে বাড়ে না | Prefix sum + hash map |
+| Prefix sum | Range update অনেক, query কম | Difference array; দুটোই বেশি হলে Fenwick/segment tree |
+| Binary search on answer | Feasibility monotonic নয় | আগে monotonic প্রমাণ, নইলে অন্য পথ |
+| Monotonic stack | দুই দিকের next greater লাগে | দুই pass, বাম আর ডান আলাদা |
+| Fast/slow pointers | Cycle-এর শুরু বিন্দু লাগে | দেখা হওয়ার পর একটাকে মাথায় ফেরত পাঠাও |
+| BFS | Edge-এর ওজন আলাদা | Dijkstra; ওজন 0/1 হলে 0-1 BFS |
+| Backtracking | Duplicate উপাদান, একই ফল বারবার | Sort + একই স্তরে duplicate skip |
+| Top-K bucket | K প্রায় n-এর সমান | পুরো sort-ই সস্তা, জটিলতা বাড়িও না |
+| DP 1D | সিদ্ধান্ত দুই ধাপ পেছনে তাকায় | State বাড়াও, recurrence আবার লেখো |
+| Coin change | Coin সীমিত সংখ্যায় | Bounded knapsack ধরন |
+| Intervals | শুধু overlap আছে কিনা, merge নয় | Sort করে পাশাপাশি তুলনা যথেষ্ট |
+| Union-Find | Edge মুছে ফেলতে হয় | Union-Find মোছা পারে না; offline ভাবনা |
+| Trie | শব্দ সংখ্যা কম, prefix query বিরল | Hash set + সরাসরি তুলনাই যথেষ্ট |
+
+🔵 *"The signal is a sorted array with a pair target, so two pointers; if it were unsorted with indices required, I would switch to a hash map."*
+
+## 10 Drill সপ্তাহের ছক: 15 pattern, fading সহ
+
+> 🇧🇩 সহজ বাংলায়: একদিনে সব pattern নয়। প্রতিদিন একটা নতুন, একটা পুরনো blank, আর ভুল খাতা। সপ্তাহ শেষে মিশ্র পরীক্ষা।
+
+| দিন | নতুন (worked থেকে completion) | পুরনো (blank, timed) | মাপ |
+|---|---|---|---|
+| 1 | Hash map, two pointers | নেই | Completion 10 min-এর মধ্যে |
+| 2 | Sliding window, prefix sum | Hash map blank | Signal মুখে বলা আগে |
+| 3 | Binary search on answer, monotonic stack | Two pointers blank | Monotonic যুক্তি লেখা |
+| 4 | Fast/slow, BFS | Sliding window blank | Edge case 2টা নিজে |
+| 5 | Backtracking, top-K | Prefix sum blank | Unchoose ভুল নয় |
+| 6 | DP 1D, coin change | BFS blank | Recurrence code-এর আগে |
+| 7 | Intervals, union-find, trie | মিশ্র 3টা অচেনা প্রশ্ন | Pattern নাম 60 সেকেন্ডে |
+| 8+ | দুর্বল pattern আবার worked থেকে | প্রতিদিন 1 blank ঘূর্ণায়মান | Drill log-এ তারিখ আর ফল |
+
+- Blank-এ আটকালে সেদিনই completion-এ ফিরে যাও, পরের pattern-এ লাফ নয়।
+- একই pattern তিনবার blank পাশ, কমপক্ষে এক সপ্তাহ ব্যবধানে, তবেই "জানা"।
+
+## 11 MCQ repair log: ভুলের খাতার ছক
+
+> 🇧🇩 সহজ বাংলায়: ভুল লিখে না রাখলে একই ভুল ফিরে আসে। প্রতিটা miss এক সারি: প্রশ্ন, তোমার উত্তর, সঠিক নিয়ম এক বাক্যে, ফিরে দেখার তারিখ।
+
+| স্তম্ভ | কী লিখবে | উদাহরণের ধরন |
+|---|---|---|
+| তারিখ + category | কোন set-এ ভুল | SQL, weekly set |
+| প্রশ্নের মূল | এক লাইনে বিষয় | LEFT JOIN-এর পর WHERE-এ ডান table-এর শর্ত |
+| তোমার উত্তর | যা বেছেছিলে, guess হলে ? চিহ্ন | ? সহ ভুল option |
+| সঠিক নিয়ম | এক বাক্য, নিজের ভাষায় | WHERE শর্ত LEFT JOIN-কে কার্যত INNER বানায় |
+| ভুলের ধরন | জ্ঞান নেই / পড়া ভুল / তাড়াহুড়ো / ফাঁদ | ফাঁদ: শর্তের জায়গা |
+| ফিরে দেখা | 3 দিন আর 7 দিন পর তারিখ | দুবার ঠিক হলে সারি বন্ধ |
+
+| ভুলের ধরন | চিকিৎসা |
+|---|---|
+| জ্ঞান নেই | Topic file-এর ওই অংশ, তারপর Anki card |
+| পড়া ভুল | প্রশ্নের শেষ লাইন আবার পড়ার অভ্যাস, NOT/EXCEPT আন্ডারলাইন |
+| তাড়াহুড়ো | প্রতি প্রশ্নে সময়ের সীমা, কঠিনটা চিহ্ন দিয়ে এগিয়ে যাওয়া |
+| ফাঁদে পড়া | ফাঁদের ধরনটা নাম দিয়ে লেখো; পরেরবার নাম চিনলেই বাঁচা |
+
+## 12 Mock score sheet: এক পাতায় পুরো mock
+
+> 🇧🇩 সহজ বাংলায়: Mock শেষে 15 মিনিটের debrief-ই আসল লাভ। এই ছকটা প্রতিবার পূরণ করো, নম্বর record শুনে, স্মৃতি থেকে নয়।
+
+| অংশ | লিখবে |
+|---|---|
+| তারিখ, format (45/60), প্রশ্ন হুবহু | Sealed প্রশ্ন খোলার আগে বাছাই করা |
+| Rubric 4 axis, প্রতিটা 1-5 | Navigation, design, excellence, communication |
+| Freeze মুহূর্ত | কোন প্রশ্নে, কত সেকেন্ড, কীভাবে বের হলে |
+| Bluff বা বানানো সংখ্যা | থাকলে লাল দাগ; পরের mock-এ শূন্য লক্ষ্য |
+| সেরা মুহূর্ত | কোন উত্তরটা কাজ করেছে, কেন |
+| সর্বোচ্চ 3 fix | প্রতিটার drill আর তারিখ |
+| পরের mock-এর তারিখ | সপ্তাহে 2-3, শেষ phase-এ |
+
+| Axis | 2 পেলে মানে | 4 পেতে যা লাগে |
+|---|---|---|
+| Navigation | Clarify ছাড়া code শুরু | লুকানো trap আগেই ধরা, re-scope শান্তভাবে |
+| Design | Component তালিকা, trade-off নেই | Failure mode design-এই: idempotency, rollback |
+| Excellence | Normal case ঠিক, edge ভুল | Race/isolation/EXPLAIN, প্রমাণের log/metric নাম |
+| Communication | লম্বা নীরবতা, signpost নেই | Clock নিজে চালানো, scope কাটার প্রস্তাব সময়ে |
+
+## 13 English বাক্য ব্যবহারের পরীক্ষা: মুহূর্ত ধরে
+
+> 🇧🇩 সহজ বাংলায়: বাক্য মুখস্থ প্রমাণ নয়, mock-এ ব্যবহার প্রমাণ। প্রতিটা মুহূর্তের জন্য একটা করে বাক্য বেছে সপ্তাহ ধরে সেটাই ব্যবহার করো।
+
+| মুহূর্ত | এই সপ্তাহের বাক্য | ব্যবহারের প্রমাণ |
+|---|---|---|
+| Opening | "That is the short version; I am happy to go deeper." | Pitch 90 সেকেন্ডে শেষ |
+| Clarifying | "Let me restate the problem to make sure I have it right." | Code-এর আগে restate |
+| Thinking aloud | "First, the simplest solution that works." | Brute force আগে, তারপর optimize |
+| Stuck | "I do not know, and I do not want to guess. Here is how I would find out." | Bluff শূন্য |
+| Trade-off | "X over Y because Z." | প্রতিটা সিদ্ধান্তে কারণ |
+| Salary | "Could you share the band budgeted for this role?" | Band আগে, নিজের সংখ্যা পরে |
+| Closing | "Is there anything in my background that concerns you?" | শেষ প্রশ্ন হিসেবে |
+
+- প্রতিদিন 10 বাক্য 3 বার জোরে; সপ্তাহের mock-এ অন্তত 5টা আসল ব্যবহার গুনে দেখো।
+- "Actually" mock-এ সর্বোচ্চ 2 বার; record শুনে গুনো।
+
+## 14 Company prep-এর নম্বর: one-pager তৈরি কিনা
+
+> 🇧🇩 সহজ বাংলায়: One-pager ভরা মানেই তৈরি নয়। নিচের যাচাইয়ে প্রতিটা হ্যাঁ হতে হবে; না হলে ওই অংশটাই বাকি কাজ।
+
+| যাচাই | হ্যাঁ মানে |
+|---|---|
+| Stack overlap প্রমাণসহ | প্রতিটা keyword-এর পাশে নিজের project/অভিজ্ঞতা |
+| Gap-এর উত্তর 3 বাক্যে | সৎ adjacency, শেখার পরিকল্পনা, সময় |
+| Domain noun চেনা | তাদের entity আর কামড়ানো নিয়ম নিজের ভাষায় |
+| Schema drill timed করা | তাদের domain-এ 30 min নিজে করে দেখা |
+| Salary evidence 3টা, source+date | এই সপ্তাহের live ad, বানানো সংখ্যা নয় |
+| AI policy লিখিত confirm | না হলে ধরে নাও no AI, no phone |
+| 3টা tailored প্রশ্ন | Website-এ উত্তর নেই এমন |
+| UNKNOWN তালিকা | Blank গুলোই recruiter-কে জিজ্ঞেস করার প্রশ্ন |
+
+## 15 Calendar-এর সপ্তাহ: gate আর বিশ্রাম একসঙ্গে
+
+> 🇧🇩 সহজ বাংলায়: প্রতিদিনের ছক আগেই আছে; এখানে সপ্তাহের আকার: কোন দিন gate, কোন দিন mock, কোন দিন বিশ্রাম। বিশ্রাম বাদ দিলে তৃতীয় সপ্তাহে ভাঙে।
+
+| দিন | মূল কাজ | Gate/মাপ |
+|---|---|---|
+| 1-5 | প্রতিদিনের ছক: Anki 15, topic 45-60, poster 5, retrieval 45, MCQ, spoken | Daily MCQ কমপক্ষে 8/10, নইলে পরদিন repair আগে |
+| 6 | Weekly set 30 প্রশ্ন 30 min + mock বা spoken লম্বা | পাশ কমপক্ষে 24/30 |
+| 7 | বিশ্রাম: Anki due শুধু, সর্বোচ্চ 45 min | নতুন topic নয় |
+| 14/35/60/90 | Phase gate: প্রতি অংশে 80% | Fail অংশ 3 দিনে repeat, plan থামে |
+
+| অবস্থা | সিদ্ধান্ত |
+|---|---|
+| সপ্তাহে 2 দিন daily gate fail | P2 বাদ, repair বাড়াও, rest day থাকে |
+| দিনে 1-1.5 ঘণ্টা মাত্র | গতি অর্ধেক, ক্রম একই; MCQ gate আর spoken কাটবে না |
+| Interview এসে গেছে মাঝপথে | Calendar থামিয়ে company one-pager আর mock; নতুন topic নয় |
+| টানা ক্লান্তি, নম্বর পড়ছে | একদিন পুরো বিশ্রাম; plan পেছাও, নিজেকে শাস্তি নয় |
+
+## 16 Anki চালানোর নিয়ম: card থেকে মুখে
+
+> 🇧🇩 সহজ বাংলায়: Card উল্টানোর আগে উত্তর মুখে। মনে মনে বলা আর মুখে বলা এক নয়; interview মুখের পরীক্ষা।
+
+| নিয়ম | কেন |
+|---|---|
+| Due আগে, new পরে | পুরনো ভুলে যাওয়া নতুন শেখার চেয়ে দামি |
+| উত্তর মুখে, তারপর উল্টাও | মুখের পেশি আর শব্দ খোঁজা দুটোই অনুশীলন |
+| Interview line জোরে বলো | Card-এর পেছনের লাইনটাই ঘরে বলবে |
+| ভুল হলে সৎ grade | FSRS সৎ grade-এই ঠিক সময়ে ফেরত আনে |
+| নিজের ভুল থেকে card বানাও | MCQ miss আর mock freeze থেকে card সবচেয়ে কাজের |
+| any-stack আর software-engineering card নেই | ওই দুই poster থেকে মুখে drill, card ধরে নয় |
+
+## 17 সংখ্যার বাক্স: extras মুখস্থ সংখ্যা
+
+> 🇧🇩 সহজ বাংলায়: এই সংখ্যাগুলো training-এর নিয়ম। মুখে বলতে পারলে নিজের অনুশীলন নিজে চালাতে পারবে।
+
+```text
+Drills 15 pattern, worked -> completion -> blank, completion 10 min-এর মধ্যে
+MCQ 240 = 8 x 30, 30 min-এ 30, পাশ কমপক্ষে 24 (80%), দুইবার 7 দিন ব্যবধানে
+Mock 45 structured / 60 pressure, rubric 4 axis x 1-5, 3 = hireable
+Interview day: আগের দিন 22:00 শেষ, buffer x1.5, recovery script মুখস্থ
+English 111 বাক্য, 7 মুহূর্ত, প্রতিদিন 10টা 3 বার জোরে
+Company one-pager interview-এর 2-3 দিন আগে, UNKNOWN বানানো নয়
+Calendar প্রতিদিন প্রায় 2h40, gate 80%, rest day প্রতি 7 নম্বর দিন
+Anki 415 card, due আগে, উত্তর মুখে বলে উল্টাও
+```
+
+## 18 শেষ যাচাই: training ground না দেখে
+
+> 🇧🇩 সহজ বাংলায়: প্রতিটা station-এর নিয়ম এক বাক্যে বলতে পারলে এই poster শেষ।
+
+- [ ] 15 pattern-এর signal আর ভাঙার শর্ত
+- [ ] MCQ gate-এর সংখ্যা আর repair log-এর ছক
+- [ ] Mock rubric 4 axis, debrief-এ সর্বোচ্চ 3 fix
+- [ ] Interview-day timeline আর recovery script
+- [ ] English 7 মুহূর্তের বাক্য, mock-এ ব্যবহারের প্রমাণ
+- [ ] Company one-pager যাচাই তালিকা
+- [ ] সপ্তাহের ছক gate আর বিশ্রামসহ
+- [ ] Anki নিয়ম: due আগে, মুখে বলে উল্টাও
+
+
+## 19 Pattern skeleton: ফাঁকা পাতায় লেখার কাঠামো
+
+> 🇧🇩 সহজ বাংলায়: Blank drill-এ code-এর আগে কাঠামো। প্রতিটা skeleton-এ তিন জিনিস: state কী, loop কীভাবে এগোয়, উত্তর কোথায় জমে। ভাষা যেকোনো, কাঠামো এক।
+
+```text
+Hash map: seen = {}; for x: need = target - x; if need in seen: return; seen[x] = index
+Two pointers: l=0, r=n-1; while l<r: sum দেখো; ছোট হলে l++, বড় হলে r--
+Sliding window: l=0; for r: window-এ যোগ; শর্ত ভাঙলে l সরাও; উত্তর হালনাগাদ
+Prefix sum: pref=0; count={0:1}; for x: pref+=x; ans += count[pref-K]; count[pref]++
+Binary search answer: lo,hi; while lo<hi: mid; feasible(mid) হলে hi=mid, নইলে lo=mid+1
+Monotonic stack: stack-এ index; for i: top-এর চেয়ে বড় হলে pop করে উত্তর; push i
+Fast/slow: slow এক ধাপ, fast দুই ধাপ; দেখা হলে cycle; মাঝখান পেতে fast শেষ পর্যন্ত
+BFS: queue + visited; স্তরে স্তরে; দূরত্ব স্তরের সংখ্যা
+Backtracking: choose -> recurse -> unchoose; শর্ত পূরণে ফল জমা
+Top-K bucket: freq গোনো; bucket[freq]-এ রাখো; উপর থেকে K নাও
+DP 1D: dp[i] = max(dp[i-1], dp[i-2] + val[i]); দুটো চলকেই চলে
+Coin change: dp[amount] = min(dp[amount-c] + 1); dp[0]=0, বাকি অসীম
+Intervals: start দিয়ে sort; overlap হলে end বাড়াও, নইলে নতুন
+Union-Find: parent[]; find path compression সহ; union rank দিয়ে
+Trie: node = children + end flag; insert অক্ষরে অক্ষরে; prefix হাঁটো
+```
+
+| Skeleton লেখার নিয়ম | কেন |
+|---|---|
+| State-এর নাম মুখে বলো code-এর আগে | Interviewer ভাবনা শুনতে পান |
+| Loop invariant এক বাক্যে | ভুল হলে নিজেই ধরতে পারবে |
+| Edge case তিনটা: খালি, একটা, সব একই | বেশিরভাগ bug এখানেই |
+| Complexity শেষে, space সহ | উত্তর সম্পূর্ণ হয় |
+
+## 20 Mock attack bank: topic ধরে পাল্টা প্রশ্ন
+
+> 🇧🇩 সহজ বাংলায়: Mock-এ শুধু প্রথম প্রশ্ন নয়, পাল্টা প্রশ্নেই নম্বর। প্রতিটা topic-এর আক্রমণ আগে থেকে চেনা থাকলে ঘরে অবাক হবে না।
+
+| Topic | পাল্টা প্রশ্ন | জবাবের কাঠামো |
+|---|---|---|
+| SQL/schema | "এই query 8 সেকেন্ড নিচ্ছে, এখন কী?" | EXPLAIN, index, সারি সংখ্যা, তারপর বদল |
+| Node/API | "একই request দুবার এলে?" | Idempotency key, unique constraint |
+| Laravel | "N+1 ধরবে কীভাবে?" | Query log, eager loading, test-এ গণনা |
+| React/Next | "পেজ ধীর, কোথায় দেখবে?" | CWV field data, bundle, render কারণ |
+| System design | "Traffic 10 গুণ হলে প্রথমে কী ভাঙে?" | Bottleneck নাম, সংখ্যা, ধাপে ধাপে |
+| AI/LLM | "Model ভুল উত্তর দিলে?" | Eval, guardrail tier, human review |
+| Behavioural | "ব্যর্থতার গল্প বলো" | STAR, নিজের ভূমিকা, শেখা, বদল |
+| Project | "এটা তো launch হয়নি" | সৎ status, কী বানালে, কী শিখলে |
+| Salary | "বাজেট কম, মানবে?" | Floor জানা, ভদ্র না, দরজা খোলা |
+| চাপ | "10 মিনিট বাকি, কী কাটবে?" | মুখে scope কাটো, core আগে |
+
+1. সপ্তাহের mock-এ অন্তত দুটো attack প্রশ্ন রাখো, sealed set-এ।
+2. জবাবে আটকালে recovery routine: শ্বাস, restate, উদাহরণ, ধারণা, যাচাই।
+3. Debrief-এ attack-এর জবাব আলাদা করে নম্বর দাও।
+
+
+## 21 সপ্তাহের পুনরাবৃত্তি: ভুলে যাওয়ার বিরুদ্ধে ছক
+
+> 🇧🇩 সহজ বাংলায়: শেখা জিনিস 1, 3, 7, 21 দিনে ফিরে না দেখলে হারিয়ে যায়। এই সিঁড়িটাই Anki আর drill দুটোতেই চলে।
+
+| দিন | কী ফিরে দেখবে | কীভাবে |
+|---|---|---|
+| 1 | গতকালের topic-এর interview line | না দেখে মুখে, তারপর মেলাও |
+| 3 | তিন দিন আগের MCQ ভুল | Repair log-এর সারি আবার পরীক্ষা |
+| 7 | সপ্তাহ আগের pattern blank | Timed, অচেনা প্রশ্নে |
+| 21 | তিন সপ্তাহ আগের mock fix | নতুন mock-এ একই জায়গা যাচাই |
+
+- সিঁড়ি ভাঙলে দোষ নয়, আবার শুরু; কিন্তু একই জায়গায় বারবার ভাঙলে পদ্ধতি বদলাও: পড়া কম, বলা বেশি।
+- Interview-এর সকালে শুধু one-glance আর trap wall; নতুন কিছু নয়।
+
+## 22 নিজের অগ্রগতির প্রমাণ: সংখ্যায় দেখো
+
+> 🇧🇩 সহজ বাংলায়: অনুভূতি দিয়ে অগ্রগতি মাপা যায় না। এই সংখ্যাগুলো সপ্তাহে একবার লেখো; বাড়লে পদ্ধতি ঠিক, না বাড়লে বদলাও।
+
+| মাপ | লক্ষ্যের ধরন |
+|---|---|
+| Daily MCQ গড় | 80%-এর উপরে টানা |
+| Blank drill পাশের হার | Pattern ধরে বাড়া |
+| Mock rubric গড় | কোনো axis 2-এর নিচে নয় |
+| Freeze সংখ্যা mock-এ | কমতে থাকা |
+| Bluff সংখ্যা | শূন্য, সবসময় |
+| Anki due বকেয়া | শূন্যের কাছে |
 
 ---
 

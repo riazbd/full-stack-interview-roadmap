@@ -571,6 +571,8 @@ Hourly rate = B ÷ billable ঘণ্টা
 
 ## 18. Red flag, তোমার প্রশ্ন, drill
 
+> 🇧🇩 সহজ বাংলায়: লাল পতাকা চেনো, নিজের প্রশ্ন তৈরি রাখো, drill দিয়ে শেষ করো।
+
 ### 🚩 Red flag — দেখলে থামো, যাচাই করো
 
 | সংকেত | মানে হতে পারে |
@@ -616,6 +618,8 @@ Hourly rate = B ÷ billable ঘণ্টা
 ---
 
 ## ✅ Coverage checklist — শুধু জোরে বলা হলেই tick
+
+> 🇧🇩 সহজ বাংলায়: না দেখে বলতে পারলেই tick; আটকালে ওই section আবার।
 
 - [ ] FAANG loop-এর প্রতিটা ধাপে কী যাচাই হয় না দেখে বলতে পারি
 - [ ] Recruiter screen-এ authorization + range সৎভাবে এক লাইনে বলতে পারি

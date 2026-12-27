@@ -264,3 +264,34 @@ Keep the naming rule: script `audio/scripts/devops-production.md` becomes `audio
 - `audio/global-interview.mp3` — 🌍 Intl FAANG/EU/remote/visa/comp (BD theke alada)
 - `audio/forward-deployed-engineer.mp3` — FDE role deep
 - `audio/roles-and-domains.mp3` — gap-audit fill roles/domains
+
+---
+
+## সব ২০টা track / All 20 tracks (final audit 2026-12-27)
+
+| Track | Duration | Size |
+|---|---|---|
+| `audio/intro-and-plan.mp3` | 15.1 min | 4.5 MB |
+| `audio/software-engineering.mp3` | 42.1 min | 12.6 MB |
+| `audio/sql.mp3` | 48.9 min | 14.7 MB |
+| `audio/schema-design.mp3` | 48.1 min | 14.4 MB |
+| `audio/laravel-php.mp3` | 31.0 min | 9.3 MB |
+| `audio/node-typescript.mp3` | 30.6 min | 9.2 MB |
+| `audio/react-nextjs.mp3` | 60.6 min | 18.2 MB |
+| `audio/api-auth-security.mp3` | 59.4 min | 17.8 MB |
+| `audio/system-design.mp3` | 59.3 min | 17.8 MB |
+| `audio/dsa-oop-cs.mp3` | 56.6 min | 17.0 MB |
+| `audio/devops-production.mp3` | 61.0 min | 18.3 MB |
+| `audio/ai-llm.mp3` | 42.8 min | 12.9 MB |
+| `audio/real-world-scenarios.mp3` | 52.4 min | 15.7 MB |
+| `audio/behavioral-hr.mp3` | 40.2 min | 12.1 MB |
+| `audio/any-stack.mp3` | 41.3 min | 12.4 MB |
+| `audio/beyond-technical.mp3` | 26.4 min | 7.9 MB |
+| `audio/bangladesh-interviewer.mp3` | 24.1 min | 7.2 MB |
+| `audio/global-interview.mp3` | 33.8 min | 10.2 MB |
+| `audio/forward-deployed-engineer.mp3` | 28.8 min | 8.6 MB |
+| `audio/roles-and-domains.mp3` | 19.0 min | 5.7 MB |
+
+সব track: MP3 40 kbps mono 24 kHz, mean volume প্রায় −23 dB, কোনো clipping নেই, ৩ সেকেন্ডের বেশি নীরবতা নেই।
+All tracks: MP3 40 kbps mono 24 kHz, mean volume about −23 dB, no clipping, no silence gap over 3 seconds.
+Bangladesh আর Global আলাদা track, মেশানো নয়। FDE আর FD (schema-design track-এ) দুটোই আছে।

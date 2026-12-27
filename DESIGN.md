@@ -206,24 +206,25 @@ records the debt; fix the HTML or amend this file in the same change.
   --bg:#faf9f6; --bg-raise:#ffffff; --bg-inset:#f1efe9; --bg-hover:#eceae2;
   --ink:#1c1b18; --ink-2:#4c4a44; --ink-3:#76736a;
   --line:#e3e0d6; --line-strong:#cfcaba;
-  --accent:#9a6b14; --accent-ink:#fff8ea;
+  --accent:#94650f; --accent-ink:#fff8ea;
   --accent-soft:rgba(154,107,20,.10);
   --trap:#b3372c;  --trap-bg:rgba(179,55,44,.07);
   --when:#1e7a45;  --when-bg:rgba(30,122,69,.08);
   --careful:#8a6108; --careful-bg:rgba(138,97,8,.09);
   --say:#205d99;   --say-bg:rgba(32,93,153,.08);
   --code-bg:#f0eee6; --shadow:0 12px 32px rgba(60,52,30,.14);
-  --focus:#9a6b14;
+  --focus:#94650f;
 }
 ```
 
 Known mismatches between this file's rules and the HTML today:
 
-1. Bangla summary text (`.poster .bn p`) renders at 0.99rem, about
-   15.8px, line-height 1.75. The line-height passes; the size is under
-   the 17px Bangla floor. Raise to 17px at next HTML edit.
-2. Eyebrow labels and the italic accented hero word fail the purpose
-   test (verdict table above).
+1. Bangla summary text: fixed in the final audit. `.poster .bn p`,
+   `.sec-bn`, and `.audio-cta p` now render at 17px, line-height
+   1.7-1.75, with `letter-spacing:0` on every `lang="bn"` block.
+2. Eyebrow labels still fail the purpose test (verdict table above);
+   the italic accented hero word was de-emphasised in the final audit
+   (`h1 em` now inherits style and colour).
 3. Off-scale spacing values listed under Spacing.
 4. Small controls (chips, buttons) sit under a 44px touch target.
    Acceptable for a desktop study tool, recorded so it is a decision
@@ -256,11 +257,15 @@ Known mismatches between this file's rules and the HTML today:
 
 ## Poster rules (Tufte, applied)
 
-The twelve posters are the core surface. Rules, each with its reason:
+The twelve core posters inside `visuals/masterclass-visual.html` are
+the core surface; eight further posters (software engineering,
+any-stack, Bangladesh, global, FDE, roles/domains, beyond-technical,
+extras) live as Markdown cheat-sheets linked at the end of the HTML
+page, for 20 posters in total. Rules, each with its reason:
 
-- **Small multiples.** Every poster uses the same block grid
+- **Small multiples.** Every core poster uses the same block grid
   (12-column, blocks span 12/6/4) and the same table shape. Learn the
-  layout once, read all twelve. A poster that invents its own layout
+  layout once, read all twelve core posters. A poster that invents its own layout
   taxes the reader for the designer's variety.
 - **Direct labels.** Row and column labels sit inside the table, next
   to the data. No legend hunt: the colour legend appears once, above

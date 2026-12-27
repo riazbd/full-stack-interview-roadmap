@@ -4,6 +4,8 @@
 
 **১২টা পোস্টার / 12 visuals:** [sql](sql.md) · [schema-design](schema-design.md) · [laravel-php](laravel-php.md) · [node-typescript](node-typescript.md) · [react-nextjs](react-nextjs.md) · [api-auth-security](api-auth-security.md) · [system-design](system-design.md) · [dsa-oop-cs](dsa-oop-cs.md) · [devops-production](devops-production.md) · [ai-llm](ai-llm.md) · [real-world-scenarios](real-world-scenarios.md) · [behavioral-hr](behavioral-hr.md)
 
+**আরো ৮টা poster / 8 more posters (মোট ২০টা):** [software-engineering](software-engineering.md) · [any-stack](any-stack.md) · [bangladesh-interviewer](bangladesh-interviewer.md) 🇧🇩 · [global-interview](global-interview.md) 🌍 · [forward-deployed-engineer](forward-deployed-engineer.md) · [roles-and-domains](roles-and-domains.md) · [beyond-technical](beyond-technical.md) · [extras](extras.md). উপরের ১২টা হলো memory-palace-এর core ঘর; এই ৮টা আলাদা module, Bangladesh আর global কখনো মেশানো নয়।
+
 **Deep-dive topics:** [sql](../topics/sql.md) · [schema-design](../topics/schema-design.md) · [laravel-php](../topics/laravel-php.md) · [node-typescript](../topics/node-typescript.md) · [react-nextjs](../topics/react-nextjs.md) · [api-auth-security](../topics/api-auth-security.md) · [system-design](../topics/system-design-scenarios.md) · [dsa-oop-cs](../topics/dsa-oop-cs.md) · [devops-production](../topics/devops-production.md) · [ai-llm](../topics/ai-llm.md) · [real-world-scenarios](../topics/real-world-scenarios.md) · [behavioral-hr](../topics/behavioral-hr.md)
 
 > 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা পুরো বাড়ির দরজা: ১২টা ঘর কোনটা কোথায়, আর কীভাবে পড়লে মনে থাকবে। প্রথমে নিচের পদ্ধতিটা বাংলায় পড়ো।

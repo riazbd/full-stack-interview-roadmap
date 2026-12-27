@@ -18,12 +18,12 @@
 - [3. RELIABILITY: retries must not duplicate money](#3-reliability-retries-must-not-duplicate-money)
 - [4. AUTHENTICATION: who are you?](#4-authentication-who-are-you)
 - [5. AUTHORIZATION: what may you do? (every request, every object)](#5-authorization-what-may-you-do-every-request-every-object)
-- [6. OWASP TOP 10:2025 MEGA-GRID: attack / example / defence each](#6-owasp-top-102025-mega-grid-attack-example-defence-each)
-- [7. DEEP ATTACKS: mechanism → complete fix](#7-deep-attacks-mechanism-complete-fix)
-- [8. VALIDATION · SECRETS · HEADERS: boundary discipline](#8-validation-secrets-headers-boundary-discipline)
+- [6. OWASP TOP 10:2025 MEGA-GRID: attack / example / defence each](#6-owasp-top-102025-mega-grid-attack--example--defence-each)
+- [7. DEEP ATTACKS: mechanism → complete fix](#7-deep-attacks-mechanism--complete-fix)
+- [8. VALIDATION · SECRETS · HEADERS: boundary discipline](#8-validation--secrets--headers-boundary-discipline)
 - [9. DRILLS: answers encoded](#9-drills-answers-encoded)
-- [🔴 10. TRAP WALL](#10-trap-wall)
-- [🔵 11. INTERVIEW LINES BANK](#11-interview-lines-bank)
+- [🔴 10. TRAP WALL](#-10-trap-wall)
+- [🔵 11. INTERVIEW LINES BANK](#-11-interview-lines-bank)
 - [12. COVERAGE CHECKLIST: 39/39 Qs encoded](#12-coverage-checklist-3939-qs-encoded)
 
 ## 0. ONE-GLANCE COCKPIT: 10 seconds

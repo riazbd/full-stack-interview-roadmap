@@ -27,14 +27,14 @@ Rules that make the score mean something:
 
 | # | Category | Questions | Source topic |
 |---:|---|---:|---|
-| 1 | [OOP / SOLID / Patterns](#1-oop-solid-patterns): OOP, SOLID ও design pattern | 30 | [topic file](../topics/dsa-oop-cs.md) |
+| 1 | [OOP / SOLID / Patterns](#1-oop--solid--patterns): OOP, SOLID ও design pattern | 30 | [topic file](../topics/dsa-oop-cs.md) |
 | 2 | [SQL](#2-sql): SQL query, join, index, transaction | 30 | [topic file](../topics/sql.md) |
 | 3 | [OS](#3-os): Operating system: process, thread, memory | 30 | [topic file](../topics/dsa-oop-cs.md) |
 | 4 | [DSA](#4-dsa): Data structure ও algorithm pattern | 30 | [topic file](../topics/dsa-oop-cs.md) |
-| 5 | [JavaScript / TypeScript](#5-javascript-typescript): JS output prediction ও Node-এর ভিত্তি | 30 | [topic file](../topics/react-nextjs.md) |
-| 6 | [Laravel / PHP](#6-laravel-php): Laravel lifecycle, Eloquent, queue | 30 | [topic file](../topics/laravel-php.md) |
+| 5 | [JavaScript / TypeScript](#5-javascript--typescript): JS output prediction ও Node-এর ভিত্তি | 30 | [topic file](../topics/react-nextjs.md) |
+| 6 | [Laravel / PHP](#6-laravel--php): Laravel lifecycle, Eloquent, queue | 30 | [topic file](../topics/laravel-php.md) |
 | 7 | [React / Next.js](#7-react--nextjs): Hooks, state, rendering, Web Vitals | 30 | [topic file](../topics/react-nextjs.md) |
-| 8 | [Networking / API / Security](#8-networking-api-security): HTTP, auth, CORS/CSRF/XSS, cache | 30 | [topic file](../topics/api-auth-security.md) |
+| 8 | [Networking / API / Security](#8-networking--api--security): HTTP, auth, CORS/CSRF/XSS, cache | 30 | [topic file](../topics/api-auth-security.md) |
 
 ## 1. OOP / SOLID / Patterns
 

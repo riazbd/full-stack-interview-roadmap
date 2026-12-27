@@ -464,22 +464,23 @@ Completed bookings is the product metric.
 Tenant isolation is the top security threat.
 Cost per booking keeps scale honest.
 
-## [bn] অনুশীলন round 10
+## [bn] Hostile follow-up, চাপের প্রশ্ন
 
-Round 10, এবার চেয়ার বদলে বলো।
-Senior চেয়ারে schema আর payment।
-SRE চেয়ারে SLO আর error budget।
-Product চেয়ারে segment আর metric।
-Data চেয়ারে late payment restate।
-Security চেয়ারে tenant isolation।
-Cost চেয়ারে cost per booking।
-তথ্য বদলাবে না, lens বদলাবে।
-এটাই adjacent role defence।
+এবার চাপের প্রশ্ন শোনো।
+Interviewer বলবে, তুমি তো staff নও, SRE নও, data engineer ও নও।
+তাহলে এত role নিয়ে কথা বলছ কেন।
+ভয় পাবে না, title দাবি করবে না।
+বলবে, আমি title দাবি করছি না।
+আমি দেখাচ্ছি একই system কে পাশের চেয়ার থেকে কীভাবে দেখি।
+কারণ senior engineer কে SRE, product আর security এর সঙ্গে কাজ করতে হয়।
+প্রমাণ ছাড়া বড় কথা বলবে না।
+নিজের আসল কাজের উদাহরণ দেবে, সীমাটা নিজেই বলবে।
 
-## [en] Practice round 10
+## [en] Hostile follow-up
 
-Same system, five chairs, same facts.
-Booking success is the reliability signal.
-Completed bookings is the product metric.
-Tenant isolation is the top security threat.
-Cost per booking keeps scale honest.
+You are not staff, not SRE, not a data engineer. Why talk about those roles?
+I am not claiming those titles.
+I am showing how I see the same system from the adjacent chairs.
+A senior engineer works with SRE, product, data, and security every week.
+Here is my nearest real evidence, and here is my honest limit.
+That is the whole answer. Calm, specific, no bluff.

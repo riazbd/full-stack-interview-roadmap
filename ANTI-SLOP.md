@@ -569,6 +569,27 @@ Audit date: 2026-12-27. Auditor: Monty (subagent), method above,
 tree, uncommitted, with parallel edits in flight; re-run the linter
 at merge time and update this table if counts moved.
 
+Final audit addendum, 2026-12-27 (whole repo, after the 18-topic /
+20-poster / 20-track expansion): linter scanned 85 files, 548,972
+prose words. Ban-list 18 (leverage 16, realm 1, unlock 1), hype 2
+(comprehensive 1, robust 1), negative parallelism 0, purple/violet
+gradients 0, triads 542, em dashes 1301 (2.37/1000), emoji 3113
+(5.67/1000), bold-first bullets 739/4007 (18%). Two real hits were
+fixed in this audit: "additionally" in topics/sql.md and "stateless
+is the unlock" in visuals/devops-production.md. Every remaining
+ban/hype hit was read in context and is a legitimate sense:
+leverage as seniority scope, negotiating leverage, or product
+leverage; unlock as mutex lock/unlock; realm as cross-realm;
+robust as noise-robust STT; comprehensive quoting the original
+instruction in INSTRUCTIONS-CHECKLIST.md. Eighteen files still cross
+density triggers: 13 visuals for emoji (mapped memory anchors by
+design, worst visuals/README 49.62/1000), 3 for em-dash density
+(topics/devops-production 9.9, visuals/beyond-technical 9.37,
+visuals/global-interview 8.94 per 1000), and 2 topics for
+bold-bullet share (bangladesh-interviewer 80%, behavioral-hr 75%,
+where bold parts are script/question labels). These flags stay open
+reading work; thresholds were not moved and the linter still exits 1.
+
 ## Rules for future contributors and AI editors
 
 1. **Ground before you write.** Read the existing file first. Match its

@@ -1201,7 +1201,7 @@ COMMIT;
 
 **Interview line:** "Read Committed prevents dirty reads; Repeatable Read also fixes non-repeatable reads; Serializable prevents phantoms too, at the cost of retries." (বাংলা মানে: যত কড়া isolation, তত কম গরমিল, বিনিময়ে গতি কম আর retry বেশি।)
 
-**Trap:** Claiming Postgres Repeatable Read allows phantoms like the textbook, Postgres RR (snapshot isolation) actually prevents phantoms in practice; its Serializable (SSI) additionally catches write-skew. Know your actual database, not just the chart.
+**Trap:** Claiming Postgres Repeatable Read allows phantoms like the textbook, Postgres RR (snapshot isolation) actually prevents phantoms in practice; its Serializable (SSI) also catches write-skew. Know your actual database, not just the chart.
 
 ### Q: Oversell race — how do you decrement stock safely?
 
