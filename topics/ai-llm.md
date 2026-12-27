@@ -1,5 +1,13 @@
 # AI / LLM Systems — Masterclass for Riaz
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/ai-llm.md) · 🏠 Memory palace room: **Library** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["RAG open book"] --> B["Agents with brakes"] --> C["Evals cost latency"] --> D["Say the interview line"]
+```
+
+
 > For: 5+ years full-stack building AI/LLM systems — real-time AI phone receptionist (Riley, described generically, no invented metrics) + multi-tenant SaaS. Dhaka + remote interviews.
 > How to use: Read in order. Each Q teaches from zero, then the senior layer. Say the **Interview line** out loud. Do drills without looking, then check.
 > Simple English rule: every jargon word explained first time. No invented numbers — where a budget/target is given, it is a design target to discuss, not a claim about your system.

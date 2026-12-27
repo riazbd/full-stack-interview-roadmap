@@ -1,5 +1,13 @@
 # Real-World Production Scenarios — Complete Masterclass
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/real-world-scenarios.md) · 🏠 Memory palace room: **Emergency Room** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Confirm and mitigate"] --> B["Diagnose the organ"] --> C["Fix verify prevent"] --> D["Say the interview line"]
+```
+
+
 > For: a 5+ years full-stack engineer targeting Senior roles in Dhaka + remote.
 > Goal: when an interviewer says *"Your API is slow in production. What do you do?"*,
 > you answer like a senior who has operated real systems — calm, ordered, measurable.

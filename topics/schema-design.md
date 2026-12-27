@@ -1,5 +1,13 @@
 # Schema Design Masterclass — From Zero to Senior Interview Level
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/schema-design.md) · 🏠 Memory palace room: **Land Registry Office** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Entities and keys"] --> B["Ledger and RBAC"] --> C["Tenancy and migrations"] --> D["Say the interview line"]
+```
+
+
 > For a full-stack engineer (TypeScript/Node, Laravel, React, PostgreSQL/MySQL) targeting Dhaka ERP/business-software firms and remote senior roles.
 > Simple, clear English. Every hard word is explained when it first appears.
 > **How to use:** Read in order. For each question, say the answer aloud first, then read. Redraw every schema on paper from memory. Do the design drills at the end in 30 minutes each, speaking your reasoning as if the interviewer is listening — in schema interviews, *how you think aloud* is half the marks.

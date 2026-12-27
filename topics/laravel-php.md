@@ -1,5 +1,13 @@
 # Laravel + PHP — Masterclass: Zero to Senior Interview
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/laravel-php.md) · 🏠 Memory palace room: **Restaurant Kitchen Brigade** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Request lifecycle"] --> B["Eloquent without N+1"] --> C["Queues and cache"] --> D["Say the interview line"]
+```
+
+
 > For: 5+ years full-stack (TypeScript/Node/Laravel/React/PostgreSQL/MySQL), Dhaka + remote.
 > Language: simple, clear English. Every jargon word is explained the first time.
 > How to use: read in order. Say the **Interview line** out loud. Do the drills without looking, then check answers. Tick the exit checklist honestly.

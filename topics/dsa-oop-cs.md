@@ -1,5 +1,13 @@
 # DSA, OOP & CS Fundamentals — Masterclass (Zero to Senior)
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/dsa-oop-cs.md) · 🏠 Memory palace room: **Toolbox Room** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["See signal pick pattern"] --> B["Big-O budget"] --> C["SOLID tools"] --> D["Say the interview line"]
+```
+
+
 > For a 5+ years full-stack engineer: Dhaka MCQ + coding rounds, remote screens.
 > Simple clear English. Jargon explained. Learn patterns, not memorised answers.
 > Method for every coding problem: restate → example → brute force + Big-O →

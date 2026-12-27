@@ -1,5 +1,13 @@
 # DevOps & Production — Masterclass for Riaz
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/devops-production.md) · 🏠 Memory palace room: **Building Caretaker Room** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Docker tiffin boxes"] --> B["CI CD assembly line"] --> C["Observe and recover"] --> D["Say the interview line"]
+```
+
+
 > For: 5+ years full-stack (TypeScript/Node, Laravel, React/Next, PostgreSQL/MySQL, Redis), real-time AI voice receptionist + multi-tenant SaaS experience, Dhaka + remote interviews.
 > How to use: Read in order. Each Q teaches from zero, then gives the senior layer. Say the **Interview line** out loud. Do the drills at the end without looking, then check answers.
 > Simple English rule: every jargon word is explained the first time it appears.

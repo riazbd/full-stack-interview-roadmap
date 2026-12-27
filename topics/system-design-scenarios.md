@@ -1,5 +1,13 @@
 # System Design Scenarios — Masterclass (Zero to Senior)
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/system-design.md) · 🏠 Memory palace room: **Whole City** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Requirements and estimates"] --> B["Cache queue database"] --> C["Bottlenecks and trade-offs"] --> D["Say the interview line"]
+```
+
+
 > For a 5+ years full-stack engineer targeting Dhaka + remote senior roles.
 > Simple clear English. Every jargon word is explained when it first appears.
 > How to use: read in order once. Then practise one drill aloud in 40 minutes.

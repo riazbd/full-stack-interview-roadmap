@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Interview Masterclass — A Palace You Will Never Forget</title>
+<meta name="description" content="One visual palace for SQL, Laravel, Node, React, APIs, system design, DSA, DevOps, AI and behavioral interviews.">
+<style>
+:root{--bg:#070812;--bg2:#0d1026;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--text:#f5f1e8;--mut:#b9b4c9;--gold:#f2c14e;--teal:#2dd4bf;--vio:#a78bfa;--rose:#fb7185;--blue:#60a5fa;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 600px at 15% -5%,#2b1b5e 0,transparent 55%),radial-gradient(900px 550px at 90% 0,#063b3a 0,transparent 50%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,#080a18);color:var(--text);font-family:ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1220px;margin:auto;padding:0 20px 70px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,8,18,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding-top:12px;padding-bottom:12px;overflow:auto;white-space:nowrap}
+nav b{letter-spacing:.14em;font-size:.8rem;color:var(--gold)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover{color:#fff}
+.hero{padding:76px 0 42px;text-align:center;position:relative}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--teal);font-size:.78rem;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98;margin:16px auto;max-width:980px;font-weight:500}
+h1 em{font-style:italic;background:linear-gradient(90deg,var(--gold),#ff9a7a,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:760px;margin:auto;color:var(--mut);font-size:clamp(1.05rem,2vw,1.3rem)}
+.promise{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.pill{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;color:#e9e4d8}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px auto 0;max-width:1020px;text-align:left}
+.step{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.step:before{content:attr(data-n);position:absolute;right:12px;top:-8px;font-family:Georgia,serif;font-size:4.2rem;color:rgba(255,255,255,.08)}
+.step h3{margin:0 0 6px;color:var(--gold)} .step p{margin:0;color:var(--mut);font-size:.95rem}
+.timer{margin:22px auto 0;max-width:1020px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;text-align:left}
+.timer button{background:linear-gradient(90deg,var(--gold),#ff9a7a);border:0;color:#241300;font-weight:800;padding:12px 20px;border-radius:999px}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s linear}
+#clock{font-family:Georgia,serif;font-size:1.7rem;min-width:74px;text-align:right}
+section{padding:58px 0 8px}h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,4.5vw,3.2rem);margin:0 0 8px}h2 em{color:var(--gold)}
+.sub{color:var(--mut);max-width:800px;margin:0 0 24px}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.mapscroll{overflow-x:auto}.mapscroll svg{min-width:980px;width:100%;height:auto;display:block}
+.node{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.28);stroke-width:1.2}.nt{fill:#fff;font:700 15px ui-sans-system,sans-serif}.ns{fill:#b9b4c9;font:12px ui-sans-system,sans-serif}
+.wire{stroke:rgba(255,255,255,.25);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-22}}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.legend span{font-size:.88rem;color:var(--mut);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.search{position:sticky;top:57px;z-index:40;background:rgba(10,12,28,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;margin:20px 0}
+.search input{flex:1;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff;border-radius:12px;padding:13px 15px;font-size:1rem}
+.search input::placeholder{color:#8f8aa5}.search output{color:var(--gold);font-weight:700;white-space:nowrap}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.room{text-align:left;color:var(--text);background:linear-gradient(155deg,var(--c1),rgba(255,255,255,.03) 65%);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-height:168px;transition:.25s}
+.room:hover,.room[aria-pressed="true"]{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.room .ico{font-size:2rem}.room h3{margin:8px 0 2px;font-family:Georgia,serif;font-weight:500;font-size:1.35rem}.room p{margin:0;color:var(--mut);font-size:.92rem}.room small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;font-weight:800}
+.detail{margin-top:16px;border:1px solid rgba(242,193,78,.45);background:linear-gradient(150deg,rgba(242,193,78,.12),rgba(167,139,250,.08));border-radius:24px;padding:26px}
+.detail h3{font-family:Georgia,serif;font-size:2rem;margin:0}.detail .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.detail ul{margin:8px 0;padding-left:20px;color:#e8e2d4}.detail li{margin:7px 0}
+.line{background:rgba(0,0,0,.28);border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 12px 12px 0;margin:10px 0;font-style:italic}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.chip{background:transparent;color:var(--mut);border:1px solid var(--line);padding:8px 14px;border-radius:999px}.chip[aria-pressed="true"]{background:var(--gold);color:#241300;border-color:var(--gold);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flip{perspective:1100px;height:275px;background:none;border:0;padding:0;text-align:left;color:var(--text)}
+.inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:20px;border:1px solid var(--line);overflow:auto}
+.front{background:linear-gradient(155deg,var(--c1),rgba(255,255,255,.03) 70%)}
+.back{background:linear-gradient(155deg,#171b3d,#0b2e2c);transform:rotateY(180deg)}
+.face small{letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;font-size:.68rem}
+.face h3{font-family:Georgia,serif;font-weight:500;font-size:1.45rem;line-height:1.15;margin:10px 0}
+.face p{color:#d8d2e6;margin:0;font-size:.94rem}.face .say{margin-top:12px;color:#fff;font-style:italic;border-top:1px solid var(--line);padding-top:10px}
+.hint{position:absolute;bottom:14px;right:16px;color:var(--mut);font-size:.78rem}
+.hidden{display:none!important}.empty{text-align:center;color:var(--mut);padding:34px;border:1px dashed var(--line);border-radius:20px}
+.cheat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cheat .panel{padding:20px}.cheat h3{margin:0 0 14px;font-family:Georgia,serif;font-weight:500;font-size:1.35rem}
+.code{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}.code b{font-family:ui-monospace,Menlo,monospace}.ok{color:var(--teal)}.redir{color:var(--blue)}.cli{color:var(--gold)}.srv{color:var(--rose)}
+.rung{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}.rung i{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:rgba(242,193,78,.16);color:var(--gold);font-style:normal;font-weight:800}.rung span{color:var(--mut)}
+.big{margin:11px 0}.big label{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:.86rem}.big .track{height:11px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}.big .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--rose))}
+footer{text-align:center;color:var(--mut);padding:60px 0 10px}footer .bigline{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.6rem);color:var(--text)}
+@media(max-width:980px){.method,.rooms,.cards,.cheat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.method,.rooms,.cards,.cheat,.detail .cols{grid-template-columns:1fr}.timer{flex-wrap:wrap}.search{top:52px}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff;color:#111}nav,.hero .timer,.search,.filters,.hint,footer .noprint{display:none!important}.wrap{max-width:none;padding:0}section{padding:18px 0}.panel,.step,.room,.face,.detail{background:#fff!important;color:#111;border-color:#bbb;box-shadow:none}.sub,.step p,.room p,.face p,.rung span{color:#333}h1{font-size:2.4rem}.cards,.rooms,.cheat,.method{grid-template-columns:repeat(2,1fr)}.flip{height:auto}.inner{transform:none!important}.face{position:static;backface-visibility:visible;margin-bottom:8px}.back{transform:none}.mapscroll svg{min-width:0}.nt{fill:#111}.ns{fill:#444}.node{fill:#fff;stroke:#888}}
+</style></head><body>
+<nav aria-label="Sections"><div class="wrap"><b>THE PALACE</b><a href="#map">Master Map</a><a href="#rooms">12 Rooms</a><a href="#cards">Metaphor Cards</a><a href="#cheat">Cheat Sheet</a><a href="#cheat" onclick="window.print();return false">Print cheat sheet</a></div></nav>
+<main class="wrap">
+<header class="hero">
+<p class="eyebrow">Senior Full-Stack · AI Systems · One unforgettable picture</p>
+<h1>Walk into the interview.<br><em>See the whole palace.</em></h1>
+<p class="lede">Every hard concept lives in a room you already know — a kitchen, a cha stall, an embassy gate, a city at rush hour. Look once. Recall forever. Then say it like a senior.</p>
+<div class="promise"><span class="pill">🗺️ 1 master map</span><span class="pill">🏠 12 memory rooms</span><span class="pill">🃏 28 metaphor cards</span><span class="pill">⚡ 1 cheat-sheet strip</span></div>
+<div class="method" aria-label="The 60 second look and recall method">
+<div class="step" data-n="1"><h3>👀 LOOK — 15s</h3><p>Stare at one scene. Name every object in it, out loud.</p></div>
+<div class="step" data-n="2"><h3>🙈 HIDE — 5s</h3><p>Close your eyes. The room stays. The words leave.</p></div>
+<div class="step" data-n="3"><h3>🧠 RECALL — 25s</h3><p>Walk the room in your mind and rebuild the concept from the furniture.</p></div>
+<div class="step" data-n="4"><h3>🎤 SAY — 15s</h3><p>Speak the interview line once, calmly, as if the panel is listening.</p></div>
+</div>
+<div class="timer"><button id="startTimer" type="button">▶ Start 60-second recall</button><div class="bar" aria-hidden="true"><i id="timerBar"></i></div><div id="clock" role="timer" aria-live="polite">1:00</div></div>
+</header>
+
+<section id="map"><p class="eyebrow">The Master Map</p><h2>One request. <em>One city.</em> Every answer.</h2>
+<p class="sub">Follow the golden dot. If you can narrate this journey, you can answer half of system design, DevOps, security and AI — because they are all just stops on the same road.</p>
+<div class="panel mapscroll" role="img" aria-label="Request journey: Browser to CDN to load balancer through a security gate to Laravel or Node app, then cache, queue, database and AI service, all wrapped by a DevOps ring of CI CD, logs, metrics and alerts.">
+<svg viewBox="0 0 1180 430" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#f2c14e"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+<rect x="18" y="18" width="1144" height="394" rx="34" fill="none" stroke="url(#g)" stroke-width="2" stroke-dasharray="3 9" opacity=".65"/>
+<text x="590" y="48" text-anchor="middle" fill="#f2c14e" font-size="14" font-weight="800" letter-spacing="4">DEVOPS RING · CI/CD → DEPLOY → LOGS · METRICS · TRACES → ALERTS → ROLLBACK</text>
+<path id="road" d="M105 215 H245 H385 H520 H665 C760 215 760 130 855 130 M665 215 C760 215 760 300 855 300 M665 215 H1015" class="wire"/>
+<g><rect class="node" x="35" y="165" width="140" height="100" rx="18"/><text class="nt" x="105" y="205" text-anchor="middle">🌐 Browser</text><text class="ns" x="105" y="228" text-anchor="middle">React · Next.js</text><text class="ns" x="105" y="246" text-anchor="middle">the theatre stage</text></g>
+<g><rect class="node" x="215" y="165" width="120" height="100" rx="18"/><text class="nt" x="275" y="205" text-anchor="middle">⚡ CDN</text><text class="ns" x="275" y="228" text-anchor="middle">static · images</text><text class="ns" x="275" y="246" text-anchor="middle">nearby shop</text></g>
+<g><rect class="node" x="365" y="165" width="150" height="100" rx="18"/><text class="nt" x="440" y="205" text-anchor="middle">🚦 Load Balancer</text><text class="ns" x="440" y="228" text-anchor="middle">health checks</text><text class="ns" x="440" y="246" text-anchor="middle">traffic police</text></g>
+<g><rect x="535" y="155" width="150" height="120" rx="18" fill="rgba(251,113,133,.12)" stroke="#fb7185"/><text class="nt" x="610" y="195" text-anchor="middle">🛂 Security Gate</text><text class="ns" x="610" y="218" text-anchor="middle">auth · rate limit</text><text class="ns" x="610" y="236" text-anchor="middle">validate · WAF</text></g>
+<g><rect x="715" y="80" width="170" height="100" rx="18" fill="rgba(242,193,78,.12)" stroke="#f2c14e"/><text class="nt" x="800" y="120" text-anchor="middle">🍽️ App Tier</text><text class="ns" x="800" y="143" text-anchor="middle">Laravel · Node</text><text class="ns" x="800" y="161" text-anchor="middle">stateless chefs</text></g>
+<g><rect class="node" x="715" y="250" width="170" height="100" rx="18"/><text class="nt" x="800" y="290" text-anchor="middle">🧊 Cache · 🎟️ Queue</text><text class="ns" x="800" y="313" text-anchor="middle">Redis · workers</text><text class="ns" x="800" y="331" text-anchor="middle">fridge · ticket rail</text></g>
+<g><rect x="935" y="105" width="170" height="100" rx="18" fill="rgba(45,212,191,.12)" stroke="#2dd4bf"/><text class="nt" x="1020" y="145" text-anchor="middle">🗄️ Database</text><text class="ns" x="1020" y="168" text-anchor="middle">Postgres · indexes</text><text class="ns" x="1020" y="186" text-anchor="middle">land registry</text></g>
+<g><rect x="935" y="250" width="170" height="100" rx="18" fill="rgba(167,139,250,.14)" stroke="#a78bfa"/><text class="nt" x="1020" y="290" text-anchor="middle">🤖 AI Service</text><text class="ns" x="1020" y="313" text-anchor="middle">LLM · RAG · tools</text><text class="ns" x="1020" y="331" text-anchor="middle">the library</text></g>
+<circle r="9" fill="#f2c14e"><animateMotion dur="7s" repeatCount="indefinite" path="M105 215 H275 H440 H610 H800 V155"/></circle>
+<circle r="7" fill="#2dd4bf"><animateMotion dur="7s" begin="1.4s" repeatCount="indefinite" path="M610 215 H800 V300 H1020"/></circle>
+<circle r="7" fill="#a78bfa"><animateMotion dur="7s" begin="2.8s" repeatCount="indefinite" path="M800 130 H1020 V155"/></circle>
+<text x="590" y="392" text-anchor="middle" fill="#b9b4c9" font-size="13">Golden = user request · Teal = async work · Violet = data / AI call — every hop: timeout, retry safely, log with a request ID</text>
+</svg></div>
+<div class="legend"><span>🚦 Scale: add chefs, not a bigger chef</span><span>🧊 Cache reads, queue writes-that-can-wait</span><span>🛂 Never trust the browser</span><span>🗄️ DB is truth; everything else is a copy</span><span>📈 p95 tells the truth, average lies</span></div>
+</section>
+
+<div class="search" role="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search the palace… try “join”, “jwt”, “queue”, “docker”, “rag”" aria-label="Search rooms and metaphor cards"><output id="count" aria-live="polite"></output></div>
+
+<section id="rooms"><p class="eyebrow">The Memory Palace</p><h2>Twelve rooms. <em>Walk them daily.</em></h2>
+<p class="sub">Click a room. See its furniture (the metaphors) and hear the exact lines to say. Same walk, same order, every morning — that is how it becomes permanent.</p>
+<div class="rooms" id="roomGrid"></div>
+<div class="detail" id="roomDetail" aria-live="polite"></div>
+<p class="empty hidden" id="roomEmpty">No room matches that search. Try a shorter word.</p>
+</section>
+
+<section id="cards"><p class="eyebrow">Metaphor Flip Cards</p><h2>See the scene. <em>Flip. Say the line.</em></h2>
+<p class="sub">Front: a picture you cannot unsee. Back: the concept and the sentence that earns the nod. Click, tap, or press Enter / Space. Filter by topic, or use the search above.</p>
+<div class="filters" id="filters" aria-label="Filter cards by topic"></div>
+<div class="cards" id="cardGrid"></div>
+<p class="empty hidden" id="cardEmpty">No card matches. Clear the search or pick “All”.</p>
+</section>
+
+<section id="cheat"><p class="eyebrow">The Cheat-Sheet Strip</p><h2>Four ladders. <em>Print this page.</em></h2>
+<p class="sub">The numbers and orders seniors recite without thinking. Print view strips the theatre and keeps the ladders.</p>
+<div class="cheat">
+<div class="panel"><h3>🚦 Status codes</h3>
+<div class="code"><b class="ok">200 / 201 / 204</b><span>OK · Created · No content</span></div>
+<div class="code"><b class="redir">301 / 304</b><span>Moved · Not modified (cache)</span></div>
+<div class="code"><b class="cli">400 / 401 / 403</b><span>Bad req · Unauthenticated · Forbidden</span></div>
+<div class="code"><b class="cli">404 / 409 / 422</b><span>Not found · Conflict · Validation</span></div>
+<div class="code"><b class="cli">429</b><span>Too many requests — slow down</span></div>
+<div class="code"><b class="srv">500 / 502 / 503</b><span>Bug · Bad gateway · Unavailable</span></div>
+<div class="code"><b class="srv">504</b><span>Gateway timeout — downstream slow</span></div>
+<p style="color:var(--mut);font-size:.9rem">401 = “Who are you?” &nbsp;403 = “I know you. No.”</p></div>
+
+<div class="panel"><h3>🔒 Isolation ladder</h3>
+<div class="rung"><i>1</i><div><b>Read Uncommitted</b><br><span>Dirty reads. Almost never.</span></div></div>
+<div class="rung"><i>2</i><div><b>Read Committed</b><br><span>Postgres default. No dirty reads.</span></div></div>
+<div class="rung"><i>3</i><div><b>Repeatable Read</b><br><span>Same row, same answer in txn.</span></div></div>
+<div class="rung"><i>4</i><div><b>Serializable</b><br><span>As if one-by-one. Safest, slowest.</span></div></div>
+<p style="color:var(--mut);font-size:.9rem">Money/stock race? Lock the row (<code>FOR UPDATE</code>), add a unique constraint, or use serializable + retry.</p></div>
+
+<div class="panel"><h3>📈 Big-O bars <span style="color:var(--mut);font-size:.85rem">(n = 1,000)</span></h3>
+<div class="big"><label><span>O(1) hash lookup</span><span>1</span></label><div class="track"><div class="fill" style="width:3%"></div></div></div>
+<div class="big"><label><span>O(log n) binary search</span><span>~10</span></label><div class="track"><div class="fill" style="width:10%"></div></div></div>
+<div class="big"><label><span>O(n) one scan</span><span>1k</span></label><div class="track"><div class="fill" style="width:26%"></div></div></div>
+<div class="big"><label><span>O(n log n) good sort</span><span>~10k</span></label><div class="track"><div class="fill" style="width:45%"></div></div></div>
+<div class="big"><label><span>O(n²) nested loop</span><span>1M</span></label><div class="track"><div class="fill" style="width:78%"></div></div></div>
+<div class="big"><label><span>O(2ⁿ) subsets</span><span>astronomical</span></label><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<p style="color:var(--mut);font-size:.9rem">Say time <em>and</em> space. Then say what n really is.</p></div>
+
+<div class="panel"><h3>🏙️ Scaling ladder</h3>
+<div class="rung"><i>1</i><div><b>Measure</b><br><span>p95, slow queries, golden signals.</span></div></div>
+<div class="rung"><i>2</i><div><b>Index + fix N+1</b><br><span>Cheapest 10× you will ever get.</span></div></div>
+<div class="rung"><i>3</i><div><b>Cache</b><br><span>CDN → Redis, with TTL + invalidation.</span></div></div>
+<div class="rung"><i>4</i><div><b>Queue the slow</b><br><span>Email, reports, AI calls off-path.</span></div></div>
+<div class="rung"><i>5</i><div><b>Scale app tier</b><br><span>Stateless replicas behind LB.</span></div></div>
+<div class="rung"><i>6</i><div><b>Read replicas → partition</b><br><span>Only when one DB truly saturates.</span></div></div>
+<p style="color:var(--mut);font-size:.9rem">Never shard before you have indexed, cached and measured.</p></div>
+</div></section>
+
+<footer><p class="bigline">“I don’t memorise answers.<br>I walk the palace — and the answer is already home.”</p>
+<p class="noprint">Built as one self-contained file · No internet needed · Open it every morning, walk the 12 rooms, flip 7 cards, say the lines out loud.</p></footer>
+</main>
+<script>
+"use strict";
+var ROOMS=[
+["SQL","Kitchen","🍳","rgba(242,193,78,.20)","Joins, windows, NULL — cooking with sets",["LEFT JOIN = wedding guest list: every guest stays, partner chair may be empty (NULL)","Index = book contents page: jump, don't read every page","Window function = looking at your whole table while keeping your own chair","NULL = unknown, not zero: NULL = NULL is never true"],["“I think in sets, not rows — and I check the execution plan before I guess.”","“ON filters the match; WHERE filters the result. That distinction saves LEFT JOINs.”"]],
+["Schema Design","Land Registry","🗺️","rgba(45,212,191,.20)","Entities, keys, money, tenancy — deeds that last",["Access patterns first: design roads for the journeys people actually take","Constraint = registry seal: the database refuses an illegal deed","Money = DECIMAL, never float: coins don't do binary fractions","Ledger over quantity column: history you can audit, not a number you must trust"],["“I start from access patterns, then entities, keys and constraints as the last line of defence.”","“For multi-tenancy I put tenant_id everywhere and back it with row-level security.”"]],
+["Laravel","Restaurant Brigade","🍽️","rgba(251,113,133,.20)","Container, middleware, Eloquent, queues",["Service container = brigade roster: ask for a chef by role, not by name","Middleware = doors in order: auth, throttle, then the dining room","N+1 = waiter running to the kitchen for every single plate","Queue job = ticket on the rail: kitchen cooks it when ready, guest doesn't wait"],["“I eager-load to kill N+1, validate in FormRequests, and push slow work to idempotent queued jobs.”","“Policies decide who may act on this object — not just who is logged in.”"]],
+["Node + TypeScript","Cha Stall","☕","rgba(96,165,250,.20)","Event loop, streams, types that tell the truth",["Event loop = one brilliant waiter: never cooks, only carries orders and plates","Blocking the loop = waiter grinding spices while 50 tables wait","Stream = water pipe, not a bucket: 5 GB CSV flows through, memory stays flat","unknown vs any: unknown makes you check the parcel; any throws it over the fence"],["“Node wins on many waiting connections; CPU work goes to workers or another service.”","“Types are compile-time promises — I validate at runtime with a schema at the boundary.”"]],
+["React + Next.js","Theatre Stage","🎭","rgba(167,139,250,.22)","Rendering, hooks, server vs client",["Re-render = actors re-reading the script; commit = what the audience actually sees","Key = name tag on each actor: without it, costumes get swapped","Stale closure = actor memorising yesterday's script","Server Component = backstage crew: heavy work done before the curtain"],["“I separate server state, client state and URL state — most bugs live in mixing them.”","“I reach for memo only after profiling; correctness first, then measure.”"]],
+["API / Auth / Security","Embassy Gate","🛂","rgba(251,113,133,.20)","REST, JWT, OAuth, OWASP — papers, please",["JWT = festival wristband: checked at a glance, hard to revoke — keep it short-lived","Session cookie = embassy file: they remember you, and can cancel you instantly","401 vs 403: “Who are you?” vs “I know you. No.”","IDOR = changing the room number on your hotel key card and it still opens"],["“Authentication is who you are; authorization is what you may touch — I check both, per object.”","“Every input is hostile until validated; every output is encoded for its context.”"]],
+["System Design","Whole City","🏙️","rgba(45,212,191,.20)","Scaling, CAP, queues — traffic, water, power",["Load balancer = traffic police: sends cars only to open roads","Cache stampede = everyone phoning the restaurant the second it opens","CAP = during a road cut, choose: answer from memory or wait for truth","Idempotency key = token number at the counter: retry safely, served once"],["“Requirements, estimates, API, data model, high-level design — then I drill into the bottleneck.”","“I scale in order: measure, index, cache, queue, replicas — sharding last.”"]],
+["DSA + OOP","Toolbox Room","🧰","rgba(242,193,78,.20)","Patterns, Big-O, SOLID — right tool, first reach",["Hash map = labelled drawer: O(1) if the label system is honest","Two pointers = closing a book from both ends toward the middle","Sliding window = train window: scenery enters, scenery leaves, view stays sized","SOLID = one tool, one job; depend on the handle shape, not the brand"],["“I name the pattern from the signal, state complexity, then code the smallest correct version.”","“Composition over inheritance: assemble tools, don't breed them.”"]],
+["DevOps","Building Caretaker","🔧","rgba(96,165,250,.20)","Docker, CI/CD, incidents — the building never sleeps",["Docker image = sealed tiffin box: same meal on every machine","CI/CD = caretaker's checklist before opening the gates to tenants","Blue-green = two identical flats: move tenants only when the new one is proven","p99 = the unluckiest tenant's wait — averages hide their pain"],["“Immutable images, automated tests, migrations expand-then-contract, and a rollback I have rehearsed.”","“Logs, metrics, traces — alert on user pain (SLOs), not on CPU trivia.”"]],
+["AI / LLM","The Library","📚","rgba(167,139,250,.22)","RAG, agents, evals — a brilliant, forgetful librarian",["LLM = librarian who read everything and remembers nothing of your visit","RAG = open-book exam: fetch the right pages first, then answer with citations","Embedding = shelving by meaning, not by spelling","Agent = librarian allowed to use tools — with a supervisor and a budget"],["“I ground answers with retrieval, constrain output with schemas, and measure with evals before shipping.”","“Retrieval failure and generation failure look identical to users — I instrument them separately.”"]],
+["Real Scenarios","Emergency Room","🚑","rgba(251,113,133,.22)","Slow APIs, races, double payments — calm triage",["Golden signals = pulse, breathing, temperature, pain: latency, traffic, errors, saturation","Double charge = two cashiers, one bill: idempotency key is the receipt number","Oversell race = two buyers, last seat: lock the row or let a constraint referee","First 15 minutes: confirm impact, stop the bleeding, then diagnose"],["“I mitigate first, diagnose second, and write the postmortem so it cannot recur silently.”","“I reproduce with data, fix the cause, and add the guardrail — constraint, test, or alert.”"]],
+["Behavioral","Tea Adda","🍵","rgba(242,193,78,.20)","STAR stories, salary, senior signal — warm and exact",["STAR = adda story with a spine: Situation, Task, Action, Result — your action centre stage","“Tell me about yourself” = 60-second trailer, not the whole film","Weakness = a real edge you actively manage, with evidence","Salary = market range + total package, never a number blurted first"],["“I lead with impact, quantify the result, and name what I learned.”","“I don't anchor first; I discuss the full package against the market range for the role.”"]]
+];
+var CARDS=[
+["SQL","The Wedding Guest List","Every invited guest keeps their seat — even if their partner never arrives. The empty chair is labelled NULL.","LEFT JOIN keeps all left rows; unmatched right columns become NULL.","“LEFT JOIN when the left side must survive — then I filter NULLs to find who never ordered.”"],
+["SQL","The Book Contents Page","Why read 900 pages to find one chapter? The contents page points straight to it — but it must be updated on every edit.","An index trades write cost + storage for fast lookups; check with EXPLAIN.","“I index for the query pattern, then prove it with the execution plan.”"],
+["SQL","Chairs at One Table","Everyone stays seated, yet each person can see the whole table's total and their rank at it.","Window functions compute over a partition without collapsing rows (unlike GROUP BY).","“ROW_NUMBER for latest-per-group; RANK when ties must share a place.”"],
+["Schema","The Land Registry Seal","A deed with a forged boundary is refused at the desk — no clerk's goodwill can override the seal.","Constraints (FK, UNIQUE, CHECK) make illegal states unrepresentable.","“Application checks can be bypassed; constraints cannot.”"],
+["Schema","Coins, Not Fractions","Try paying 0.1 + 0.2 taka with binary fractions and watch the cashier frown.","Money is DECIMAL/NUMERIC in minor units — never float.","“Floats approximate; ledgers must be exact.”"],
+["Laravel","Waiter Running Per Plate","One trip for the order list, then a separate kitchen run for every single plate. Dinner takes all night.","N+1 queries: eager-load relations with with(); guard with preventLazyLoading.","“I count queries in tests so N+1 cannot sneak back.”"],
+["Laravel","Ticket on the Rail","The guest orders, gets a token, sits down. The kitchen cooks tickets in order; a burnt dish is re-fired, not re-ordered.","Queued jobs: async, retried with backoff, and idempotent so retries are safe.","“Slow or flaky work leaves the request path and becomes an idempotent job.”"],
+["Node","One Brilliant Waiter","He never cooks. He takes 50 orders, carries plates as they appear, and never stands still waiting at the stove.","Event loop: non-blocking I/O, one thread orchestrating; libuv pool handles fs/crypto/dns.","“Node scales on waiting, not on computing — CPU work goes to workers.”"],
+["Node","Grinding Spices at the Counter","The waiter stops to grind spices by hand. Fifty tables watch their tea go cold.","CPU-bound or sync work blocks the loop and destroys p99 for everyone.","“If it blocks, it leaves the loop — worker thread, queue, or another service.”"],
+["Node","The Water Pipe","You don't fill a 5,000-litre bucket to water one plant. You open the pipe and let it flow.","Streams + backpressure process huge files in constant memory.","“Stream it, respect backpressure, and memory stays flat at any file size.”"],
+["React","Name Tags on Actors","Swap two actors without name tags and the director hands the hero's costume to the villain.","Keys give list items stable identity; index-as-key breaks state on reorder.","“Stable IDs as keys — never the array index for dynamic lists.”"],
+["React","Yesterday's Script","The actor delivers lines from last night's rehearsal while tonight's script sits in his pocket.","Stale closure: an effect/handler captured old state; fix deps or functional updates.","“When state looks haunted, I check what the closure captured.”"],
+["React","Backstage Crew","Heavy props are built backstage; only the actors who must speak to the audience come on stage.","Server Components render on the server; Client Components only where interactivity lives.","“Push client boundaries as low as possible; ship less JavaScript.”"],
+["API/Auth","The Festival Wristband","Guards glance and wave you through — no list to check. But a stolen wristband works until the festival ends.","JWT: stateless, self-contained, hard to revoke — short expiry + refresh rotation.","“Short-lived access token, rotating refresh token, reuse detection on.”"],
+["API/Auth","Changing the Room Number","Your key card says 204. You write 205 on it — and the door opens. The hotel never checked whose room it was.","IDOR / broken object-level authorization: check ownership on every object access.","“Logged in is not authorised. I authorise the object, every time.”"],
+["API/Auth","Token at the Counter","Network hiccup — you press Pay again. The counter sees your token number and says: already served.","Idempotency keys make POST retries safe: same key, same result, charged once.","“Any payment or order POST gets an idempotency key. Non-negotiable.”"],
+["System Design","Fridge vs Bazaar","Milk from the fridge: instant, maybe yesterday's. Milk from the bazaar: fresh, twenty minutes.","Cache: fast but possibly stale — TTL + invalidation is the freshness policy.","“Cache-aside with TTL; I state my staleness budget out loud.”"],
+["System Design","Everyone Phones at Opening","The restaurant opens, 10,000 people call for the same table at the same second.","Cache stampede: lock, request coalescing, or stale-while-revalidate.","“On expiry, one request rebuilds; everyone else serves stale briefly.”"],
+["System Design","The Road Is Cut","The bridge to the other branch is down. Answer from your notebook, or refuse until the road opens?","CAP: during a partition, choose availability or consistency — per operation.","“I choose per feature: carts stay available, payments stay consistent.”"],
+["System Design","Traffic Police, Not a Bigger Road","One giant road still jams. Police sending cars down many open roads keeps the city moving.","Horizontal scaling: stateless replicas behind a load balancer with health checks.","“Stateless app tier first — then replicas are trivial.”"],
+["DSA","Labelled Drawers","Screws in the screw drawer, nails in the nail drawer. You never search the whole toolbox.","Hash map: average O(1) lookup; collisions and resizing are the fine print.","“Trade memory for time with a hash map — and say the space cost.”"],
+["DSA","The Train Window","Scenery slides in one side, out the other. The window never changes size, yet you see every stretch once.","Sliding window turns O(n²) subarray scans into O(n).","“Fixed or variable window — each element enters and leaves once.”"],
+["DevOps","The Sealed Tiffin Box","Same rice, same curry, same taste — at home, at office, on the train. The box carries its own kitchen.","Docker image: immutable, layered, identical everywhere; container is a running instance.","“Build once, promote the same image through every environment.”"],
+["DevOps","Two Identical Flats","Tenants move only when the new flat has water, light and a working lift. The old flat stays ready.","Blue-green / canary deploys with health checks and instant rollback.","“Deploy is a traffic shift, not a leap of faith.”"],
+["AI","The Open-Book Exam","A brilliant student, allowed the textbook — but only the pages you hand her. Hand her wrong pages, get confident wrong answers.","RAG: chunk, embed, retrieve, rerank, generate grounded with citations.","“Most RAG bugs are retrieval bugs wearing a generation costume.”"],
+["AI","Shelving by Meaning","“King” sits near “queen”, far from “banana” — though no letters match.","Embeddings place text in vector space by semantic similarity.","“Hybrid search: vectors for meaning, keywords for exact terms like SKUs.”"],
+["AI","Librarian With Tools","She can now check the catalogue, book a room, send a letter — each action logged, each with a spending limit.","Agents/tool calling: schema-validated tools, guardrails, human-in-the-loop for risk.","“Tools are typed, budgeted and auditable — autonomy with a supervisor.”"],
+["Behavioral","The Adda Story With a Spine","A good adda story wanders. A great interview story lands: problem, your move, the result, the lesson.","STAR: Situation, Task, Action (yours), Result (quantified).","“Two minutes, my action centre stage, numbers at the end.”"]
+];
+var COLORS=["rgba(242,193,78,.20)","rgba(45,212,191,.20)","rgba(167,139,250,.22)","rgba(251,113,133,.20)","rgba(96,165,250,.20)"];
+var roomGrid=document.getElementById("roomGrid"),detail=document.getElementById("roomDetail"),cardGrid=document.getElementById("cardGrid"),filters=document.getElementById("filters"),q=document.getElementById("q"),count=document.getElementById("count");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+ROOMS.forEach(function(r,i){
+ var b=document.createElement("button");b.type="button";b.className="room";b.style.setProperty("--c1",r[3]);
+ b.setAttribute("aria-pressed",i===0?"true":"false");b.setAttribute("aria-label","Open room: "+r[0]+", the "+r[1]);
+ b.dataset.search=(r[0]+" "+r[1]+" "+r[4]+" "+r[5].join(" ")).toLowerCase();
+ b.innerHTML="<small>Room "+(i+1)+" · "+esc(r[0])+"</small><div class='ico' aria-hidden='true'>"+r[2]+"</div><h3>The "+esc(r[1])+"</h3><p>"+esc(r[4])+"</p>";
+ b.addEventListener("click",function(){selectRoom(i);});
+ roomGrid.appendChild(b);
+});
+function selectRoom(i){var r=ROOMS[i];
+ Array.prototype.forEach.call(roomGrid.children,function(el,j){el.setAttribute("aria-pressed",j===i?"true":"false");});
+ detail.innerHTML="<small style='color:var(--gold);letter-spacing:.16em;font-weight:800'>ROOM "+(i+1)+" · "+esc(r[0].toUpperCase())+"</small><h3>"+r[2]+" The "+esc(r[1])+"</h3><p style='color:var(--mut)'>"+esc(r[4])+"</p><div class='cols'><div><h4>🪑 The furniture — metaphors</h4><ul>"+r[5].map(function(m){return "<li>"+esc(m)+"</li>";}).join("")+"</ul></div><div><h4>🎤 Say it like a senior</h4>"+r[6].map(function(m){return "<div class='line'>"+esc(m)+"</div>";}).join("")+"</div></div>";
+}
+selectRoom(0);
+var topics=["All"];CARDS.forEach(function(c){if(topics.indexOf(c[0])<0)topics.push(c[0]);});
+var activeTopic="All";
+topics.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed",t==="All"?"true":"false");
+ b.addEventListener("click",function(){activeTopic=t;Array.prototype.forEach.call(filters.children,function(el){el.setAttribute("aria-pressed",el.textContent===t?"true":"false");});applyFilter();});
+ filters.appendChild(b);});
+CARDS.forEach(function(c,i){
+ var b=document.createElement("button");b.type="button";b.className="flip";b.style.setProperty("--c1",COLORS[i%COLORS.length]);
+ b.setAttribute("aria-label","Flip card: "+c[1]+" ("+c[0]+")");b.setAttribute("aria-pressed","false");
+ b.dataset.topic=c[0];b.dataset.search=c.join(" ").toLowerCase();
+ b.innerHTML="<span class='inner' style='display:block'><span class='face front' style='display:block'><small>"+esc(c[0])+" · Scene</small><h3>"+esc(c[1])+"</h3><p>"+esc(c[2])+"</p><span class='hint'>flip ↻</span></span><span class='face back' style='display:block'><small>The concept</small><p style='margin-top:10px'>"+esc(c[3])+"</p><p class='say'>🎤 "+esc(c[4])+"</p><span class='hint'>flip back ↩</span></span></span>";
+ b.addEventListener("click",function(){var f=b.classList.toggle("flipped");b.setAttribute("aria-pressed",f?"true":"false");});
+ cardGrid.appendChild(b);
+});
+function applyFilter(){
+ var term=q.value.trim().toLowerCase(),roomsShown=0,cardsShown=0;
+ Array.prototype.forEach.call(roomGrid.children,function(el){var show=!term||el.dataset.search.indexOf(term)>-1;el.classList.toggle("hidden",!show);if(show)roomsShown++;});
+ Array.prototype.forEach.call(cardGrid.children,function(el){var show=(activeTopic==="All"||el.dataset.topic===activeTopic)&&(!term||el.dataset.search.indexOf(term)>-1);el.classList.toggle("hidden",!show);if(show)cardsShown++;});
+ document.getElementById("roomEmpty").classList.toggle("hidden",roomsShown>0);
+ document.getElementById("cardEmpty").classList.toggle("hidden",cardsShown>0);
+ count.textContent=roomsShown+" rooms · "+cardsShown+" cards";
+}
+q.addEventListener("input",applyFilter);applyFilter();
+var timerId=null;
+document.getElementById("startTimer").addEventListener("click",function(){
+ var btn=this,clock=document.getElementById("clock"),bar=document.getElementById("timerBar"),left=60;
+ if(timerId){clearInterval(timerId);timerId=null;btn.textContent="▶ Start 60-second recall";clock.textContent="1:00";bar.style.width="100%";return;}
+ btn.textContent="■ Stop";clock.textContent="1:00";bar.style.width="100%";
+ timerId=setInterval(function(){left--;var m=Math.floor(left/60),s=left%60;clock.textContent=m+":"+(s<10?"0":"")+s;bar.style.width=(left/60*100)+"%";
+  if(left===45)clock.textContent="0:45 🙈"; if(left===40)clock.textContent="0:40 🧠"; if(left===15)clock.textContent="0:15 🎤";
+  if(left<=0){clearInterval(timerId);timerId=null;clock.textContent="✓ Done";btn.textContent="▶ Start 60-second recall";}},1000);
+});
+</script></body></html>

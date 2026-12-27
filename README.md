@@ -23,6 +23,17 @@ This is not just a map of what to study. Every topic file in [`topics/`](topics/
 
 How to use a masterclass file: read one section → close it → say the interview lines aloud from memory → do the drills timed → tick the exit checklist only when you can prove it without looking.
 
+## 👁️ Visual Masterclass — look, don't read, remember for life
+
+Paragraphs fade. Pictures stay. [`visuals/`](visuals/README.md) turns every topic into a scene you can see with your eyes closed: a 12-room **memory palace** (SQL = Kitchen, Node = Cha Stall with one waiter, JWT = stamped wristband at the Embassy Gate, system design = the whole city of Dhaka traffic), one-glance cheat-sheets, Mermaid maps, ASCII pictures, number hooks and trap walls.
+
+- 🏠 Start: [Visual system + memory palace + 60-second method](visuals/README.md)
+- 🗺️ Whole universe on one map: [master-map.md](visuals/master-map.md)
+- ✨ Interactive showcase (open locally, no internet needed): [masterclass-visual.html](visuals/masterclass-visual.html) — animated request journey, clickable palace rooms, 28 metaphor flip-cards, live search, 60-second recall timer, printable cheat-sheet.
+- 📋 12 cheat-sheets in [`visuals/`](visuals/README.md), one per topic, linked from the top of each topic file.
+
+**The method:** 👁️ LOOK at a cheat-sheet for 60 seconds → 🙈 close your eyes and walk its room → 🎤 recall every object aloud → 🔵 say the interview line. Review on Day 0 · 1 · 3 · 7 · 21 and the morning of the interview. If you can see the room, you know the topic.
+
 ## Who this is for
 
 - 5+ years of experience; stack: TypeScript, Node.js, Laravel/PHP, React/Next.js/Vue, PostgreSQL/MySQL, Redis, Docker, Python, AI/LLM systems (real-time AI voice receptionist, multi-tenant SaaS/ERP).

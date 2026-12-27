@@ -1,5 +1,13 @@
 # Behavioral & HR Interview — Complete Masterclass
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/behavioral-hr.md) · 🏠 Memory palace room: **Tea Adda** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["STAR film strip"] --> B["Senior signals"] --> C["Salary with dignity"] --> D["Say the interview line"]
+```
+
+
 > For: a 5+ years full-stack engineer targeting Senior roles in Dhaka + remote.
 > This file expands `../behavioral-and-salary.md` into a full teach-from-zero guide.
 > Simple, clear English. Jargon explained. Scripts you can actually say.

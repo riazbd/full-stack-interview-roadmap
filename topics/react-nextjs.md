@@ -1,5 +1,13 @@
 # React + Next.js Masterclass — From Zero to Senior Interview
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/react-nextjs.md) · 🏠 Memory palace room: **Theatre Stage** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["State to render"] --> B["Hooks and state homes"] --> C["Next.js caching"] --> D["Say the interview line"]
+```
+
+
 > For a 5+ year full-stack engineer (React / Next.js / Node / Laravel). Simple, clear English. Every hard word is explained the first time.
 > **How to use:** Read in order — each part needs the part before it. Say the **Interview line** out loud. Do the drills at the end without looking, then check answers. Finish with the exit checklist.
 > **Learning order:** 1 JavaScript core → 2 React mental model → 3 Hooks → 4 State → 5 Forms & errors → 6 Next.js → 7 Performance → 8 Browser → 9 Vue comparison → Drills.

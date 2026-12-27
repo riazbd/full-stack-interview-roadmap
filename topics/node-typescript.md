@@ -1,5 +1,13 @@
 # Node.js + TypeScript — Masterclass: Zero to Senior Interview
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/node-typescript.md) · 🏠 Memory palace room: **Cha Stall** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["One waiter event loop"] --> B["Streams and workers"] --> C["Types that protect"] --> D["Say the interview line"]
+```
+
+
 > For: 5+ years full-stack (TypeScript/Node/Laravel/React/PostgreSQL/MySQL), Dhaka + remote.
 > Language: simple, clear English. Every jargon word is explained the first time.
 > How to use: read in order. Predict output drills BEFORE running. Say **Interview line** out loud. Tick exit checklist honestly.

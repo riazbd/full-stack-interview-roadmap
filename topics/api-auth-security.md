@@ -1,5 +1,13 @@
 # API + Auth + Security Masterclass — From Zero to Senior Interview
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/api-auth-security.md) · 🏠 Memory palace room: **Embassy Gate** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["REST and status codes"] --> B["AuthN then AuthZ"] --> C["OWASP doors closed"] --> D["Say the interview line"]
+```
+
+
 > For a 5+ year full-stack engineer (Node / Laravel / React / Next.js). Simple, clear English. Every hard word is explained the first time.
 > **How to use:** Read in order — REST design first, then auth, then attacks and fixes. Say the **Interview line** out loud. Do the drills without looking, then check answers. Finish with the exit checklist.
 > **Learning order:** 1 REST design → 2 Reliability (idempotency, rate limiting, webhooks) → 3 Authentication (who are you?) → 4 Authorization (what may you do?) → 5 OWASP Top 10:2025 → 6 Deep attacks → 7 Validation & secrets → Drills.

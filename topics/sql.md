@@ -1,5 +1,13 @@
 # SQL Masterclass — From Zero to Senior Interview Level
 
+> 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/sql.md) · 🏠 Memory palace room: **Kitchen** · [master map](../visuals/master-map.md)
+
+```mermaid
+flowchart LR
+    A["Tables and joins"] --> B["Indexes and EXPLAIN"] --> C["Transactions and races"] --> D["Say the interview line"]
+```
+
+
 > For a full-stack engineer (TypeScript/Node, Laravel, React, PostgreSQL/MySQL) preparing for Dhaka ERP/business-software firms and remote senior roles.
 > Simple, clear English. Every hard word is explained when it first appears.
 > **How to use:** Read in order. For each question, first try to say the answer aloud in your own words. Then read. Then type the SQL yourself — do not copy-paste. Do the drills at the end without looking, then check answers. Repeat until you can write every query in under 3 minutes.
