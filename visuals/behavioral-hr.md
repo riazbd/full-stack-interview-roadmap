@@ -1,5 +1,15 @@
 # 🍵 BEHAVIORAL & HR — The Tea Adda · EXTREME-DENSITY VISUAL
-### 🏠 Memory Palace: **Tea Adda** · University + 10 years on ONE board · Sit, sip, tell ONE true story well, price the role with dignity
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/behavioral-hr.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [real-world-scenarios](real-world-scenarios.md) · পরেরটা / Next: নেই (শেষ পোস্টার)
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা চায়ের আড্ডা: এখানে কোড না, তোমার গল্প আর দাম (salary) নিয়ে কথা। প্রথমে ONE GLANCE আর STAR ছাঁচটা বোঝো: Situation (পরিস্থিতি), Task (দায়িত্ব), Action (তুমি কী করলে), Result (ফল)।
+> ৩৩টা প্রশ্নের উত্তর নিজের সত্যি ঘটনা দিয়ে ভরো, বানানো গল্প ধরা পড়ে। ছোট সত্যি গল্প বড় বানানো গল্পের চেয়ে ভালো।
+> Salary অংশে সংখ্যার আগে নিয়মগুলো মুখস্থ করো: আগে range শোনো, মোট package হিসাব করো, সব লিখিত নাও।
+> SAY-IT SCRIPT BANK জোরে রেকর্ড করে শোনো; প্রতিটার নিচে বাংলায় মানে দেওয়া আছে।
+
+**সূচি / Contents:** [👁️ 0. ONE GLANCE — THE WHOLE ADDA ON ONE BOARD](#0-one-glance-the-whole-adda-on-one-board) · [🗺️ 1. HERO MAPS](#1-hero-maps) · [🪑 2. ALL 33 QUESTIONS — mega-table A: core + fit (Q1–Q21)](#2-all-33-questions-mega-table-a-core-fit-q1q21) · [💰 3. SALARY MASTERCLASS — Dhaka + remote (Q22–Q30)](#3-salary-masterclass-dhaka-remote-q22q30) · [🚩 4. RED FLAGS GRID (Q31 — pause, ask, walk-away line)](#4-red-flags-grid-q31-pause-ask-walk-away-line) · [❓ 5. QUESTIONS TO ASK EMPLOYER GRID (Q32 — pick 3–5 tailored, mix stages)](#5-questions-to-ask-employer-grid-q32-pick-35-tailored-mix-stages) · [🤝 6. CLOSING, FOLLOW-UP, REJECTION (Q33+)](#6-closing-follow-up-rejection-q33) · [🔢 NUMBER HOOKS](#number-hooks) · [🧱 TRAP WALL](#trap-wall) · [⚡ DRILLS (aloud first, timed, then pass-check)](#drills-aloud-first-timed-then-pass-check) · [🎤 7. SAY-IT SCRIPT BANK — all 33, verbatim kernels (fill ____, practise aloud, never read robotically)](#7-say-it-script-bank-all-33-verbatim-kernels-fill-____-practise-aloud-never-read-robotically) · [🗄️ 8. STORY-BANK WORKSHEET + STAR SCORECARD (fill once, reuse every interview)](#8-story-bank-worksheet-star-scorecard-fill-once-reuse-every-interview) · [🔎 9. COMPANY-RESEARCH ONE-PAGER (per interview, 20 min, feeds Q11/Q32/close)](#9-company-research-one-pager-per-interview-20-min-feeds-q11q32close) · [🧮 10. SALARY MATHS + DIALOGUE BRANCHES + OFFER SCORECARD](#10-salary-maths-dialogue-branches-offer-scorecard) · [🪤 11. FOLLOW-UP PROBE DEFENCE (second question kills weak answers)](#11-follow-up-probe-defence-second-question-kills-weak-answers) · [📅 12. 7-DAY PRACTICE PLAN + MOCK SCORECARD](#12-7-day-practice-plan-mock-scorecard) · [🧑‍⚖️ 13. WHO IS ACROSS THE TABLE — round types, same 33 Qs, different weighting](#13-who-is-across-the-table-round-types-same-33-qs-different-weighting) · [🗣️ 14. DELIVERY PHRASE BANK (simple English bridges — structure audible)](#14-delivery-phrase-bank-simple-english-bridges-structure-audible) · [✉️ 15. WRITTEN TEMPLATES (offer stage — short, calm, specific)](#15-written-templates-offer-stage-short-calm-specific) · [🔁 16. VARIANT QUESTIONS → MAP TO 33 (don't prepare 100 answers; route to prepared core)](#16-variant-questions-map-to-33-dont-prepare-100-answers-route-to-prepared-core) · [🎒 17. INTERVIEW-DAY CHECKLIST (logistics never steals the story)](#17-interview-day-checklist-logistics-never-steals-the-story) · [📈 18. SENIOR-SIGNAL EVIDENCE LEDGER (fill proof per signal; Q13/Q14 source)](#18-senior-signal-evidence-ledger-fill-proof-per-signal-q13q14-source) · [🎯 19. REHEARSAL GRID — all 33 mapped to story jar, proof, timer (tick when recorded clean)](#19-rehearsal-grid-all-33-mapped-to-story-jar-proof-timer-tick-when-recorded-clean) · [💸 20. SALARY SCENARIO PLAYBOOK (branch rehearsed before it happens)](#20-salary-scenario-playbook-branch-rehearsed-before-it-happens) · [🚀 21. FIRST-90-DAYS ANSWER + PERFORMANCE LANGUAGE (senior close-the-loop)](#21-first-90-days-answer-performance-language-senior-close-the-loop) · [🧭 22. POSTURE REMINDERS (dignity operating system)](#22-posture-reminders-dignity-operating-system) · [🗂️ 23. HR-FACTUAL RAPID BANK (30s each — direct, exact, stop)](#23-hr-factual-rapid-bank-30s-each-direct-exact-stop) · [🗓️ 24. NEGOTIATION TIMELINE (from first HR call to signed letter)](#24-negotiation-timeline-from-first-hr-call-to-signed-letter) · [📝 25. STORY DETAIL PROMPTS (mine real memory; if blank, story not ready)](#25-story-detail-prompts-mine-real-memory-if-blank-story-not-ready) · [🎓 26. COMMON HR TERMS PLAIN-ENGLISH (never nod at a term you can't price)](#26-common-hr-terms-plain-english-never-nod-at-a-term-you-cant-price) · [✅ COVERAGE CHECKLIST (tick only practised aloud/recorded)](#coverage-checklist-tick-only-practised-aloudrecorded)
+
+### 🏠 Memory Palace: **Tea Adda** · ONE board · Sit, sip, tell ONE true story well, price the role with dignity
 > Deep dive (703 lines, 33 Qs): [`../topics/behavioral-hr.md`](../topics/behavioral-hr.md) · [master map](master-map.md)
 > **Honesty law (non-negotiable):** independent/freelance senior engineer — never fake current employer · Resort Mela **built, not launched, not sold**, no invented users/revenue/payment gateway ("commercial launch paused for business reasons outside engineering") · every `____` = YOUR real fact/number or honest range+method · calm, factual, forward-looking; no begging, employer-shaming, pity, self-mocking. **You are a senior choosing a fit.**
 > **Legend:** 🟣 metaphor · 🔴 trap/never · 🟢 use-when · 🟡 careful · 🔵 interview line (say verbatim) · 🔢 number hook · 🎯 really testing · 🧱 structure · ⏱️ timing
@@ -11,6 +21,8 @@
 
 ---
 ## 👁️ 0. ONE GLANCE — THE WHOLE ADDA ON ONE BOARD
+
+> 🇧🇩 সহজ বাংলায়: পুরো আড্ডা এক বোর্ডে: গল্প, salary, red flag সব এক নজরে।
 ```
 ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
 ║ They fear 3 hiring mistakes: ①can't do work(tech round) ②hard to work with ③will leave/cause ║
@@ -43,6 +55,8 @@
 
 ---
 ## 🗺️ 1. HERO MAPS
+
+> 🇧🇩 সহজ বাংলায়: STAR গল্পের ছবি আর story bank: কোন প্রশ্নে কোন গল্প বলবা।
 ```mermaid
 flowchart LR
     Q["❓ QUESTION<br/>🎯 what are they<br/>REALLY testing?"] --> S["🎬 S SITUATION ~20s<br/>2 sentences max<br/>system·context·real scale"]
@@ -89,6 +103,8 @@ flowchart TD
 
 ---
 ## 🪑 2. ALL 33 QUESTIONS — mega-table A: core + fit (Q1–Q21)
+
+> 🇧🇩 সহজ বাংলায়: ৩৩ প্রশ্নের বড় টেবিল: আসলে কী যাচাই করছে, উত্তর কোন ক্রমে সাজাবা।
 > Each row: 🎯test · 🧱structure · 🔵line · 🔴trap. Full skeleton scripts in topic file — practise aloud, timed.
 
 | # | ❓ Question ⏱️ | 🎯 Really testing | 🧱 Structure (in order) | 🔵 Line / script kernel | 🔴 Trap |
@@ -121,6 +137,8 @@ flowchart TD
 
 ---
 ## 💰 3. SALARY MASTERCLASS — Dhaka + remote (Q22–Q30)
+
+> 🇧🇩 সহজ বাংলায়: Salary নিয়ে পুরো খেলা: নিয়ম, Dhaka-র band, মোট package-এর হিসাব। সংখ্যার আগে নিয়ম।
 ### 🧭 7 principles (memorise before any number)
 | # | Principle | Mechanics |
 |---|---|---|
@@ -195,6 +213,8 @@ Parallel: keep other processes alive till signed · competing leverage only real
 
 ---
 ## 🚩 4. RED FLAGS GRID (Q31 — pause, ask, walk-away line)
+
+> 🇧🇩 সহজ বাংলায়: Red flag মানে বিপদের ইঙ্গিত: দেখলে থামো, প্রশ্ন করো, দরকার হলে সরে আসো।
 | 🚩 Flag | Why it matters | ❓ Ask / do | Walk-away signal |
 |---|---|---|---|
 | Bond/service agreement; original certificates held | lock-in+penalty; documents hostage | exact written: duration, penalty calc, documents held? take time, advice | long bond+low pay+probation cut=trap; originals held serious 🔴 |
@@ -210,6 +230,8 @@ Parallel: keep other processes alive till signed · competing leverage only real
 🔵 *"Clear written terms protect both sides. I'm asking so I can commit fully."* Bond script: "Share exact bond terms in writing: duration, penalty, original documents held? Review carefully before deciding."
 
 ## ❓ 5. QUESTIONS TO ASK EMPLOYER GRID (Q32 — pick 3–5 tailored, mix stages)
+
+> 🇧🇩 সহজ বাংলায়: তুমি ওদের কী প্রশ্ন করবা: ৩-৫টা বেছে নাও, ধাপ অনুযায়ী।
 | Area | Questions (choose, tailor ____) | Listen for |
 |---|---|---|
 | Role/team | Why open new vs replacement, previous person? Team size/structure, report to, who reviews code? Success 3m/6m, performance measured how? Own vs support, senior scope design/mentor/client? | evasive replacement story; no manager; ticket-only senior |
@@ -219,6 +241,8 @@ Parallel: keep other processes alive till signed · competing leverage only real
 🔵 Default 3: *"Success in this role in six months? Biggest technical challenge team faces now? Growth to lead here how?"*
 
 ## 🤝 6. CLOSING, FOLLOW-UP, REJECTION (Q33+)
+
+> 🇧🇩 সহজ বাংলায়: শেষ করা, follow-up পাঠানো, rejection এলে কী করবা।
 ```
 CLOSE ≤30s: "Thank you. Experience ____ maps to need ____, genuinely interested.
  Next steps/timeline? Anything background clarify before you decide?" → thank → STOP.
@@ -232,6 +256,8 @@ REJECTION: thank, feedback ask once (often declined, accept), door open, never b
 ```
 
 ## 🔢 NUMBER HOOKS
+
+> 🇧🇩 সহজ বাংলায়: মনে রাখার সংখ্যা: সময়, শতাংশ, হিসাব।
 ```
 3 hiring fears · 5 senior signals · STAR 20/15/90/30=2–3m · intro 60/90s · HR 30–60s · close ≤30s
 6–8 stories×3–4 Qs · 2 proofs intro · probation 3–6m, 4 Qs · counter×1 follow-up×1 check-in×1
@@ -240,6 +266,8 @@ decide 2–3 working days · bands Dec2026 ads re-check weekly · bottom range�
 ```
 
 ## 🧱 TRAP WALL
+
+> 🇧🇩 সহজ বাংলায়: এই কথাগুলো বললে নিজের দাম নিজেই কমিয়ে ফেলবা।
 | 🔴 Never | 🟢 Instead |
 |---|---|
 | rambling/no structure/story >3m no A/R | STAR Action-heavy, stop, probe invited |
@@ -253,6 +281,8 @@ decide 2–3 working days · bands Dec2026 ads re-check weekly · bottom range�
 | apologise freelance/gap, hardship detail | ownership gained→choosing team long-term |
 
 ## ⚡ DRILLS (aloud first, timed, then pass-check)
+
+> 🇧🇩 সহজ বাংলায়: জোরে, টাইমার দিয়ে বলো, তারপর মিলিয়ে দেখো।
 ```
 1 Intro 60s record: Present→Proof→Direction <70s? invented claim? PASS independent senior+stack+2 proofs+why role
 2 Salary ambush "just number": ask range→forced range+package→silence. PASS no single low; bottom≥walk-away
@@ -272,110 +302,147 @@ decide 2–3 working days · bands Dec2026 ads re-check weekly · bottom range�
 
 ---
 ## 🎤 7. SAY-IT SCRIPT BANK — all 33, verbatim kernels (fill ____, practise aloud, never read robotically)
+
+> 🇧🇩 সহজ বাংলায়: ৩৩টার মুখে বলার ছাঁচ। প্রতিটার নিচে বাংলায় মানে আছে; রোবটের মতো পড়বে না।
 > Q1–Q2 full scripts in §2. Below: opening sentence → middle moves → closing line. Stop after closing line.
 
 **Q1 Yourself 60s** — "Senior full-stack, 5+ years, end to end: TS/Node, Laravel, React/Next, PostgreSQL, AI/LLM voice systems."
 → "Currently independent: schema→API→frontend→deploy→client all mine. Strongest ____, ____."
 → "Now want senior team role owning ____ long-term; this position matches ____." ⏱️60s
+> 🇧🇩 মানে: নিজের পরিচয় ৬০ সেকেন্ডে: senior full-stack, শেষে কেন এই চাকরি।
 **Q2 Yourself 90s** — Q1 + "On ____ owned ____, hard ____, result ____."
 → "On ____ built ____ incl. ____, learned ____. Style: clarify, trade-offs visible, small verified, document."
 → "Next ____; your product/team/stack matches ____. Happy to go deep any part." ⏱️90s
+> 🇧🇩 মানে: ৯০ সেকেন্ডে পরিচয়: কাজের উদাহরণসহ।
 **Q3 Hardest bug** — "Symptom ____ only under ____; hard because ____."
 → "Confirmed scope ____, what changed ____, hypotheses ____/____, tested logs/traces/repro one variable at a time. Root ____."
 → "Fix ____ + regression/alert ____. Lesson: narrow, never guess in prod." ⏱️2–3m
+> 🇧🇩 মানে: সবচেয়ে কঠিন bug: লক্ষণ, আন্দাজ পরীক্ষা, মূল কারণ, শিক্ষা।
 **Q4 Conflict** — "Disagreed with [PM/senior/client] on ____; their constraint was ____."
 → "Brought data/prototype/options ____; decided ____ because ____; documented."
 → "Result ____, relationship intact. Disagree ideas w/ evidence, then commit." ⏱️2m
+> 🇧🇩 মানে: মতের অমিল: ওদের সীমা, প্রমাণ, সিদ্ধান্ত, সম্পর্ক ঠিক রাখা।
 **Q5 Failure** — "I caused ____ by ____. Impact ____ for ____." (own sentence 1, no softener)
 → "Owned immediately, mitigated ____, root ____."
 → "Permanently added test/alert/checklist ____; habit now always ____; no recurrence ____." ⏱️2m
+> 🇧🇩 মানে: নিজের ভুল: প্রথম বাক্যেই স্বীকার, ক্ষতি থামানো, স্থায়ী ব্যবস্থা।
 **Q6 Ambiguity** — "Requirements unclear on ____; first clarified business goal ____."
 → "Wrote/shared assumptions, prototyped riskiest unknown in ____d, feedback, planned rest."
 → "Result ____, rework only ____. Assumptions visible early = cheap change." ⏱️2m
+> 🇧🇩 মানে: অস্পষ্ট requirement: ধারণা লিখে, সবচেয়ে ঝুঁকির অংশ আগে পরীক্ষা।
 **Q7 Mentoring** — "Mentored ____ on ____; asked questions in review, explained why, paired first ____."
 → "Wrote doc/checklist ____ so knowledge not only in my head."
 → "They later owned ____ independently. Mentoring = make myself less necessary." ⏱️2m
+> 🇧🇩 মানে: Mentoring: প্রশ্ন করে শেখানো, doc লেখা, ও নিজে পারা।
 **Q8 Saying no** — "Rarely flat no. I show trade-off: ____ by [date] if cut ____, or full by ____ — which matters more?"
 → "When ____ asked in ____d, breakdown showed ____; chose ____, documented."
 → "Result ____, no surprise miss. Silent yes failing later helps nobody." ⏱️90s
+> 🇧🇩 মানে: না বলা: সরাসরি না না বলে বিকল্প আর trade-off দেখানো।
 **Q9 Deadline** — "____d to ship ____ for ____; split must/nice with [PM/client]."
 → "Protected core/payment/data, deferred ____, daily updates; tests critical paths not cut."
 → "Core on ____, rest ____. Now estimate ranges+assumptions." ⏱️2m
+> 🇧🇩 মানে: Deadline: জরুরি অংশ রক্ষা, বাকি পরে, রোজ update।
 **Q10 Why leaving** — "Currently independent freelance/product; gained end-to-end ownership."
 → "Miss one product long-term, team, review, shared ownership."
 → "Moving toward team product senior role, not away from a problem." ⏱️60s
+> 🇧🇩 মানে: কেন ছাড়ছ: দলের সাথে দীর্ঘমেয়াদে এক product-এ কাজ করতে চাই।
 **Q11 Why us** — "Three reasons: product ____ serves ____, my ____ applies."
 → "Stack/challenge ____ matches strength+depth direction; scope owning ____ senior not tickets."
 → "Read ____; [specific detail] stood out. Applied selectively." ⏱️60–90s
+> 🇧🇩 মানে: কেন এই কোম্পানি: তিনটা নির্দিষ্ট কারণ।
 **Q12 Gap/freelance** — "After last team role, worked independently: freelance + products end to end."
 → "Incl. AI voice / multi-tenant SaaS built, launch paused business reasons. Ownership schema→deploy→client strengthened."
 → "Now intentionally team senior long-term. Judge work — defend architecture/code." ⏱️45–60s
+> 🇧🇩 মানে: Gap/freelance: স্বাধীনভাবে পুরো কাজ করেছি, এখন দলে ফিরতে চাই।
 **Q13 Why senior** — "Senior = ownership, judgment, multiplier; evidence each."
 → "Ownership req→prod alone ____; judgment trade-offs ____; multiplier reviews/docs/mentor ____."
 → "Surface risks early w/ options; no chasing for status." ⏱️90s
+> 🇧🇩 মানে: কেন senior: দায়িত্ব, বিচার, অন্যদের এগিয়ে দেওয়া, প্রমাণসহ।
 **Q14 Strengths** — "Ownership: ____ → team benefit ____."
 → "Calm prod debugging: ____. Clear non-technical communication: ____."
 → "Map directly your need ____." (2–3 max, proof each) ⏱️60s
+> 🇧🇩 মানে: শক্তির জায়গা: ২-৩টা, প্রতিটার প্রমাণ।
 **Q15 Weakness** — "Earlier dove solving before clarifying; rework on ____."
 → "Now assumptions written + riskiest unknown first, checklist actually used; rework dropped ____."
 → "Still watch under deadline pressure. System, not willpower." (only if true; swap true one) ⏱️60s
+> 🇧🇩 মানে: দুর্বলতা: সত্যিটা, আর ব্যবস্থা দিয়ে কীভাবে সামলাও।
 **Q16 Five years** — "Senior/lead owning significant product area, mentoring, architecture w/ business impact."
 → "Depth [system design/AI/____] + technical-influence leadership."
 → "Role like this w/ ____ path is right next step; grow with product/team." ⏱️45s
+> 🇧🇩 মানে: পাঁচ বছর পর: senior/lead, একটা বড় অংশের দায়িত্ব।
 **Q17 Proud project** — "[Project] solves ____ for ____; I owned ____ exactly."
 → "Architecture ____ because ____; alternative ____ rejected ____; hardest ____ solved ____."
 → "Status honest ____. Rebuilding today change ____. Two levels deep any part." ⏱️2–3m
+> 🇧🇩 মানে: গর্বের project: সমস্যা, তোমার অংশ, সিদ্ধান্ত, সৎ অবস্থা।
 **Q18 Pressure/incident** — "Fixed order pressure can't decide: confirm, mitigate, communicate, diagnose, fix, verify, prevent."
 → "Example ____: rollback/flag ____, update clock ____, metrics/logs root ____."
 → "Postmortem prevention; night pages rarer, not normal. Calm is process." ⏱️90s
+> 🇧🇩 মানে: চাপ/incident: নির্দিষ্ট ক্রম, শান্ত থাকা মানে পদ্ধতি।
 **Q19 Learn fast** — "Official docs, then small end-to-end slice CRUD+auth+deploy, not tutorials only."
 → "Map new ____ vs known ____; learned ____ building ____ in ____."
 → "Production: tests/errors/review before users. CV = defend or state real level." ⏱️60s
+> 🇧🇩 মানে: কাজের মান: test, review, CV-তে যা আছে তা রক্ষা করতে পারা।
 **Q20 Feedback** — "Review challenged design ____; first defensive, point ____ was right."
 → "Changed ____, added test ____."
 → "Now self-review PR, early design feedback cheaper. Code feedback ≠ worth." ⏱️90s
+> 🇧🇩 মানে: Code review-এ মতামত: নিজে আগে দেখা, তাড়াতাড়ি মত নেওয়া।
 **Q21 Logistics** — "Dhaka-based, open [onsite/hybrid per role]; remote stable setup, overlap ____, written daily updates."
 → "Joining availability exact ____; constraint ____ stated once."
 → "Won't overpromise date can't keep." ⏱️30s
+> 🇧🇩 মানে: কবে join করতে পারবা: রাখতে পারবা না এমন তারিখ বলবে না।
 **Q22 Expectation** — "Understand full scope/package first, compare fairly."
 → "Budgeted range for this senior position? Confirm alignment early, not waste time."
 → Silence; let them anchor. ⏱️30s
+> 🇧🇩 মানে: বর্তমান salary: চুপ থাকো, ওদের আগে সংখ্যা বলতে দাও।
 **Q23 Forced number** — "Senior full-stack Dhaka, scope [ownership/stack/domain], researched live roles."
 → "Total package ____–____ BDT/month depending bonuses/probation/review; stronger scope/growth open overall."
 → Silence. Do not lower against yourself. ⏱️30s
+> 🇧🇩 মানে: কত চাও: নিজের বিরুদ্ধে নিজে দাম কমাবে না।
 **Q24 Current salary** — "Independent/freelance varies by project, not fixed monthly comparator."
 → "Expectation range shared = market for this role/scope; discuss package structure."
 → "Price role+fit, not last project." ⏱️30s
+> 🇧🇩 মানে: Salary-র যুক্তি: পদের দাম, আগের project-এর না।
 **Q25 Probation** — "Clarify probation: length, salary during, becomes what on confirmation?"
 → "Written in offer letter? First review after joining when?"
 → "Comfortable probation; confirmation written = both clear." ⏱️30s
+> 🇧🇩 মানে: Probation: রাজি, তবে confirmation লিখিত থাকলে দুই পক্ষই পরিষ্কার।
 **Q26 Total package** — "Share full package: base, festival bonuses count/full-half, performance criteria,"
 → "PF/gratuity, leave, remote days, review cycle, notice."
 → "Evaluate yearly total+growth, decide quickly w/ full picture." ⏱️45s
+> 🇧🇩 মানে: Offer বিচার: বছরের মোট আর বৃদ্ধি দেখে দ্রুত সিদ্ধান্ত।
 **Q27 Competing offer** — (real only) "Transparent: final stages elsewhere, decide by ____."
 → "Your role preference because ____. Reach ____ total + written confirmation, accept+close others."
 → "Possible within budget?" ⏱️45s
+> 🇧🇩 মানে: অন্য offer আছে: budget-এর মধ্যে সম্ভব কিনা জিজ্ঞেস করো।
 **Q28 Counter** — "Thank you, genuinely excited [role/product], want join."
 → "Offer ____ below researched senior ____–____/target. Reach ____ [or confirmation ____ written+review ____m], accept promptly."
 → "Flexibility base/bonus/review bridge gap?" One ask, then silence. ⏱️60s
+> 🇧🇩 মানে: Counter-offer: একবারই চাও, তারপর চুপ।
 **Q29 Exploding offer** — "Thank you; decide responsibly need written full terms + review time."
 → "Confirm by [2–3 working days date]. If can't stay open tell me; can't sign unread."
 → "Good offer survives two days reading." ⏱️30s
+> 🇧🇩 মানে: তাড়াতাড়ি সিদ্ধান্তের চাপ: ভালো offer দুই দিন পড়ার সময় দেয়।
 **Q30 Written mismatch** — "Thank you written offer; noticed [term] differs discussion ____."
 → "Update to match so sign confidence?"
 → "Letter matches, ready sign." ⏱️30s
+> 🇧🇩 মানে: Offer letter: কথার সাথে মিললে সই করতে তৈরি।
 **Q31 Bond/flags** — "Service bond ____: share exact written duration, penalty calculation, original documents held?"
 → "Review carefully before deciding; clear terms protect both sides."
 → "Asking so can commit fully." ⏱️45s
+> 🇧🇩 মানে: Red flag নিয়ে প্রশ্ন: পুরোপুরি মন দিয়ে কাজ করতে চাই বলেই জিজ্ঞেস করছি।
 **Q32 Questions for us** — "Yes three: success six months? Biggest technical challenge now?"
 → "Growth to lead how here?" (+ tailored role/product/logistics by stage)
 → "Evaluating fit too; next move long-term." ⏱️45s
+> 🇧🇩 মানে: ওদের প্রশ্ন করা: আমিও যাচাই করছি, পরের পদক্ষেপ দীর্ঘমেয়াদি।
 **Q33 Close** — "Thank you; experience ____ maps need ____, genuinely interested."
 → "Next steps/timeline? Anything background clarify before decide?"
 → Thank, stop. No begging, no over-talk. ⏱️≤30s
+> 🇧🇩 মানে: শেষ করা: ধন্যবাদ দিয়ে থামো, অনুনয় না।
 
 ---
 ## 🗄️ 8. STORY-BANK WORKSHEET + STAR SCORECARD (fill once, reuse every interview)
+
+> 🇧🇩 সহজ বাংলায়: নিজের গল্প ভরার খাতা আর STAR scorecard। একবার ভরলে সব interview-তে চলবে।
 | Jar | S: system/problem/scale ____ | T: mine vs team | A: 3 decisions + why (X over Y) | R: outcome/status honest | Reflection habit |
 |---|---|---|---|---|---|
 | 1 Ownership | ____ | ____ | 1____ 2____ 3____ | ____ | since then ____ |
@@ -391,6 +458,8 @@ decide 2–3 working days · bands Dec2026 ads re-check weekly · bottom range�
 🔴 Red-pen check per story: invented metric? team claimed solo? blame/villain? launch claimed? apology/pity? If any yes, rewrite before use.
 
 ## 🔎 9. COMPANY-RESEARCH ONE-PAGER (per interview, 20 min, feeds Q11/Q32/close)
+
+> 🇧🇩 সহজ বাংলায়: Interview-এর আগে ২০ মিনিটে কোম্পানি সম্পর্কে জানার এক পৃষ্ঠা।
 | Field | Fill before interview |
 |---|---|
 | Product/customers/domain | ____ / ____ / ____ |
@@ -405,6 +474,8 @@ decide 2–3 working days · bands Dec2026 ads re-check weekly · bottom range�
 | Logistics | interview time/link/place ____ · joining exact ____ · documents ready ____ |
 
 ## 🧮 10. SALARY MATHS + DIALOGUE BRANCHES + OFFER SCORECARD
+
+> 🇧🇩 সহজ বাংলায়: বছরের মোট হিসাব আর offer তুলনা করার scorecard। আবেগের আগে ওজন ঠিক করো।
 ### Yearly maths (fill, no invented offer numbers)
 ```
 Yearly = base×12 + festival bonuses (count×amount) + performance bonus (expected, haircut if vague)
@@ -435,6 +506,8 @@ Walk-away test: yearly ____ ≥ household need ____ + risk buffer ____ ?  If no 
 | **Total** | **____** | **____** | decide + 2–3d, written first |
 
 ## 🪤 11. FOLLOW-UP PROBE DEFENCE (second question kills weak answers)
+
+> 🇧🇩 সহজ বাংলায়: দ্বিতীয় প্রশ্নেই দুর্বল উত্তর ধরা পড়ে; তার থেকে বাঁচার উপায়।
 | Probe | Defence move |
 |---|---|
 | "How exactly measured that?" | method+tool+window ____ or downgrade to honest range; never bluff precision |
@@ -449,6 +522,8 @@ Walk-away test: yearly ____ ≥ household need ____ + risk buffer ____ ?  If no 
 | Silence after answer | stop, breathe, let them probe; add nothing |
 
 ## 📅 12. 7-DAY PRACTICE PLAN + MOCK SCORECARD
+
+> 🇧🇩 সহজ বাংলায়: ৭ দিনের অনুশীলন পরিকল্পনা আর mock-এর scorecard।
 | Day | Drill (record, time) | Pass |
 |---|---|---|
 | 1 | Q1/Q2 intro ×5, Q12 gap, Q10/Q11 | 60/90/45s, honest anchors |
@@ -470,6 +545,8 @@ Walk-away test: yearly ____ ≥ household need ____ + risk buffer ____ ?  If no 
 
 ---
 ## 🧑‍⚖️ 13. WHO IS ACROSS THE TABLE — round types, same 33 Qs, different weighting
+
+> 🇧🇩 সহজ বাংলায়: কার সামনে বসছ তার উপর কোন প্রশ্নের ওজন বেশি: HR, manager, নাকি founder।
 | Round/person | Weights most | Lead with | Avoid |
 |---|---|---|---|
 | HR/recruiter screen | fit, logistics Q21, salary band Q22, gap Q12, notice | 60s intro, exact dates, ask budgeted range | deep tech monologue, low anchor |
@@ -481,6 +558,8 @@ Walk-away test: yearly ____ ≥ household need ____ + risk buffer ____ ?  If no 
 | Remote/video any | clarity, written follow-up, setup | camera eye-line, quiet, backup net/power plan, notes visible | reading script robotically, multitasking |
 
 ## 🗣️ 14. DELIVERY PHRASE BANK (simple English bridges — structure audible)
+
+> 🇧🇩 সহজ বাংলায়: সহজ English বাক্যাংশ, যাতে গঠনটা শোনা যায় আর আটকে না যাও।
 | Move | Say |
 |---|---|
 | Open story | "One example: on [system], [problem]. My responsibility was ____." |
@@ -497,6 +576,8 @@ Walk-away test: yearly ____ ≥ household need ____ + risk buffer ____ ?  If no 
 | Stop | closing line → silence. No "so yeah…" tail. |
 
 ## ✉️ 15. WRITTEN TEMPLATES (offer stage — short, calm, specific)
+
+> 🇧🇩 সহজ বাংলায়: লিখিত বার্তার ছাঁচ: ছোট, শান্ত, নির্দিষ্ট।
 ```
 COUNTER (email/message): "Thank you for offer [role]. Excited about [product/team].
  Package [____] is below researched senior range [____–____] for this scope and my target.
@@ -514,6 +595,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 ```
 
 ## 🔁 16. VARIANT QUESTIONS → MAP TO 33 (don't prepare 100 answers; route to prepared core)
+
+> 🇧🇩 সহজ বাংলায়: একই প্রশ্ন ঘুরিয়ে এলে কোন তৈরি উত্তরে ফেলবা তার মানচিত্র। ১০০টা উত্তর বানাতে হবে না।
 | Variant heard | Route | Kernel adjustment |
 |---|---|---|
 | "Walk me through your CV" | Q2 90s | chronological only as proof spine, end direction |
@@ -534,6 +617,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 | "Anything else?" | Q33 close | fit+interest+next step+hidden concern |
 
 ## 🎒 17. INTERVIEW-DAY CHECKLIST (logistics never steals the story)
+
+> 🇧🇩 সহজ বাংলায়: সেদিনের logistics: কাগজ, রাস্তা, সময়। গল্প যেন এসবে না আটকায়।
 - [ ] Company one-pager §9 done; Q11/Q32 tailored; salary range/walk-away written, live ads date ____
 - [ ] Intro 60/90 + 8 stories + salary scripts warmed aloud once, not crammed new
 - [ ] Exact joining/notice ____; location/link/timezone confirmed; arrive/join early buffer ____m
@@ -543,6 +628,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 - [ ] After: thank-you ≤24h specific detail; log Qs asked + weak spots; pipeline continues till signed
 
 ## 📈 18. SENIOR-SIGNAL EVIDENCE LEDGER (fill proof per signal; Q13/Q14 source)
+
+> 🇧🇩 সহজ বাংলায়: Senior হওয়ার প্রমাণের খাতা: কোন দাবির পেছনে কোন কাজ।
 | Signal | Proof 1 ____ | Proof 2 ____ | Metric/status honest ____ |
 |---|---|---|---|
 | 👑 Ownership | req→prod ____ | incident/client ____ | ____ |
@@ -554,6 +641,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 
 ---
 ## 🎯 19. REHEARSAL GRID — all 33 mapped to story jar, proof, timer (tick when recorded clean)
+
+> 🇧🇩 সহজ বাংলায়: ৩৩ প্রশ্ন কোন গল্পে, কত সময়ে বলবা তার তালিকা। রেকর্ড পরিষ্কার হলেই টিক।
 | # | Question | ⏱️ | Story/proof jar | My fill ____ | Recorded ✓ |
 |---|---|---|---|---|---|
 | 1 | Yourself 60s | 60s | intro | strengths ____/____ | ☐ |
@@ -591,6 +680,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 | 33 | Close | ≤30s | fit+next | hidden-concern Q | ☐ |
 
 ## 💸 20. SALARY SCENARIO PLAYBOOK (branch rehearsed before it happens)
+
+> 🇧🇩 সহজ বাংলায়: Salary আলোচনার নানা মোড় আগে থেকে অনুশীলন করা।
 | Scenario | Read | Move sequence | Walk line |
 |---|---|---|---|
 | Lowball far below range | budget mismatch or junior anchor test | thank→research gap→one counter Q28→flex basket→deadline | below walk-away after counter = decline §15 |
@@ -605,6 +696,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 | Counter accepted verbal | not done yet | updated written letter verify Q30→sign→close others | resign/close before signed 🔴 |
 
 ## 🚀 21. FIRST-90-DAYS ANSWER + PERFORMANCE LANGUAGE (senior close-the-loop)
+
+> 🇧🇩 সহজ বাংলায়: চাকরির প্রথম ৯০ দিনে কী করবা তার উত্তর।
 ```
 30 DAYS learn: product/users, codebase/architecture, team rituals, incident/on-call, success metrics.
   Deliver: setup+small verified fix, map risks/questions, meet stakeholders. No rewrite heroics.
@@ -621,6 +714,8 @@ TIMELINE CHECK (once, after their date): "Checking next steps for [role] after [
 | Promotion case | scope already operating at next level ____, multiplier proof, sponsor/manager alignment |
 
 ## 🧭 22. POSTURE REMINDERS (dignity operating system)
+
+> 🇧🇩 সহজ বাংলায়: মর্যাদা ধরে রাখার নিয়ম: নিজেকে ছোট করে কথা বলবে না।
 ```
 Calm > eager · factual > dramatic · forward > blame · specific > generic · written > verbal
 Range > single low · silence after ask/answer · exact date > hopeful date · proof > adjective
@@ -630,6 +725,8 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 
 ---
 ## 🗂️ 23. HR-FACTUAL RAPID BANK (30s each — direct, exact, stop)
+
+> 🇧🇩 সহজ বাংলায়: ছোট তথ্যের প্রশ্নে ৩০ সেকেন্ডে সোজা উত্তর দিয়ে থামো।
 | Asked | Answer shape |
 |---|---|
 | Notice/joining | "Available [exact date]; notice [____]; won't overpromise." |
@@ -644,6 +741,8 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 | Start equipment | "Laptop/setup provided or allowance ____?" clarify package basket |
 
 ## 🗓️ 24. NEGOTIATION TIMELINE (from first HR call to signed letter)
+
+> 🇧🇩 সহজ বাংলায়: প্রথম HR call থেকে সই করা চিঠি পর্যন্ত পুরো রাস্তা।
 | Stage | Do | Don't |
 |---|---|---|
 | HR screen | intro, logistics, ask budgeted range, note terms spoken | name low single, reveal walk-away/minimum |
@@ -656,6 +755,8 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 | Pre-joining | documents, equipment, first-week plan, 30/60/90 §21 | new salary renegotiation post-sign |
 
 ## 📝 25. STORY DETAIL PROMPTS (mine real memory; if blank, story not ready)
+
+> 🇧🇩 সহজ বাংলায়: নিজের স্মৃতি খুঁড়ে গল্পের detail বের করার প্রশ্ন। ফাঁকা থাকলে গল্প তৈরি না।
 | Prompt per jar | Fill |
 |---|---|
 | Date/company type/system (no confidential leak) | ____ |
@@ -670,6 +771,8 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 | 60s / 2m / deep-dive versions timed | ☐ / ☐ / ☐ |
 
 ## 🎓 26. COMMON HR TERMS PLAIN-ENGLISH (never nod at a term you can't price)
+
+> 🇧🇩 সহজ বাংলায়: HR-এর শব্দগুলো সহজ English-এ: যে শব্দের দাম বোঝো না তাতে মাথা নাড়বে না।
 | Term | Means | Price/check |
 |---|---|---|
 | probation/confirmation | trial period / permanent after | length, pay both, written criteria |
@@ -686,6 +789,8 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 | offer vs appointment letter | initial terms vs formal joining | both match verbal before sign |
 
 ## ✅ COVERAGE CHECKLIST (tick only practised aloud/recorded)
+
+> 🇧🇩 সহজ বাংলায়: জোরে বলে/রেকর্ড করে অনুশীলন হলেই টিক দাও।
 - [ ] Q1 60s + Q2 90s intro recorded, honest independent framing, 2 proofs ____/____, no invented claim
 - [ ] Story bank 8 jars filled real events; each STAR <3m Action-dominant, reflection line ready
 - [ ] Q3 bug Q4 conflict Q5 failure Q6 ambiguity Q7 mentor Q8 no Q9 deadline stories ready
@@ -700,3 +805,7 @@ Senior choosing fit: evaluate them while they evaluate you; pipeline alive till 
 - [ ] Story detail prompts §25 complete per jar; senior-signal ledger §18 proof in every cell claimed
 - [ ] Interview-day checklist §17 + company one-pager §9 ready per company; 30/60/90 answer §21 timed
 > 🏁 Exit: any of 33 Qs → 🎯test + 🧱structure + 🔵line + 🔴trap from memory; salary sequence ①–⑦ without naming low first.
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/behavioral-hr.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [real-world-scenarios](real-world-scenarios.md) · পরেরটা / Next: নেই (শেষ পোস্টার)

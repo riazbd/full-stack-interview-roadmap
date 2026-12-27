@@ -1,10 +1,33 @@
-# 🛂 API + Auth + Security — EXTREME DENSITY COCKPIT 🏠 Embassy Gate
+# API + Auth + Security: Visual Cockpit
 
-> **Source:** [topics/api-auth-security.md](../topics/api-auth-security.md) — 586 lines, **39 Qs, all encoded below** · Palace: **Embassy Gate**
-> **Legend:** 🟣 picture · 🔴 trap · 🟢 use · 🟡 careful · 🔵 say-it line · 🔢 number · ⚡ decision · 🛡️ defence
-> **Use:** ① 10-sec cockpit → ② anchor wall (39) → ③ mega-grids → ④ OWASP/attacks → ⑤ coverage. Assume every visitor hostile until validated.
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/api-auth-security.md) · [Glossary](../glossary-bangla.md) · Prev: [React + Next.js](react-nextjs.md) · Next: [System Design](system-design.md)
 
-## 👁️ 0. ONE-GLANCE COCKPIT — university + 10 yrs, 10 seconds
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** আগে 0 নম্বর cockpit আর 1 নম্বর anchor wall: API মানে চুক্তি, দুই পক্ষই নিয়ম মানে।
+> Authentication (তুমি কে) আর Authorization (তুমি কী করতে পারো) আলাদা রাখো, এই গুলিয়ে ফেলাই বড় trap।
+> ধরে নাও প্রতিটা input (বাইরে থেকে আসা ডেটা) শত্রু, যাচাই না করে বিশ্বাস করা যাবে না।
+> 🔴 trap, 🔵 বলার লাইন; OWASP grid আর drills শেষে আবার দেখো।
+
+> **Source:** [topics/api-auth-security.md](../topics/api-auth-security.md) - 586 lines, **39 Qs, all encoded below** · Palace: **Embassy Gate**
+> Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud
+
+**সূচি (Contents):**
+
+- [0. ONE-GLANCE COCKPIT: 10 seconds](#0-one-glance-cockpit-10-seconds)
+- [1. CONDENSED ANCHOR WALL: all 39 Qs in one screen](#1-condensed-anchor-wall-all-39-qs-in-one-screen)
+- [2. REST CONTRACT MEGA-GRIDS](#2-rest-contract-mega-grids)
+- [3. RELIABILITY: retries must not duplicate money](#3-reliability-retries-must-not-duplicate-money)
+- [4. AUTHENTICATION: who are you?](#4-authentication-who-are-you)
+- [5. AUTHORIZATION: what may you do? (every request, every object)](#5-authorization-what-may-you-do-every-request-every-object)
+- [6. OWASP TOP 10:2025 MEGA-GRID: attack / example / defence each](#6-owasp-top-102025-mega-grid-attack-example-defence-each)
+- [7. DEEP ATTACKS: mechanism → complete fix](#7-deep-attacks-mechanism-complete-fix)
+- [8. VALIDATION · SECRETS · HEADERS: boundary discipline](#8-validation-secrets-headers-boundary-discipline)
+- [9. DRILLS: answers encoded](#9-drills-answers-encoded)
+- [🔴 10. TRAP WALL](#10-trap-wall)
+- [🔵 11. INTERVIEW LINES BANK](#11-interview-lines-bank)
+- [12. COVERAGE CHECKLIST: 39/39 Qs encoded](#12-coverage-checklist-3939-qs-encoded)
+
+## 0. ONE-GLANCE COCKPIT: 10 seconds
+> 🇧🇩 সহজ বাংলায়: পুরো বিষয় এক নজরে: API চুক্তি, authentication পরিচয়, authorization অনুমতি, আর সব input শত্রু।
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════════════════════╗
@@ -48,51 +71,52 @@ flowchart TD
     CONTRACT --> REQ --> REL
 ```
 
-## ⚓ 1. CONDENSED ANCHOR WALL — all 39 Qs in one screen
+## 1. CONDENSED ANCHOR WALL: all 39 Qs in one screen
+> 🇧🇩 সহজ বাংলায়: 39টা প্রশ্নের উত্তর এক পর্দায় ছোট করে; বিস্তারিত পরের section-গুলোতে।
 
-| # | Q | ⚓ Anchor | 🔴 Kill-trap |
+| # | Q | Anchor | 🔴 Kill-trap |
 |---|---|---|---|
-|1|REST resources|📚 plural nouns, verbs=methods, stateless, nest≤2, action=sub-POST|verbs in URL, GET delete, POST-everything "RESTful"|
-|2|Methods|🛡️ safe/idempotent/cacheable matrix §2.2|DELETE 404 2nd time ≠ non-idempotent (state!)|
-|3|Status codes|🚦 201/202/204 · 401 who? 403 may-not · 409/422/429|200 `{success:false}`; 500 validation|
-|4|Error envelope|✉️ code+safe message+fields+request_id everywhere|SQL/stack/path leak; branch on message text|
-|5|Pagination|📄 offset=page-numbers, cursor=feed/scale; cap+unique order|no ORDER BY; per_page=100000; COUNT always|
-|6|Filter/sort/search|🎛️ allowlist fields, bind values, index combos; LIKE% no index|ORDER BY `${input}` identifier injection|
-|7|Versioning|🔢 additive free, breaking=/v2+deprecation sunset|rename field breaks mobile in wild|
-|8|OpenAPI|📐 spec→docs/types/mocks/contract tests; runtime still validates|hand docs lie; spec alone protects|
-|9|Idempotency|🔑 same key retry→stored result, unique constraint race guard|new key/retry; check-then-insert race|
-|10|Rate limit|🪣 token bucket Redis by user/key/IP, 429+Retry-After|in-memory/instance; IP-only NAT punishment|
-|11|Webhooks|🪝 HMAC raw body, timestamp, dedupe event-id, ack-fast queue|verify after re-serialize; sync process timeout storm|
-|12|Retry/timeout|⏱️ timeout all, retry idempotent only, backoff+jitter, breaker|retry 4xx; retry in DB txn holding locks|
-|13|Session vs JWT|🎫 revoke-instant state vs stateless expiry-bound; payload public|JWT modern=secure; localStorage JWT; long JWT session|
-|14|Refresh rotation|🔄 rotate every use, hashed store, reuse→revoke family|never-expire refresh=permanent password|
-|15|Cookie flags|🍪 HttpOnly XSS-read · Secure HTTPS · SameSite CSRF|HttpOnly prevents XSS itself (only reading)|
-|16|OAuth/PKCE/OIDC|🤝 OAuth access, OIDC id_token identity, PKCE public client|OAuth=login; implicit/password grant; open redirect|
-|17|API keys|🗝️ entropy, shown once, hashed, scoped, rotate, audit|global key; plaintext; URL/frontend key|
-|18|Passwords|🧂 Argon2id/bcrypt salt+slow, generic error, MFA, reset hashed|MD5/SHA256; encryption; email password|
-|19|RBAC/ABAC/IDOR|🚪 role+context+object; tenant from token scoped query|hidden button=authZ; trust tenant_id input|
-|20|Multi-tenancy|🏢 scope query/cache/file/job/index; RLS net; negative tests|scope reads not export/aggregate/update|
-|21|A01 Access control|👑 #1 deny-default object checks (+SSRF in 2025)|frontend-only check|
-|22|A02 Misconfig|⚙️ debug off, headers, private storage, least privilege|open bucket/.env; fix-before-launch no owner|
-|23|A03 Supply chain|📦 lockfile, scan CI, review deps, SBOM, CI least-priv|floating latest prod; ignore audit|
-|24|A04 Crypto failures|🔐 TLS, Argon2id, AES-GCM managed keys, store less|Base64=encryption; home-made crypto|
-|25|A05 Injection|💉 input=data: bind, encode, allowlist structure|hand-escape quotes; WAF as fix|
-|26|A06 Insecure design|🏗️ threat-model, server decides price/limits/approval|perfect code, flawed design; client total|
-|27|A07 Auth failures|🔓 throttle+MFA+breach-screen+session lifecycle|session in URL; no rotate on login (fixation)|
-|28|A08 Integrity|🧾 verify signatures/SRI, schema-validate imports, protect CI|unserialize/pickle user input; unsigned update|
-|29|A09 Logging/alerting|📹 audit who/what/before-after, alert anomaly, off-box|log passwords/tokens; logs only on owned box|
-|30|A10 Exceptional|💥 fail closed, transact, generic errors, test failure paths|catch{return true} permission; swallow|
-|31|SQLi deep|💉 bound params, identifier allowlist, least-priv DB|ORM saves raw interpolation (it doesn't)|
-|32|XSS deep|🎭 stored/reflected/DOM; escape+DOMPurify+CSP+HttpOnly|sanitize input only; admins trusted|
-|33|CSRF deep|🪤 cookie-riding forged POST; SameSite+token+Origin; CORS≠|CORS prevents CSRF (simple form no preflight)|
-|34|SSRF deep|🪞 server as internal proxy; https allowlist, block private IP hops|block "localhost" string only; DNS rebinding|
-|35|File upload|📎 magic bytes, rename, outside webroot, signed serve, scan|trust extension/MIME client claims|
-|36|Validation|✅ allowlist boundary type/range/enum, 422, DB backstop|frontend only; JSON type confusion|
-|37|Mass assignment|🎁 DTO/fillable allowlist; role/tenant/balance server-set|`$guarded=[]`; create(request.all)|
-|38|Secrets|🤫 manager inject, per-env, rotate-first-if-leaked, scan CI|NEXT_PUBLIC secret; delete commit=fix|
-|39|Headers/transport|🧱 HTTPS HSTS CSP nosniff referrer frame-ancestors TLS1.2+|mixed content HTTP assets|
+|1|REST resources| plural nouns, verbs=methods, stateless, nest≤2, action=sub-POST|verbs in URL, GET delete, POST-everything "RESTful"|
+|2|Methods| safe/idempotent/cacheable matrix §2.2|DELETE 404 2nd time ≠ non-idempotent (state!)|
+|3|Status codes| 201/202/204 · 401 who? 403 may-not · 409/422/429|200 `{success:false}`; 500 validation|
+|4|Error envelope| code+safe message+fields+request_id everywhere|SQL/stack/path leak; branch on message text|
+|5|Pagination| offset=page-numbers, cursor=feed/scale; cap+unique order|no ORDER BY; per_page=100000; COUNT always|
+|6|Filter/sort/search| allowlist fields, bind values, index combos; LIKE% no index|ORDER BY `${input}` identifier injection|
+|7|Versioning| additive free, breaking=/v2+deprecation sunset|rename field breaks mobile in wild|
+|8|OpenAPI| spec→docs/types/mocks/contract tests; runtime still validates|hand docs lie; spec alone protects|
+|9|Idempotency| same key retry→stored result, unique constraint race guard|new key/retry; check-then-insert race|
+|10|Rate limit| token bucket Redis by user/key/IP, 429+Retry-After|in-memory/instance; IP-only NAT punishment|
+|11|Webhooks| HMAC raw body, timestamp, dedupe event-id, ack-fast queue|verify after re-serialize; sync process timeout storm|
+|12|Retry/timeout|timeout all, retry idempotent only, backoff+jitter, breaker|retry 4xx; retry in DB txn holding locks|
+|13|Session vs JWT| revoke-instant state vs stateless expiry-bound; payload public|JWT modern=secure; localStorage JWT; long JWT session|
+|14|Refresh rotation| rotate every use, hashed store, reuse→revoke family|never-expire refresh=permanent password|
+|15|Cookie flags| HttpOnly XSS-read · Secure HTTPS · SameSite CSRF|HttpOnly prevents XSS itself (only reading)|
+|16|OAuth/PKCE/OIDC| OAuth access, OIDC id_token identity, PKCE public client|OAuth=login; implicit/password grant; open redirect|
+|17|API keys| entropy, shown once, hashed, scoped, rotate, audit|global key; plaintext; URL/frontend key|
+|18|Passwords| Argon2id/bcrypt salt+slow, generic error, MFA, reset hashed|MD5/SHA256; encryption; email password|
+|19|RBAC/ABAC/IDOR| role+context+object; tenant from token scoped query|hidden button=authZ; trust tenant_id input|
+|20|Multi-tenancy| scope query/cache/file/job/index; RLS net; negative tests|scope reads not export/aggregate/update|
+|21|A01 Access control| #1 deny-default object checks (+SSRF in 2025)|frontend-only check|
+|22|A02 Misconfig| debug off, headers, private storage, least privilege|open bucket/.env; fix-before-launch no owner|
+|23|A03 Supply chain| lockfile, scan CI, review deps, SBOM, CI least-priv|floating latest prod; ignore audit|
+|24|A04 Crypto failures| TLS, Argon2id, AES-GCM managed keys, store less|Base64=encryption; home-made crypto|
+|25|A05 Injection| input=data: bind, encode, allowlist structure|hand-escape quotes; WAF as fix|
+|26|A06 Insecure design| threat-model, server decides price/limits/approval|perfect code, flawed design; client total|
+|27|A07 Auth failures| throttle+MFA+breach-screen+session lifecycle|session in URL; no rotate on login (fixation)|
+|28|A08 Integrity| verify signatures/SRI, schema-validate imports, protect CI|unserialize/pickle user input; unsigned update|
+|29|A09 Logging/alerting| audit who/what/before-after, alert anomaly, off-box|log passwords/tokens; logs only on owned box|
+|30|A10 Exceptional| fail closed, transact, generic errors, test failure paths|catch{return true} permission; swallow|
+|31|SQLi deep| bound params, identifier allowlist, least-priv DB|ORM saves raw interpolation (it doesn't)|
+|32|XSS deep| stored/reflected/DOM; escape+DOMPurify+CSP+HttpOnly|sanitize input only; admins trusted|
+|33|CSRF deep| cookie-riding forged POST; SameSite+token+Origin; CORS≠|CORS prevents CSRF (simple form no preflight)|
+|34|SSRF deep| server as internal proxy; https allowlist, block private IP hops|block "localhost" string only; DNS rebinding|
+|35|File upload| magic bytes, rename, outside webroot, signed serve, scan|trust extension/MIME client claims|
+|36|Validation| allowlist boundary type/range/enum, 422, DB backstop|frontend only; JSON type confusion|
+|37|Mass assignment| DTO/fillable allowlist; role/tenant/balance server-set|`$guarded=[]`; create(request.all)|
+|38|Secrets| manager inject, per-env, rotate-first-if-leaked, scan CI|NEXT_PUBLIC secret; delete commit=fix|
+|39|Headers/transport| HTTPS HSTS CSP nosniff referrer frame-ancestors TLS1.2+|mixed content HTTP assets|
 
-### 🔢 Numbers bank
+### Numbers bank
 
 | Number | Meaning | Number | Meaning |
 |---|---|---|---|
@@ -105,9 +129,10 @@ flowchart TD
 
 ---
 
-## 📜 2. REST CONTRACT MEGA-GRIDS
+## 2. REST CONTRACT MEGA-GRIDS
+> 🇧🇩 সহজ বাংলায়: REST চুক্তির নিয়ম: noun দিয়ে ঠিকানা, verb দিয়ে কাজ, ঠিক status code, একই আকারের error।
 
-### 2.1 Resources — nouns, verbs, stateless
+### 2.1 Resources: nouns, verbs, stateless
 
 ```text
 GET /orders · POST /orders · GET /orders/42 · PATCH /orders/42 · DELETE /orders/42
@@ -119,36 +144,36 @@ Rules: plural lowercase hyphens · nest ≤2 (deeper → query filters) · state
 ⚡ REST CRUD public/partner/internal · GraphQL flexible nested reads · gRPC internal fast
    RPC action (cancel/approve/refund) = sub-resource POST, don't force fake CRUD
 ```
-🔵 *"Nouns as resources, standard verbs, stateless — predictable/cacheable; actions sub-POST."*
+🔵 *"Nouns as resources, standard verbs, stateless - predictable/cacheable; actions sub-POST."*
 
-### 2.2 Methods matrix — safe / idempotent / cacheable (from memory)
+### 2.2 Methods matrix: safe / idempotent / cacheable (from memory)
 
 | Method | Use | Safe (no side-effect) | Idempotent (N×=1× state) | Cacheable | Body | Retry blind? |
 |---|---|---|---|---|---|---|
-|GET|read|✅|✅|✅ mainly|no|✅|
-|HEAD|headers only|✅|✅|✅|no|✅|
-|OPTIONS|capabilities/CORS preflight|✅|✅|—|no|✅|
-|POST|create/action|❌|❌ **double-charge** 🟡 key it|❌ generally|yes|❌ w/o key|
-|PUT|replace whole (client URL=create-or-replace)|❌|✅|❌|yes|✅|
-|PATCH|partial set-fields|❌|🟡 set status=paid ✅ / increment ❌|❌|yes|design set, not ops|
-|DELETE|delete|❌|✅ ends deleted (2nd 404 OK)|❌|rarely|✅|
+|GET|read||| mainly|no||
+|HEAD|headers only||||no||
+|OPTIONS|capabilities/CORS preflight|||-|no||
+|POST|create/action|| **double-charge** 🟡 key it| generally|yes| w/o key|
+|PUT|replace whole (client URL=create-or-replace)||||yes||
+|PATCH|partial set-fields||🟡 set status=paid / increment ||yes|design set, not ops|
+|DELETE|delete|| ends deleted (2nd 404 OK)||rarely||
 
-Why promises matter: browsers/proxies/CDN/retry/crawler/prefetch trust them — GET-that-deletes eventually fires.
-🔵 *"GET safe+cacheable, PUT/DELETE idempotent, POST neither — key its retries."*
+Why promises matter: browsers/proxies/CDN/retry/crawler/prefetch trust them - GET-that-deletes eventually fires.
+🔵 *"GET safe+cacheable, PUT/DELETE idempotent, POST neither - key its retries."*
 
-### 2.3 Status codes — every code used, when, retry?
+### 2.3 Status codes: every code used, when, retry?
 
 | Code | When exactly | Client action | Example |
 |---|---|---|---|
 |**200** OK|read/update success w/ body|use body|GET/PATCH order|
 |**201** Created|resource created + `Location` header|use new id|POST /orders|
 |**202** Accepted|async job queued, not done|poll/webhook|export/report generation|
-|**204** No Content|delete/update success, no body|—|DELETE /orders/42|
+|**204** No Content|delete/update success, no body|-|DELETE /orders/42|
 |301/302/307/308|redirect (permanent/temp, 307/308 keep method)|follow|moved resource, trailing slash|
 |**400** Bad Request|malformed syntax/unparseable|fix, don't retry same|broken JSON|
-|**401** Unauthorized|not authenticated: no/invalid/expired creds — *who are you?*|login/refresh token|expired JWT → refresh|
-|**403** Forbidden|authenticated, not allowed — *may not*|don't retry, request access|cashier→admin report|
-|**404** Not Found|missing OR hidden anti-enumeration|—|other tenant invoice (don't confirm)|
+|**401** Unauthorized|not authenticated: no/invalid/expired creds - *who are you?*|login/refresh token|expired JWT → refresh|
+|**403** Forbidden|authenticated, not allowed - *may not*|don't retry, request access|cashier→admin report|
+|**404** Not Found|missing OR hidden anti-enumeration|-|other tenant invoice (don't confirm)|
 |**405/406/415**|method/media-type not allowed|fix request|PUT on read-only; wrong Content-Type|
 |**409** Conflict|duplicate/state conflict|resolve state|SKU exists, already approved, idem in-progress|
 |**422** Unprocessable|semantic validation failed, fields map|show field errors|email taken, qty<1|
@@ -158,7 +183,7 @@ Why promises matter: browsers/proxies/CDN/retry/crawler/prefetch trust them — 
 Rules: 2xx success · 3xx redirect · 4xx your fault don't retry unchanged · 5xx our fault retry may work. Never 200-error, never 500-validation, 404-vs-403 = security choice private resources.
 🔵 *"201 created, 202 async, 401 unauthenticated, 403 unauthorized, 409 conflict, 422 validation, 429+Retry-After."*
 
-### 2.4 Error envelope ✉️ one shape, all endpoints
+### 2.4 Error envelope one shape, all endpoints
 
 ```json
 {"error":{"code":"VALIDATION_FAILED","message":"Please fix the highlighted fields.",
@@ -173,21 +198,21 @@ Rules: 2xx success · 3xx redirect · 4xx your fault don't retry unchanged · 5x
 |`request_id`|support → exact server log line (full detail server-side)|
 🔵 *"One envelope: code, safe message, fields, request_id; details logged, never leaked."*
 
-### 2.5 Pagination 📄 offset vs cursor
+### 2.5 Pagination offset vs cursor
 
-|  | Offset `?page=3&per_page=20` | Cursor/keyset `?cursor=…&limit=20` |
+| | Offset `?page=3&per_page=20` | Cursor/keyset `?cursor=…&limit=20` |
 |---|---|---|
 |SQL|`LIMIT 20 OFFSET 40`| `WHERE (created_at,id)<(:t,:id) ORDER BY created_at DESC,id DESC LIMIT 21`|
-|Deep page|slow: DB scans skipped rows|index-fast any depth ✅|
-|Inserts between|shift → duplicates/missing|stable ✅|
-|Jump page 37|✅ + total/pages|❌ no random access|
+|Deep page|slow: DB scans skipped rows|index-fast any depth |
+|Inserts between|shift → duplicates/missing|stable |
+|Jump page 37| + total/pages| no random access|
 |Total count|needed, COUNT expensive huge table|skip; `has_next` via fetch limit+1|
 |Response|`data,total,page,per_page`|`data,next_cursor,has_next`|
 |🟢|ERP admin grid "5 of 40"|feed, infinite scroll, sync/export, scale; txn history|
 Both: cap limit (max 100), ORDER BY unique tiebreaker `id` or pages shuffle, matching composite index.
-🔵 *"Offset page-numbers, cursor feeds/scale index-fast stable — capped, unique order."*
+🔵 *"Offset page-numbers, cursor feeds/scale index-fast stable - capped, unique order."*
 
-### 2.6 Filtering/sorting/search 🎛️ · Versioning 🔢 · OpenAPI 📐
+### 2.6 Filtering/sorting/search · Versioning · OpenAPI
 
 ```text
 GET /orders?status=paid&branch_id=3&sort=-created_at&q=rahim
@@ -203,16 +228,17 @@ Search: LIKE '%q%' no normal index → full-text/trigram/engine at scale
 |Breaking: remove/rename/type/meaning/stricter|yes `/v1→/v2` URI (visible/cacheable/routing; header alt cleaner, harder test/cache)|announce, Deprecation/Sunset headers, monitor, migrate, remove|
 |Rename total_amount→total|add total, keep old deprecated, remove v2|mobile/partner can't force-update|
 |Internal one client deploy-together|evolve faster|still no silent breaking; share logic, version contract only, don't copy codebase|
-OpenAPI: spec endpoints/schemas/errors → generated docs, TS types, SDK, mocks, contract tests; web+mobile+partner build vs mock while backend pending. Runtime Zod/FormRequest enforces — spec alone no protection. Tiny internal: shared TS types+tests may suffice.
+OpenAPI: spec endpoints/schemas/errors → generated docs, TS types, SDK, mocks, contract tests; web+mobile+partner build vs mock while backend pending. Runtime Zod/FormRequest enforces - spec alone no protection. Tiny internal: shared TS types+tests may suffice.
 🔵 Filter: *"Allowlist + validated values + indexes; never raw input into SQL structure."*
 🔵 Version: *"Additive no bump; breaking new URI + deprecation window."*
 🔵 OpenAPI: *"Contract generates docs/types/mocks/tests; runtime validation enforces."*
 
 ---
 
-## ♻️ 3. RELIABILITY — retries must not duplicate money
+## 3. RELIABILITY: retries must not duplicate money
+> 🇧🇩 সহজ বাংলায়: Reliability মানে ব্যর্থ হলেও ক্ষতি না: retry-তে টাকা দুইবার কাটবে না, চাপ বাড়লে rate limit থামাবে।
 
-### 3.1 Idempotency keys 🔑 sequence
+### 3.1 Idempotency keys sequence
 
 ```mermaid
 sequenceDiagram
@@ -239,13 +265,13 @@ Why: server processed, response lost, client MUST retry → without key duplicat
 🔵 *"Unique key per intended operation, stored result under unique constraint, retry returns original."*
 Drill double-charge layers: key+unique → txn+unique payment reference backstop → reconciliation job detects duplicates.
 
-### 3.2 Rate limiting 🪣 algorithms compared
+### 3.2 Rate limiting algorithms compared
 
 | Algorithm | How | Burst behaviour | Use |
 |---|---|---|---|
 |Fixed window|count per clock window (100/min)|boundary burst 2× (end+start)|simple quotas|
 |Sliding window|rolling window weighted/log|smoother, costlier|fairer limits|
-|**Token bucket** ⭐|bucket N tokens, refill r/sec, request costs 1|burst to bucket size, steady avg r|most common API/login|
+|**Token bucket**|bucket N tokens, refill r/sec, request costs 1|burst to bucket size, steady avg r|most common API/login|
 |Leaky bucket|queue drains fixed rate|smooth output, adds latency|downstream protection|
 
 ```text
@@ -259,7 +285,7 @@ Place: gateway/middleware general · app business per-tenant quota
 ```
 🔵 *"Token bucket Redis by user/key, strict auth/expensive, 429+Retry-After."*
 
-### 3.3 Webhooks 🪝 send + receive
+### 3.3 Webhooks send + receive
 
 ```mermaid
 sequenceDiagram
@@ -277,9 +303,9 @@ sequenceDiagram
 ```
 🔴 Verify after JSON parse/re-stringify (bytes change → fail → dev disables verify) · trust payload amount/status for money · sync processing timeout → retry storm · fake "payment.succeeded" POST w/o signature.
 Receiver checklist order: raw→HMAC→timestamp→dedupe→schema→re-verify amount→idempotent txn→ack fast→audit.
-🔵 *"HMAC raw body, stale-timestamp reject, dedupe id, ack fast queue — at-least-once so idempotent."*
+🔵 *"HMAC raw body, stale-timestamp reject, dedupe id, ack fast queue - at-least-once so idempotent."*
 
-### 3.4 Timeouts / retries / breaker ⏱️
+### 3.4 Timeouts / retries / breaker ⏱
 
 | Rule | Detail |
 |---|---|
@@ -293,31 +319,32 @@ Scenario: SMS provider slow → timeout+breaker, order fast, SMS queued later no
 
 ---
 
-## 🔐 4. AUTHENTICATION — who are you?
+## 4. AUTHENTICATION: who are you?
+> 🇧🇩 সহজ বাংলায়: Authentication মানে তুমি কে তা প্রমাণ: session, JWT, cookie, OAuth, password-এর নিয়ম।
 
 ### 4.1 Auth options mega-comparison: storage / expiry / revocation
 
-|  | Session cookie | JWT access | JWT+rotating refresh ⭐ | OAuth2/OIDC | API key |
+| | Session cookie | JWT access | JWT+rotating refresh | OAuth2/OIDC | API key |
 |---|---|---|---|---|---|
 |Who|web human same-site|API/mobile/service|mobile/SPA/API human|delegated/social/SSO/machine|partner server/machine|
 |Credential|random session id cookie|signed `header.payload.signature`|access JWT + refresh opaque/JWT|access+id+refresh tokens|long random secret header|
-|Stored client|HttpOnly cookie id only|token (cookie/memory; ❌localStorage)|access short, refresh HttpOnly/secure storage|provider/app session after|server env/secret manager|
+|Stored client|HttpOnly cookie id only|token (cookie/memory; localStorage)|access short, refresh HttpOnly/secure storage|provider/app session after|server env/secret manager|
 |Stored server|session record Redis/DB|nothing (verify signature)|refresh HASH + family, access stateless|provider; app own session|key HASH + scope/last-used|
-|Payload readable|id meaningless|⚠️ anyone reads claims, signed≠encrypted|access claims public|id_token claims verified|no payload|
+|Payload readable|id meaningless| anyone reads claims, signed≠encrypted|access claims public|id_token claims verified|no payload|
 |Expiry|server-controlled idle/absolute|exp claim 5–60m (15m typ)|access 15m, refresh days + absolute max|access short, refresh policy|long + rotation overlap|
-|**Revocation**|✅ instant delete record|❌ until expiry (denylist=state back)|✅ revoke refresh family; access dies ≤15m|revoke refresh/provider|✅ instant per key|
-|Logout everywhere|✅|❌|✅ family revoke|provider+app|n/a rotate|
+|**Revocation**| instant delete record| until expiry (denylist=state back)| revoke refresh family; access dies ≤15m|revoke refresh/provider| instant per key|
+|Logout everywhere||| family revoke|provider+app|n/a rotate|
 |Scale|shared session store|any server verifies|hybrid|provider scales|lookup hash|
 |Per-request size|small id|larger token|access token|access token|key header|
 |CSRF|yes → SameSite+token|header Bearer largely immune; cookie JWT needs CSRF|cookie refresh needs care|state param|header, immune-ish|
-|XSS theft|HttpOnly blocks read|localStorage stolen 🔴|HttpOnly refresh blocks|—|never in browser 🔴|
+|XSS theft|HttpOnly blocks read|localStorage stolen 🔴|HttpOnly refresh blocks|-|never in browser 🔴|
 |Best|monolith web ERP (Sanctum SPA cookie)|short API calls|mobile+public API|Google login, Drive access, M2M client-creds|partner read orders scoped|
 |🔴|session id URL|7-day JWT, sensitive payload, own crypto, skip iss/aud/exp|refresh in JSON→localStorage|access token as identity proof|global/plaintext/URL/frontend key|
 
-Senior design sentence: short access + revocable rotating refresh, OR plain sessions web monolith — simpler is senior. Banned staff: session ends now; 7-day JWT wouldn't.
-🔵 *"Sessions instant revoke w/ state; JWT stateless unrevocable to expiry — short access+rotating refresh or sessions."*
+Senior design sentence: short access + revocable rotating refresh, OR plain sessions web monolith - simpler is senior. Banned staff: session ends now; 7-day JWT wouldn't.
+🔵 *"Sessions instant revoke w/ state; JWT stateless unrevocable to expiry - short access+rotating refresh or sessions."*
 
-### 4.2 Refresh rotation 🔄 + reuse detection
+### 4.2 Refresh rotation + reuse detection
 
 ```text
 Login → access 15m + refresh A (hashed server, family id, HttpOnly/secure storage)
@@ -326,9 +353,9 @@ Replay A (attacker) → REUSE = theft signal → revoke WHOLE family A,B,… →
 Bind device/session where practical · absolute max lifetime despite rotation
 Public clients SPA/mobile rotate · confidential server → client credentials instead
 ```
-🔵 *"Rotate every use, hashed store; replay old revokes family — reuse means theft."*
+🔵 *"Rotate every use, hashed store; replay old revokes family - reuse means theft."*
 
-### 4.3 Cookie flags 🍪
+### 4.3 Cookie flags
 
 ```text
 Set-Cookie: session=…; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800
@@ -340,10 +367,10 @@ __Host- prefix = Secure + Path=/ + no Domain enforced
 |Secure|HTTP sniffing|HTTPS only always|
 |SameSite|CSRF cross-site cookie sending|Strict never cross-site · **Lax** top-level GET nav (default) · None always+Secure (embed only, CSRF token mandatory)|
 |Path/Domain/Expires|scope/lifetime|narrow Domain|
-SameSite mitigates CSRF, keep token defence-in-depth sensitive/None. XSS in comment widget can't read HttpOnly session — fix XSS anyway.
+SameSite mitigates CSRF, keep token defence-in-depth sensitive/None. XSS in comment widget can't read HttpOnly session - fix XSS anyway.
 🔵 *"HttpOnly anti-XSS-read, Secure HTTPS, SameSite Lax/Strict anti-CSRF + token layer."*
 
-### 4.4 OAuth 2.0 + PKCE + OIDC 🤝 flow
+### 4.4 OAuth 2.0 + PKCE + OIDC flow
 
 ```mermaid
 sequenceDiagram
@@ -369,7 +396,7 @@ sequenceDiagram
 |Validate|exact redirect_uri allowlist, state, nonce, sig/iss/aud/exp|open redirect, missing state|
 🔵 *"OAuth delegates access, OIDC id_token identity, PKCE protects code flow public clients."*
 
-### 4.5 API keys 🗝️ + Passwords 🧂
+### 4.5 API keys + Passwords
 
 | API key lifecycle | Rule |
 |---|---|
@@ -380,7 +407,7 @@ sequenceDiagram
 |Never|URL query (logs), frontend/mobile (extractable→user auth), one global key|
 | Password defence | Rule |
 |---|---|
-|Hash|**Argon2id ⭐ / bcrypt**, unique salt/password, tuned slow cost; store hash+salt+params; library constant-time verify; rehash on login if params ↑|
+|Hash|**Argon2id / bcrypt**, unique salt/password, tuned slow cost; store hash+salt+params; library constant-time verify; rehash on login if params ↑|
 |Never|MD5/SHA-256 fast, encryption reversible, plaintext, global pepper only|
 |Login|generic "invalid email or password", rate+progressive delay/lockout account+IP, breached-password screen|
 |MFA|TOTP/WebAuthn/passkeys sensitive accounts|
@@ -391,7 +418,8 @@ sequenceDiagram
 
 ---
 
-## 🚪 5. AUTHORIZATION — what may you do? (every request, every object)
+## 5. AUTHORIZATION: what may you do? (every request, every object)
+> 🇧🇩 সহজ বাংলায়: Authorization মানে তুমি কী করতে পারো: প্রতি অনুরোধে, প্রতি object-এ যাচাই, UI লুকানো নিরাপত্তা না।
 
 ### 5.1 RBAC vs ABAC vs object-level / IDOR
 
@@ -408,9 +436,9 @@ if(!invoice) return notFound();               // 404 don't confirm existence
 // tenant from TOKEN never body · policy layer Laravel Policies/Node fns · deny-default new endpoints
 ```
 Pure RBAC ERP → role explosion manager-branch-A/B → role+branch attribute. Check list AND export/delete/API/GraphQL fields. Negative tests: B tries A id → denied.
-🔵 *"RBAC capability, ABAC context, object check tenant-from-token — UI hiding never authZ."*
+🔵 *"RBAC capability, ABAC context, object check tenant-from-token - UI hiding never authZ."*
 
-### 5.2 Multi-tenancy 🏢 isolation everywhere
+### 5.2 Multi-tenancy isolation everywhere
 
 ```text
 Tenant identity: token/subdomain resolved server-side, NEVER client tenant_id
@@ -424,22 +452,23 @@ Incident: export job unscoped mixed 2 companies sales → RLS+scoped repos+test 
 
 ---
 
-## 🦹 6. OWASP TOP 10:2025 MEGA-GRID — attack / example / defence each
+## 6. OWASP TOP 10:2025 MEGA-GRID: attack / example / defence each
+> 🇧🇩 সহজ বাংলায়: OWASP Top 10: সবচেয়ে বড় দশটা নিরাপত্তা ঝুঁকি, আক্রমণ আর প্রতিরক্ষা পাশাপাশি।
 
 > Answer format: name → concrete example → fix in your stack. 10 seconds each (Drill 7).
 
-| # | Risk | ⚔️ Attack / example | 🛡️ Defence (stack-ready) | 🔵 One-liner |
+| # | Risk | Attack / example | Defence (stack-ready) | 🔵 One-liner |
 |---|---|---|---|---|
 |**A01**|Broken Access Control (incl IDOR, SSRF 2025)|invoice id tamper → other company invoice; cashier calls admin endpoint; export unscoped|deny-default, policy endpoint+object, tenant/owner scoped query→404, no directory listing, log/alert denial spikes; SSRF §7.4|object check, ownership from token|
 |**A02**|Security Misconfiguration|debug on, verbose errors, default creds, public S3 bucket, `.env`/backup web-accessible, open ports|hardened env config as code, debug off prod, generic errors, headers CSP/HSTS/nosniff/frame, private storage signed URLs, least-priv IAM, CI scan checklist|hardened reviewed config, private default|
-|**A03**|Software Supply Chain ⭐2025|compromised minor package update, typosquat name, malicious install script, poisoned CI|lockfiles committed, Dependabot/Snyk/audit CI, pin, review new dep maintainer/downloads/scripts, private registry critical, SBOM, signed artifacts, CI tokens least-priv, patch cadence, fewer deps|supply chain = attack surface|
+|**A03**|Software Supply Chain2025|compromised minor package update, typosquat name, malicious install script, poisoned CI|lockfiles committed, Dependabot/Snyk/audit CI, pin, review new dep maintainer/downloads/scripts, private registry critical, SBOM, signed artifacts, CI tokens least-priv, patch cadence, fewer deps|supply chain = attack surface|
 |**A04**|Cryptographic Failures|HTTP PII, fast password hash, secret in code, home-made crypto, token in log/URL, plaintext reset token DB leak→takeover|TLS+HSTS, Argon2id, AES-GCM/ChaCha20-Poly1305 vetted+managed keys, encrypt fields/backups, classify+store less, never card numbers (provider tokens)|TLS transit, encrypted rest, store less|
 |**A05**|Injection (SQL/NoSQL/command/XSS)|`' OR 1=1 --` dumps users; shell input; stored script in name|bound params/prepared (Eloquent bindings), identifier allowlist, contextual output encoding, DOMPurify, arg arrays never shell string; §7.1–7.2|input data never code|
 |**A06**|Insecure Design|client-sent total edited to 1; unlimited coupon stack; reset no rate limit; refund no approval|threat-model sensitive flow (abuser gain?), server recompute price/total in txn, limits/approval/audit, abuse-case tests, idempotency patterns|client proposes, server decides|
 |**A07**|Authentication Failures|credential stuffing leaked pairs, no MFA, predictable session, fixation, weak reset|Argon2id, throttle/lockout, MFA/passkey, breach screen, cookie flags, rotate session login/privilege, invalidate on pw change, generic errors §4|auth is system not form|
 |**A08**|Software/Data Integrity|tampered update/plugin/deserialized import executes; unsigned artifact; crafted backup object|verify sig/checksum updates, SRI CDN, plain JSON+schema never unserialize untrusted, protected branches reviewed merges, signed commits/tags, webhook sig|verify integrity, protect pipeline|
 |**A09**|Logging & Alerting Failures|2am staff export customer list silent; failed-login/denial/admin/money invisible|structured request_id/user/tenant/action/outcome, audit who/what/before-after/when, alert spikes denial/export, off-box tamper-resistant, no secrets/PII overcollect, retention|audit+alert, secret-free|
-|**A10**|Mishandling Exceptional ⭐2025|permission service timeout→allow; payment deducted order not created; verbose leak; resource exhaustion|fail CLOSED deny on error, txn multi-step, generic client+detailed server log, timeouts/limits, idempotent recovery+reconciliation, test kill-DB failure paths, degrade never skip auth|fail closed, transact, test failures|
+|**A10**|Mishandling Exceptional2025|permission service timeout→allow; payment deducted order not created; verbose leak; resource exhaustion|fail CLOSED deny on error, txn multi-step, generic client+detailed server log, timeouts/limits, idempotent recovery+reconciliation, test kill-DB failure paths, degrade never skip auth|fail closed, transact, test failures|
 
 ```text
 Memory string:  ACCESS · CONFIG · SUPPLY · CRYPTO · INJECT · DESIGN · AUTH · INTEGRITY · LOG · EXCEPT
@@ -450,9 +479,10 @@ New 2025: A03 supply chain, A10 exceptional conditions · SSRF folded A01 · XSS
 
 ---
 
-## ⚔️ 7. DEEP ATTACKS — mechanism → complete fix
+## 7. DEEP ATTACKS: mechanism → complete fix
+> 🇧🇩 সহজ বাংলায়: বড় আক্রমণগুলো গভীরে: injection, XSS, CSRF, SSRF, file upload; প্রতিটার পুরো প্রতিকার।
 
-### 7.1 SQL injection 💉
+### 7.1 SQL injection
 
 ```js
 db.query(`SELECT * FROM users WHERE email='${email}'`);        // ❌ ' OR '1'='1 · UNION · DROP
@@ -462,7 +492,7 @@ User::where('email',$email)->first(); DB::select('…=?',[$email]); // Laravel b
 Identifiers table/column/sort cannot bind → allowlist. Least-priv DB user (app no DROP). ORM raw interpolation still vulnerable. All inputs body/query/header/cookie/filename/CSV. WAF extra, parameterization THE fix.
 🔵 *"Bound everywhere, allowlist identifiers, least-priv DB backstop."*
 
-### 7.2 XSS 🎭 stored / reflected / DOM
+### 7.2 XSS stored / reflected / DOM
 
 | Type | Payload lives | Victim |
 |---|---|---|
@@ -472,7 +502,7 @@ Identifiers table/column/sort cannot bind → allowlist. Least-priv DB user (app
 Defence stack: framework escape default (React/Vue, don't bypass) → DOMPurify intentional HTML → URL scheme validate block `javascript:` → CSP net → HttpOnly cookie unreadable → Trusted Types. Encode per context HTML/attr/JS/URL differ. Render everywhere web/admin/email/PDF/webview. 🔴 input-sanitize only (other context later), admin-entered trusted, `dangerouslySetInnerHTML` raw.
 🔵 *"Escape default, DOMPurify rich HTML, scheme validate, CSP+HttpOnly depth."*
 
-### 7.3 CSRF 🪤 vs CORS 🚪 — never confuse
+### 7.3 CSRF vs CORS: never confuse
 
 ```text
 CSRF: victim logged-in browser tricked by attacker site → forged state-changing request,
@@ -490,19 +520,19 @@ Bearer header API: attacker can't set header → largely CSRF-immune. Cookie aut
 |GET safe|GET never changes state|
 🔵 *"CSRF abuses auto-cookies: SameSite+token+Origin; CORS separate read-permission."*
 
-### 7.4 SSRF 🪞 server as internal proxy
+### 7.4 SSRF server as internal proxy
 
 ```text
 Entry: import-from-URL, link preview, avatar URL, webhook tester, image proxy, PDF/XML renderer
 Target: 169.254.169.254 metadata → cloud creds · localhost admin · internal services (inside firewall)
 Bypass strings: 127.0.0.1 · 0.0.0.0 · decimal/octal IP · DNS rebinding · redirect to private
 ```
-🛡️ https-only + host allowlist · resolve DNS block private/loopback/link-local, re-validate EVERY redirect hop (cap/disable) · timeout+size limit · isolated egress no internal access · IMDSv2 metadata hardening · never fetch user URL with server credentials.
+https-only + host allowlist · resolve DNS block private/loopback/link-local, re-validate EVERY redirect hop (cap/disable) · timeout+size limit · isolated egress no internal access · IMDSv2 metadata hardening · never fetch user URL with server credentials.
 🔵 *"Https allowlisted public hosts, private ranges+redirect hops blocked."*
 
-### 7.5 File upload 📎 untrusted code
+### 7.5 File upload untrusted code
 
-| Threat | 🛡️ |
+| Threat | |
 |---|---|
 |Web shell `shell.php.jpg` double-ext|magic-byte content inspect allowlist (not ext/MIME claim), random server rename safe ext|
 |Stored XSS SVG/HTML|serve safe content-type / `Content-Disposition:attachment` risky, signed URLs|
@@ -525,9 +555,10 @@ Avatars/invoices/attachments/imports all. Misconfigured server + rename+non-web+
 
 ---
 
-## ✅ 8. VALIDATION · SECRETS · HEADERS — boundary discipline
+## 8. VALIDATION · SECRETS · HEADERS: boundary discipline
+> 🇧🇩 সহজ বাংলায়: সীমানায় শৃঙ্খলা: input যাচাই, secret পাহারা, নিরাপত্তা header; ভিতরে ঢোকার আগেই ছাঁকনি।
 
-### 8.1 Input validation — allowlist at server boundary
+### 8.1 Input validation: allowlist at server boundary
 
 ```js
 z.object({ email:z.string().email().max(254),
@@ -546,7 +577,7 @@ z.object({ email:z.string().email().max(254),
 Allowlist known-good > blocklist enumerate-bad. Client validation UX only.
 🔵 *"Allowlist types/ranges/enums boundary, authZ+business after, DB last line."*
 
-### 8.2 Mass assignment 🎁 / DTO
+### 8.2 Mass assignment / DTO
 
 ```text
 ❌ User::create(request.all)  payload + {"is_admin":true,"tenant_id":9,"balance":999}
@@ -556,7 +587,7 @@ Allowlist known-good > blocklist enumerate-bad. Client validation UX only.
 ```
 🔵 *"Allowlisted assignable only; privilege fields server-set never input."*
 
-### 8.3 Secrets 🤫 lifecycle
+### 8.3 Secrets lifecycle
 
 | Stage | Rule |
 |---|---|
@@ -570,7 +601,7 @@ Allowlist known-good > blocklist enumerate-bad. Client validation UX only.
 Scenario: payment key committed → scan alert → rotate <1h → revoke old → audit usage.
 🔵 *"Manager-injected scoped rotatable scanned; leaked=rotate not delete."*
 
-### 8.4 Headers / transport 🧱 mega-table
+### 8.4 Headers / transport mega-table
 
 | Header / control | Value shape | Stops |
 |---|---|---|
@@ -584,9 +615,9 @@ Scenario: payment key committed → scan alert → rotate <1h → revoke old →
 |Cache-Control sensitive|`no-store` private data|shared cache personal leak|
 |TLS|1.2+ only, no mixed HTTP assets|weak crypto, silent weakening|
 Set once framework/reverse-proxy, verify header scan, APIs too (HSTS/nosniff).
-🔵 *"HTTPS HSTS, CSP, nosniff, referrer, frame — standard every response."*
+🔵 *"HTTPS HSTS, CSP, nosniff, referrer, frame - standard every response."*
 
-### 8.5 Defence-in-depth stack — request to response
+### 8.5 Defence-in-depth stack: request to response
 
 ```mermaid
 flowchart LR
@@ -598,7 +629,7 @@ flowchart LR
     M["fail closed any layer"] -.-> E
 ```
 
-### 8.6 JWT anatomy 🎫 — read it, never trust it unverified
+### 8.6 JWT anatomy: read it, never trust it unverified
 
 ```text
 eyJhbGciOi… . eyJzdWIiOi… . SflKxwRJ…
@@ -615,7 +646,7 @@ Base64URL encoded ≠ encrypted: paste into decoder, claims readable by anyone
 |Sensitive data|never password/secret/PII excess|payload as private storage|
 |Revocation|short exp + refresh revoke / denylist if must|long exp + no plan|
 
-### 8.7 Auth choice ⚡ decision tree (Drill 4 as picture)
+### 8.7 Auth choice decision tree (Drill 4 as picture)
 
 ```mermaid
 flowchart TD
@@ -631,7 +662,7 @@ flowchart TD
     E --> Z
 ```
 
-### 8.8 HTTP anatomy 📨 — request/response, caching, negotiation
+### 8.8 HTTP anatomy: request/response, caching, negotiation
 
 ```http
 POST /v1/invoices HTTP/1.1
@@ -657,11 +688,11 @@ X-Request-Id: req_9f27c1
 |Cache headers public|`Cache-Control: public, max-age=60, stale-while-revalidate=…` CDN; private/no-store personal|
 |Compression|gzip/br response; don't compress tiny/already-compressed; BREACH caution secrets+reflection|
 |Keep-alive/HTTP2|connection reuse, multiplex; timeouts still per-request|
-|Request size|body limit, header limit, JSON depth — resource exhaustion A10|
+|Request size|body limit, header limit, JSON depth - resource exhaustion A10|
 |Trailing slash/case|one canonical route shape, redirect or 404 consistently|
 |IDs in URL|unguessable or authZ-checked sequential; UUID ≠ authorization|
 
-### 8.9 Status-code ⚡ retry decision (client discipline)
+### 8.9 Status-code retry decision (client discipline)
 
 ```text
 2xx done · 3xx follow · 400/403/404/405/409/422 fix-or-resolve, NO blind retry
@@ -672,19 +703,21 @@ Timeout on POST payment → unknown outcome → retry SAME idempotency key, neve
 
 ---
 
-## 🧪 9. DRILLS — answers encoded
+## 9. DRILLS: answers encoded
+> 🇧🇩 সহজ বাংলায়: নিজেকে যাচাই করার drill: উত্তর ঢেকে রেখে আগে নিজে বলো।
 
 | # | Drill | Answer |
 |---|---|---|
 |1|Invoice endpoints+codes|`GET /v1/invoices?status&branch&cursor`200 · `POST`201+Idem-Key · `GET/{id}`200/404 · `PATCH`200/409/422 · `POST/{id}/approve`200/403/409 · `POST/{id}/payments`201 idem · `GET/{id}/pdf` signed short · partner scoped key+limit · tenant token all|
 |2|Double charge|POST non-idem no key → same key retry, unique store result original, txn+unique ref, reconciliation|
-|3|Spot vulns `GET /users/:id` interp SELECT*|SQLi bind · IDOR no auth/ownership · over-expose password hash DTO fields · no 404/error handling — fix all 4|
+|3|Spot vulns `GET /users/:id` interp SELECT*|SQLi bind · IDOR no auth/ownership · over-expose password hash DTO fields · no 404/error handling - fix all 4|
 |4|Auth choice a–d|a session cookie+CSRF Sanctum · b short JWT+rotating refresh reuse · c scoped hashed keys/client-creds · d OIDC code+PKCE verify id_token own session|
 |5|CSRF/CORS/XSS 1 line|forged cookie request→SameSite+token · browser read permission→exact allowlist · script in origin→escape/DOMPurify+CSP+HttpOnly|
 |6|Webhook checklist|raw→HMAC constant-time→timestamp→dedupe→schema→re-fetch amount→idem txn→ack fast queue→audit|
 |7|OWASP rapid|§6 grid: access object · config harden · supply lock/scan · crypto TLS/Argon · inject bind · design threat-model · auth MFA/throttle · integrity sig · log audit/alert · except fail-closed|
 
 ## 🔴 10. TRAP WALL
+> 🇧🇩 সহজ বাংলায়: যে ভুলগুলোতে ধরা খাওয়া নিশ্চিত, এক দেয়ালে।
 
 ```text
 CONTRACT verbs-in-URL · GET delete · 200-error · 403-for-login · stack leak · no ORDER BY
@@ -704,20 +737,22 @@ BOUNDARY frontend validation · mass-assign is_admin · NEXT_PUBLIC secret · de
 ```
 
 ## 🔵 11. INTERVIEW LINES BANK
+> 🇧🇩 সহজ বাংলায়: মুখে বলার লাইনের তালিকা, বাংলায় মানে সহ।
 
-| Theme | Line |
-|---|---|
-|Contract|nouns/verbs stateless · safe/idempotent/cacheable · status set 201/202/401/403/409/422/429 · envelope code/fields/request_id · offset vs cursor · allowlist filter · additive vs breaking · OpenAPI generates, runtime enforces|
-|Reliable|idem key unique stored result · token bucket Redis 429 · webhook HMAC raw/dedupe/ack · timeout/backoff-jitter/breaker|
-|AuthN|session revoke vs JWT expiry short+rotate · reuse revoke family · cookie flags · OAuth access/OIDC identity/PKCE · keys hashed scoped · Argon2id MFA reset|
-|AuthZ|RBAC+ABAC+object tenant-token · tenancy scope everywhere RLS negative tests|
-|OWASP|A01 object · A02 harden · A03 lock/scan · A04 TLS/Argon · A05 bind/encode · A06 server decides · A07 MFA/throttle · A08 signatures · A09 audit/alert · A10 fail closed|
-|Attacks|SQLi bind · XSS escape/DOMPurify/CSP · CSRF SameSite/token CORS≠ · SSRF allowlist private-block · upload magic/rename/outside|
-|Boundary|allowlist validate DB backstop · DTO fields · secrets manager rotate-first · HSTS CSP nosniff frame|
+| Theme | Line | বাংলা মানে |
+|---|---|---|
+|Contract|nouns/verbs stateless · safe/idempotent/cacheable · status set 201/202/401/403/409/422/429 · envelope code/fields/request_id · offset vs cursor · allowlist filter · additive vs breaking · OpenAPI generates, runtime enforces|চুক্তি: noun আর verb, stateless, ঠিক status code, এক আকারের error, offset বনাম cursor, OpenAPI থেকে code তৈরি।|
+|Reliable|idem key unique stored result · token bucket Redis 429 · webhook HMAC raw/dedupe/ack · timeout/backoff-jitter/breaker|Retry-তে idempotency key দিয়ে একই ফল ফেরত দাও; rate limit token bucket-এ; webhook স্বাক্ষর যাচাই করে দ্রুত সাড়া দাও।|
+|AuthN|session revoke vs JWT expiry short+rotate · reuse revoke family · cookie flags · OAuth access/OIDC identity/PKCE · keys hashed scoped · Argon2id MFA reset|Session সঙ্গে সঙ্গে বাতিল করা যায়, JWT মেয়াদ পর্যন্ত থাকে; refresh ঘোরাও, চুরি ধরা পড়লে পুরো পরিবার বাতিল।|
+|AuthZ|RBAC+ABAC+object tenant-token · tenancy scope everywhere RLS negative tests|অনুমতি role, শর্ত আর object তিন স্তরে; tenant token থেকে নাও, সব query-তে সীমা বাঁধো, না-বলা পরীক্ষাও করো।|
+|OWASP|A01 object · A02 harden · A03 lock/scan · A04 TLS/Argon · A05 bind/encode · A06 server decides · A07 MFA/throttle · A08 signatures · A09 audit/alert · A10 fail closed|OWASP দশটা: প্রবেশাধিকার, সাজানো, সরবরাহ, গোপনীয়তা, injection, নকশা, পরিচয়, অখণ্ডতা, log, ব্যর্থ হলে বন্ধ।|
+|Attacks|SQLi bind · XSS escape/DOMPurify/CSP · CSRF SameSite/token CORS≠ · SSRF allowlist private-block · upload magic/rename/outside|আক্রমণের জবাব: মান বাঁধো, লেখা escape করো, CSRF token আর SameSite, SSRF-এ ঠিকানা ছাঁকো, upload যাচাই করে বাইরে রাখো।|
+|Boundary|allowlist validate DB backstop · DTO fields · secrets manager rotate-first · HSTS CSP nosniff frame|সীমানায় allowlist যাচাই, database শেষ পাহারা; DTO দিয়ে field বাছো; secret ঘোরাও আগে, তারপর খোঁজো; নিরাপত্তা header দাও।|
 
 ---
 
-## ✅ 12. COVERAGE CHECKLIST — 39/39 Qs encoded
+## 12. COVERAGE CHECKLIST: 39/39 Qs encoded
+> 🇧🇩 সহজ বাংলায়: কোন প্রশ্নের উত্তর কোথায় আছে তার তালিকা, 39টাই আছে কিনা দেখো।
 
 - [x] **Q1–8 REST:** resources/stateless §2.1 · methods safe/idempotent/cacheable §2.2 · status codes all §2.3 · error envelope §2.4 · offset/cursor pagination §2.5 · filter/sort/search allowlist §2.6 · versioning §2.6 · OpenAPI §2.6
 - [x] **Q9–12 Reliability:** idempotency keys sequence §3.1 · rate-limit algorithms §3.2 · webhooks HMAC/dedupe §3.3 · retries/timeouts/breaker §3.4
@@ -728,4 +763,8 @@ BOUNDARY frontend validation · mass-assign is_admin · NEXT_PUBLIC secret · de
 - [x] **Q36–39 Boundary:** validation allowlist §8.1 · mass assignment/DTO §8.2 · secrets §8.3 · transport/headers §8.4
 - [x] **Drills 1–7** §9 · **Exit checklist** = anchor wall §1 + lines §11 (60s each, example, no notes)
 
-> 🛂 Final picture: passport (AuthN) → visa rooms (AuthZ object) → bag scan (validate) → counters (REST) → 10 thieves, 10 locked doors (OWASP). Fail closed.
+> Final picture: passport (AuthN) → visa rooms (AuthZ object) → bag scan (validate) → counters (REST) → 10 thieves, 10 locked doors (OWASP). Fail closed.
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/api-auth-security.md) · [Glossary](../glossary-bangla.md) · Prev: [React + Next.js](react-nextjs.md) · Next: [System Design](system-design.md)

@@ -1,12 +1,21 @@
 # System Design Scenarios — Masterclass (Zero to Senior)
 
+⬅ [README](../README.md) · [Visual poster](../visuals/system-design.md) · [Glossary](../glossary-bangla.md) · ⬅ Prev: [API, Auth & Security](api-auth-security.md) · Next: [DSA, OOP & CS](dsa-oop-cs.md) ➡
+
+**Contents:**
+
+- [Part 1 — The Timed Framework (use in every design interview)](#part-1--the-timed-framework-use-in-every-design-interview)
+- [Part 2 — Scaling Building Blocks](#part-2--scaling-building-blocks)
+- [Part 3 — Canonical Drills (worked answers)](#part-3--canonical-drills-worked-answers)
+- [Part 4 — Closing a Design + Exit Checklist](#part-4--closing-a-design--exit-checklist)
+- [Exit Checklist (tick only when you can say it aloud, timed, no notes)](#exit-checklist-tick-only-when-you-can-say-it-aloud-timed-no-notes)
+
 > 👁️ **Look first, read second:** [visual cheat-sheet](../visuals/system-design.md) · 🏠 Memory palace room: **Whole City** · [master map](../visuals/master-map.md)
 
 ```mermaid
 flowchart LR
     A["Requirements and estimates"] --> B["Cache queue database"] --> C["Bottlenecks and trade-offs"] --> D["Say the interview line"]
 ```
-
 
 > For a 5+ years full-stack engineer targeting Dhaka + remote senior roles.
 > Simple clear English. Every jargon word is explained when it first appears.
@@ -25,7 +34,12 @@ gain one thing, you lose another; there is no free win.
 
 ## Part 1 — The Timed Framework (use in every design interview)
 
+> 🇧🇩 **সহজ বাংলায়:** ইন্টারভিউতে system design (বড় সিস্টেমের নকশা) আঁকার আগে একটা নির্দিষ্ট ক্রম মেনে চলো। তাহলে মাঝপথে আটকে যাবে না, আর interviewer বুঝবে তুমি ভেবে সিদ্ধান্ত নিচ্ছ।
+
 ### Q: What is the 40-minute framework?
+
+> 🇧🇩 **সহজ বাংলায়:** প্রথমে প্রশ্ন করে scope (কাজের সীমা) ঠিক করো, তারপর সংখ্যা হিসাব, API আর data, সহজ design, শেষে কঠিন জায়গায় deep dive। সরাসরি Kafka আঁকতে গেলে সেটা junior-এর কাজ দেখায়।
+
 **What (ki):** A fixed order so you never freeze: 1) Requirements + out of
 scope (5 min) 2) Non-functionals + estimates (5 min) 3) API + data model
 (5 min) 4) High-level design, happy path (10 min) 5) Deep dives, 2–3 only
@@ -39,13 +53,16 @@ hardest part." Then follow it. Keep a clock in your head.
 step for a 25-minute round; never skip requirements or estimates.
 **Real-world scenario:** "Design a notification system." Weak: draws Kafka
 immediately. Strong: "Email, SMS, push, or in-app? How many per day? Must it
-never duplicate, or is duplicate acceptable?" — then designs.
+never duplicate, or is duplicate acceptable?", then designs.
 **Interview line:** "Let me clarify scope and scale first, then I will design
-the simplest version that works and evolve it."
+the simplest version that works and evolve it." (বাংলা মানে: আগে scope আর scale বুঝি, তারপর সবচেয়ে সহজ চলনসই design বানিয়ে সেটা বাড়াই।)
 **Trap:** Designing for Google scale when the interviewer gave 10k users.
 Over-engineering is a senior-level failure, not a bonus.
 
 ### Q: Functional vs non-functional requirements?
+
+> 🇧🇩 **সহজ বাংলায়:** Functional মানে সিস্টেম কী করবে, যেমন URL ছোট করা। Non-functional মানে কত ভালো করবে: 99.9% available থাকবে কিনা, 100ms-এ উত্তর দেবে কিনা। দ্বিতীয়টাই আসলে architecture ঠিক করে।
+
 **What (ki):** Functional = what the system *does* (user can shorten a URL).
 Non-functional = how *well* it does it (99.9% available, redirect < 100ms,
 data never lost).
@@ -59,10 +76,13 @@ interviewer says "you decide", state assumptions and move.
 **Real-world scenario:** ERP inventory: consistency is strict (cannot sell
 stock you do not have). Social feed: eventual consistency is fine.
 **Interview line:** "Functionally X; non-functionally I will assume read-heavy,
-p95 under 200ms, and strong consistency only for money/stock."
+p95 under 200ms, and strong consistency only for money/stock." (বাংলা মানে: কাজটা এই, আর মানের দিক থেকে read বেশি, p95 200ms-এর নিচে, টাকা বা stock-এই শুধু strong consistency।)
 **Trap:** Listing non-functionals you never use again in the design.
 
 ### Q: How do I do back-of-envelope estimates fast?
+
+> 🇧🇩 **সহজ বাংলায়:** খাতায় মোটামুটি হিসাব: দিনে কত request, সেকেন্ডে কত QPS (প্রতি সেকেন্ডে request), কত GB data জমবে। নিখুঁত সংখ্যা লাগবে না, 10 গুণ কাছাকাছি হলেই চলবে, কারণ সিদ্ধান্তটা সেই অনুযায়ী বদলায়।
+
 **What (ki):** Rough maths: QPS, storage, bandwidth. Accuracy is not needed;
 order of magnitude (10x) is enough.
 **Why (keno):** Numbers justify choices. 100 QPS = one server + Postgres.
@@ -77,14 +97,17 @@ Round aggressively: "roughly", "about", "order of".
 **Real-world scenario:** File upload: 1M files/day × 2 MB = 2 TB/day ingress.
 That one number kills "store files in the database" instantly.
 **Interview line:** "Average is about 1k QPS, peak maybe 3k, so a single
-well-indexed Postgres plus cache is enough to start."
+well-indexed Postgres plus cache is enough to start." (বাংলা মানে: গড়ে প্রায় 1k QPS, peak-এ হয়তো 3k, তাই শুরুতে একটা ভালো index-ওয়ালা Postgres আর cache-ই যথেষ্ট।)
 **Trap:** Forgetting peak, or using average QPS to size for a sale/event spike.
 
 ### Q: API + data model — what exactly do I write?
+
+> 🇧🇩 **সহজ বাংলায়:** কোন endpoint-এ কী পাঠালে কী ফেরত আসবে, আর কোন table-এ কী থাকবে, এই দুটো আগে লেখো। Data কীভাবে খোঁজা হবে (access pattern) জানলেই database বাছা সহজ হয়।
+
 **What (ki):** 3–6 endpoints with method, path, request, response; and tables
 with primary key, important columns, indexes, relationships.
 **Why (keno):** API shows you understand the product. Schema shows you
-understand data access patterns — the real driver of database choice.
+understand data access patterns, the real driver of database choice.
 **How (kivabe):** `POST /urls {long_url} → 201 {short_code}`.
 `GET /{code} → 302 Location: long_url`. Table:
 `urls(code PK, long_url, user_id, created_at, expires_at)`.
@@ -94,15 +117,18 @@ server-push (chat, presence, live voice). GraphQL only if client shapes vary a l
 **Real-world scenario:** Order API needs `Idempotency-Key` header (explained
 later) so a retried payment does not charge twice.
 **Interview line:** "The hot access pattern is point lookup by code, so I
-optimise for that and keep everything else secondary."
+optimise for that and keep everything else secondary." (বাংলা মানে: সবচেয়ে বেশি চলবে code দিয়ে খোঁজা, তাই ওই একটা পথ দ্রুত করি, বাকি সব পরে।)
 **Trap:** Designing 20 endpoints; or a schema with no primary key / no index
 on the lookup column.
 
 ### Q: High-level design (HLD) — how do I draw it?
+
+> 🇧🇩 **সহজ বাংলায়:** প্রথমে পুরো ছবিটা বাক্স আর তীর দিয়ে আঁকো: client থেকে load balancer, app, cache, database। একটা request শুরু থেকে শেষ পর্যন্ত মুখে বলে যাও, তাহলেই ফাঁক ধরা পড়বে।
+
 **What (ki):** Boxes and arrows for the happy path: client → load balancer →
 app servers (stateless) → cache → database; async work → queue → workers.
 **Why (keno):** Shows the whole system before detail. Interviewers interrupt
-here to steer deep dives — that is good, follow them.
+here to steer deep dives, that is good, follow them.
 **How (kivabe):** Walk one request end to end, narrating each hop and why it
 exists. Name what is stateless (app) vs stateful (DB, cache, queue).
 **When / When NOT (kokhon):** Simple first. Add CDN/queue/replica only when a
@@ -110,14 +136,19 @@ number or requirement demands it, and say which one.
 **Real-world scenario:** "Read path: CDN → LB → app → Redis → Postgres.
 Write path: app → Postgres → invalidate cache → queue for email."
 **Interview line:** "Start simple: stateless app tier behind a load balancer,
-Postgres as source of truth, Redis only for the hot read path."
+Postgres as source of truth, Redis only for the hot read path." (বাংলা মানে: সহজভাবে শুরু করি: load balancer-এর পেছনে stateless app, Postgres-ই মূল সত্য, Redis শুধু গরম read পথে।)
 **Trap:** Drawing microservices as 10 boxes with no data ownership per box.
 
 ---
 
 ## Part 2 — Scaling Building Blocks
 
+> 🇧🇩 **সহজ বাংলায়:** Scaling (বেশি user সামলানো) মানে একটা বড় প্রযুক্তি নয়, কয়েকটা ছোট সিদ্ধান্ত: cache, queue, replica, rate limit। প্রতিটার দাম আছে, তাই কোন সমস্যার জন্য কোনটা, সেটা বলতে পারতে হবে।
+
 ### Q: Vertical vs horizontal scaling?
+
+> 🇧🇩 **সহজ বাংলায়:** Vertical মানে একই মেশিন বড় করা, যেমন 4GB RAM থেকে 16GB। Horizontal মানে মেশিন বাড়ানো। App বাড়ানো সহজ, database ভাগ করা কঠিন, তাই ক্রমটা উল্টো করো না।
+
 **What (ki):** Vertical = bigger machine (more CPU/RAM). Horizontal = more
 machines, split the work.
 **Why (keno):** Vertical is simple but has a ceiling and is a SPOF. Horizontal
@@ -127,14 +158,17 @@ stateless (sessions in Redis/DB, files in object storage), then add app
 instances behind a load balancer.
 **When / When NOT (kokhon):** Vertical for DB early (biggest safe instance).
 Horizontal for app tier almost always. Never horizontal-scale a stateful app
-with local sessions/files — users will break randomly.
+with local sessions/files, users will break randomly.
 **Real-world scenario:** Laravel app with session files on disk: second server
 logs users out randomly. Fix: Redis sessions, S3 files, then scale out.
 **Interview line:** "Scale the app horizontally because it is stateless;
-scale the database vertically first because splitting it is expensive."
+scale the database vertically first because splitting it is expensive." (বাংলা মানে: App stateless বলে পাশাপাশি বাড়াই; database আগে বড় করি, কারণ ভাগ করা খরচসাপেক্ষ।)
 **Trap:** Saying "just add servers" while state lives on each server.
 
 ### Q: Load balancing — algorithms, health checks, L4 vs L7?
+
+> 🇧🇩 **সহজ বাংলায়:** Load balancer (ভার ভাগ করে দেওয়ার সার্ভার) request গুলো একাধিক app server-এ ছড়িয়ে দেয়। কোনো server অসুস্থ হলে health check ধরে ফেলে, তাকে আর traffic দেয় না।
+
 **What (ki):** A load balancer (LB) spreads requests across servers.
 L4 = transport layer, routes by IP/port, fast, cannot see HTTP.
 L7 = application layer, routes by URL/header/cookie, can do TLS, rewrites.
@@ -143,33 +177,39 @@ L7 = application layer, routes by URL/header/cookie, can do TLS, rewrites.
 (long requests, e.g. voice/WebSocket), weighted (bigger servers get more),
 consistent hashing (same user → same server, when needed).
 Health checks: LB pings `/health`; unhealthy instance gets no traffic.
-Sticky sessions only as a last resort — they break balancing and failover.
+Sticky sessions only as a last resort, they break balancing and failover.
 **When / When NOT (kokhon):** L7 for normal web APIs. L4 for raw TCP,
 very high throughput, or non-HTTP protocols.
 **Real-world scenario:** Rolling deploy: LB drains old instances (finish
 current requests, take no new ones) → zero-downtime release.
 **Interview line:** "L7 load balancer with health checks and least-connections
-because request durations vary."
-**Trap:** Forgetting the LB itself can be a SPOF — managed LB / pair with
+because request durations vary." (বাংলা মানে: L7 load balancer, health check সহ, আর least-connections, কারণ প্রতিটা request-এর সময় সমান নয়।)
+**Trap:** Forgetting the LB itself can be a SPOF, managed LB / pair with
 failover; and health check that only checks "process up", not dependencies.
 
-### Q: Stateless app tier — what does it really mean?
+### Q: Stateless app tier — what does it mean?
+
+> 🇧🇩 **সহজ বাংলায়:** Stateless মানে app server নিজের কাছে user-এর কিছু মনে রাখে না। Session Redis-এ, file object storage-এ থাকলে যেকোনো server যেকোনো request নিতে পারে, একটা মরলেও user টের পায় না।
+
 **What (ki):** Any server can handle any request; no user data stored only
 on that server. State lives in DB, Redis, object storage, or the token itself.
 **Why (keno):** Enables horizontal scaling, easy deploys, crash = no data loss.
 **How (kivabe):** JWT or Redis-backed sessions, uploads to S3-compatible
 storage, cache in Redis (shared), config from environment, logs shipped out.
 **When / When NOT (kokhon):** Always for web APIs. Exceptions: WebSocket /
-voice sessions are stateful connections — handle with sticky routing or a
+voice sessions are stateful connections, handle with sticky routing or a
 session registry (see chat/voice drills).
 **Real-world scenario:** Server dies mid-day; LB sends next request elsewhere;
 user notices nothing because session is in Redis.
 **Interview line:** "App servers are cattle, not pets: disposable, stateless,
-replaceable."
+replaceable." (বাংলা মানে: App server গরু-ছাগলের মতো বদলিযোগ্য: নিজের কাছে কিছু রাখে না, মরলে আরেকটা বসিয়ে দিলেই হয়।)
 **Trap:** In-memory cache per server with different values per server and no
-invalidation — subtle stale-data bugs.
+invalidation, subtle stale-data bugs.
 
 ### Q: CDN — when and for what?
+
+> 🇧🇩 **সহজ বাংলায়:** CDN (কাছের শহরে রাখা কপি) ছবি আর static file user-এর কাছ থেকে দেয়, তোমার server পর্যন্ত request আসেই না। কিন্তু login করা user-এর ব্যক্তিগত page CDN-এ রাখলে অন্যের data ফাঁস হতে পারে।
+
 **What (ki):** Content Delivery Network: copies of static/cacheable content
 on edge servers near users. Cache hit at edge = request never reaches you.
 **Why (keno):** Lower latency for far users, huge origin offload, DDoS buffer.
@@ -181,17 +221,20 @@ personalised, rapidly changing, or sensitive responses.
 **Real-world scenario:** Product images served from CDN; origin sees 5% of
 image traffic. API stays uncached at CDN.
 **Interview line:** "CDN for static and public content; private API bypasses
-it and uses app-level cache instead."
+it and uses app-level cache instead." (বাংলা মানে: Static আর সবার জন্য খোলা content CDN-এ; ব্যক্তিগত API CDN এড়িয়ে app-এর cache ব্যবহার করবে।)
 **Trap:** Caching a logged-in page at CDN and leaking one user's data to another.
 
 ### Q: Caching layers + invalidation + stampede?
+
+> 🇧🇩 **সহজ বাংলায়:** Cache হলো দ্রুত কপি, যাতে প্রতিবার database-এ যেতে না হয়। আসল ঝামেলা invalidation (কপিটা কখন ফেলবে) আর stampede: cache শেষ হতেই 1,000 request একসাথে database-এ ঝাঁপ দেয়।
+
 **What (ki):** Cache = fast copy of data. Layers: browser → CDN → app/Redis →
 DB buffer cache. Invalidation = removing/updating the copy when source changes.
 Stampede (thundering herd) = cache expires, 1,000 requests all hit DB at once.
 **Why (keno):** Reads are usually 10–100x writes. Cache cuts DB load and latency.
-But stale cache = wrong data; invalidation is famously hard.
+But stale cache = wrong data; invalidation is where stale-data bugs come from.
 **How (kivabe):** Patterns: cache-aside (app checks cache, on miss reads DB
-and fills cache) — default. Write-through (write cache+DB together).
+and fills cache), default. Write-through (write cache+DB together).
 TTL (time-to-live) as safety net. Invalidate on write: delete key after DB
 commit. Stampede fixes: lock/mutex so one request rebuilds, others wait or
 serve stale; jitter (randomise TTL ±10%); pre-warm hot keys; stale-while-revalidate.
@@ -201,11 +244,14 @@ only copy of money/stock truth; never cache without a TTL/invalidation plan.
 **Real-world scenario:** Homepage product list cached 60s in Redis. Price
 update deletes the key. Sale starts: TTL jitter prevents all keys expiring together.
 **Interview line:** "Cache-aside with TTL plus delete-on-write, and a lock
-against stampede on hot keys."
+against stampede on hot keys." (বাংলা মানে: Cache-aside, TTL সহ, লেখার সময় key মুছে দিই, আর গরম key-তে lock দিয়ে stampede ঠেকাই।)
 **Trap:** "Add Redis" with no key design, no TTL, no invalidation, no answer
 for "what if Redis dies?" (Answer: fall through to DB, maybe rate-limit.)
 
 ### Q: Database scaling — the correct order?
+
+> 🇧🇩 **সহজ বাংলায়:** Database ধীর হলে প্রথমে index ঠিক করো, তারপর connection pool, cache, read replica। Sharding (data ভাগ করে আলাদা server-এ রাখা) সবার শেষে, কারণ তারপর join আর transaction দুটোই কঠিন হয়ে যায়।
+
 **What (ki):** 1) Index + fix queries 2) Connection pooling 3) Cache
 4) Read replicas 5) Partitioning 6) Sharding 7) Denormalise / separate stores.
 **Why (keno):** Each step costs more complexity. Most systems die from a
@@ -214,7 +260,7 @@ missing index or N+1 queries, not from needing shards.
 Pool: PgBouncer so 500 app connections become ~50 DB connections.
 Cache hot reads. Replica: copies of DB for reads (replication lag = slightly
 stale). Partition: split one table by date/tenant inside one DB.
-Shard: split across DB servers by key (e.g. tenant_id) — last resort:
+Shard: split across DB servers by key (e.g. tenant_id), last resort:
 cross-shard joins/transactions become painful.
 **When / When NOT (kokhon):** Replica when reads saturate primary and stale
 reads are OK. Shard only when one machine cannot hold data/write load
@@ -222,14 +268,17 @@ reads are OK. Shard only when one machine cannot hold data/write load
 **Real-world scenario:** ERP reports slow the whole DB → read replica for
 reports, primary for transactions. No sharding needed.
 **Interview line:** "I scale the database in order: index, pool, cache,
-replica, partition — sharding only with proof we need it."
+replica, partition — sharding only with proof we need it." (বাংলা মানে: ক্রম মেনে বাড়াই: index, pool, cache, replica, partition; sharding শুধু প্রমাণ থাকলে।)
 **Trap:** Jumping to sharding/NoSQL because "SQL doesn't scale". Postgres
 handles far more than most products ever reach.
 
 ### Q: SQL vs NoSQL — how to choose honestly?
+
+> 🇧🇩 **সহজ বাংলায়:** টাকা, stock, সম্পর্কওয়ালা data হলে Postgres। Redis cache-এর জন্য, search engine খোঁজার জন্য। Fashion দেখে NoSQL নিলে পরে app code-এ join লিখতে লিখতে জীবন যাবে।
+
 **What (ki):** SQL (Postgres/MySQL): tables, joins, transactions, strong
 consistency. NoSQL: key-value (Redis/Dynamo), document (Mongo), wide-column,
-search (Elasticsearch) — each optimised for one access pattern.
+search (Elasticsearch), each optimised for one access pattern.
 **Why (keno):** Choice follows access pattern + consistency need, not fashion.
 **How (kivabe):** Default Postgres. Add Redis for cache/counters, search
 engine for full-text, object storage for files, time-series only if metrics
@@ -240,10 +289,13 @@ learning joins.
 **Real-world scenario:** Orders in Postgres; product search in Elasticsearch
 synced from Postgres; sessions in Redis. Polyglot, each with one job.
 **Interview line:** "Postgres is my source of truth; specialised stores are
-derived views I can rebuild."
+derived views I can rebuild." (বাংলা মানে: Postgres-ই মূল সত্য; বাকি store গুলো তার থেকে বানানো কপি, দরকারে আবার বানানো যায়।)
 **Trap:** Storing relational data in Mongo then doing joins in application code.
 
 ### Q: Queues, async work, and the outbox pattern?
+
+> 🇧🇩 **সহজ বাংলায়:** Email, PDF, webhook-এর মতো ধীর কাজ queue-তে (লাইনে) ফেলে দাও, user-কে অপেক্ষা করিয়ো না। Outbox মানে event-টা database-এর একই transaction-এ লিখে রাখা, যাতে commit হলেও event হারিয়ে না যায়।
+
 **What (ki):** Queue = waiting line for jobs (email, PDF, webhook, image
 resize). Producer adds job, worker processes later. Outbox = write the event
 into a DB table in the *same transaction* as the business change; a relay
@@ -260,32 +312,38 @@ Not for work the user needs in the same response (e.g. stock check).
 **Real-world scenario:** Checkout returns in 200ms; invoice PDF + email happen
 in workers. Payment provider webhook retried → idempotent handler ignores duplicate.
 **Interview line:** "Transactional outbox so the event cannot be lost between
-database commit and queue publish; workers idempotent with a DLQ."
+database commit and queue publish; workers idempotent with a DLQ." (বাংলা মানে: Transactional outbox, যাতে database commit আর queue-তে পাঠানোর মাঝখানে event হারায় না; worker দুবার চললেও ক্ষতি নেই, ব্যর্থ job DLQ-তে যাবে।)
 **Trap:** Fire-and-forget `queue.push` after commit with no outbox; or a job
 with no retry limit retrying forever and blocking the queue.
 
 ### Q: Rate limiter design?
+
+> 🇧🇩 **সহজ বাংলায়:** একজন user বা একটা IP মিনিটে কতবার ডাকতে পারবে, তার সীমা। OTP আর login-এ এটা না থাকলে আক্রমণকারী হাজার হাজার চেষ্টা চালাতে পারে, আর AI endpoint-এ তোমার বিল উড়ে যাবে।
+
 **What (ki):** Limit requests per user/IP/API key per time window, return
 HTTP 429 when exceeded. Protects from abuse, bots, and accidental loops.
 **Why (keno):** One bad client must not kill the system for everyone; also
 enforces plan limits (free vs paid) and controls AI/API cost.
 **How (kivabe):** Algorithms: fixed window (simple, burst at boundary),
 sliding window (smoother, more memory), token bucket (allow short bursts,
-steady refill — best default), leaky bucket (smooth output rate).
+steady refill, best default), leaky bucket (smooth output rate).
 Store counters in Redis with atomic increment + expiry (Lua script for
 token bucket). Return `Retry-After` header. Limit at gateway/LB edge and
 again per-user in app for expensive endpoints (login, OTP, AI).
 **When / When NOT (kokhon):** Always on auth, OTP, password reset, public
-API, AI endpoints. Careful: shared NAT (office/university) — IP-only limits
+API, AI endpoints. Careful: shared NAT (office/university), IP-only limits
 can block many real users; combine IP + account.
 **Real-world scenario:** OTP: 5/hour per phone + 20/hour per IP. Login:
 exponential delay after failures. AI chat: tokens/minute per tenant.
 **Interview line:** "Token bucket in Redis, per user and per IP, 429 with
-Retry-After; stricter limits on auth and AI endpoints."
+Retry-After; stricter limits on auth and AI endpoints." (বাংলা মানে: Redis-এ token bucket, user আর IP দুটোতেই সীমা, 429-এর সঙ্গে Retry-After; auth আর AI-তে আরও কড়া।)
 **Trap:** In-memory limiter per server (limit × number of servers); or
 limiting only by IP behind a proxy without reading the real client IP safely.
 
 ### Q: Consistent hashing — explain simply?
+
+> 🇧🇩 **সহজ বাংলায়:** Server বাড়ালে বা কমালে যেন প্রায় সব key জায়গা না বদলায়। সাধারণ `% N` হিসেবে N বদলালেই প্রায় সব cache ঠান্ডা হয়ে যায়, consistent hashing-এ মাত্র প্রায় 1/N অংশ নড়ে।
+
 **What (ki):** Map servers and keys onto a ring (circle of hash values).
 A key belongs to the next server clockwise. Add/remove a server → only
 ~1/N of keys move, not almost all.
@@ -298,11 +356,14 @@ for a single Redis or simple app LB.
 **Real-world scenario:** Cache cluster grows 4→5 nodes; only ~20% of keys
 move; hit rate dips briefly instead of collapsing to zero.
 **Interview line:** "Consistent hashing with virtual nodes so scaling the
-cache moves only a small fraction of keys."
+cache moves only a small fraction of keys." (বাংলা মানে: Virtual node সহ consistent hashing, যাতে cache বাড়ালে অল্প কিছু key-ই নড়ে।)
 **Trap:** Naming it without explaining the `% N` problem it solves.
 
 ### Q: CAP theorem + consistency models?
-**What (ki):** In a distributed system during a network partition (P —
+
+> 🇧🇩 **সহজ বাংলায়:** Network ছিন্ন হলে দুটোর একটা বাছতে হয়: সবাই একই data দেখবে, নাকি সবাই উত্তর পাবে কিন্তু পুরনো হতে পারে। টাকার ক্ষেত্রে প্রথমটা, like count-এর ক্ষেত্রে দ্বিতীয়টা। পুরো সিস্টেমে এক নিয়ম নয়, feature অনুযায়ী বাছো।
+
+**What (ki):** In a distributed system during a network partition (P, 
 servers cannot talk), you choose Consistency (all see same data, may reject
 writes) or Availability (always answer, may be stale). You cannot have both
 during partition. Models: strong (read sees latest write), eventual (replicas
@@ -311,19 +372,22 @@ converge soon), read-your-writes (you see your own change).
 **How (kivabe):** Money/stock/booking seat → strong, accept rejecting.
 Feed/likes/view counts → eventual. Profile edit → read-your-writes
 (read from primary briefly, or version check).
-**When / When NOT (kokhon):** Single-DB system: CAP mostly irrelevant — say
+**When / When NOT (kokhon):** Single-DB system: CAP mostly irrelevant, say
 so. It matters with replicas, multi-region, distributed stores.
 **Real-world scenario:** Read replica lag: user updates profile, refreshes,
 sees old name. Fix: read-your-writes from primary for a few seconds.
 **Interview line:** "Strong consistency where money or stock is involved,
-eventual where stale is harmless; I choose per feature."
+eventual where stale is harmless; I choose per feature." (বাংলা মানে: টাকা বা stock-এ strong consistency, যেখানে পুরনো data ক্ষতি করে না সেখানে eventual; feature ধরে ধরে বাছি।)
 **Trap:** Saying "we are CP and AP" or claiming strong consistency from an
 async replica.
 
 ### Q: Replication, failover, SPOF, backups?
+
+> 🇧🇩 **সহজ বাংলায়:** Replication মানে অন্য মেশিনে কপি, failover মানে মূলটা মরলে কপিটাকে মূল বানানো। কিন্তু backup আলাদা জিনিস: ভুল করে DELETE করলে replication সেই ভুলটাও কপি করে ফেলে।
+
 **What (ki):** Replication = copies of data on other machines.
 Failover = promoting a copy when primary dies. Backup = point-in-time copy
-for restore (different from replication — replication copies your mistakes too).
+for restore (different from replication, replication copies your mistakes too).
 **Why (keno):** Availability and data-loss targets (RTO = time to recover,
 RPO = data you may lose) drive cost.
 **How (kivabe):** Primary + async replica(s), automatic failover with health
@@ -331,15 +395,18 @@ checks, connection string via proxy/DNS so apps reconnect. Backups: automated,
 tested restore, kept separately, point-in-time recovery if money involved.
 List SPOFs explicitly: LB, DB primary, Redis, queue, single region, DNS.
 **When / When NOT (kokhon):** Multi-region only when users/law/latency demand;
-it multiplies consistency pain. Say why not yet — that is senior.
+it multiplies consistency pain. Say why not yet, that is senior.
 **Real-world scenario:** Primary dies at night; replica promoted in ~1 min;
-apps reconnect through proxy; a few seconds of writes may be lost (async) —
+apps reconnect through proxy; a few seconds of writes may be lost (async), 
 acceptable for feed, not for payments (use sync/commit quorum there).
 **Interview line:** "Managed primary with replica failover, tested backups,
-and I can name my remaining SPOFs."
+and I can name my remaining SPOFs." (বাংলা মানে: Replica দিয়ে failover, পরীক্ষা করা backup, আর বাকি SPOF গুলো আমি নাম ধরে বলতে পারি।)
 **Trap:** "We have backups" never tested; or replication called a backup.
 
 ### Q: Idempotency, retries, timeouts, circuit breaker?
+
+> 🇧🇩 **সহজ বাংলায়:** Idempotent মানে একই কাজ দুবার করলেও ফল একবারের মতোই। Payment timeout হলে client আবার চেষ্টা করবে, idempotency key না থাকলে দুবার টাকা কাটবে। Retry-র মাঝে অপেক্ষা আর jitter (এলোমেলো দেরি) না থাকলে সবাই একসাথে ঝাঁপিয়ে সার্ভিসটাকেই মেরে ফেলে।
+
 **What (ki):** Idempotent = doing it twice has same effect as once.
 Retry = try again after failure. Circuit breaker = stop calling a failing
 dependency for a while, fail fast, then probe.
@@ -357,11 +424,14 @@ creation, webhooks. Never retry blindly on validation errors (4xx).
 **Real-world scenario:** Payment timeout → client retries with same key →
 server returns original success, no second charge.
 **Interview line:** "Idempotency keys, bounded retries with backoff and
-jitter, timeouts everywhere, circuit breaker around third parties."
+jitter, timeouts everywhere, circuit breaker around third parties." (বাংলা মানে: Idempotency key, সীমিত retry backoff আর jitter সহ, সব বাইরের call-এ timeout, তৃতীয় পক্ষের সামনে circuit breaker।)
 **Trap:** Retry storm: every client retries at once and finishes killing the
 struggling service. Jitter + breaker prevent it.
 
 ### Q: Microservices vs modular monolith?
+
+> 🇧🇩 **সহজ বাংলায়:** একটা team-এর ERP-র জন্য modular monolith-ই জেতে: এক deploy, এক database, order আর stock এক transaction-এ। Microservices মানে network-এর ব্যর্থতা, saga, আলাদা deploy, সব ঝামেলা নিজে কেনা।
+
 **What (ki):** Monolith = one deployable app. Modular monolith = one
 deployable, strict internal modules with clear boundaries. Microservices =
 many deployables, each owns its data, talk over network.
@@ -378,13 +448,16 @@ Microservices when many teams / proven scale / independent scaling (e.g.
 voice media workers separate from web app).
 **Real-world scenario:** ERP order + stock + invoice in one DB transaction.
 As microservices that becomes a saga (sequence of local transactions with
-compensating undo steps) — weeks of extra complexity for no user benefit.
+compensating undo steps), weeks of extra complexity for no user benefit.
 **Interview line:** "Start modular monolith, split by evidence: team, scale,
-or failure isolation — not by fashion."
+or failure isolation — not by fashion." (বাংলা মানে: Modular monolith দিয়ে শুরু, প্রমাণ দেখে ভাগ করি: team, scale বা failure আলাদা করার দরকার হলে; fashion দেখে নয়।)
 **Trap:** Microservices sharing one database (distributed monolith: all costs,
 no benefits); or splitting by technical layer (all controllers service).
 
 ### Q: Distributed transactions, saga, outbox (deep dive)?
+
+> 🇧🇩 **সহজ বাংলায়:** আলাদা service-এ এক transaction হয় না, তাই ধাপে ধাপে কাজ আর ব্যর্থ হলে উল্টো ধাপে ফেরত: stock আটকালে, টাকা কাটা ব্যর্থ হলে stock ছেড়ে দাও। প্রতিটা ধাপের অবস্থা database-এ লিখে রাখতে হয়।
+
 **What (ki):** No single ACID transaction across services. Saga = steps with
 compensations: reserve stock → charge card → confirm order; if charge fails,
 release stock. Choreography = events; orchestration = central coordinator.
@@ -396,13 +469,16 @@ compensation, outbox publishes events reliably.
 **When / When NOT (kokhon):** Only when truly distributed. Inside one DB,
 use a real transaction and be grateful.
 **Real-world scenario:** Order saga above; support can see order state and
-retry/compensate manually — design for operability, not just happy path.
+retry/compensate manually, design for operability, not just happy path.
 **Interview line:** "Saga with persisted state machine and compensations;
-every step idempotent."
+every step idempotent." (বাংলা মানে: অবস্থা লিখে রাখা state machine আর compensation সহ saga; প্রতিটা ধাপ দুবার চললেও নিরাপদ।)
 **Trap:** Two-phase commit across internet services; or saga with no
 compensation for a step that already emailed/charged the user.
 
 ### Q: Observability + SLOs?
+
+> 🇧🇩 **সহজ বাংলায়:** Logs বলে কী ঘটল, metrics বলে কতটা খারাপ, traces বলে সময়টা কোথায় গেল। SLO হলো প্রতিশ্রুতি, যেমন 99.9% request সফল হবে আর p95 300ms-এর নিচে থাকবে।
+
 **What (ki):** Logs (events), metrics (numbers over time), traces (one
 request across services). SLO = target, e.g. 99.9% of requests succeed,
 p95 latency < 300ms. Error budget = allowed failure before you stop features
@@ -418,10 +494,13 @@ pain, not every CPU blip (alert fatigue).
 **Real-world scenario:** p95 spikes → trace shows slow query → missing index
 → fix. Without traces: guessing for hours.
 **Interview line:** "SLOs on availability and p95, RED metrics, structured
-logs with correlation IDs, alerts on symptoms."
-**Trap:** Average latency (hides pain — use p50/p95/p99); logging passwords/tokens.
+logs with correlation IDs, alerts on symptoms." (বাংলা মানে: Availability আর p95 নিয়ে SLO, RED metrics, correlation ID সহ structured log, লক্ষণ দেখে alert।)
+**Trap:** Average latency (hides pain, use p50/p95/p99); logging passwords/tokens.
 
 ### Q: Security + multi-tenancy basics inside system design?
+
+> 🇧🇩 **সহজ বাংলায়:** Tenant মানে একেকটা কোম্পানি, একজনের data আরেকজন দেখলে সেটাই সবচেয়ে বড় ফাঁস। প্রতিটা query-তে token থেকে নেওয়া tenant_id বসাতে হবে, client যা পাঠাল তা বিশ্বাস করা যাবে না।
+
 **What (ki):** AuthN = who are you; AuthZ = what may you do. Tenant = one
 customer company whose data must never leak to another.
 **Why (keno):** Broken access control / IDOR (changing an ID in URL to see
@@ -432,19 +511,24 @@ client-sent tenant_id), encrypt in transit (TLS) and at rest, secrets in a
 manager, audit log for sensitive actions.
 **When / When NOT (kokhon):** Always. "Frontend hides the button" is not security.
 **Real-world scenario:** `GET /invoices/123` must check invoice.tenant ==
-user.tenant, else 404/403 — tested with another tenant's ID.
+user.tenant, else 404/403, tested with another tenant's ID.
 **Interview line:** "Tenant scoping enforced server-side on every query,
-derived from the authenticated token."
+derived from the authenticated token." (বাংলা মানে: প্রতিটা query-তে server-এর দিকে tenant সীমা, token থেকে নেওয়া পরিচয় দিয়ে।)
 **Trap:** Mentioning JWT and stopping; no authorisation, no tenant isolation.
 
 ---
 
 ## Part 3 — Canonical Drills (worked answers)
 
+> 🇧🇩 **সহজ বাংলায়:** এগুলো মুখে বলার অনুশীলন: প্রতিটা drill 40 মিনিটে, timer দিয়ে। সংখ্যা, API, schema, architecture, তারপর কোথায় ভাঙবে আর কী ছাড় দিলে, এই ক্রমে।
+
 > Each drill: Requirements → Estimates → API → Schema → Architecture →
 > Bottlenecks → Trade-offs → Interview line. Practise aloud with a timer.
 
 ### Drill 1: URL Shortener
+
+> 🇧🇩 **সহজ বাংলায়:** Read অনেক বেশি, write কম, আর খোঁজা শুধু code দিয়ে। তাই cache থেকে redirect-ই আসল কাজ, database-এ প্রতিবার যাওয়া বোকামি। Click count-ও সঙ্গে সঙ্গে লিখো না, পরে যোগ করো।
+
 **Requirements:** Create short link, redirect fast, optional custom alias,
 expiry, click count (approx OK). Out: analytics dashboard, QR, abuse system
 (mention rate limit + blocklist briefly).
@@ -460,15 +544,18 @@ trillion. ID source: DB sequence / counter service / Snowflake-style ID.
 Avoid random + collision-check loop at scale; avoid hashing long URL
 (same URL, different users/expiry). Redirect 302 (temporary) if analytics/
 expiry matter; 301 (permanent, browser-cached) if max speed and no tracking.
-Click count: increment in Redis / queue, flush async — never a DB write per redirect.
+Click count: increment in Redis / queue, flush async, never a DB write per redirect.
 **Bottlenecks:** Hot link (viral) → cache + CDN edge redirect. DB reads →
 cache hit ratio target >95%. Write scaling fine for long time.
-**Trade-offs:** Sequence IDs are predictable (enumeration) — add random
-offset/obfuscation if privacy matters. Cache stale after delete — delete key on write.
+**Trade-offs:** Sequence IDs are predictable (enumeration), add random
+offset/obfuscation if privacy matters. Cache stale after delete, delete key on write.
 **Interview line:** "Read-heavy point lookup: cache-first redirect, base62
-of a unique ID, async click counting."
+of a unique ID, async click counting." (বাংলা মানে: Read-ভারী point lookup: cache থেকে redirect, unique ID-র base62 code, click গোনা পরে।)
 
 ### Drill 2: Notification System (email / SMS / push / in-app)
+
+> 🇧🇩 **সহজ বাংলায়:** Email, SMS, push আলাদা queue-তে রাখো, নাহলে ধীর SMS OTP-কেও আটকে দেবে। Dedupe key না থাকলে retry মানেই user দুটো একই message পাবে।
+
 **Requirements:** Send via channels, templates, user preferences/opt-out,
 scheduled + immediate, no spam duplicates, delivery status. Out: marketing
 campaign builder.
@@ -490,11 +577,14 @@ provider. Duplicate sends → dedupe_key unique constraint. Invalid tokens →
 prune on provider feedback.
 **Trade-offs:** At-least-once delivery (duplicates possible) vs at-most-once
 (loss possible). Choose at-least-once + dedupe. Marketing can be delayed;
-OTP cannot — separate lanes.
+OTP cannot, separate lanes.
 **Interview line:** "Queue per channel with priority, dedupe keys, provider
-rate limits, DLQ — transactional and marketing never share a lane."
+rate limits, DLQ — transactional and marketing never share a lane." (বাংলা মানে: Channel অনুযায়ী আলাদা queue, priority সহ, dedupe key, provider-এর সীমা মেনে পাঠানো, ব্যর্থগুলো DLQ-তে; OTP আর marketing এক লাইনে নয়।)
 
 ### Drill 3: Chat + Presence
+
+> 🇧🇩 **সহজ বাংলায়:** Chat-এর কঠিন অংশ message নয়, 10 লাখ খোলা WebSocket connection ধরে রাখা। Presence মানে কে online, সেটা Redis-এ 60 সেকেন্ডের TTL দিয়ে রাখো, heartbeat না এলে নিজে থেকেই offline।
+
 **Requirements:** 1:1 and group chat, online presence, typing indicator,
 message history, delivery/read receipts (maybe), offline push. Out: voice/video calls.
 **Estimates:** 10M DAU, each sends 20 msgs/day → 200M/day ≈ 2.3k/s avg,
@@ -513,16 +603,19 @@ holding recipient → persist to DB first (or write-ahead) then deliver;
 offline → push notification queue. Presence: heartbeat every ~30s, Redis
 key with TTL `presence:user → server_id, expires 60s`; typing = ephemeral,
 never stored. Fan-out: small groups write once, deliver to members;
-huge channels need fan-out-on-read / dedicated design — say so.
+huge channels need fan-out-on-read / dedicated design, say so.
 **Bottlenecks:** Connection count per server (memory, file descriptors),
 hot group, presence write storm (batch/debounce), ordering per conversation
 (sequence per conversation, not global).
 **Trade-offs:** Persist-then-deliver (safe, slightly slower) vs deliver-first
-(fast, loss risk). Read receipts cost writes — optional/sampled.
+(fast, loss risk). Read receipts cost writes, optional/sampled.
 **Interview line:** "Stateful WebSocket gateways, pub/sub routing, presence
-as Redis TTL heartbeats, messages persisted with time-ordered IDs."
+as Redis TTL heartbeats, messages persisted with time-ordered IDs." (বাংলা মানে: Stateful WebSocket gateway, pub/sub দিয়ে পৌঁছে দেওয়া, presence Redis TTL heartbeat-এ, message সময় অনুযায়ী সাজানো ID দিয়ে সংরক্ষিত।)
 
 ### Drill 4: File Upload (large files, images)
+
+> 🇧🇩 **সহজ বাংলায়:** 2GB file তোমার app server ঘুরে গেলে server-ই মরে যাবে। Client সরাসরি object storage-এ তুলবে presigned URL দিয়ে, app শুধু অনুমতি আর metadata দেখবে।
+
 **Requirements:** Upload up to e.g. 2GB, resume, virus scan, image thumbnails,
 private files with permission, download fast. Out: video transcoding detail.
 **Estimates:** 1M files/day × 2MB avg = 2TB/day. Bandwidth and storage cost
@@ -543,9 +636,12 @@ backlog → priority + status polling/WebSocket. Egress cost → CDN.
 **Trade-offs:** Direct-to-storage (scalable, more client logic) vs through
 app (simple, kills app bandwidth/memory). Always direct at scale.
 **Interview line:** "Presigned multipart direct to object storage; app
-handles auth and metadata, workers scan and process async."
+handles auth and metadata, workers scan and process async." (বাংলা মানে: Presigned multipart দিয়ে সরাসরি object storage-এ; app অনুমতি আর metadata দেখে, worker পরে scan আর process করে।)
 
 ### Drill 5: Job Scheduler (cron at scale)
+
+> 🇧🇩 **সহজ বাংলায়:** মূল কৌশল: `next_run_at` index দিয়ে খোঁজা, আর `SKIP LOCKED` দিয়ে একটা job একজনই দাবি করা। নাহলে দুটো scheduler একই কাজ দুবার চালাবে।
+
 **Requirements:** Run jobs at a time / recurring (cron), at-least-once,
 no job lost, visibility of runs, retries. Out: workflow DAGs (mention).
 **Estimates:** 1M schedules, 10k executions/min peak. Precision: within ~1 min
@@ -560,15 +656,18 @@ small batches) or uses a timing wheel/queue with delay. Claim jobs with
 `SELECT ... FOR UPDATE SKIP LOCKED` so multiple schedulers never double-fire.
 Enqueue execution to worker queue; workers idempotent; compute next run in
 the schedule's timezone (DST traps). Leader election alternative: one active
-scheduler + standby — simpler, less available.
+scheduler + standby, simpler, less available.
 **Bottlenecks:** Thundering herd at midnight (everyone's daily job) → jitter/
-spread. Long jobs overlapping next run → policy: skip, queue, or parallel — ask.
+spread. Long jobs overlapping next run → policy: skip, queue, or parallel, ask.
 **Trade-offs:** At-least-once + idempotent workers vs exactly-once (not
 realistically achievable end-to-end). Polling DB vs delayed queue.
 **Interview line:** "Indexed next_run_at, SKIP LOCKED claiming, unique run
-per scheduled time, idempotent workers — at-least-once by design."
+per scheduled time, idempotent workers — at-least-once by design." (বাংলা মানে: Index করা next_run_at, SKIP LOCKED দিয়ে দাবি, প্রতিটা নির্ধারিত সময়ের জন্য একটাই run, worker দুবার চললেও নিরাপদ; at-least-once ধরেই design।)
 
 ### Drill 6: Payment / Order System
+
+> 🇧🇩 **সহজ বাংলায়:** এখানে scale নয়, সঠিকতাই সব: দুবার টাকা কাটা যাবে না, stock-এর বেশি বিক্রি হবে না। Stock কমানো একটাই atomic UPDATE-এ, আর payment-এর সত্য webhook, browser-এর ফিরে আসা নয়।
+
 **Requirements:** Create order, reserve stock, pay via provider, confirm,
 refund, never double-charge, never oversell, audit trail. Out: recommendations.
 **Estimates:** Even 100 orders/s is serious because correctness > scale.
@@ -582,7 +681,7 @@ provider webhook `POST /webhooks/payment` (verify signature).
 FAILED → RELEASED / REFUNDED.
 **Architecture:** One DB transaction: create order + reserve stock with
 atomic `UPDATE inventory SET stock=stock-? WHERE sku=? AND stock>=?`
-(check rows affected) — prevents oversell without long locks. Call provider
+(check rows affected), prevents oversell without long locks. Call provider
 *outside* transaction (never hold DB locks over network). Confirm via
 webhook (source of truth) + return URL is only UX. Webhook handler:
 verify signature, idempotent by provider_ref, transition state once.
@@ -594,9 +693,12 @@ breaker, clear user messaging.
 **Trade-offs:** Reserve-then-pay (stock held for unpaid orders, expiry needed)
 vs pay-then-reserve (oversell/refund risk). Usually reserve with short TTL.
 **Interview line:** "Atomic stock decrement, idempotency keys, webhook as
-truth, append-only ledger, reconciliation job."
+truth, append-only ledger, reconciliation job." (বাংলা মানে: Atomic stock কমানো, idempotency key, webhook-ই সত্য, শুধু যোগ হওয়া ledger, মিলিয়ে দেখার reconciliation job।)
 
 ### Drill 7: Autocomplete / Typeahead
+
+> 🇧🇩 **সহজ বাংলায়:** প্রতিটা অক্ষরে একটা request, তাই উত্তরে 100ms-এর বেশি লাগলে চলবে না। উত্তর আগে থেকে বানিয়ে memory-তে রাখো, লেখার কাজটা offline pipeline-এ হোক।
+
 **Requirements:** Suggestions as user types, <100ms, top ~10, personalisation
 maybe, tolerate typos (stretch). Out: full search results page.
 **Estimates:** Every keystroke = request: 10M users × 20 keystrokes/day =
@@ -614,9 +716,12 @@ Index size/memory. Stale suggestions acceptable.
 **Trade-offs:** Trie (fast, memory, rebuild cost) vs DB `LIKE 'iph%'`
 (simple, dies at scale, no ranking) vs search engine (flexible, operational cost).
 **Interview line:** "Precomputed prefix index served from memory/cache;
-the write path is an offline pipeline, reads never touch the main DB."
+the write path is an offline pipeline, reads never touch the main DB." (বাংলা মানে: আগে বানানো prefix index memory বা cache থেকে; লেখা offline pipeline-এ, read মূল database ছোঁয় না।)
 
 ### Drill 8: Multi-Tenant ERP / SaaS (defend this well — Dhaka-relevant)
+
+> 🇧🇩 **সহজ বাংলায়:** 500 tenant হলেও QPS কম, কঠিন হলো data আলাদা রাখা আর report-এর ভারী query। Shared schema-তে tenant_id আর RLS, report read replica-তে, ভারী কাজ queue-তে। Cache key-তে tenant_id ভুললেই অন্য কোম্পানির data দেখা যাবে।
+
 **Requirements:** Many companies (tenants), modules: inventory, sales,
 purchase, accounting, HR; roles/permissions; reports; audit; per-tenant
 customisation limits. Out: per-client bespoke code forks.
@@ -624,7 +729,7 @@ customisation limits. Out: per-client bespoke code forks.
 queries + reports. Correctness and isolation beat raw scale.
 **API:** REST per module; tenant from auth token; `tenant_id` on every row.
 **Schema:** Shared DB, shared schema, `tenant_id` column + composite indexes
-`(tenant_id, ...)` — default. Options: DB-per-tenant (strong isolation,
+`(tenant_id, ...)`, default. Options: DB-per-tenant (strong isolation,
 costly ops, for big/regulated clients), schema-per-tenant (middle).
 Every query scoped; row-level security (Postgres RLS) as second defence.
 Money/stock in transactions; append-only audit log; soft delete where needed.
@@ -639,14 +744,17 @@ query timeouts, per-tenant rate limits, connection pool fairness.
 Report queries → replica + pre-aggregated summary tables refreshed async.
 **Trade-offs:** Shared schema (cheap, isolation by discipline+RLS+tests) vs
 DB-per-tenant (isolation, migration pain × N). Start shared; offer isolated
-tier for enterprise. Monolith vs microservices: monolith — one team,
+tier for enterprise. Monolith vs microservices: monolith, one team,
 cross-module transactions, simple deploy.
 **Interview line:** "Modular monolith, shared schema with tenant_id + RLS,
-replica for reports, queue for heavy work; split only on evidence."
+replica for reports, queue for heavy work; split only on evidence." (বাংলা মানে: Modular monolith, tenant_id আর RLS সহ shared schema, report-এর জন্য replica, ভারী কাজ queue-তে; প্রমাণ ছাড়া ভাগ নয়।)
 **Trap:** Forgetting tenant scope in a background job or cache key
-(`cache:products` instead of `cache:tenant42:products`) — data leak.
+(`cache:products` instead of `cache:tenant42:products`), data leak.
 
 ### Drill 9: Real-Time Voice AI Receptionist
+
+> 🇧🇩 **সহজ বাংলায়:** Voice-এ প্রতিটা 100ms টের পাওয়া যায়। তাই পুরো উত্তর তৈরি না করে বাক্য ধরে ধরে TTS শুরু করো, আর user মাঝখানে কথা বললে (barge-in) সঙ্গে সঙ্গে থামো।
+
 **Requirements:** Answer calls, understand speech, respond naturally, book/
 answer using business data/tools, transfer to human, record transcript.
 Latency: first audio ideally < ~1s after user stops speaking. Out: outbound campaigns.
@@ -674,9 +782,12 @@ concurrent session memory, audio jitter/packet loss.
 provider choice) vs speech-to-speech model (lower latency, less control/
 observability). State choice + why.
 **Interview line:** "Streaming pipeline with sentence-level TTS and barge-in
-cancellation; I budget latency per stage and measure p95 to first audio."
+cancellation; I budget latency per stage and measure p95 to first audio." (বাংলা মানে: Streaming pipeline, বাক্য ধরে TTS, barge-in হলে বাতিল; প্রতিটা ধাপের latency বাজেট করে p95 মাপি প্রথম শব্দ পর্যন্ত।)
 
 ### Drill 10: RAG System (chat over company documents)
+
+> 🇧🇩 **সহজ বাংলায়:** RAG মানে আগে নিজের document থেকে প্রাসঙ্গিক অংশ খুঁজে এনে LLM-কে দেওয়া। সবচেয়ে বিপজ্জনক ভুল হলো অনুমতি না দেখে অন্য tenant-এর document খুঁজে আনা, তাই ACL filter search-এর ভেতরেই থাকতে হবে।
+
 **Requirements:** Answer from private docs with citations, respect per-user/
 tenant permissions, docs update, say "I don't know" when not found.
 RAG = Retrieval-Augmented Generation: find relevant chunks, give them to
@@ -703,9 +814,12 @@ embedding cost at re-index, LLM latency/cost.
 context). Vector-only vs hybrid (hybrid wins for names/codes). Fine-tuning
 is last resort, not first.
 **Interview line:** "Hybrid retrieval with ACL filtering before the LLM,
-reranking, citations, and evals split into retrieval vs generation failure."
+reranking, citations, and evals split into retrieval vs generation failure." (বাংলা মানে: ACL filter সহ hybrid retrieval LLM-এর আগেই, reranking, citation, আর eval-এ retrieval ব্যর্থতা আর generation ব্যর্থতা আলাদা করে মাপা।)
 
 ### Q: News feed / collaborative editor — awareness answers?
+
+> 🇧🇩 **সহজ বাংলায়:** Feed-এ celebrity-র post 5 কোটি follower-এর কাছে লেখার সময় ছড়ানো যায় না, পড়ার সময় মেলাতে হয়। Editor-এ OT বা CRDT নামটা জানলেই চলবে, গভীরে যাওয়ার ভান করো না।
+
 **What (ki):** Feed: fan-out on write (push to followers' timelines, fast
 read, expensive for celebrities) vs fan-out on read (merge at read, slow
 for many follows) vs hybrid. Editor: OT (operational transform) vs CRDT
@@ -717,14 +831,19 @@ WebSocket, persist operation log + snapshots.
 **When / When NOT (kokhon):** Only if asked; do not volunteer a full design.
 **Real-world scenario:** Celebrity post to 50M followers cannot fan out on write.
 **Interview line:** "Hybrid fan-out for feed; CRDT/OT awareness for editors,
-with an operation log as source of truth."
+with an operation log as source of truth." (বাংলা মানে: Feed-এ hybrid fan-out; editor-এ CRDT/OT-এর ধারণা, operation log-ই মূল সত্য।)
 **Trap:** Pretending deep expertise you do not have. Awareness + honesty wins.
 
 ---
 
 ## Part 4 — Closing a Design + Exit Checklist
 
+> 🇧🇩 **সহজ বাংলায়:** শেষ 5 মিনিটে নতুন প্রযুক্তির নাম নয়, বলো কোথায় প্রথমে ভাঙবে, কীভাবে টের পাবে, আর সবচেয়ে সস্তা পরের ধাপ কোনটা। এটাই senior-এর লক্ষণ।
+
 ### Q: How do I finish strong in the last 5 minutes?
+
+> 🇧🇩 **সহজ বাংলায়:** 10 গুণ user এলে আগে replica আর cache, shard পরে। SPOF গুলো নিজে থেকে নাম ধরে বলো, interviewer জিজ্ঞেস করার আগেই।
+
 **What (ki):** Recap, name bottlenecks + SPOFs, evolution path, cost, what
 you would monitor, what you deliberately did not build.
 **Why (keno):** Seniors think about operation and growth, not only day one.
@@ -733,13 +852,16 @@ saturate. SPOFs: DB primary (failover), region (accepted for now). I would
 monitor p95, error rate, queue depth, DB connections."
 **When / When NOT (kokhon):** Always reserve time; do not deep-dive until
 the clock dies.
-**Real-world scenario:** Interviewer asks "what breaks first?" — you already
+**Real-world scenario:** Interviewer asks "what breaks first?", you already
 answered it. That is the senior signal.
 **Interview line:** "Here is what breaks first, how I would see it, and the
-cheapest next step."
+cheapest next step." (বাংলা মানে: কোথায় প্রথমে ভাঙবে, কীভাবে দেখব, আর সবচেয়ে সস্তা পরের ধাপ, এই তিনটে বলি।)
 **Trap:** Ending with a new technology list instead of failure/cost/monitoring.
 
 ## Exit Checklist (tick only when you can say it aloud, timed, no notes)
+
+> 🇧🇩 **সহজ বাংলায়:** টিক দেবে তখনই, যখন timer দিয়ে, নোট না দেখে, মুখে বলতে পারো। পড়ে বোঝা আর বলতে পারা এক জিনিস নয়।
+
 - [ ] 40-min framework + estimates (QPS/storage/bandwidth, peak) in <10 min
 - [ ] Vertical/horizontal, stateless tier, LB L4/L7 + algorithms + health checks
 - [ ] Caching layers, cache-aside, invalidation, TTL, stampede fixes, Redis-down plan
@@ -756,4 +878,9 @@ cheapest next step."
       file upload, scheduler, payment/order, autocomplete, multi-tenant ERP,
       voice AI receptionist, RAG (+ rate limiter as its own drill)
 - [ ] Each drill: requirements, estimates, API, schema, architecture,
-      bottlenecks, trade-offs, failure, cost — without jumping to sharding/Kafka
+      bottlenecks, trade-offs, failure, cost, without jumping to sharding/Kafka
+
+---
+
+⬅ [README](../README.md) · [Visual poster](../visuals/system-design.md) · [Glossary](../glossary-bangla.md) · ⬅ Prev: [API, Auth & Security](api-auth-security.md) · Next: [DSA, OOP & CS](dsa-oop-cs.md) ➡
+

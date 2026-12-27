@@ -1,5 +1,15 @@
 # 🤖 AI / LLM Systems — EXTREME DENSITY Visual
-## 🏠 Room: The Library · Source: [topics/ai-llm.md](../topics/ai-llm.md) · 40 Qs, ALL encoded · [master map](master-map.md)
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/ai-llm.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [devops-production](devops-production.md) · পরেরটা / Next: [real-world-scenarios](real-world-scenarios.md) ➡
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা লাইব্রেরি ঘর: LLM হলো বই-পড়া লাইব্রেরিয়ান, RAG মানে উত্তর দেওয়ার আগে সঠিক পৃষ্ঠা খুলে দেওয়া। প্রথমে ONE GLANCE আর HERO MAP দেখো।
+> প্রতিটা অংশে মনে রাখো: model প্রস্তাব দেয়, backend (তোমার কোড) সিদ্ধান্ত নেয়। টাকা, booking, permission কখনো model-এর হাতে ছাড়বে না।
+> সংখ্যাগুলো (token, latency মানে দেরি, cost) মুখে বলার মতো করে পড়ো, কারণ senior interview-তে সংখ্যা ছাড়া উত্তর দুর্বল শোনায়।
+> DRILLS আর receptionist walkthrough জোরে বলো; বাংলায় মানে নিচে দেওয়া আছে।
+
+**সূচি / Contents:** [👁️ ONE GLANCE — one picture](#one-glance-one-picture) · [🗺️ HERO MAP](#hero-map) · [🧠 1–2. LLM + TOKENS/CONTEXT [Q1–Q5]](#12-llm-tokenscontext-q1q5) · [📝 3. PROMPTING + INJECTION [Q6–Q7]](#3-prompting-injection-q6q7) · [🧭 4–6. EMBEDDINGS → RAG → VECTOR DB [Q8–Q15]](#46-embeddings-rag-vector-db-q8q15) · [🎓 7. FINE-TUNE vs RAG vs PROMPT — decision matrix [Q16]](#7-fine-tune-vs-rag-vs-prompt-decision-matrix-q16) · [🤖 8–10. TOOLS / AGENTS / STRUCTURED / HALLUCINATION [Q17–Q22]](#810-tools-agents-structured-hallucination-q17q22) · [🧪 11. EVALS — exam, not vibes [Q23–Q24]](#11-evals-exam-not-vibes-q23q24) · [⏱️💸 12. LATENCY + COST [Q25–Q28]](#12-latency-cost-q25q28) · [📞 13. VOICE AI — phone desk, your differentiator [Q29–Q33]](#13-voice-ai-phone-desk-your-differentiator-q29q33) · [🔌 14. FAILOVER + QUOTAS [Q34–Q35]](#14-failover-quotas-q34q35) · [💻 15–16. AI-ASSISTED DEV + INTERVIEW POLICY [Q36–Q40]](#1516-ai-assisted-dev-interview-policy-q36q40) · [🧱 APPENDIX A — Worked shapes (draw/say these)](#appendix-a-worked-shapes-drawsay-these) · [⚡ DRILLS — cover answers, say aloud](#drills-cover-answers-say-aloud) · [🎤 2-MIN / 7-MIN RECEPTIONIST WALKTHROUGH skeleton (no invented metrics)](#2-min-7-min-receptionist-walkthrough-skeleton-no-invented-metrics) · [✅ COVERAGE CHECKLIST — 40/40 Qs encoded (tick when you can say it cold)](#coverage-checklist-4040-qs-encoded-tick-when-you-can-say-it-cold)
+
+> 🏠 Room: The Library · Source: [topics/ai-llm.md](../topics/ai-llm.md) · 40 Qs, ALL encoded · [master map](master-map.md)
 
 > 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say this line | 🔢 number hook
 > Walk the library: **🧠librarian LLM → 🎟️tokens/context → 📝instruction card prompt → 🧭meaning-map embeddings → 📖open-book RAG → 🗄️card catalogue vector DB → 🎓retrain vs open-book → 🤖assistant-with-hands agents → 📋form structured output → 🛡️brakes hallucination → 🧪exam evals → ⏱️💸latency/cost → 📞phone desk voice → 🔌spare generator failover → 💻your desk AI-dev**.
@@ -7,7 +17,9 @@
 
 ---
 
-## 👁️ ONE GLANCE — university + 10 years in one picture
+## 👁️ ONE GLANCE — one picture
+
+> 🇧🇩 সহজ বাংলায়: পুরো লাইব্রেরি এক ছবিতে: LLM, RAG, tools, evals, voice সব।
 
 ```
  🪜 LADDER (memorise, justify skipping a rung): prompt → structured output → RAG → tools/workflow → agent → fine-tune
@@ -26,6 +38,8 @@
 **One breath:** *Simplest rung that works, grounded in retrieved/tool truth, schema-constrained, eval-gated, latency/cost-budgeted, human-escalatable.*
 
 ## 🗺️ HERO MAP
+
+> 🇧🇩 সহজ বাংলায়: User-এর প্রশ্ন থেকে উত্তর পর্যন্ত পুরো রাস্তা, মাঝখানে কোথায় তোমার কোড পাহারা দেয়।
 
 ```mermaid
 flowchart TB
@@ -51,6 +65,8 @@ flowchart TB
 ---
 
 ## 🧠 1–2. LLM + TOKENS/CONTEXT [Q1–Q5]
+
+> 🇧🇩 সহজ বাংলায়: LLM মানে পরের শব্দ আন্দাজ করা model। Token হলো শব্দের টুকরো, খরচ আর সীমা token দিয়েই হিসাব হয়।
 
 🟣 Librarian who read everything, answers by predicting the most plausible next word — brilliant, confident, sometimes inventing the book.
 | Fact | Consequence you engineer |
@@ -99,6 +115,8 @@ log per request/tenant/call: model, in/out tok, TTFT, total p50/p95, cost — to
 
 ## 📝 3. PROMPTING + INJECTION [Q6–Q7]
 
+> 🇧🇩 সহজ বাংলায়: Prompt মানে model-কে দেওয়া নির্দেশ। Injection মানে user সেই নির্দেশ ভাঙার চেষ্টা করে; আসল পাহারা backend-এ।
+
 ### Production prompt = versioned spec/contract
 ```
 ROLE ─▶ CONTEXT/DATA (delimited <docs>…</docs>, labelled untrusted) ─▶ TASK steps
@@ -124,6 +142,8 @@ voice prompt ≠ essay: persona + tenant services/rules + escalation + SHORT spo
 ---
 
 ## 🧭 4–6. EMBEDDINGS → RAG → VECTOR DB [Q8–Q15]
+
+> 🇧🇩 সহজ বাংলায়: Embedding মানে লেখাকে সংখ্যায় বদলানো, যাতে অর্থে কাছের লেখা খুঁজে পাওয়া যায়। RAG মানে আগে খুঁজে এনে তারপর উত্তর।
 
 🟣 Embedding = meaning as coordinates; similar meaning = nearby points. Cosine similarity = angle closeness (1≈same meaning direction).
 | 🔢 dimension | Typical family | Storage/vector (float32) | 1M vectors |
@@ -215,6 +235,8 @@ ANN = approximate nearest neighbour: tiny accuracy for huge speed. `embedding ve
 
 ## 🎓 7. FINE-TUNE vs RAG vs PROMPT — decision matrix [Q16]
 
+> 🇧🇩 সহজ বাংলায়: কখন prompt, কখন RAG, কখন fine-tune (model-কে আবার শেখানো): সিদ্ধান্তের টেবিল।
+
 |  | Prompt (+few-shot) | RAG / tools | Fine-tune |
 |---|---|---|---|
 | Fixes | instruction/format clarity | **knowledge** (facts, fresh, private) | **behaviour** (style/format/task skill) |
@@ -234,6 +256,8 @@ ladder order: prompt → structured → RAG → tools/workflow → agent → fin
 ---
 
 ## 🤖 8–10. TOOLS / AGENTS / STRUCTURED / HALLUCINATION [Q17–Q22]
+
+> 🇧🇩 সহজ বাংলায়: Tool calling মানে model কাজের প্রস্তাব দেয়, তোমার backend যাচাই করে চালায়। Agent মানে নিজে ধাপ ঠিক করা, তাই বেড়া (guardrail) লাগে।
 
 ### Tool calling: model proposes, backend disposes
 ```mermaid
@@ -310,6 +334,8 @@ Input: PII redaction, injection/abuse detect, topic scope. Output: schema, polic
 
 ## 🧪 11. EVALS — exam, not vibes [Q23–Q24]
 
+> 🇧🇩 সহজ বাংলায়: Eval মানে পরীক্ষা: উত্তর ভালো কিনা মেপে দেখা, অনুমানে না।
+
 ### Golden set + metrics grid
 Build 50–200 cases start (real anonymised + edge/adversarial), grow from every production failure. Version everything: prompt v × model v → pass rate, latency, cost/case.
 | Metric | Formula / check | Catches |
@@ -340,6 +366,8 @@ stop criteria set BEFORE start 🔴 peeking/stopping when looks good · small te
 ---
 
 ## ⏱️💸 12. LATENCY + COST [Q25–Q28]
+
+> 🇧🇩 সহজ বাংলায়: Latency মানে দেরি, cost মানে প্রতি উত্তরে খরচ। কোন অংশে সবচেয়ে বেশি সময়/টাকা যায় সেটা জানো।
 
 ```
 cost ≈ in_tok×in_price + out_tok×out_price + embedding/rerank/STT/TTS/tool calls
@@ -373,6 +401,8 @@ Streaming (SSE/WS): tokens as generated, **TTFT = felt latency**; sentence-chunk
 ---
 
 ## 📞 13. VOICE AI — phone desk, your differentiator [Q29–Q33]
+
+> 🇧🇩 সহজ বাংলায়: ফোনে কথা বলা AI: শোনা, ভাবা, বলা, তিন ধাপের দেরি যোগ হয়। এটা তোমার শক্তির জায়গা।
 
 ```mermaid
 flowchart LR
@@ -435,6 +465,8 @@ levers: short replies · routing · cache tenant config/FAQ · cap call/loop len
 
 ## 🔌 14. FAILOVER + QUOTAS [Q34–Q35]
 
+> 🇧🇩 সহজ বাংলায়: Provider বন্ধ হলে অন্যটায় যাওয়া (failover), আর প্রতি tenant-এর সীমা (quota) বেঁধে দেওয়া।
+
 | Defence | Design | 🔴 |
 |---|---|---|
 | abstraction layer | own interface over LLM/STT/TTS providers | vendor SDK smeared through codebase |
@@ -453,6 +485,8 @@ Quotas: provider caps req/tok per min → 429. Defence: per-tenant rate limit/qu
 ---
 
 ## 💻 15–16. AI-ASSISTED DEV + INTERVIEW POLICY [Q36–Q40]
+
+> 🇧🇩 সহজ বাংলায়: AI দিয়ে কোড লেখায় তোমার বিচারবুদ্ধি কোথায়, আর coding interview-তে AI ব্যবহারের নিয়ম।
 
 ### "How do you use AI in development?" — judgement, not tool fandom
 ```
@@ -487,6 +521,8 @@ Privacy: no secrets/keys/prod data/customer PII/sensitive proprietary code to ex
 ---
 
 ## 🧱 APPENDIX A — Worked shapes (draw/say these)
+
+> 🇧🇩 সহজ বাংলায়: তৈরি আকৃতি: context হিসাব, prompt ছাঁচ, eval উদাহরণ, খরচের হিসাব।
 
 ### A1. Context budget worked example (one receptionist turn)
 ```
@@ -676,6 +712,8 @@ output tokens pricier than input · history resend = quadratic naive cost · TTF
 ---
 
 ## ⚡ DRILLS — cover answers, say aloud
+
+> 🇧🇩 সহজ বাংলায়: উত্তর ঢেকে জোরে বলো। বাংলায় মানে নিচের অংশে।
 | # | Drill | Answer in one line |
 |---|---|---|
 | 1 | tenant docs change daily, cite source: prompt/RAG/fine-tune? | RAG tenant-filtered hybrid+rerank+citations, re-index on update |
@@ -692,12 +730,19 @@ output tokens pricier than input · history resend = quadratic naive cost · TTF
 | 12 | invite silent on AI policy? | assume banned, ask recruiter writing, prepare AI-off; if allowed, open+explain/test |
 
 ## 🎤 2-MIN / 7-MIN RECEPTIONIST WALKTHROUGH skeleton (no invented metrics)
+
+> 🇧🇩 সহজ বাংলায়: ২ মিনিট আর ৭ মিনিটে voice receptionist বোঝানোর কাঠামো। বানানো সংখ্যা না।
 2m: problem/tenant → pipeline hops → tools+backend validation → latency budget method → escalation → evals/cost-per-resolved.
 7m: + turn-taking/barge-in → RAG tenant filtering → structured state → failure modes (noise, misheard numbers, provider down) → failover/quotas → trade-offs cascaded vs speech-to-speech, workflow vs agent → what you'd measure/improve next.
 
 ---
 
+
+> 🇧🇩 **DRILLS আর walkthrough-এর মানে:** drill মানে উত্তর ঢেকে জোরে বলার অনুশীলনী। ১-২: RAG নেবে, পুরনো দাম এলে আগে দেখো খুঁজে আনা chunk পুরনো নাকি model ভুল বলছে। ৩: JSON ভাঙলে schema দিয়ে যাচাই করো, regex না। ৪: caller মাঝপথে থামালে TTS/LLM থামিয়ে নতুন প্রশ্ন শোনো। ৫: tool সফল না হলে booking নিশ্চিত বলবে না। ৬: খরচ বাড়লে token, history, routing দেখো। ৭: discount-এর নির্দেশ backend-ই আটকাবে, prompt না। ৮: অনেক পরিমাণে একই format হলে ছোট fine-tuned model পরীক্ষা করো। ৯: অন্য tenant-এর data এলে এটা security ঘটনা। ১০: voice ধীর হলে প্রতি ধাপের p95 মাপো। ১১-১২: AI কোড লিখলেও design/test তোমার; interview-তে AI নিষেধ ধরে নিয়ে আগে জিজ্ঞেস করো। Walkthrough মানে receptionist-টা ২/৭ মিনিটে গুছিয়ে বোঝানো: সমস্যা, ধাপ, tool যাচাই, দেরির হিসাব, মানুষের কাছে পাঠানো, খরচ।
+
 ## ✅ COVERAGE CHECKLIST — 40/40 Qs encoded (tick when you can say it cold)
+
+> 🇧🇩 সহজ বাংলায়: ৪০টা প্রশ্নের তালিকা। না দেখে বলতে পারলেই টিক।
 - [ ] Q1 LLM next-token/grounding · Q2 temp/top-p per task · Q3 system/user/assistant+stateless state
 - [ ] Q4 token math/cost unit · Q5 context budget/lost-in-middle/RAG-not-dead
 - [ ] Q6 production prompt spec/few-shot/version · Q7 injection defence in backend
@@ -714,3 +759,7 @@ output tokens pricier than input · history resend = quadratic naive cost · TTF
 - [ ] Q36 AI dev workflow spec→review→tests · Q37 no-trust zones · Q38 secrets/PII privacy · Q39 verify AI code/invented APIs
 - [ ] Q40 coding-interview AI assume-banned/ask recruiter
 - [ ] Drills 1–12 aloud · 2m+7m walkthrough · every 🔵 line without notes
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/ai-llm.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [devops-production](devops-production.md) · পরেরটা / Next: [real-world-scenarios](real-world-scenarios.md) ➡

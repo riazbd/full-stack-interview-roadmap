@@ -1,12 +1,24 @@
-# 🔧 DevOps & Production — EXTREME DENSITY Visual
-## 🏠 Room: The Building Caretaker's Room · Source: [topics/devops-production.md](../topics/devops-production.md) · 46 Qs, ALL encoded · [master map](master-map.md)
+# 🔧 DevOps & Production: EXTREME DENSITY Visual
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/devops-production.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [dsa-oop-cs](dsa-oop-cs.md) · পরেরটা / Next: [ai-llm](ai-llm.md) ➡
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা বিল্ডিংয়ের caretaker-এর ঘর: Docker, deploy, Linux, backup, Redis সব এক জায়গায়। প্রথমে ONE GLANCE আর HERO MAP ৬০ সেকেন্ড দেখো।
+> প্রতিটা অংশে তিনটা জিনিস খোঁজো: জিনিসটা কী, production-এ (আসল সার্ভারে) ভাঙলে কী করব, আর কোন সংখ্যাটা মনে রাখব।
+> Command grid-গুলো চোখ বুলিয়ে যাও, সব মুখস্থ লাগবে না; triage ক্রমটা (disk → RAM → process → port → logs) মুখস্থ রাখো।
+> 🔴 ফাঁদ আর 60-SECOND STORIES জোরে বলো, গল্পগুলোর বাংলায় মানে টেবিলেই আছে।
+
+**সূচি / Contents:** [👁️ ONE GLANCE: one picture](#one-glance-one-picture) · [🗺️ HERO MAP](#hero-map) · [🍱 1. DOCKER: sealed tiffin box [Q1–Q8]](#1-docker-sealed-tiffin-box-q1q8) · [🔨 2. CI/CD: assembly line [Q9–Q12]](#2-cicd-assembly-line-q9q12) · [🔌 3. LINUX: fuse box [Q13–Q16]](#3-linux-fuse-box-q13q16) · [🚦 4. DEPLOY STRATEGIES: lift-switch matrix [Q17–Q18]](#4-deploy-strategies-lift-switch-matrix-q17q18) · [🔑 5. ENV / SECRETS: key cabinet [Q19–Q20]](#5-env-secrets-key-cabinet-q19q20) · [🚪 6. NGINX / TLS: front door [Q21–Q22]](#6-nginx-tls-front-door-q21q22) · [📔 7. OBSERVABILITY: diary, health chart, thread [Q23–Q25]](#7-observability-diary-health-chart-thread-q23q25) · [🔥 8. INCIDENT: fire drill [Q26–Q27]](#8-incident-fire-drill-q26q27) · [🛟 9. BACKUP: the safe [Q28–Q30]](#9-backup-the-safe-q28q30) · [📓 10. REDIS: pocket notebook, sub-ms, atomic [Q31–Q39]](#10-redis-pocket-notebook-sub-ms-atomic-q31q39) · [🚰 11–12. POOLING + SCALING: water pipes [Q40–Q44]](#1112-pooling-scaling-water-pipes-q40q44) · [💸 13. COST: the meter [Q45–Q46]](#13-cost-the-meter-q45q46) · [🎤 60-SECOND STORIES (voice receptionist / multi-tenant SaaS, no invented metrics)](#60-second-stories-voice-receptionist-multi-tenant-saas-no-invented-metrics) · [🧱 APPENDIX A: Annotated production shapes (draw/say these)](#appendix-a-annotated-production-shapes-drawsay-these) · [⚡ DRILLS: cover answers, say aloud](#drills-cover-answers-say-aloud) · [✅ COVERAGE CHECKLIST: 46/46 Qs encoded (tick when you can say it cold)](#coverage-checklist-4646-qs-encoded-tick-when-you-can-say-it-cold)
+
+> 🏠 Room: The Building Caretaker's Room · Source: [topics/devops-production.md](../topics/devops-production.md) · 46 Qs, ALL encoded · [master map](master-map.md)
 
 > 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say this line | 🔢 number hook
 > Walk clockwise: **🚪door Nginx → 🍱tiffin Docker → 🔨assembly CI/CD → 🔌fuse-box Linux → 🚦lift-switch deploy → 🔑key-cabinet secrets → 📔diary observability → 🔥fire incident → 🛟safe backup → 📓notebook Redis → 🚰pipes pool/scale → 💸meter cost**. Walk = syllabus. Numbers marked `~`/`e.g.` = design targets/typical ranges, not claims about your system.
 
 ---
 
-## 👁️ ONE GLANCE — university + 10 years in one picture
+## 👁️ ONE GLANCE: one picture
+
+> 🇧🇩 সহজ বাংলায়: পুরো caretaker ঘর এক ছবিতে: Docker থেকে backup পর্যন্ত।
 
 ```
                     🏢 PRODUCTION BUILDING
@@ -23,9 +35,11 @@
  📈 scale ORDER: measure▶index/query▶cache▶pool▶vertical▶replica▶queue▶horizontal▶shard(LAST)
  🔑 secrets: manager▶inject runtime·600·rotate · NEVER git/image/log/frontend
 ```
-**One breath:** *Sealed box, assembly-line shipped, diary+chart watched, rollback-rescued, state in vault/notebook — never in the box.*
+**One breath:** *Sealed box, assembly-line shipped, diary+chart watched, rollback-rescued, state in vault/notebook: never in the box.*
 
 ## 🗺️ HERO MAP
+
+> 🇧🇩 সহজ বাংলায়: কোড লেখা থেকে user-এর কাছে পৌঁছানো পর্যন্ত পুরো রাস্তা।
 
 ```mermaid
 flowchart TB
@@ -54,13 +68,15 @@ flowchart TB
 
 ---
 
-## 🍱 1. DOCKER — sealed tiffin box [Q1–Q8]
+## 🍱 1. DOCKER: sealed tiffin box [Q1–Q8]
+
+> 🇧🇩 সহজ বাংলায়: Docker মানে সিল করা টিফিন বাক্স: app আর তার সব জিনিস একসাথে, যেকোনো সার্ভারে একইভাবে চলে।
 
 🟣 Image=sealed tiffin/recipe-frozen · Container=box opened, being eaten · Dockerfile=recipe · Registry=warehouse shelf · Volume=locker outside flat.
-🔵 *"Docker makes the environment part of the deliverable — the artifact I test is the artifact I deploy."*
+🔵 *"Docker makes the environment part of the deliverable: the artifact I test is the artifact I deploy."*
 🟢 Every backend + local DB/Redis. 🟡 Tiny static CDN site / managed serverless may not need it.
 
-### Container vs VM — memorise the drawing
+### Container vs VM: memorise the drawing
 
 ```
  VM = separate houses                  CONTAINERS = flats, ONE building
@@ -78,14 +94,14 @@ boot ~minutes · GBs · strong walls    start ~ms · MBs · thinner walls
 |---|---|---|---|
 | Is | read-only template (class) | running instance (object) | fake computer, own kernel |
 | Count | 1 → many containers | many per image | few per host |
-| Start/RAM | — | ~ms / MBs, shared kernel | ~min / GBs, guest OS each |
+| Start/RAM |: | ~ms / MBs, shared kernel | ~min / GBs, guest OS each |
 | 🟢 | ship this artifact | own services ×N on 1 VPS | different kernel, untrusted code, VPS itself |
 | 🔴 | only `latest` tag | state on its disk | "Docker is a VM" (say shared-kernel!) |
 
 ### Layers = paratha stack; cache busts downward from first change
 
 ```dockerfile
-FROM node:20-alpine        # L1 base — changes ~never      ┐
+FROM node:20-alpine        # L1 base: changes ~never      ┐
 WORKDIR /app               # L2                            │ CACHED ✓
 COPY package*.json ./      # L3 changes rarely             │
 RUN npm ci --omit=dev      # L4 cached unless pkg changes  ┘
@@ -122,7 +138,7 @@ CMD ["node","dist/index.js"]
 | Pin digest/version `node:20.11-alpine` | reproducible | `latest` base = surprise breakage 🔴 |
 | BuildKit cache mount `--mount=type=cache` | CI deps reused | fast CI without bloating image |
 
-### Docker command grid — know cold
+### Docker command grid: know cold
 
 | Job | Command | Job | Command |
 |---|---|---|---|
@@ -151,7 +167,7 @@ volumes: {pgdata:}                      # named volume survives container death
 | named volume `pgdata:` | Docker-managed, survives | DB data in Compose | ≠ backup! same disk |
 | bind mount `./src:/app/src` | host folder | dev hot-reload | prod code drift |
 | tmpfs | RAM only | secrets/scratch | anything to keep |
-| object storage S3-like | external service | user uploads, multi-server | — (2nd server 404s local files 🔴) |
+| object storage S3-like | external service | user uploads, multi-server |: (2nd server 404s local files 🔴) |
 
 | Concept | Rule | 🔴 trap |
 |---|---|---|
@@ -159,12 +175,14 @@ volumes: {pgdata:}                      # named volume survives container death
 | Compose | 🟢 local dev + small 1-server prod, 1 command = identical stack | calling it orchestration: no cross-machine heal/rolling = K8s territory, usually unneeded |
 | Health | `/health/live`=process exists · `/health/ready`=deps OK, can serve; LB/deploy trust **ready** | hardcoded 200; heavy query q5s = self-load |
 | Restart | `unless-stopped`/`always` + healthcheck | crash-loop with no alert |
-🔵 *"Containers are disposable, so state lives in volumes or external services — never only inside the container."*
+🔵 *"Containers are disposable, so state lives in volumes or external services: never only inside the container."*
 🔵 *"Liveness says the process exists, readiness says it can serve traffic."*
 
 ---
 
-## 🔨 2. CI/CD — assembly line [Q9–Q12]
+## 🔨 2. CI/CD: assembly line [Q9–Q12]
+
+> 🇧🇩 সহজ বাংলায়: CI/CD মানে assembly line: কোড জমা দিলে নিজে নিজে test হয়ে deploy হয়।
 
 | | CI | CD-Delivery | CD-Deployment |
 |---|---|---|---|
@@ -213,13 +231,15 @@ Rule: schema backward-compatible ≥1 version. Backup before risky migration.
 
 ### Feature flags = light switch separate from wiring [Q12]
 🟣 Deploy ≠ release: ship dark → enable 1 tenant → watch → 1%→10%→100%. Kill-switch in seconds, no rollback deploy.
-`flags.isEnabled('new-invoice', tenantId)` — DB table fine to start; LaunchDarkly/Unleash/Flagsmith at scale.
+`flags.isEnabled('new-invoice', tenantId)`: DB table fine to start; LaunchDarkly/Unleash/Flagsmith at scale.
 🔴 Flags everywhere, no owner/cleanup date = untestable paths. 🔴 Flag ≠ substitute for tests.
 🔵 *"Feature flags separate deploying code from releasing behaviour."*
 
 ---
 
-## 🔌 3. LINUX — fuse box [Q13–Q16]
+## 🔌 3. LINUX: fuse box [Q13–Q16]
+
+> 🇧🇩 সহজ বাংলায়: Linux হলো fuse box: সার্ভার অসুস্থ হলে disk, RAM, process, port, logs এই ক্রমে দেখো।
 
 ### Triage first, change later: disk→RAM→process→port→logs (5 checks, ~2 min)
 | Question | Command | Reading it |
@@ -285,7 +305,9 @@ WantedBy=multi-user.target
 
 ---
 
-## 🚦 4. DEPLOY STRATEGIES — lift-switch matrix [Q17–Q18]
+## 🚦 4. DEPLOY STRATEGIES: lift-switch matrix [Q17–Q18]
+
+> 🇧🇩 সহজ বাংলায়: নতুন version চালু করার উপায়: একবারে, ধীরে ধীরে (canary), নাকি পাশাপাশি দুইটা (blue-green)।
 
 ```mermaid
 flowchart TB
@@ -312,10 +334,10 @@ flowchart TB
 | Complexity | low (K8s/Compose replicas default) | medium (2 envs, DB shared!) | high (weighted routing, metric compare, auto-rollback) |
 | 🟢 | **default, most services** | instant rollback worth 2× briefly | high-traffic/risky, staging can't mimic prod (voice calls!) |
 | 🟡 | old+new coexist → schema compat | DB migration still shared both colours | needs enough traffic for signal |
-🔴 Any strategy + non-backward-compatible migration or in-memory sessions = broken. Single small VPS brief restart may be acceptable — say trade-off honestly.
+🔴 Any strategy + non-backward-compatible migration or in-memory sessions = broken. Single small VPS brief restart may be acceptable: say trade-off honestly.
 🔵 *"Rolling is my default, canary when the change is risky, blue-green when instant rollback is worth double capacity."*
 
-### Zero-downtime prerequisites checklist [Q18] — slogan vs engineered
+### Zero-downtime prerequisites checklist [Q18]: slogan vs engineered
 ```
 ☐ stateless instances (sessions→Redis/DB/JWT, uploads→object storage)
 ☐ expand–contract migrations (old+new share 1 DB)
@@ -325,11 +347,13 @@ flowchart TB
 ☐ rollback = previous SHA, rehearsed
 ```
 ERP office-hours 9–6 → night window pragmatic. Global SaaS → true zero-downtime. Know which you are.
-🔵 *"Zero downtime is stateless instances plus compatible migrations plus readiness checks — the deploy tool is the easy part."*
+🔵 *"Zero downtime is stateless instances plus compatible migrations plus readiness checks: the deploy tool is the easy part."*
 
 ---
 
-## 🔑 5. ENV / SECRETS — key cabinet [Q19–Q20]
+## 🔑 5. ENV / SECRETS: key cabinet [Q19–Q20]
+
+> 🇧🇩 সহজ বাংলায়: Secret মানে password/API key। কোডে লিখবে না, আলাদা নিরাপদ জায়গায় রাখবে।
 
 🟣 12-factor: same sealed box everywhere, different label per building. Config from env, never hard-coded, never rebuild to reconfigure.
 | Rule | Detail |
@@ -349,11 +373,13 @@ Scenario: staging env → staging DB + sandbox payment keys; identical image, ze
 | rotate | on exit/leak/schedule; deleting commit ≠ safe | "we deleted it, fine" |
 | guard | mask in CI logs, gitleaks scan, spending limits on AI keys | log Authorization headers |
 🔢 Leaked AI key in public repo → bots abuse in **minutes**, bill explodes. Rotation+limits+scanning soften it.
-🔵 *"Secrets live in a manager, injected at runtime, scoped per environment, rotated — never in git, images, or logs."*
+🔵 *"Secrets live in a manager, injected at runtime, scoped per environment, rotated: never in git, images, or logs."*
 
 ---
 
-## 🚪 6. NGINX / TLS — front door [Q21–Q22]
+## 🚪 6. NGINX / TLS: front door [Q21–Q22]
+
+> 🇧🇩 সহজ বাংলায়: Nginx হলো সামনের দরজা: request ভেতরে পাঠায়। TLS মানে তালা, যাতে পথে কেউ পড়তে না পারে।
 
 🟣 Reverse proxy = doorman: public talks 80/443 to Nginx, Nginx forwards to app internal 3000/8000. (Forward proxy = in front of *clients*, opposite.)
 ```nginx
@@ -380,7 +406,7 @@ server {
 | load-balance upstream ×N, health-aware | 1 instance = 1 point of failure |
 | hide topology, single entry | every internal port attackable |
 🔴 Forget `X-Forwarded-For/Proto` → all IPs look 127.0.0.1 (rate-limit/log broken), app generates `http://` URLs behind https.
-🟢 Almost always on VPS. Cloud LB/platform (Render/Fly/Vercel) may already do it — still know concept.
+🟢 Almost always on VPS. Cloud LB/platform (Render/Fly/Vercel) may already do it: still know concept.
 🔵 *"Nginx is the front door: TLS, static files, rate limits, load balancing; app stays on an internal port."*
 
 | TLS fact | Interview form |
@@ -393,7 +419,9 @@ server {
 
 ---
 
-## 📔 7. OBSERVABILITY — diary, health chart, thread [Q23–Q25]
+## 📔 7. OBSERVABILITY: diary, health chart, thread [Q23–Q25]
+
+> 🇧🇩 সহজ বাংলায়: Logs, metrics, traces: সিস্টেমের diary আর health chart। না দেখলে ঠিক করবা কীভাবে?
 
 | Pillar | 🟣 | Answers | Tooling shape | Must contain |
 |---|---|---|---|---|
@@ -406,7 +434,7 @@ voice slow? metric p95↑ ─▶ trace: LLM span fat, STT/TTS normal ─▶ log:
 ```
 🔴 `console.log` soup, no levels/IDs · secrets/PII in logs · logs only on container disk (die with it).
 Start simple: good logs + uptime + error tracker > fancy unused stack. Full tracing pays with multi-service/external AI calls.
-🔵 *"Metrics detect, traces locate, logs explain — instrumented with a shared request ID."*
+🔵 *"Metrics detect, traces locate, logs explain: instrumented with a shared request ID."*
 
 ### Golden signals + alert design
 | Signal | Watch | Page (wake) vs ticket |
@@ -417,7 +445,7 @@ Start simple: good logs + uptime + error tracker > fancy unused stack. Full trac
 | Saturation | CPU, RAM, disk %, DB conns, queue depth/age | disk 70% ticket · 90% page · queue age page |
 | Expiry | TLS cert days left, backup success | ticket at ~14d, page ~3d (e.g.) |
 Rule: **alert on user symptoms, not CPU alone**; every alert = severity + runbook link + owner, or delete it. 200 unread alerts = no monitoring. Watch dashboards during/after every deploy.
-🔵 *"I alert on user-facing symptoms — errors, latency, saturation — and every alert has a runbook, or it gets deleted."*
+🔵 *"I alert on user-facing symptoms: errors, latency, saturation: and every alert has a runbook, or it gets deleted."*
 
 ### Percentiles: average is a liar
 ```
@@ -429,7 +457,7 @@ Average OK only for throughput/cost totals, never latency.
 ```
 🔵 *"I judge latency by p95 and p99, because averages hide exactly the users who are suffering."*
 
-### 🔢 SLO / error-budget math — burn it or freeze
+### 🔢 SLO / error-budget math: burn it or freeze
 | SLO (success, 30d) | Allowed downtime/mo | Allowed bad req @1M/mo | Feel |
 |---|---|---|---|
 | 99% | ~7.2 h | 10,000 | internal tool |
@@ -447,7 +475,9 @@ SLI = measured thing (success %, p95) · SLO = target · SLA = contract + penalt
 
 ---
 
-## 🔥 8. INCIDENT — fire drill [Q26–Q27]
+## 🔥 8. INCIDENT: fire drill [Q26–Q27]
+
+> 🇧🇩 সহজ বাংলায়: আগুন লাগলে কী করবা: আগে ক্ষতি থামাও, জানাও, তারপর কারণ খোঁজো।
 
 ```mermaid
 flowchart LR
@@ -465,12 +495,14 @@ flowchart LR
 | postmortem ends "human error" | system allowed it → guardrail/test/alert action, owner+date |
 | alert with no instructions | **runbook** linked in alert: "queue stuck→check worker→restart→verify" |
 🔢 Most incidents follow a change: first question = "what deployed/changed just before start time?"
-🔵 *"Mitigate first — rollback or flag off — communicate early, then diagnose with evidence and write a blameless postmortem."*
+🔵 *"Mitigate first: rollback or flag off: communicate early, then diagnose with evidence and write a blameless postmortem."*
 🔵 *"Every paging alert links a runbook; every major incident ends in a blameless postmortem with owned action items."*
 
 ---
 
-## 🛟 9. BACKUP — the safe [Q28–Q30]
+## 🛟 9. BACKUP: the safe [Q28–Q30]
+
+> 🇧🇩 সহজ বাংলায়: Backup মানে spare কপি। Restore করে দেখা না থাকলে backup আছে কিনা জানোই না।
 
 ```
 3-2-1:  3 copies · 2 media/types · 1 OFFSITE (different region/account)
@@ -479,7 +511,7 @@ flowchart LR
         managed DB backups or pg_dump cron → S3-compatible storage
 🔴 backup on same disk · silently failing for months · volume called "backup" · replica called "backup" (DELETE replicates!)
 ```
-### 🔢 RPO / RTO / PITR — two numbers drive architecture+cost
+### 🔢 RPO / RTO / PITR: two numbers drive architecture+cost
 | Term | Is | e.g. target | Bought with |
 |---|---|---|---|
 | RPO | acceptable **data loss** (time) | 5 min / 24 h | backup frequency, WAL archiving |
@@ -490,18 +522,20 @@ flowchart LR
 Scenario: bad script deletes orders 15:00 → PITR 14:59 loses ~1 min vs daily backup loses a day.
 🟡 No PITR needed for rebuildable data (cache, search index). 🔴 Promise zero loss/downtime without architecture+budget.
 ### Restore drills = fire drill for the safe
-Monthly/quarterly: restore into temp/staging → row counts, app boots, login works → **time it = true RTO**. Drill single-tenant restore too (harder than full). Drill finds: missing new table, corrupt file, unknown steps — in peacetime.
-🔵 *"Backups are automatic, offsite, encrypted, monitored — and I have actually restored one."*
+Monthly/quarterly: restore into temp/staging → row counts, app boots, login works → **time it = true RTO**. Drill single-tenant restore too (harder than full). Drill finds: missing new table, corrupt file, unknown steps: in peacetime.
+🔵 *"Backups are automatic, offsite, encrypted, monitored: and I have actually restored one."*
 🔵 *"RPO is acceptable data loss, RTO is acceptable downtime, PITR buys small RPO by replaying transaction logs."*
 
 ---
 
-## 📓 10. REDIS — pocket notebook, sub-ms, atomic [Q31–Q39]
+## 📓 10. REDIS: pocket notebook, sub-ms, atomic [Q31–Q39]
+
+> 🇧🇩 সহজ বাংলায়: Redis হলো পকেটের খাতা: খুব দ্রুত, RAM-এ থাকে। Cache, queue, lock সব হয়, কিন্তু DB না।
 
 🟣 RAM store: ~sub-ms, single-threaded command execution = each command atomic. Postgres=truth, Redis=speed/coordination. Losing Redis must never lose business data 🔴.
 Persistence: RDB snapshot (point-in-time) · AOF log (append every write, safer/slower) · replication for HA. Know your durability before queueing money jobs.
 
-### Structures × commands × use — the mega-grid
+### Structures × commands × use: the mega-grid
 | Structure | Commands (core) | 🟢 use | 🟡/🔴 |
 |---|---|---|---|
 | String | `SET k v EX 60` `GET` `INCR` `SET NX EX` | cache value, counter, rate-limit, lock | huge MB values 🔴 |
@@ -538,13 +572,15 @@ SEPARATE instances: cache(allkeys-lru) ≠ session(noeviction) ≠ queue(noevict
 one Redis for all → cache pressure evicts sessions → random logouts (drill 5!)
 monitor: used_memory, evicted_keys, hit rate = hits/(hits+misses), connected clients
 ```
-🔵 *"Redis is my fast, atomic, in-memory layer for cache and coordination — Postgres remains the source of truth."*
-🔵 *"Cache, sessions, queues get separate Redis instances with different eviction policies — loss tolerance differs completely."*
+🔵 *"Redis is my fast, atomic, in-memory layer for cache and coordination: Postgres remains the source of truth."*
+🔵 *"Cache, sessions, queues get separate Redis instances with different eviction policies: loss tolerance differs completely."*
 🔵 *"Pub/sub for live fan-out where loss is acceptable; queues/streams for work that must not be lost."*
 
 ---
 
-## 🚰 11–12. POOLING + SCALING — water pipes [Q40–Q44]
+## 🚰 11–12. POOLING + SCALING: water pipes [Q40–Q44]
+
+> 🇧🇩 সহজ বাংলায়: Pooling মানে connection ভাগ করে ব্যবহার। Scaling মানে চাপ বাড়লে কীভাবে বড় করবা, সস্তা ধাপ আগে।
 
 ### Pooling math: Postgres process-per-connection is expensive
 ```
@@ -574,7 +610,7 @@ Stateless from day 1: sessions→Redis · files→object storage · cache→Redi
 Algorithms: round-robin · least-connections · weighted. Health `/health/ready` q~seconds, remove sick, drain on deploy. 🔴 Heavy health endpoint; LB itself SPOF unmentioned (managed LB solves).
 🔵 *"LB plus readiness checks turn instance failure into a non-event."*
 
-### 🔢 Scaling order at 10× — cheapest first, shard LAST
+### 🔢 Scaling order at 10×: cheapest first, shard LAST
 ```mermaid
 flowchart LR
     M["0 MEASURE<br/>metrics, EXPLAIN, APM<br/>name the bottleneck"] --> Q["1 query + index<br/>kill N+1, full scans"]
@@ -588,7 +624,7 @@ flowchart LR
 ```
 Threshold thinking (e.g., tune to yours): CPU sustained >~70% / p95 SLO breach / queue age growing / DB conns near cap / disk >80% → next step. Month-end slow = report full-scan + no cache → index+cached aggregate+queued report, zero new servers.
 🔴 Kafka/K8s/sharding in minute 1, no numbers. Most SaaS pain: N+1, missing index, uncached dashboard, sync slow work.
-🔵 *"I scale in order of cost: queries, cache, pooling, vertical, replicas, then horizontal — sharding is last, not first slide."*
+🔵 *"I scale in order of cost: queries, cache, pooling, vertical, replicas, then horizontal: sharding is last, not first slide."*
 
 ### Read replica + lag
 Replica serves reads, primary writes. Lag ~ms–s, worse under load. Route read-your-own-write (post-payment balance, just-edited profile) → primary, else "bug" = stale replica. Monitor lag, alert growing. 🔴 Replica ≠ backup (deletes replicate); know failover/promotion story.
@@ -596,7 +632,9 @@ Replica serves reads, primary writes. Lag ~ms–s, worse under load. Route read-
 
 ---
 
-## 💸 13. COST — the meter [Q45–Q46]
+## 💸 13. COST: the meter [Q45–Q46]
+
+> 🇧🇩 সহজ বাংলায়: খরচের মিটার: কোথায় টাকা যাচ্ছে, কোথায় কমানো যায়।
 
 | Know unit costs | Senior moves | 🔴 |
 |---|---|---|
@@ -609,22 +647,26 @@ Scenario: debug logs in prod → log bill ×3 + disk full outage. Retention poli
 | Rent | whole server, you patch OS | ship image, platform runs | per-request, scale-to-zero |
 | 🟢 | steady traffic, workers, WS, **voice sessions** | most services, predictable | spiky/rare: webhook, nightly job |
 | 🟡/🔴 | ops burden | platform limits | cold starts hurt voice/API latency; long-lived conns fit poorly; lock-in/debug |
-🔵 *"Steady stateful on containers, spiky short jobs on serverless — choose by traffic shape and latency."*
+🔵 *"Steady stateful on containers, spiky short jobs on serverless: choose by traffic shape and latency."*
 
 ---
 
 ## 🎤 60-SECOND STORIES (voice receptionist / multi-tenant SaaS, no invented metrics)
-| Prompt | Walk |
-|---|---|
-| "Deploy safely?" | image:SHA once → staging same image → expand migration → canary/approval → readiness rolling → watch p95/errors 15–30m → rollback old SHA / flag off |
-| "2am down?" | confirm scope+recent change → rollback/flag mitigate → communicate → logs/metrics/traces diagnose → fix → blameless postmortem+runbook |
-| "10× users?" | measure → index/N+1 → Redis cache → PgBouncer → vertical → replica → queue → horizontal stateless → shard last |
-| "Data safety?" | 3-2-1 offsite encrypted, PITR WAL, RPO/RTO with business, restore drilled+timed, tenant-scoped keys everywhere |
-| "Redis why?" | cache-aside tenant keys, sessions stateless, queue+DLQ+idempotent, rate-limit 429, locks coordinate, separate instances/eviction |
+
+> 🇧🇩 সহজ বাংলায়: ৬০ সেকেন্ডে বলার গল্প, পাশে বাংলায় মানে। বানানো সংখ্যা বলবে না।
+| Prompt | Walk | 🇧🇩 বাংলায় মানে |
+|---|---|---|
+| "Deploy safely?" | image:SHA once → staging same image → expand migration → canary/approval → readiness rolling → watch p95/errors 15–30m → rollback old SHA / flag off | নিরাপদ deploy-এর ধাপ: একই image, canary, দেখে এগোনো, খারাপ হলে পুরনো SHA-তে ফেরা। |
+| "2am down?" | confirm scope+recent change → rollback/flag mitigate → communicate → logs/metrics/traces diagnose → fix → blameless postmortem+runbook | রাত ২টায় বন্ধ হলে: আগে ক্ষতি থামাও, জানাও, তারপর কারণ, শেষে postmortem। |
+| "10× users?" | measure → index/N+1 → Redis cache → PgBouncer → vertical → replica → queue → horizontal stateless → shard last | User ১০ গুণ হলে সস্তা ধাপ আগে: index, cache, pool, তারপর বড় করা, shard সবার শেষে। |
+| "Data safety?" | 3-2-1 offsite encrypted, PITR WAL, RPO/RTO with business, restore drilled+timed, tenant-scoped keys everywhere | Data নিরাপত্তা: ৩-২-১ backup, PITR, restore পরীক্ষা করে দেখা। |
+| "Redis why?" | cache-aside tenant keys, sessions stateless, queue+DLQ+idempotent, rate-limit 429, locks coordinate, separate instances/eviction | Redis কেন: cache, session, queue, rate limit, lock; আলাদা instance-এ। |
 
 ---
 
-## 🧱 APPENDIX A — Annotated production shapes (draw/say these)
+## 🧱 APPENDIX A: Annotated production shapes (draw/say these)
+
+> 🇧🇩 সহজ বাংলায়: আঁকা/বলার মতো তৈরি আকৃতি: compose, pipeline, nginx, dashboard-এর নমুনা।
 
 ### A1. Compose production-ish single server (small prod done honestly)
 ```yaml
@@ -731,7 +773,9 @@ senior point: know the order of magnitude + which line grows with users (AI/log/
 
 ---
 
-## ⚡ DRILLS — cover answers, say aloud
+## ⚡ DRILLS: cover answers, say aloud
+
+> 🇧🇩 সহজ বাংলায়: উত্তর ঢেকে জোরে বলো, তারপর মিলিয়ে দেখো।
 | # | Drill | Answer in one line |
 |---|---|---|
 | 1 | `COPY . .` then `npm ci`? | cache bust every commit; pkg→ci→source + `.dockerignore` |
@@ -749,7 +793,9 @@ senior point: know the order of magnitude + which line grows with users (AI/log/
 
 ---
 
-## ✅ COVERAGE CHECKLIST — 46/46 Qs encoded (tick when you can say it cold)
+## ✅ COVERAGE CHECKLIST: 46/46 Qs encoded (tick when you can say it cold)
+
+> 🇧🇩 সহজ বাংলায়: ৪৬টা প্রশ্নের তালিকা। না দেখে বলতে পারলেই টিক।
 - [ ] Q1 Docker solves env drift · Q2 image/container/VM shared kernel · Q3 layers+cache order · Q4 multi-stage+non-root+size
 - [ ] Q5 Compose scope vs K8s, depends_on≠ready · Q6 volumes/bind/tmpfs/object storage · Q7 SHA tags+rollback · Q8 live vs ready+restart
 - [ ] Q9 CI vs delivery vs deployment · Q10 pipeline PR→staging→prod build-once · Q11 expand–contract+CONCURRENTLY · Q12 flags deploy≠release
@@ -765,3 +811,7 @@ senior point: know the order of magnitude + which line grows with users (AI/log/
 - [ ] Q40 pooling+PgBouncer math · Q41 vertical/horizontal/stateless · Q42 LB L4/L7/health · Q43 scaling order thresholds · Q44 replica lag
 - [ ] Q45 cost per month/tenant · Q46 VM/container/serverless fit
 - [ ] Drills 1–12 aloud · 60-second story per row · every 🔵 line without notes
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/devops-production.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [dsa-oop-cs](dsa-oop-cs.md) · পরেরটা / Next: [ai-llm](ai-llm.md) ➡
