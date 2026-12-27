@@ -49,7 +49,7 @@ Each pass checks all 25 instructions plus gap hunt. Fix applied in same pass whe
 | 5 | Anti-slop lint run + counts | PASS: anti-slop-lint run; ban words 17 total all legitimate senses (leverage=negotiating/seniority term), negative parallelism 0, purple gradients 0, em-dash density cut from flagged files; emoji in visuals = mapped memory anchors (legend), documented in ANTI-SLOP |
 | 6 | Stack coverage 24 named + any-stack table | PASS: all 24 named stacks present in any-stack, 31-row coverage table |
 | 7 | HTML: player, MP3 paths, search, progress, accessibility, JS check | PASS: HTML node --check 3/3 scripts OK, 16-track playlist, MP3-first + speech fallback, search/progress/keyboard/print/aria |
-| 8 | Audio: MP3 durations, sizes, playlist order, fallback | PASS: 16 MP3s, total 11.53 hours listening, 208MB at 40kbps mono, durations verified ffprobe |
+| 8 | Audio: MP3 durations, sizes, playlist order, fallback | PASS locally: 16 MP3s, total 11.53 hours, 208MB at 40kbps mono, ffprobe verified. GitHub upload of MP3 binaries pending: connector snapshot is UTF-8-only/16MiB, SSH blocked; needs browser upload to repo audio/ or release assets. HTML falls back to browser voice until MP3s land on GitHub |
 | 9 | Missing-things hunt beyond list | PASS: beyond-technical 26 sections added (dress/documents/offer/probation/references/rejection/multiple offers etc.) |
 | 10 | Final read: README standalone test, clone-open-play path | PASS: standalone path clone -> open visuals/masterclass-visual.html -> press পুরো কোর্স শুনুন; README Bangla-first explains without Monty |
 
