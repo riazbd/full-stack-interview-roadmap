@@ -1354,6 +1354,8 @@ products(id, sku, name, price)
 
 **Trap:** Calling snapshot columns (unit_price at sale, customer name on printed invoice) "denormalization mistakes", historical facts must NOT change when master data changes. That's correct design.
 
+**Deep dive:** When an interviewer hands you FDs and a pen (find every candidate key, test BCNF, judge a decomposition lossless or dependency-preserving), run the procedure in [Schema design Part 11 — Functional dependency deep dive](schema-design.md#part-11--functional-dependency-deep-dive): Armstrong's axioms, attribute closure, minimal cover, 3NF vs BCNF with the classic Teaching example.
+
 ### Q: When do you deliberately denormalize?
 
 > 🇧🇩 **সহজ বাংলায়:** Report পড়তে গিয়ে প্রতি বার লাখ লাখ row যোগ করতে হলে, মেপে দেখে, ইচ্ছে করে হিসাবটা আগেভাগে বানিয়ে রাখা যায়। কিন্তু তখন সেই কপি কে, কখন হালনাগাদ করবে তা ঠিক না থাকলে report-এ ভুল সংখ্যা দেখাবে।

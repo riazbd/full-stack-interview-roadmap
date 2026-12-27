@@ -277,3 +277,52 @@ Noisy neighbour জানা সীমাবদ্ধতা, লুকানো�
 ## [bn] শেষ কথা, recap আর অনুশীলন
 
 শেষে ছবিটা আবার দেখো। Ritual একটাই, access pattern, entity, সম্পর্ক, constraint, index, audit, migration। টাকা numeric, সময় UTC, status একটা কলামে CHECK সহ। RBAC তে permission code, branch সীমা সব জায়গায়। Stock ledger আর cached balance। Order, invoice, payment আলাদা, বকেয়া হিসাব করে। Accounting এ debit credit সমান, ভুলে reversal। Payroll এ snapshot, ইতিহাস বদলায় না। Multi tenant এ tenant id সব জায়গায়, auth থেকে, RLS জাল। বদল expand contract এ, index concurrently। অনুশীলন হিসেবে 5 টা drill মুখে বলতে বলতে কাগজে আঁকো, প্রতিটা 30 মিনিটে, দুই আলাদা দিনে। Rapid fire এর উত্তর এক লাইনে বলো। Hostile উত্তরগুলো জোরে বলো। তাহলেই schema design প্রশ্নে তুমি শুধু table আঁকবে না, যুক্তি দিয়ে নকশা দাঁড় করাবে।
+
+
+## [bn] Bonus deep dive, Functional Dependency, মানে FD
+
+এবার একটা bonus অধ্যায়, Functional Dependency, সংক্ষেপে FD। BCS, bank IT, university viva, আর কিছু senior interview তে সরাসরি FD দিয়ে হিসাব করতে দেওয়া হয়। Candidate key বের করো, BCNF কিনা বলো, table ভাঙলে lossless হবে কিনা বলো। মুখস্থ সংজ্ঞায় এখানে কাজ হয় না, হাতে হিসাব দেখাতে হয়। প্রথমে সংজ্ঞা। X থেকে Y, লেখা হয় X arrow Y, মানে দুইটা row তে X এর মান এক হলে Y এর মানও এক হতেই হবে। যেমন employee id এক হলে employee name একই হবে। কিন্তু উল্টাটা সত্য নয়। নাম এক হলেই একই কর্মচারী নয়। আরেকটা কথা, FD হলো অর্থের নিয়ম, business rule। নমুনা data দেখে FD প্রমাণ করা যায় না। Data দিয়ে FD ভুল প্রমাণ করা যায়, ঠিক প্রমাণ করা যায় না। আর X থেকে Y মানে Y unique নয়। অনেক employee একই department এ থাকতে পারে। Trivial FD হলো যেখানে ডান দিক বাম দিকেরই অংশ, যেমন AB থেকে B। এটা সবসময় সত্য, কোনো তথ্য দেয় না। Normal form যাচাইয়ের সময় trivial অংশ বাদ দিয়ে দেখতে হয়।
+
+## [en] Interview line
+
+X determines Y means equal X values force equal Y values in every legal instance. It is a semantic constraint, so data can refute it but never prove it.
+
+## [bn] Armstrong এর নিয়ম আর closure হিসাব
+
+FD থেকে নতুন FD বের করার তিনটা নিয়ম Armstrong দিয়েছেন। এক, reflexivity, কোনো set নিজের যেকোনো অংশকে নির্ধারণ করে। দুই, augmentation, দুই পাশেই একই column যোগ করলে FD টিকে থাকে। তিন, transitivity, X থেকে Y আর Y থেকে Z হলে X থেকে Z। এই তিন নিয়ম sound আর complete, মানে সব সত্য FD বের হয়, ভুল একটাও বের হয় না। এবার সবচেয়ে কাজের হিসাব, attribute closure, X plus। X জানা থাকলে FD ব্যবহার করে আর যা যা নিশ্চিত জানা যায়, তার পুরো তালিকা। পদ্ধতি সহজ। X দিয়ে শুরু করো। যেই FD র বাম দিক পুরোটা হাতে আছে, তার ডান দিক যোগ করো। নতুন কিছু যোগ না হওয়া পর্যন্ত ঘুরতে থাকো। এক পাক ঘুরে থামা সবচেয়ে সাধারণ ভুল। উদাহরণ নাও। Table এ A, B, C, D, E। নিয়ম, A থেকে B, BC থেকে D, D থেকে E। AC এর closure বের করো। শুরুতে A আর C। A থেকে B এলো। এখন B আর C দুটোই হাতে, তাই BC থেকে D এলো। D থেকে E এলো। সব column হাতে, মানে AC একটা superkey। কিন্তু শুধু A এর closure হলো A আর B, কারণ C না থাকায় BC থেকে D চালু হয় না।
+
+## [bn] Candidate key খোঁজার কৌশল
+
+Superkey মানে যার closure এ সব column আসে। Candidate key হলো সবচেয়ে ছোট superkey, একটা column সরালেই ভেঙে যায়। Primary key হলো candidate গুলোর মধ্য থেকে বেছে নেওয়া একটা। Prime attribute মানে যেকোনো একটা candidate key তে থাকা column। শুধু primary key তে থাকলেই prime নয়, এই ভুলটা অনেকেই করে। এবার key খোঁজার কৌশল। এক, যেসব column কোনো FD র ডান দিকে কখনো আসে না, তারা প্রতিটা key তে থাকবেই, কারণ তাদের কেউ নির্ধারণ করে না। এদের essential attribute বলে, এখান থেকে শুরু করো। দুই, যেসব column শুধু ডান দিকেই আসে, বাম দিকে কখনো নয়, তারা কোনো candidate key তে থাকে না। তিন, মাঝের column গুলো essential set এর সাথে একটা একটা করে যোগ করে closure দেখো, ছোট থেকে বড়। আগের উদাহরণে ডান দিকে আসে B, D, E। A আর C কখনো ডান দিকে আসে না, তাই প্রতিটা key তে A আর C থাকবেই। AC এর closure এ সব এসেছে, আর A একা বা C একা কিছুই পারে না। তাই একমাত্র candidate key হলো AC। Prime হলো A আর C। বাকি B, D, E non prime। একটা closure হিসাবেই উত্তর শেষ।
+
+## [bn] Minimal cover, তিন ধাপ
+
+একই অর্থের FD বাড়তি অংশসহ অনেকভাবে লেখা যায়। Minimal cover হলো সবচেয়ে ছোট লেখা, অর্থ হুবহু একই। তিন ধাপ। এক, ডান দিক একটা করে column করো, A থেকে BC ভেঙে A থেকে B আর A থেকে C। দুই, বাম দিকের বাড়তি column ফেলো। AB থেকে C থাকলে দেখো, B একাই C নির্ধারণ করে কিনা। করলে A বাড়তি। তিন, পুরো বাড়তি FD ফেলো। কোনো FD বাদ দিলেও বাকিগুলো থেকে সেটা বের হলে, সেটা redundant। খেয়াল রাখো, redundancy যাচাই করতে হয় ওই FD টা বাদ দিয়ে বাকি set এর closure দিয়ে। পুরো set দিয়ে যাচাই করলে সবসময়ই সত্য দেখাবে। উদাহরণ, A থেকে BC, B থেকে C, A থেকে B, AB থেকে C। ধাপে ধাপে ছোট হয়ে দাঁড়ায় শুধু A থেকে B আর B থেকে C। A থেকে C এমনিতেই transitivity দিয়ে আসে। Minimal cover সবসময় একটাই হয় না, তাই বলবে a minimal cover, the minimal cover নয়।
+
+## [bn] Normal form এর সিঁড়ি, FD দিয়ে যাচাই
+
+এবার normal form গুলো FD র ভাষায়। 1NF, এক ঘরে একটাই মান, comma দিয়ে তালিকা নয়। 2NF, non prime column key র এক অংশের ওপর নির্ভর করতে পারবে না। এটাকে partial dependency বলে। যেমন key হলো order id আর product id, কিন্তু product name নির্ভর করে শুধু product id র ওপর। তাহলে প্রতি order line এ product name কপি হয়ে থাকে। নাম বদলালে সব row বদলাতে হয়। একটা সুবিধা মনে রাখো, সব candidate key এক column এর হলে 2NF এমনিতেই হয়ে যায়, কারণ আংশিক নির্ভরতার জায়গাই নেই। 3NF, non prime column অন্য non prime column এর মাধ্যমে key র ওপর নির্ভর করতে পারবে না। এটা transitive dependency। যেমন order থেকে customer, customer থেকে city। City প্রতি order এ কপি থাকে, customer বাসা বদলালে পুরনো order এ পুরনো city থেকে যায়। FD র ভাষায় 3NF র শর্ত, প্রতিটা nontrivial FD তে হয় বাম দিক superkey, নয়তো ডান দিক prime। BCNF সবচেয়ে কড়া, প্রতিটা nontrivial FD র বাম দিককেই superkey হতে হবে, prime এর কোনো ছাড় নেই। সিঁড়িটা মনে রাখো, BCNF হলে 3NF, 3NF হলে 2NF, 2NF হলে 1NF।
+
+## [en] Interview line
+
+2NF removes partial dependence on part of a key, 3NF removes transitive dependence through non-key attributes, and BCNF requires every determinant to be a superkey.
+
+## [bn] 3NF বনাম BCNF, classic উদাহরণ
+
+3NF আর BCNF র ফারাক একটাই, prime column এর ছাড়। Classic উদাহরণটা শোনো। Teaching table, student id, subject, teacher। নিয়ম দুটো। প্রতিটা student একটা subject একজনের কাছেই পড়ে, মানে student আর subject মিলে teacher নির্ধারণ করে। আর প্রতিটা teacher একটাই subject পড়ান, মানে teacher থেকে subject। Candidate key দুটো, student আর subject, আবার student আর teacher। সব column ই prime। এখন teacher থেকে subject FD টা দেখো। Teacher একা superkey নয়, কারণ teacher জানলে student জানা যায় না। তাই BCNF ভাঙলো। কিন্তু subject prime, তাই 3NF ঠিক আছে। Redundancy টা চোখে দেখা যায়, teacher এর subject প্রতি student এর row তে কপি হয়ে থাকে। BCNF করতে ভাঙো, এক table এ teacher আর subject, আরেক table এ student আর teacher। কপি গেল। কিন্তু একটা নিয়ম হারালে, student আর subject মিলে একজনই teacher, এই নিয়মটা এখন দুই table জুড়ে, এক table এর ভেতরে যাচাই করা যায় না। একই student কে দুজন Mathematics teacher দিয়ে দিলেও database আপত্তি করবে না। তাই BCNF সবসময় ভালো, এই কথা বলা যাবে না। বেশিরভাগ table এমনিতেই BCNF তে পড়ে, খরচ না হলে BCNF নাও, খরচ হলে 3NF রেখে কারণটা বলো।
+
+## [bn] Lossless join আর dependency preservation
+
+Table ভাঙলে দুটো প্রশ্নের উত্তর দিতে হয়। এক, lossless join কিনা। ভাঙা অংশগুলো join করে আসল table হুবহু ফেরত পাওয়া যাবে তো, ভুয়া row আসবে না তো। দুই ভাগে ভাঙলে যাচাই সহজ, মিলের column গুলো এক পাশের key হলেই lossless। কারণ তখন প্রতিটা row ঠিক একটাই জোড়া পায়। মিলের column key না হলে join এ ভুয়া row জন্মায়। যেমন A থেকে B নিয়মে table ভাঙলে AC আর BC তে, C কারো key নয়, join করলে কোন B কার সাথে ছিল সেই তথ্য হারিয়ে যায়, বাড়তি row আসে। দুই, dependency preservation। পুরনো নিয়মগুলো প্রতিটা নতুন table এর ভেতরেই যাচাই করা যাবে তো, join ছাড়া। Minimal cover এর প্রতিটা FD একটা না একটা অংশের ভেতরে মাপলেই preserving। Teaching উদাহরণের BCNF ভাঙন lossless, কিন্তু preserving নয়। দুটো গ্যারান্টি মুখস্থ রাখো। BCNF decomposition সবসময় lossless, preserving নাও হতে পারে। 3NF synthesis, মানে minimal cover ধরে table বানানো, সবসময় দুটোই দেয়।
+
+## [en] Interview line
+
+A binary split is lossless when the common attributes are a key of one side. It is dependency-preserving when every FD of a minimal cover fits inside one piece.
+
+## [bn] পুরো উদাহরণ, একটা table normalize করা
+
+এবার পুরো পদ্ধতি একটা উদাহরণে। OrderLine table, order id, product id, quantity, product name, category id, category name। প্রথম ধাপ, FD লেখো, অনুমানগুলো মুখে বলো। Order আর product মিলে quantity। Product থেকে product name আর category id। Category থেকে category name। দ্বিতীয় ধাপ, key বের করো। Order id আর product id কখনো ডান দিকে আসে না, আর দুটো মিলে closure তে সব আসে। তাই একমাত্র key order id আর product id। তৃতীয় ধাপ, প্রতিটা FD যাচাই করো। Product name নির্ভর করে key র অর্ধেকের ওপর, partial dependency, 2NF ভাঙলো। Category name আসে category id ঘুরে, transitive, 3NF আর BCNF ও ভাঙলো। Table টা শুধু 1NF এ আছে। চতুর্থ ধাপ, determinant ধরে ভাঙো। Order items এ order id, product id, quantity। Products এ product id, name, category id। Categories এ category id আর category name। পঞ্চম ধাপ, যাচাই করো। প্রতিটা table এ determinant ই key, তাই BCNF। Join হচ্ছে product id আর category id দিয়ে, দুটোই এক পাশের key, তাই lossless। প্রতিটা FD এক table এর ভেতরে, তাই dependency preserving। আর unit price at sale থাকলে সেটা order items এই থাকবে, কারণ বিক্রির সময়ের দাম order line এর তথ্য, product এর নয়। ওটা সরালে ইতিহাস বদলে যাবে।
+
+## [bn] FD প্রশ্নের তিন আকার আর ফাঁদ
+
+শেষে মনে রাখো, FD প্রশ্ন তিন আকারে আসে। এক, FD দিয়ে সব candidate key বের করো। Essential attribute দিয়ে শুরু করো, closure হিসাব দেখাও। দুই, এই ভাঙন lossless আর preserving কিনা বলো। মিলের column key কিনা দেখো, প্রতিটা FD এক table এ মাপে কিনা দেখো। তিন, এই table normalize করো। FD লেখো, key বের করো, যাচাই করো, ভাঙো, আবার যাচাই করো। ফাঁদগুলো শুনে নাও। নমুনা data দেখে FD ধরে নেওয়া যাবে না। X থেকে Y মানে Y unique নয়, উল্টো FD ও নয়। Normal form শুধু primary key দিয়ে যাচাই করা যাবে না, সব candidate key আর সব FD দেখতে হয়। Prime মানে যেকোনো candidate key তে থাকা। Closure এক পাকে থামা যাবে না। BCNF সবসময় ভালো বলা যাবে না। Snapshot column কে violation বলা যাবে না, আগে তার FD দেখো। আর FD হাতে পেলে স্লোগান নয়, কাগজে হিসাব। এই হিসাবটা দেখাতে পারলেই theory প্রশ্নে তুমি আলাদা হয়ে যাবে।

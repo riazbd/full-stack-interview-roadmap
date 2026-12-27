@@ -843,6 +843,312 @@ Redis atomic counter, IP আর account অনুযায়ী, সীমা �
 Idempotency আনো, অনন্য চাবি, পাঠানোর আগে পাঠানো হয়েছে কিনা যাচাই।
 এই বারোটা মুখে বলতে পারলে এই ঘরটা তোমার।
 
+## [bn] GitHub Actions এর YAML পড়া
+
+এবার pipeline এর আসল ফাইল পড়তে শেখো।
+GitHub Actions এর workflow থাকে গিটহাব ফোল্ডারের ভেতরে।
+On মানে কখন চলবে, pull request খুললে নাকি main এ merge হলে।
+Jobs মানে আলাদা machine এ চলা কাজের দল।
+Needs না থাকলে job গুলো একসাথে parallel চলে।
+Needs থাকলে একটা শেষ না হলে পরেরটা শুরু হয় না, এটাই gate।
+Steps হলো এক job এর ভেতরের ধাপ, একটার পর একটা।
+Uses মানে অন্যের তৈরি action, version বেঁধে দেবে।
+Run মানে নিজের shell command।
+Secret কখনো ফাইলে লিখবে না, secrets থেকে আসবে, log এ ঢাকা থাকবে।
+Environment protection মানে production এ যাওয়ার আগে অনুমোদনকারী মানুষের অনুমতি লাগবে।
+আর production এর secret শুধু সেই environment এই পাওয়া যাবে।
+Concurrency মানে একই কাজের দুটো run একসাথে নয়।
+সাধারণ পরীক্ষায় পুরনো run বাতিল করা ভালো।
+কিন্তু deploy এর মাঝপথে বাতিল করা বিপজ্জনক, সেখানে queue তে দাঁড়াবে।
+একটা বড় ফাঁদ মনে রাখো।
+বাইরের fork থেকে আসা code কখনো secret ওয়ালা context এ চালাবে না।
+আর নিজের server এ বসানো runner এ বাইরের code চালানো মানে নিজের server অন্যের হাতে দেওয়া।
+
+## [en] Interview line
+
+In GitHub Actions, triggers start workflows, jobs run in parallel unless needs orders them, secrets come from environment-scoped storage, and production is protected by reviewers plus a non-cancelling concurrency group.
+
+## [bn] এই লাইনের মানে
+
+Trigger কাজ শুরু করে, needs ক্রম ঠিক করে, secret environment এ আটকানো থাকে, আর production বাঁচে অনুমতির ধাপ আর concurrency দিয়ে।
+
+## [bn] Pipeline এর ধাপ, cache, artifact আর matrix
+
+Pipeline এর ক্রম হবে সস্তা পরীক্ষা আগে, দামি পরীক্ষা পরে।
+প্রথমে lint, তারপর typecheck, তারপর unit test।
+এগুলো দ্রুত ব্যর্থ হয়, তাই দ্রুত উত্তর মেলে।
+তারপর একবার build, তারপর দুর্বলতা scan, তারপর আসল database দিয়ে integration test।
+তারপর staging এ সেই একই জিনিস, smoke test, তারপর অনুমতি নিয়ে production।
+প্রতিটা ধাপ একটা gate, লাল হলে পরের ধাপে যাওয়া যাবে না।
+এবার cache আর artifact এর পার্থক্য।
+Cache হলো গতির জন্য রাখা জিনিস, হারিয়ে গেলে আবার তৈরি হয়।
+এর চাবি হবে lockfile এর hash, যাতে dependency বদলালে নতুন cache হয়।
+Artifact হলো এই run এর আসল output, যেটা পরের job বা মানুষ ব্যবহার করবে।
+Cache ভুল হলে শুধু ধীর হয়, artifact ভুল হলে ভুল জিনিস deploy হয়।
+Matrix মানে একই test অনেক combination এ চালানো, যেমন দুই version এর Node।
+Library বানালে এটা জরুরি।
+কিন্তু নিজের app একটাই version এ চললে matrix শুধু সময় আর খরচ বাড়ায়।
+তিন version আর তিন operating system মানে নয়টা job, খরচও নয় গুণ।
+
+## [en] Interview line
+
+I order pipeline stages cheapest first, build once, scan, and test the exact artifact. Cache is disposable speed keyed by the lockfile hash, while artifacts are the run's actual output passed between jobs.
+
+## [bn] এই লাইনগুলোর মানে
+
+সস্তা পরীক্ষা আগে, একবার build, সেই জিনিসটাই পরীক্ষা। Cache ফেলে দেওয়ার মতো গতি, artifact আসল output।
+
+## [bn] GitLab CI আর Jenkins
+
+GitLab এ pipeline ফাইলের নাম গিটল্যাব সি আই।
+Stages দিয়ে ক্রম ঠিক হয়, rules দিয়ে ঠিক হয় কোন job কখন চলবে।
+Production এর secret protected variable এ থাকে, শুধু protected branch এর pipeline পায়।
+Manual job মানে মানুষের ক্লিক ছাড়া চলবে না, এটাই অনুমতির দরজা।
+Jenkins পুরনো কিন্তু বড় company তে এখনো আছে।
+Pipeline লেখা হয় Jenkinsfile এ, সাজানো কাঠামোতে।
+Agent মানে কোন machine এ কাজটা চলবে।
+মূল controller এ build চালাবে না, কাজ যাবে agent এ।
+Credential থাকে Jenkins এর নিজের store এ, নির্দিষ্ট ধাপের বাইরে পাওয়া যায় না।
+কোনটা বেছে নেবে, তার সহজ উত্তর আছে।
+Code যেখানে আছে, সেখানকার CI দিয়েই শুরু করো।
+Jenkins তখনই, যখন নিজের infrastructure এ পূর্ণ নিয়ন্ত্রণ বা পুরনো ব্যবস্থার বাধ্যবাধকতা আছে।
+কারণ Jenkins এর controller, agent আর plugin এর রক্ষণাবেক্ষণ তোমারই দায়িত্ব।
+
+## [en] Interview line
+
+GitLab CI is stages plus rules, with protected variables guarding production secrets. I start with the CI native to where the code lives, and only pay Jenkins maintenance cost when control or legacy constraints demand it.
+
+## [bn] এই লাইনগুলোর মানে
+
+GitLab এ stage ক্রম দেয়, rules ঠিক করে job চলবে কিনা। আর tool বাছাইয়ের নিয়ম হলো, code যেখানে, CI সেখানকারটাই আগে।
+
+## [bn] VPS এ zero downtime deploy
+
+ছোট product এর আসল production প্রায়ই একটা VPS।
+এখানে মূল কৌশল হলো symlink switch।
+প্রতিটা release আলাদা folder এ বসবে।
+Current নামের symlink যেদিকে ইশারা করে, সেটাই live।
+গোপন config আর user এর ফাইল থাকবে shared folder এ, release এর বাইরে।
+CI আগে artifact বানাবে, server এ গিয়ে git pull করে build করবে না।
+নতুন release পাশের port এ তুলে health check করবে।
+সুস্থ হলে symlink ঘুরিয়ে দেবে, আর Nginx reload করবে।
+Reload মানে পুরনো connection শেষ হতে দেয়, নতুনগুলো নতুন version এ যায়।
+তাই downtime হয় না।
+তারপর বাইরে থেকে যাচাই, আর কিছুক্ষণ dashboard এ নজর।
+শেষ তিন থেকে পাঁচটা release রেখে বাকি মুছে ফেলবে, নইলে disk ভরে যাবে।
+Rollback মানে symlink আগের release এ ফেরানো, আবার build নয়।
+Process দেখাশোনার জন্য systemd অথবা PM2, যেকোনো একটা বেছে নেবে।
+দুটো একসাথে চালালে কে restart করছে বোঝা যাবে না।
+আর queue worker restart deploy এর অংশ হবে, মনে রাখার উপর ছেড়ে দেবে না।
+
+## [en] Interview line
+
+On a VPS I deploy into a fresh release directory, health-check the new version on a side port, then switch traffic with a symlink and an Nginx reload, so rollback is switching the symlink back, not rebuilding.
+
+## [bn] এই লাইনের মানে
+
+নতুন folder এ release, পাশের port এ পরীক্ষা, symlink আর reload এ switch। Rollback মানে symlink ফেরানো।
+
+## [bn] Kubernetes এর মূল ধারণা
+
+Kubernetes মানে অনেক container এর caretaker।
+তুমি ঘোষণা করো কয়টা copy চলবে, Kubernetes সেই অবস্থা ধরে রাখে।
+Pod হলো চলমান container এর সবচেয়ে ছোট একক, মরে গেলে তার ঠিকানা বদলে যায়।
+Deployment বলে দেয় এই app এর তিনটা copy সবসময় চলুক, আর নতুন version ধীরে ধীরে আসুক।
+Service সেই copy গুলোর সামনে একটা স্থির ঠিকানা দেয়।
+Ingress বাইরের traffic ভেতরে ঢোকায়, domain আর path অনুযায়ী ভাগ করে।
+ConfigMap এ সাধারণ config, Secret এ গোপন config।
+তবে মনে রাখো, Kubernetes এর Secret default এ শুধু encode করা, encrypt করা নয়।
+Readiness probe ব্যর্থ হলে pod এ traffic যাবে না, কিন্তু restart হবে না।
+Liveness probe ব্যর্থ হলে container restart হবে।
+Liveness এ database check বসালে database ধীর হলেই সব pod একসাথে restart হতে থাকবে।
+এটা ক্লাসিক বিপদ।
+Requests মানে কতটা জায়গা ধরে রাখা হবে, limits মানে ছাদ।
+Memory র ছাদ ছাড়ালে pod মেরে ফেলা হয়।
+HPA মানে চাপ বাড়লে copy বাড়ানো, যেমন গড় CPU সত্তর শতাংশ ছাড়ালে।
+কিন্তু worker এর জন্য CPU নয়, queue এর দৈর্ঘ্যই আসল সংকেত।
+আর সৎ কথা হলো, একটা ছোট app এর জন্য Kubernetes অতিরিক্ত জটিলতা হতে পারে।
+
+## [en] Interview line
+
+Kubernetes keeps my declared state true: a Deployment maintains replicas and rolling updates, a Service gives pods a stable address, Ingress routes external traffic, and probes separate readiness from liveness. I reach for it only when the service count justifies the complexity.
+
+## [bn] এই লাইনগুলোর মানে
+
+ঘোষিত অবস্থা ধরে রাখাই Kubernetes এর কাজ। আর জটিলতার মূল্য উঠলেই এটা ব্যবহার করবে।
+
+## [bn] Terraform আর Ansible
+
+Infrastructure হাতে বানালে সেটা একজনের মাথায় থাকে, আবার বানানো যায় না।
+তাই infrastructure ও code এ লিখতে হয়।
+Terraform বানায়, Ansible সাজায়, এই পার্থক্যটা পরিষ্কার রাখো।
+Terraform এ ঘোষণা করো কী চাই, একটা server, একটা database।
+Plan মানে কী বদলাবে আগে দেখাও।
+Apply মানে সেটা করো।
+Plan এ ধ্বংসের কথা দেখলেই থামবে, বুঝে তারপর এগোবে।
+State হলো Terraform এর খাতা, কোন আসল জিনিস কোন code এর সঙ্গে মেলে।
+এই খাতা git এ রাখবে না, কারণ এতে secret থাকতে পারে।
+দূরের backend এ encrypt করে, lock সহ রাখবে, যাতে দুজন একসাথে apply করে খাতা নষ্ট না করে।
+Module মানে বারবার ব্যবহৃত কাঠামো একবার বানিয়ে staging আর production দুই জায়গায় ব্যবহার।
+Ansible server এর ভেতরে গিয়ে সাজায়, SSH দিয়েই চলে, agent লাগে না।
+Playbook হলো কাজের তালিকা, inventory হলো কোন কোন server এ চলবে।
+এর মূল শব্দ idempotency।
+মানে একই playbook দুবার চালালে দ্বিতীয়বার কিছু বদলাবে না।
+কারণ প্রতিটা কাজ শেষ অবস্থা ঘোষণা করে, কাজটা করার হুকুম দেয় না।
+
+## [en] Interview line
+
+Terraform declares infrastructure, plan shows the diff before anything changes, and state is stored remotely with locking and encryption. Ansible configures servers over SSH with idempotent playbooks. Together they make a server rebuildable from code.
+
+## [bn] এই লাইনগুলোর মানে
+
+Terraform বানায় আর plan এ পার্থক্য দেখায়। Ansible idempotent ভাবে সাজায়। মিলে server code থেকে আবার বানানো যায়।
+
+## [bn] Prometheus, Grafana, Sentry আর log
+
+এবার হাতিয়ারগুলো আলাদা করে চেনো।
+Prometheus নির্দিষ্ট সময় পরপর app এর কাছ থেকে সংখ্যা টেনে নেয় আর জমা রাখে।
+Grafana সেই সংখ্যা দিয়ে dashboard আঁকে।
+Counter শুধু বাড়ে, যেমন মোট request।
+Gauge ওঠানামা করে, যেমন queue তে কত কাজ জমেছে।
+Histogram থেকে p95 latency বের হয়।
+Label দিয়ে সংখ্যা ভাগ করা যায়, কিন্তু label এ user এর পরিচয় বসালে সংখ্যার বিস্ফোরণ ঘটবে।
+Alert হবে user এর কষ্টের উপর, error rate আর latency তে, শুধু CPU তে নয়।
+আর শর্তটা কিছুক্ষণ ধরে সত্য হলেই alert বাজবে, মুহূর্তের ঝাঁকুনিতে নয়।
+প্রতিটা alert এর সঙ্গে runbook এর link থাকবে।
+Sentry হলো ভাঙা code এর খবর।
+একই ভুল দশ হাজার বার হলেও একটা issue হিসেবে জমে, সংখ্যাসহ।
+কোন release থেকে ভুলটা শুরু, সেটাও জানা যায়।
+Frontend এ source map upload করলে আসল ফাইল আর লাইন নম্বর দেখা যায়।
+তবে ব্যক্তিগত তথ্য বা secret Sentry তে পাঠাবে না।
+Log এর ক্ষেত্রে নিয়ম হলো structured log, মানে JSON আকারে field ভাগ করা।
+প্রতিটা লাইনে request এর পরিচয় থাকবে, যাতে এক request এর সব log এক সুতোয় গাঁথা যায়।
+সব server এর log এক জায়গায় আনার জন্য Loki হালকা আর সস্তা, Grafana র সঙ্গে ভালো চলে।
+ELK শক্তিশালী, যেকোনো শব্দে খোঁজা যায়, কিন্তু ভারী আর দামি।
+আর log এর মেয়াদ বেঁধে দেবে, নইলে disk ভরে production বন্ধ হয়ে যাবে।
+
+## [en] Interview line
+
+Prometheus pulls metrics and evaluates alert rules with a duration to avoid noise, Grafana shows golden signals with deploy markers, Sentry groups errors and ties them to the release that introduced them, and structured logs aggregate centrally with bounded retention.
+
+## [bn] এই লাইনের মানে
+
+Prometheus সংখ্যা আর alert, Grafana ছবি, Sentry ভাঙা code এর খবর, আর structured log কেন্দ্রীয়ভাবে জমা, মেয়াদ বাঁধা।
+
+## [bn] CDN, load balancer আর autoscaling
+
+CDN মানে তোমার ফাইলের copy নানা শহরের server এ রাখা, user কাছেরটা থেকে পায়।
+নামে hash থাকা static ফাইল এক বছর cache করা যায়, কারণ নাম বদলালেই নতুন ফাইল।
+কিন্তু HTML প্রতিবার যাচাই করতে হবে, নইলে user পুরনো version এর পেজ পাবে।
+ব্যক্তিগত data কখনো public cache এ নয়, এক user এর data আরেকজন পেয়ে যেতে পারে।
+Load balancer এর দুই স্তর মনে রাখো।
+L4 শুধু ঠিকানা আর port দেখে ভাগ করে, দ্রুত কিন্তু অন্ধ।
+L7 HTTP বোঝে, domain আর path দেখে সিদ্ধান্ত নেয়।
+আধুনিক web app এ প্রায় সবসময় L7।
+Health check দিয়ে মরা instance বাদ যায়।
+Deploy এর সময় instance সরানোর আগে চলমান connection শেষ হওয়ার সময় দেবে, এটাই draining।
+Sticky session মানে এক user কে একই instance এ আটকে রাখা।
+কিন্তু আসল সমাধান হলো stateless app আর Redis এ session।
+Autoscaling মানে চাপ বাড়লে copy বাড়ানো।
+কোন সংকেতে বাড়াবে সেটা কাজ অনুযায়ী ঠিক করবে।
+Worker এর জন্য queue এর দৈর্ঘ্য, API র জন্য concurrency বা CPU।
+সর্বনিম্ন সংখ্যায় কিছুটা বাড়তি জায়গা রাখবে, কারণ নতুন instance উঠতে সময় লাগে।
+আর সর্বোচ্চ সংখ্যা কঠিনভাবে বেঁধে দেবে, নইলে bill আর database দুটোই বিস্ফোরণ ঘটাবে।
+App এর copy বাড়ানোর আগে database connection এর হিসাব করবে।
+
+## [en] Interview line
+
+I cache hashed static assets at the CDN for a year, keep HTML revalidated, and never cache private responses publicly. L7 load balancing routes on host and path with health checks and connection draining, and I scale on the signal that matches the work, with a hard maximum for cost and database protection.
+
+## [bn] এই লাইনগুলোর মানে
+
+Hash নামের ফাইল লম্বা cache, HTML যাচাই, ব্যক্তিগত data কখনো public নয়। Load balancer এ health check আর draining, autoscaling এ কাজ অনুযায়ী সংকেত আর কঠিন সর্বোচ্চ সীমা।
+
+## [bn] খরচ নিয়ন্ত্রণ আর security scanning
+
+খরচের মূল কথা হলো, bill আসার আগে জানো, মাস শেষে নয়।
+মাসিক বাজেটের পঞ্চাশ, আশি আর একশো শতাংশে alert বসাও।
+প্রতিটা resource এ tag দাও, যাতে কোনটা কার খরচ বোঝা যায়।
+ব্যবহার মেপে instance এর আকার ঠিক করো।
+অব্যবহৃত disk, পুরনো snapshot, ভুলে যাওয়া test server নিয়মিত খুঁজে মুছো।
+Cloud থেকে data বের করা প্রায়ই দামি, তাই CDN ব্যবহার করো আর service গুলো একই region এ রাখো।
+খরচ মাপবে প্রতি tenant হিসাবে, শুধু মাস হিসাবে নয়।
+আর সাশ্রয়ের নামে backup বা monitoring কাটবে না, সেটাই সবচেয়ে দামি সাশ্রয়।
+এবার security scanning এর তিন ধরন।
+SAST code না চালিয়ে পড়ে বিপজ্জনক pattern খোঁজে, যেমন CodeQL আর Semgrep, চলে pull request এ।
+Dependency scan অন্যের library তে জানা দুর্বলতা মেলায়, যেমন Dependabot আর Trivy।
+এটা শুধু pull request এ নয়, নিয়মিত schedule এও চলবে।
+কারণ নতুন দুর্বলতা বের হলে পুরনো code ও ঝুঁকিতে পড়ে, code না বদলালেও।
+DAST চলমান app কে staging এ আসল আক্রমণ করে পরীক্ষা করে।
+কিন্তু একটা সত্য মনে রাখো।
+এক tenant এর data আরেক tenant দেখতে পেলে কোনো scanner তা ধরতে পারে না।
+সেটা test আর review এর কাজ।
+Scan হলো জাল, নিরাপত্তার প্রমাণ নয়।
+
+## [en] Interview line
+
+I control cost with budget alerts before the bill, tagging, right-sizing from measured usage, and hunting idle resources. SAST reads code on the pull request, dependency scans check known vulnerabilities before deploy and on a schedule, and DAST probes the running app in staging.
+
+## [bn] এই লাইনগুলোর মানে
+
+খরচে আগাম alert আর মেপে আকার। নিরাপত্তায় তিন ধরনের scan, কিন্তু logic এর ভুল test এর কাজ।
+
+## [bn] Branching, version আর changelog
+
+Branch মানে code এর আলাদা লাইন।
+আসল প্রশ্ন হলো, কতদিন আলাদা থাকবে।
+অল্প দিন আলাদা থাকলে merge সহজ, মাস ধরে আলাদা থাকলে merge যুদ্ধ।
+Trunk based মানে সবাই main এ ছোট ছোট pull request দিয়ে ঘন ঘন merge করে।
+অসম্পূর্ণ কাজ feature flag এর পেছনে লুকিয়ে থাকে।
+GitFlow তে অনেক ধরনের branch এর জাল থাকে।
+সেটা তখনই মূল্য দেয়, যখন একাধিক released version একসাথে support করতে হয়।
+দিনে দুবার deploy করা SaaS দলের জন্য GitFlow শুধু যন্ত্রণা বাড়ায়।
+এবার version নম্বর।
+Semantic versioning এ তিনটা অংশ থাকে।
+প্রথমটা বাড়লে পুরনো ব্যবহার ভাঙতে পারে।
+দ্বিতীয়টা বাড়লে নতুন সুবিধা, কিন্তু পুরনো চলবে।
+তৃতীয়টা বাড়লে শুধু ভুল সংশোধন।
+নম্বরটা সাজ নয়, user এর কাছে প্রতিশ্রুতি।
+Release এ git tag দেবে, আর changelog লিখবে user এর ভাষায়, কী যোগ হলো, কী বদলাল, কী ঠিক হলো।
+Commit এর কাঁচা তালিকা changelog নয়।
+আর artifact এ থাকবে সঠিক commit এর পরিচয়, যাতে production এ এখন কী চলছে তার উত্তর এক লাইনে মেলে।
+
+## [en] Interview line
+
+I default to trunk-based development with short-lived branches, small pull requests, and feature flags for unfinished work. Semantic versioning is a compatibility promise: major breaks, minor adds, patch fixes, tagged in git and described in a human changelog.
+
+## [bn] এই লাইনগুলোর মানে
+
+ছোট branch, ছোট pull request, flag এর পেছনে অসম্পূর্ণ কাজ। Version নম্বর মানে সামঞ্জস্যের প্রতিশ্রুতি।
+
+## [bn] Rollback drill, মহড়া দেওয়া পথ
+
+শেষ বিষয়টা সবচেয়ে গুরুত্বপূর্ণ, rollback drill।
+Rollback মানে নতুন version খারাপ হলে আগের ভালো version এ ফিরে যাওয়া।
+Drill মানে বিপদের আগেই মহড়া।
+আগের ভালো version সবসময় প্রস্তুত থাকবে, মুছে ফেলবে না।
+কোন সংখ্যা দেখলে ফিরবে, সেই সীমা আগে থেকে লেখা থাকবে।
+কে সিদ্ধান্ত নেবে আর কে চালাবে, নামসহ লেখা থাকবে।
+Rollback এর অনুমতি আগেই দেওয়া থাকবে, বিপদের সময় অনুমতির অপেক্ষা নয়।
+আর migration backward compatible থাকতে হবে, নইলে code ফেরালেও database ফিরবে না।
+বিপদ এলে প্রথমে dashboard এ নিশ্চিত হও, deploy এর পর থেকেই খারাপ কিনা।
+তারপর দ্রুত সিদ্ধান্ত নাও।
+সন্দেহ হলে rollback এর দিকেই ঝুঁকবে, কারণ আগের version জানা ভালো, নতুনটা অজানা খারাপ।
+আরেকটু দেখি বলে সময় নষ্ট করা ক্লাসিক ভুল।
+দলকে জানাও, তারপর আগের artifact এ switch করো, অথবা feature flag বন্ধ করো।
+Queue worker কেও আগের code এ ফিরিয়ে restart করো, এটা ভুলে যাওয়া আরেকটা ক্লাসিক ভুল।
+তারপর যাচাই করো error rate স্বাভাবিকে ফিরেছে কিনা, আর কিছুক্ষণ নজর রাখো।
+শেষে নতুন deploy সাময়িক বন্ধ রেখে postmortem করো, দোষ নয়, ব্যবস্থা ঠিক করা।
+চাপের মধ্যে নতুন code লিখে deploy করা সাধারণত দ্বিতীয় বিপদ ডেকে আনে।
+
+## [en] Interview line
+
+Rollback is a rehearsed drill with pre-agreed thresholds: confirm against the deploy marker, decide fast, switch back to the previous artifact, restart workers, verify user-facing metrics recover, then postmortem. It is possible only because migrations stay backward-compatible.
+
+## [bn] এই লাইনের মানে
+
+আগে ঠিক করা সীমা, দ্রুত সিদ্ধান্ত, আগের version এ ফেরা, worker সহ, তারপর যাচাই আর postmortem। শর্ত হলো backward compatible migration।
+
 ## [bn] Hostile follow up, চাপের প্রশ্নে কী বলবে
 
 এবার কঠিন অংশ।

@@ -259,3 +259,8 @@ edge-tts --list-voices | grep bn-BD
 Script markers are exact and must stay exact: `# Title` is the title, `## [bn]` sections are read with the Bangla voice, and `## [en]` sections with the English voice.
 Use the batch snippet in the Bangla section above to rebuild every script in `audio/scripts/` into `audio/`.
 Keep the naming rule: script `audio/scripts/devops-production.md` becomes `audio/devops-production.mp3`.
+
+- `audio/bangladesh-interviewer.mp3` — 🇧🇩 BD personal/tricky/nervous, job-hopping, dropout, credibility
+- `audio/global-interview.mp3` — 🌍 Intl FAANG/EU/remote/visa/comp (BD theke alada)
+- `audio/forward-deployed-engineer.mp3` — FDE role deep
+- `audio/roles-and-domains.mp3` — gap-audit fill roles/domains

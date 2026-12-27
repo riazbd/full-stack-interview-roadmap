@@ -2,6 +2,14 @@
 
 **Nav:** [Glossary 🇧🇩](glossary-bangla.md) · [Phase 0](phase-0-basics.md) · [Phase 1](phase-1-core.md) · [Phase 2](phase-2-senior.md) · [Phase 3](phase-3-mock.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioral & Salary](behavioral-and-salary.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
 
+## 🇧🇩 কীভাবে খুলবে (সহজ ধাপ)
+
+1. GitHub থেকে repo টা download/clone করো: `git clone https://github.com/riazbd/full-stack-interview-roadmap`
+2. Folder খুলে `visuals/masterclass-visual.html` file টা double-click করো, browser এ খুলবে, internet লাগবে না।
+3. শুনতে চাইলে **পুরো কোর্স শুনুন** চাপ দাও। চোখ বন্ধ করে শোনা যাবে।
+4. Poster দেখতে চাইলে `visuals/` folder, পড়তে চাইলে `topics/` folder, MP3 শুনতে `audio/` folder।
+5. 🇧🇩 Bangladesh module আর 🌍 Global module **সম্পূর্ণ আলাদা** — আলাদা topic, poster, audio track। একটার tactic অন্যটায় মেশাবে না। তুলনা শুধু পার্থক্য বোঝার জন্য।
+
 ## 🇧🇩 আগে বাংলায়: এটা কী, কীভাবে পড়বে
 
 এটা ৯০ দিনের interview প্রস্তুতির পুরো সিস্টেম। লক্ষ্য ৩টা পদের interview: Full Stack Developer, Senior Full Stack Developer, Senior Software Engineer। জায়গা: ঢাকার onsite/hybrid কোম্পানি আর remote কাজ। সব resource ফ্রি।
@@ -145,6 +153,10 @@ Timeline: 30 days at 2-3 h/day on P0 is Dhaka-ready; 60 days is senior-remote cr
 | 11 | [Real-World Scenarios](topics/real-world-scenarios.md) | 22 production incidents: first 15 minutes, diagnosis, fix, prevention, interview story |
 | 12 | [Behavioral & HR](topics/behavioral-hr.md) | STAR bank, salary negotiation scripts, red flags, questions to ask |
 | 13 | [Any Stack](topics/any-stack.md) | Any stack, any question: universal concepts mapped across 31 stacks, unknown-stack survival scripts |
+| 14 | [Bangladesh Interviewer-Proof](topics/bangladesh-interviewer.md) | 🇧🇩 BD only: personal/tricky/nervous/Dhaka, job-hopping, dropout, credibility |
+| 15 | [Global Interview](topics/global-interview.md) | 🌍 Intl only: FAANG/EU/remote, Amazon LP, visa, USD/EUR comp |
+| 16 | [Forward Deployed Engineer (FDE)](topics/forward-deployed-engineer.md) | FDE role: customer-embedded, discovery, prototype, AI deployment |
+| 17 | [Roles & Domains](topics/roles-and-domains.md) | Gap-audit fill: staff/principal, SRE, data, security, distributed, product |
 
 ### Visuals (14 cheat-sheets + map + HTML)
 

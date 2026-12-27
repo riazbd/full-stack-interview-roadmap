@@ -506,6 +506,74 @@ SAME SKELETON EVERY TIME: transfer map → proven switch → hard-problem depth 
 PASS: no pause >2s, every claim has number/example/condition. FAIL → return to that wall.
 ```
 
+## 17 Q1–Q48 RAPID WALL: প্রতিটা প্রশ্নের এক সারি (cover → say → check)
+> 🇧🇩 সহজ বাংলায়: ৪৮টা প্রশ্নের প্রতিটার মূল উত্তর আর ফাঁদ এক সারিতে। ডানদিক ঢেকে নিজে বলো; আটকালে ওই matrix wall-এ ফিরো। এটাই Q-by-Q প্রমাণ — কোনো প্রশ্ন শুধু checklist-এর নামে নেই।
+
+| Q | প্রশ্ন | মূল উত্তর এক লাইনে | 🔴 Trap |
+|---|---|---|---|
+| Q1 | PHP request lifecycle | প্রতি request-এ framework boot → route → middleware → controller → response; process শেষে state শেষ (shared-nothing) | Node-এর মতো long-lived memory ধরে নেওয়া |
+| Q2 | Eloquent N+1 | Loop-এ lazy relation = 1+N query; `with()` eager load, query log/`preventLazyLoading` দিয়ে ধরো | শুধু cache দিয়ে ঢাকা, query না কমানো |
+| Q3 | Laravel queues | ShouldQueue job, retry+backoff, failed_jobs, Horizon; job idempotent না হলে retry-তে double কাজ | Exactly-once ধরে নেওয়া |
+| Q4 | Sanctum/Passport/JWT | Sanctum = simple token/SPA cookie; Passport = full OAuth2 server; JWT = stateless signed claim, revoke কঠিন | JWT মানেই secure ভাবা |
+| Q5 | Node event loop | Call stack খালি হলে phases ঘোরে: timers→pending→poll→check; microtask প্রতি ধাপের মাঝে | "Node single-threaded তাই slow" — I/O offload হয়, CPU block করে |
+| Q6 | Express vs NestJS | Express = minimal, নিজে structure; Nest = opinionated DI/modules, বড় team-এ consistency | ছোট API-তে Nest-এর ভার, বড় team-এ Express-এর বিশৃঙ্খলা |
+| Q7 | TS কী থেকে বাঁচায় না | Runtime data (API/JSON/user input) যাচাই করে না; types erase হয় — zod/schema validation লাগে | `as Type` cast-কে validation ভাবা |
+| Q8 | Prisma/TypeORM/raw | Prisma = type-safe client+migrations; TypeORM = ActiveRecord/DataMapper দুটোই; raw = জটিল report-এ পূর্ণ নিয়ন্ত্রণ | ORM দিয়ে সব report, N+1 অদৃশ্য |
+| Q9 | Django MTV+admin | Model-Template-View, batteries-included, free admin = CRUD-heavy product-এ গতি | Admin-কে public-facing ভাবা |
+| Q10 | select/prefetch_related | select = FK/O2O JOIN এক query; prefetch = M2M/reverse আলাদা query+Python-এ জোড়া | উল্টোটা ব্যবহার, আবার N+1 |
+| Q11 | Celery vs Laravel queue; GIL | দুটোই broker+worker+retry; GIL-এ Python thread CPU-parallel নয়, process/queue লাগে | Thread বাড়িয়ে CPU scale আশা |
+| Q12 | FastAPI/Django/Flask | FastAPI = typed async API+auto docs; Django = full-stack+admin; Flask = minimal নিজে সাজাও | Framework নামে সিদ্ধান্ত, কাজের ধরনে নয় |
+| Q13 | Spring DI | Constructor injection: dependency স্পষ্ট, test-এ mock সহজ, immutable | Field injection-এ লুকানো dependency |
+| Q14 | JPA/Hibernate N+1 | Lazy association loop-এ query বিস্ফোরণ; fetch join/entity graph/batch size | Eager সব জায়গায় দিয়ে উল্টো বিস্ফোরণ |
+| Q15 | Java virtual threads | হালকা thread, blocking code-এই বেশি concurrency; synchronized pinning সাবধান | CPU কাজে virtual thread দিয়ে গতি আশা |
+| Q16 | ASP.NET pipeline+DI lifetimes | Middleware ক্রমই আচরণ; transient/scoped(per-request)/singleton lifetime মেশালে captive dependency | Scoped-কে singleton-এ ধরে রাখা |
+| Q17 | EF Core vs Eloquent | EF = DataMapper+DbContext change tracking; Eloquent = ActiveRecord, model নিজেই save জানে | দুটোকে এক মানসিক মডেলে চালানো |
+| Q18 | Goroutine/channel vs Node async | Goroutine = সস্তা সত্যিকারের parallel (multi-core), channel দিয়ে যোগাযোগ; Node = এক thread event loop | Goroutine leak, channel deadlock |
+| Q19 | Go without framework | net/http stdlib-ই যথেষ্ট অনেক ক্ষেত্রে; error explicit return, ORM ঐচ্ছিক (sqlc/GORM) | Framework না থাকা মানেই অগোছালো নয় — structure নিজে দাও |
+| Q20 | Rails vs Laravel | Laravel Rails-এর convention ধার করেছে: MVC, ActiveRecord ধাঁচ, migration, queue | "Copy" বলে ছোট করা — ecosystem/ভাষা আলাদা সিদ্ধান্ত |
+| Q21 | Rust ownership | এক owner, borrow নিয়মে data race compile-time-এ ধরা; GC নেই, শেখার খরচ বেশি | সব জায়গায় Rust চাপানো |
+| Q22 | React re-render | State/props/context বদলালে component আবার চলে; render≠DOM update, diff সিদ্ধান্ত নেয় | Memo সব জায়গায়; আসল খরচ না মেপে optimize |
+| Q23 | Next server/client, SSR/ISR | Server component default, client শুধু interaction-এ; SSR প্রতি request, ISR cache+revalidate | সব `'use client'` করে server সুবিধা হারানো |
+| Q24 | Server vs client state | Server state = cache করা দূরের সত্য (Query/SWR); client state = UI-র নিজের (useState/Zustand) | Server data Redux-এ হাতে sync |
+| Q25 | Vue reactivity/Pinia | Proxy দিয়ে dependency track, granular update; Pinia = official store | React-এর re-render মডেল Vue-তে বসানো |
+| Q26 | Angular DI/RxJS/CD | DI+modules, RxJS stream, change detection (signals-এ granular হচ্ছে) | Subscription unsubscribe ভুলে leak |
+| Q27 | Svelte no VDOM | Compile-time-এ DOM update code বানায়, runtime framework প্রায় নেই | "ছোট মানেই সবসময় ভালো" — ecosystem/team দেখো |
+| Q28 | Flutter state/platform channel | Widget tree, state উপরে তোলো (Riverpod/BLoC); native API platform channel দিয়ে | সব state এক global-এ |
+| Q29 | RN architecture/OTA | JS bridge থেকে নতুন architecture (Fabric/TurboModules); OTA শুধু JS, native বদল store review লাগে | OTA দিয়ে native feature পাঠানোর আশা |
+| Q30 | MySQL vs Postgres ERP | দুটোই চলে; Postgres: JSONB, CTE, constraint, extension শক্তিশালী; MySQL: সহজ hosting, পরিচিতি | ধর্মযুদ্ধ — access pattern আর team দক্ষতায় সিদ্ধান্ত |
+| Q31 | Postgres MVCC/vacuum/slow query | MVCC-তে reader writer-কে আটকায় না, dead tuple vacuum সাফ করে; slow হলে EXPLAIN ANALYZE আগে | Vacuum বন্ধ করা; index আন্দাজে দেওয়া |
+| Q32 | Mongo embed vs reference | একসাথে পড়া+সীমিত বাড়া = embed; আলাদা lifecycle/অসীম বাড়া = reference; টাকা/সম্পর্ক-ভারী হলে refuse | Relational data Mongo-তে জোর করে |
+| Q33 | Redis invalidation/stampede | TTL+write-এ delete; stampede ঠেকাতে lock/single-flight, jitter, stale-while-revalidate | Cache-কে system of record বানানো |
+| Q34 | Elasticsearch vs PG FTS | ES = relevance/fuzzy/facet scale-এ; PG FTS = যথেষ্ট অনেক ক্ষেত্রে, sync ঝামেলা নেই | ছোট search-এ ES-এর operational ভার |
+| Q35 | Kafka partitions/groups/ordering | Partition-এর ভিতরে order, key দিয়ে ভাগ; consumer group-এ প্রতি partition এক consumer | Global order আশা; partition বাড়ালে key order বদলায় |
+| Q36 | RabbitMQ exchange/ack/DLQ | Exchange routing key দিয়ে queue-তে পাঠায়; ack না হলে redeliver; poison message DLQ-তে | Ack আগে দিয়ে কাজ হারানো |
+| Q37 | Docker image বড়/slow build | Multi-stage, slim/alpine base, layer cache ক্রম (deps আগে), .dockerignore | Root হিসেবে চালানো; latest tag |
+| Q38 | K8s deployment/probes/refuse | Deployment replica+rolling update; liveness≠readiness; <5 service/ছোট team হলে refuse, compose/VM যথেষ্ট | Resume-র জন্য K8s |
+| Q39 | AWS design, GCP/Azure নাম | একই architecture: LB→app→DB→cache→queue→object storage; নাম বদলায় (EC2/Compute Engine/VM, S3/GCS/Blob, RDS/Cloud SQL/Azure SQL) | Service নাম মুখস্থ, architecture নয় |
+| Q40 | GraphQL N+1/DataLoader/security | Resolver প্রতি field-এ query; DataLoader batch+cache; depth/complexity limit, auth প্রতি field-এ | শুধু gateway-তে auth ধরে নেওয়া |
+| Q41 | gRPC vs REST services | gRPC = typed contract, streaming, ভিতরের service-এ দ্রুত; REST = browser/public/cache-বান্ধব | Public API-তে gRPC চাপানো |
+| Q42 | WebSocket scale/SSE | WS দুইমুখী, scale-এ sticky/pub-sub backplane; একমুখী push হলে SSE সহজ, auto-reconnect | সব realtime-এ WS, polling যথেষ্ট হলেও |
+| Q43 | WordPress triage | Plugin/theme update, caching, image, DB autoload; security: least-privilege, backup আগে | Production-এ সরাসরি পরীক্ষা, backup ছাড়া |
+| Q44 | "Java জানো না, PHP জানো — কেন নেব?" | ধারণা transfer হয়: request/DB/queue/test একই; syntax সপ্তাহের ব্যাপার, production বিচার বছরের — প্রমাণ উদাহরণে | Bluff বা আত্মরক্ষার লম্বা গল্প |
+| Q45 | অজানা trivia | সৎ: "সরাসরি ব্যবহার করিনি; সমস্যাটা এভাবে ভাবব, docs-এ যাচাই করব" — পদ্ধতি দেখাও | বানানো সংজ্ঞা — একবার ধরা পড়লে সব সন্দেহ |
+| Q46 | অজানা stack-এ design (URL shortener) | Stack-নিরপেক্ষ: requirement→estimate→API→data→cache→redirect; নাম পরে বসে | প্রথম মিনিটে নির্দিষ্ট product-এর নামে আটকে যাওয়া |
+| Q47 | অচেনা stack-এ prod slowness | Golden signals আগে, তারপর DB/query, log, recent deploy; ভাষা নয়, স্তর ধরে নামো | আন্দাজে restart/scale |
+| Q48 | Testing across stacks | Pyramid সব জায়গায়: unit বেশি, integration মাঝে, e2e কম; contract test service সীমানায় | শুধু e2e; flaky test সহ্য করা |
+
+## 18 NUMBERS WALL: stack বদলালেও সংখ্যা বদলায় না
+> 🇧🇩 সহজ বাংলায়: Interviewer নামের চেয়ে সংখ্যায় বিশ্বাস করে — এই threshold গুলো যেকোনো stack-এর উত্তরে বসে।
+
+| সংখ্যা | মানে |
+|---|---|
+| LCP < 2.5s, INP < 200ms, CLS < 0.1 | Web Vitals ভালো সীমা — frontend যেকোনো framework |
+| p95/p99, average নয় | Latency-র আসল ছবি; average লেজ লুকায় |
+| Cache hit-এ DB query 0 | Stampede/lock ছাড়া expiry মুহূর্তে DB-তে ঝড় |
+| Queue: at-least-once ধরে নাও | Idempotent consumer ছাড়া double charge/double email |
+| Connection pool: (cores×2)+disk ধরনের হিসাব থেকে শুরু | Pool বড় মানেই দ্রুত নয়; DB-র সীমা আগে |
+| K8s refuse < ~5 service | Operational খরচ সুবিধার চেয়ে বেশি হলে না |
+| Syntax শেখা ~2 সপ্তাহ, ecosystem ~2 মাস | Q44-এর সৎ হিসাব — ধারণা transfer, idiom সময় নেয় |
+| 🔵 "The names change, the jobs do not: route, guard, handle, validate, persist, defer, cache, prove." | যেকোনো অজানা stack প্রশ্নের প্রথম লাইন |
+
 ## COVERAGE CHECKLIST: 31/31 stacks present
 > 🇧🇩 সহজ বাংলায়: প্রমাণ যে কোনো stack বাদ নেই — প্রতিটা এই poster-এ কোথায় আছে আর topic file-এ কোন প্রশ্নে।
 

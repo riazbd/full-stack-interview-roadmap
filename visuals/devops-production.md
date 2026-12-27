@@ -7,9 +7,9 @@
 > Command grid-গুলো চোখ বুলিয়ে যাও, সব মুখস্থ লাগবে না; triage ক্রমটা (disk → RAM → process → port → logs) মুখস্থ রাখো।
 > 🔴 ফাঁদ আর 60-SECOND STORIES জোরে বলো, গল্পগুলোর বাংলায় মানে টেবিলেই আছে।
 
-**সূচি / Contents:** [👁️ ONE GLANCE: one picture](#one-glance-one-picture) · [🗺️ HERO MAP](#hero-map) · [🍱 1. DOCKER: sealed tiffin box [Q1–Q8]](#1-docker-sealed-tiffin-box-q1q8) · [🔨 2. CI/CD: assembly line [Q9–Q12]](#2-cicd-assembly-line-q9q12) · [🔌 3. LINUX: fuse box [Q13–Q16]](#3-linux-fuse-box-q13q16) · [🚦 4. DEPLOY STRATEGIES: lift-switch matrix [Q17–Q18]](#4-deploy-strategies-lift-switch-matrix-q17q18) · [🔑 5. ENV / SECRETS: key cabinet [Q19–Q20]](#5-env-secrets-key-cabinet-q19q20) · [🚪 6. NGINX / TLS: front door [Q21–Q22]](#6-nginx-tls-front-door-q21q22) · [📔 7. OBSERVABILITY: diary, health chart, thread [Q23–Q25]](#7-observability-diary-health-chart-thread-q23q25) · [🔥 8. INCIDENT: fire drill [Q26–Q27]](#8-incident-fire-drill-q26q27) · [🛟 9. BACKUP: the safe [Q28–Q30]](#9-backup-the-safe-q28q30) · [📓 10. REDIS: pocket notebook, sub-ms, atomic [Q31–Q39]](#10-redis-pocket-notebook-sub-ms-atomic-q31q39) · [🚰 11–12. POOLING + SCALING: water pipes [Q40–Q44]](#1112-pooling-scaling-water-pipes-q40q44) · [💸 13. COST: the meter [Q45–Q46]](#13-cost-the-meter-q45q46) · [🎤 60-SECOND STORIES (voice receptionist / multi-tenant SaaS, no invented metrics)](#60-second-stories-voice-receptionist-multi-tenant-saas-no-invented-metrics) · [🧱 APPENDIX A: Annotated production shapes (draw/say these)](#appendix-a-annotated-production-shapes-drawsay-these) · [⚡ DRILLS: cover answers, say aloud](#drills-cover-answers-say-aloud) · [✅ COVERAGE CHECKLIST: 46/46 Qs encoded (tick when you can say it cold)](#coverage-checklist-4646-qs-encoded-tick-when-you-can-say-it-cold)
+**সূচি / Contents:** [👁️ ONE GLANCE: one picture](#one-glance-one-picture) · [🗺️ HERO MAP](#hero-map) · [🍱 1. DOCKER: sealed tiffin box [Q1–Q8]](#1-docker-sealed-tiffin-box-q1q8) · [🔨 2. CI/CD: assembly line [Q9–Q12]](#2-cicd-assembly-line-q9q12) · [🔌 3. LINUX: fuse box [Q13–Q16]](#3-linux-fuse-box-q13q16) · [🚦 4. DEPLOY STRATEGIES: lift-switch matrix [Q17–Q18]](#4-deploy-strategies-lift-switch-matrix-q17q18) · [🔑 5. ENV / SECRETS: key cabinet [Q19–Q20]](#5-env-secrets-key-cabinet-q19q20) · [🚪 6. NGINX / TLS: front door [Q21–Q22]](#6-nginx-tls-front-door-q21q22) · [📔 7. OBSERVABILITY: diary, health chart, thread [Q23–Q25]](#7-observability-diary-health-chart-thread-q23q25) · [🔥 8. INCIDENT: fire drill [Q26–Q27]](#8-incident-fire-drill-q26q27) · [🛟 9. BACKUP: the safe [Q28–Q30]](#9-backup-the-safe-q28q30) · [📓 10. REDIS: pocket notebook, sub-ms, atomic [Q31–Q39]](#10-redis-pocket-notebook-sub-ms-atomic-q31q39) · [🚰 11–12. POOLING + SCALING: water pipes [Q40–Q44]](#1112-pooling-scaling-water-pipes-q40q44) · [💸 13. COST: the meter [Q45–Q46]](#13-cost-the-meter-q45q46) · [🎤 60-SECOND STORIES (voice receptionist / multi-tenant SaaS, no invented metrics)](#60-second-stories-voice-receptionist-multi-tenant-saas-no-invented-metrics) · [🧱 APPENDIX A: Annotated production shapes (draw/say these)](#appendix-a-annotated-production-shapes-drawsay-these) · [⚡ DRILLS: cover answers, say aloud](#drills-cover-answers-say-aloud) · [✅ COVERAGE CHECKLIST: 71/71 Qs encoded (tick when you can say it cold)](#coverage-checklist-4646-qs-encoded-tick-when-you-can-say-it-cold)
 
-> 🏠 Room: The Building Caretaker's Room · Source: [topics/devops-production.md](../topics/devops-production.md) · 46 Qs, ALL encoded · [master map](master-map.md)
+> 🏠 Room: The Building Caretaker's Room · Source: [topics/devops-production.md](../topics/devops-production.md) · 71 Qs, ALL encoded · [master map](master-map.md)
 
 > 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say this line | 🔢 number hook
 > Walk clockwise: **🚪door Nginx → 🍱tiffin Docker → 🔨assembly CI/CD → 🔌fuse-box Linux → 🚦lift-switch deploy → 🔑key-cabinet secrets → 📔diary observability → 🔥fire incident → 🛟safe backup → 📓notebook Redis → 🚰pipes pool/scale → 💸meter cost**. Walk = syllabus. Numbers marked `~`/`e.g.` = design targets/typical ranges, not claims about your system.
@@ -773,6 +773,306 @@ senior point: know the order of magnitude + which line grows with users (AI/log/
 
 ---
 
+## 🛠️ 14. CI SYSTEMS DEEP: YAML পড়তে পারা [Part 14]
+
+> 🇧🇩 সহজ বাংলায়: ধারণা জানা যথেষ্ট নয়, YAML-এর প্রতিটা line কী করে বলতে হবে।
+
+### GitHub Actions anatomy: এক নজরে সব keyword
+| Keyword | মানে | 🔴 ফাঁদ |
+|---|---|---|
+| `on:` | trigger: `pull_request` / `push` / `schedule` / `workflow_dispatch` | `pull_request_target` + fork checkout = secret চুরি |
+| `jobs:` | parallel কাজের দল, প্রতিটা fresh runner VM | সব এক job-এ গুঁজলে serial, ধীর |
+| `needs:` | job dependency DAG = gate | `needs` ছাড়া deploy test-এর আগেই চলতে পারে |
+| `steps:` | এক job-এর ধাপ, ক্রমানুসারে | এক step ব্যর্থ = বাকি থামে (`if: always()` ছাড়া) |
+| `uses:` | তৈরি action | version pin নয় / অচেনা action = supply-chain ঝুঁকি |
+| `run:` | নিজের shell | user input সরাসরি বসালে script injection → আগে `env:` |
+| `env:` / `vars` | সাধারণ মান | secret এখানে লিখে ফেলা |
+| `secrets.*` | গোপন, log-এ mask | `echo` করে encode করলে ফাঁস; fork PR পায় না |
+| `matrix:` | combination গুণ: node [20,22] × os | 3×3=9 job, bill 9×; `fail-fast:false` সব ফল দেখায় |
+| `services:` | পাশে আসল Postgres/Redis container | health-cmd না দিলে test DB ওঠার আগেই শুরু |
+| `cache` | disposable গতি, key=lockfile hash | PR-cache deploy-এ বিশ্বাস = poisoning |
+| `upload-artifact` | run-এর output হস্তান্তর, retention বাঁধো | secret-ওয়ালা ফাইল artifact-এ |
+| `concurrency:` | এক group-এ এক run | CI: cancel=true ✓ · deploy: cancel=false, queue |
+| `environment:` | reviewer gate + env-scoped secret | prod secret PR job ছুঁতে পারে এমন রাখা |
+| `permissions:` | GITHUB_TOKEN scope, `contents: read` থেকে শুরু | default সব ক্ষমতা |
+| `timeout-minutes:` | ঝুলন্ত job মারো (test ~15–20) | default লম্বা, queue আটকে থাকে |
+| `if:` | শর্ত; `always()` report, `failure()` শুধু ব্যর্থে | — |
+| `outputs` | job→job মান (image tag) | — |
+
+### Pipeline stages: সস্তা আগে, gate প্রতিটায়
+```
+① lint <1m → ② typecheck 1-3m → ③ unit 1-5m → ④ build ONCE (SHA tag)
+→ ⑤ scan Trivy/deps 1-3m → ⑥ integration (real PG/Redis) 3-10m
+→ ⑦ staging SAME image + migrate → ⑧ smoke login/tenant/API <2m
+→ ⑨ approval/canary gate → ⑩ prod + health gate → ⑪ watch 15-30m
+লাল যেকোনো gate = পরের ধাপ বন্ধ · PR feedback লক্ষ্য ~<10m
+🔴 scan deploy-এর পরে · smoke শুধু homepage 200 · flaky test চুপচাপ ignore
+```
+
+### Cache vs artifact vs matrix vs self-hosted
+| | Cache | Artifact |
+|---|---|---|
+| কাজ | গতি, হারালে আবার তৈরি | output হস্তান্তর, হারালে deploy আটকায় |
+| Key | lockfile hash + restore-keys | run/job নাম, retention 7–30d |
+| 🔴 | `node_modules` cache + `npm ci` বাদ | secret ফাইল upload |
+- Matrix: library/বহু version support হলে ✓ · এক runtime-এর app-এ খরচ গুণ মাত্র
+- Self-hosted: private network + খরচ নিয়ন্ত্রণ ✓ · ephemeral + isolated + fork PR code কখনো নয় 🔴 · runner = production server ভাবো
+- Docker CI cache: registry cache `cache-from`, নইলে fresh runner-এ পুরো rebuild
+
+### GitLab CI / Jenkins এক ছবিতে
+| | GitHub Actions | GitLab CI | Jenkins |
+|---|---|---|---|
+| ফাইল | `.github/workflows/*.yml` | `.gitlab-ci.yml` | `Jenkinsfile` (Groovy) |
+| ক্রম | `needs` DAG | `stages` + `needs` DAG | `stages { stage() {} }` |
+| শর্ত | `if:` | `rules: if/when: manual` | `when { branch }` + `input` gate |
+| Secret | secrets + environment | protected variables (protected branch-এই) | credentials store + `withCredentials` scope |
+| Machine | hosted/self-hosted runner | runner + tags | controller ≠ agent (label), build agent-এ |
+| শক্তি | marketplace, repo-যোগ | এক platform repo+CI+registry | যেকোনো নিয়ন্ত্রণ, plugin |
+| খরচ | minute bill | runner রক্ষণাবেক্ষণ | controller+agent+plugin রক্ষণাবেক্ষণ তোমার |
+🔵 *"I start with the CI native to where the code lives; Jenkins only when control or legacy demands it."*
+🔴 Jenkins: `sh "echo $SECRET"` (double-quote) · workspace clean না করা · controller-এ build
+
+---
+
+## 🖥️ 15. VPS DEPLOY: symlink switch [Part 15]
+
+> 🇧🇩 সহজ বাংলায়: নতুন release পাশে বসাও, পরীক্ষা করো, এক মুহূর্তে switch; rollback মানে symlink ফেরানো।
+```
+ /var/www/app/
+   releases/…-a1b2c3d/   ← আগেরটা, rollback-এর জন্য (শেষ 3–5টা রাখো)
+   releases/…-e4f5a6b/   ← নতুন, তৈরি হচ্ছে
+   current -> releases/…-a1b2c3d    ← live কোনটা
+   shared/.env  shared/storage/     ← release-এর বাইরে, deploy-এ মোছে না
+```
+| ধাপ | কাজ | 🔴 ভুল |
+|---|---|---|
+| 1 প্রস্তুতি (একবার) | non-root deploy user, SSH key-only, firewall 22/80/443, auto security update | root + password login |
+| 2 artifact | CI build, SHA tag | server-এ `git pull` + build |
+| 3 নতুন folder | `releases/<time>-<sha>/`-তে rsync/tar | live folder overwrite |
+| 4 shared link | `.env`, storage symlink | secret প্রতিটা release-এ copy |
+| 5 deps | `npm ci --omit=dev` / `composer install --no-dev` | dev deps production-এ |
+| 6 migration | expand–contract, switch-এর আগে | ধ্বংসাত্মক migration একই release-এ |
+| 7 side-port health | নতুনটা :3001, `curl -f localhost:3001/health` (DB/Redis সহ readiness) | health ছাড়া switch |
+| 8 switch | symlink ঘোরাও + `nginx -t && systemctl reload nginx` | `restart` nginx = downtime মুহূর্ত |
+| 9 verify | বাইরে থেকে health + smoke + dashboard 15–30m | চালিয়ে দিয়ে চলে যাওয়া |
+| 10 cleanup | শেষ 3–5 release, বাকি মুছো | disk ভরে deploy বন্ধ |
+| rollback | symlink/upstream আগেরটায় + reload + verify | আবার build/pull |
+
+| Supervisor | systemd | PM2 |
+|---|---|---|
+| কার | OS-এর নিজের, সব ভাষা | Node-এর জন্য সহজ |
+| মূল | unit file, `Restart=always`, `journalctl -u app -f`, boot-এ `enable` | cluster mode, `pm2 reload` zero-downtime, `pm2 save/startup` |
+| নিয়ম | একটাই বেছে নাও, দুটো একসাথে নয় · Laravel worker: systemd/Supervisor + deploy-এ `queue:restart` 🔴 ভুললে পুরনো code | |
+- SSH: key-only, `PermitRootLogin no`, CI-র আলাদা key (বাতিলযোগ্য), sudo সীমিত · port বদল = noise কম, নিরাপত্তা নয়
+- এক VPS-এর সত্য: backup বাইরে · disk alert 80% · TLS auto-renew + 14d আগে alert · IaC দিয়ে আবার বসানো যায় · কোন সংখ্যায় ২য় server জানা
+🔵 *"Deploy into a fresh release directory, health-check on a side port, switch with symlink and reload — rollback is switching back, not rebuilding."*
+
+---
+
+## ☸️ 16. KUBERNETES: ঘোষিত অবস্থা ধরে রাখা [Part 16]
+
+> 🇧🇩 সহজ বাংলায়: কয়টা copy, কোনটা মরলে নতুন, traffic কোথায় — ঘোষণা করো, Kubernetes মিলিয়ে রাখে। ছোট app-এ অতিরিক্ত জটিলতা হতে পারে, সৎভাবে বলো।
+| জিনিস | এক লাইনে | মনে রাখো |
+|---|---|---|
+| Pod | চলমান container-এর ছোট একক | মরে, IP বদলায় — সরাসরি ভরসা নয় |
+| Deployment | "3 copy সবসময়" + rolling update | `maxSurge:1, maxUnavailable:0` |
+| Service | pod-দের স্থির ঠিকানা, label selector | `api.default.svc` |
+| Ingress | বাইরের HTTP দরজা, host/path routing + TLS | cert-manager দিয়ে certificate |
+| ConfigMap | সাধারণ config | বদলালে pod restart লাগতে পারে |
+| Secret | গোপন config | default শুধু base64, encrypt নয় 🔴 |
+| Namespace | cluster-এর ভেতর আলাদা ঘর | quota/RBAC আলাদা |
+| Helm | YAML package/template | env অনুযায়ী মান বদল |
+| StatefulSet | স্থির নাম/disk (DB-জাতীয়) | prod DB সাধারণত managed-এই ভালো |
+
+### Probes / resources / HPA: সংখ্যাসহ
+| Probe | ব্যর্থ হলে | 🔴 ফাঁদ |
+|---|---|---|
+| readiness `/health/ready` | traffic বন্ধ, restart নয় | — |
+| liveness `/health/live` | container restart | এতে DB check = DB ধীর হলেই সব pod restart-loop |
+| startup | ধীর startup-কে liveness থেকে বাঁচায় | — |
+- Requests = scheduler সংরক্ষণ (250m CPU/256Mi উদাহরণ) · Limits = ছাদ (500m/512Mi) · memory ছাড়ালে OOMKilled, CPU ছাড়ালে throttle · না দিলে এক pod node খায় 🔴 · মেপে ঠিক করো
+- HPA: min 3 / max 20 উদাহরণ, CPU গড় 70% লক্ষ্য · scale-up দ্রুত, down ধীর (flapping) · worker-এ CPU নয় queue depth · min-এ headroom (নতুন pod উঠতে সময়) · DB bottleneck-এ pod বাড়ালে DB ডোবে
+```bash
+kubectl get pods -w · describe pod <p> · logs <p> -f --previous
+kubectl rollout status/undo/history deployment/api
+kubectl set image deployment/api api=…/api:e4f5a6b   # :latest কখনো নয় 🔴
+kubectl scale deployment/api --replicas=5 · top pods · apply -f k8s/
+```
+🔵 *"A Deployment maintains replicas and rolling updates, a Service gives a stable address, Ingress routes traffic, probes separate readiness from liveness, HPA scales on chosen metrics — only when service count justifies the complexity."*
+
+---
+
+## 🏗️ 17. IaC: Terraform বানায়, Ansible সাজায় [Part 17]
+
+> 🇧🇩 সহজ বাংলায়: infrastructure code-এ লেখা, git-এ, review করা, আবার বসানো যায়।
+| | Terraform | Ansible |
+|---|---|---|
+| কাজ | provision: server/network/DB বানায়-ভাঙে | configure: server-এর ভেতর সাজায় |
+| ভাষা/পথ | HCL, provider API | YAML playbook, SSH, agent লাগে না |
+| State | আছে — remote backend, lock, encrypt | নেই — idempotent task |
+| মূল শব্দ | plan → apply, module, drift | inventory, playbook, handler, idempotency |
+```
+terraform init → plan (create/update/DESTROY পড়ো 🔴) → apply → state আপডেট
+CI: plan PR comment-এ, apply merge-এর পর অনুমতি নিয়ে
+state: git-এ নয় 🔴 · S3+lock table উদাহরণ · হাতে edit নয় · secret থাকতে পারে
+module: VPC/app+DB পুনরাবৃত্তি হলে, version pin · drift: console-এ হাত নয়
+ansible: state: present = শেষ অবস্থা ঘোষণা → দুবার চালালে ২য় বার বদল নেই
+  shell: echo >> file = idempotent নয় 🔴 · --check --diff dry-run আগে
+  secret: Vault encrypt / বাইরের manager, plain নয় · ভুল inventory = ভুল server 🔴
+একসাথে: Terraform server বানায় → Ansible সাজায় → CI app deploy করে
+```
+🔵 *"Terraform declares infrastructure and plan shows the diff; Ansible configures idempotently over SSH — together a server is rebuildable from code."*
+
+---
+
+## 📈 18. OBSERVABILITY TOOLS: কোনটা কোন প্রশ্নে [Part 18]
+
+> 🇧🇩 সহজ বাংলায়: Prometheus সংখ্যা, Grafana ছবি, Sentry ভাঙা code, Loki/ELK সব log এক জায়গায়।
+| Tool | প্রশ্ন | মূল কথা |
+|---|---|---|
+| Prometheus | কত হচ্ছে, কখন alert? | pull `/metrics`, time-series, alert rule + `for:` |
+| Grafana | ছবিতে কেমন দেখাচ্ছে? | golden signals + deploy marker এক screen-এ |
+| Sentry | কোন error, কোন version-এ শুরু? | grouping stack trace-এ, release, source map |
+| Loki | সব server-এর log খুঁজি | label index, হালকা, Grafana-সঙ্গী |
+| ELK/OpenSearch | log-এ গভীর বিশ্লেষণ | full-text index, ভারী/দামি |
+```promql
+rate(http_requests_total[5m])                                  # counter-এ সবসময় rate()
+sum(rate(http_requests_total{status=~"5.."}[5m]))
+  / sum(rate(http_requests_total[5m]))                          # error অনুপাত
+histogram_quantile(0.95, sum by (le)
+  (rate(http_request_duration_seconds_bucket[5m])))             # p95
+queue_jobs_waiting · topk(5, sum by (route) (rate(...[5m])))
+```
+| Metric type | উদাহরণ | Label নিয়ম |
+|---|---|---|
+| Counter শুধু বাড়ে | মোট request/error | label কম ও সীমিত মানের |
+| Gauge ওঠানামা | connection, queue depth | user ID label = cardinality বিস্ফোরণ 🔴 |
+| Histogram bucket | latency বণ্টন → p95 | — |
+- Alert: user-এর কষ্টে (error rate/latency), CPU-তে নয় · `for: 5m` ঝাঁকুনি ছাঁকে · প্রতিটা page + runbook link · বেশি alert = fatigue = উপেক্ষা
+- Sentry: SDK context (tenant/user, breadcrumb) · ১০,০০০ একই ভুল = ১ issue · release=SHA, source map Sentry-তে upload (public নয়) · PII scrub · expected error পাঠাবে না · trace sampling খরচের জন্য
+- Log: structured JSON + `request_id` প্রতিটা লাইনে, service পেরিয়েও · secret কখনো নয় · ১ request = ১ summary লাইন · retention বাঁধা (error 30–90d, সাধারণ 7–14d উদাহরণ) নইলে disk ভরে 🔴
+🔵 *"Prometheus pulls metrics and evaluates alerts with a `for` duration; Grafana shows golden signals with deploy markers; Sentry ties grouped errors to the release; structured logs aggregate centrally with bounded retention."*
+
+---
+
+## 🌐 19. EDGE / SCALE / COST CONTROL [Part 19]
+
+> 🇧🇩 সহজ বাংলায়: CDN কাছে copy, load balancer বুদ্ধিমান ভাগ, autoscale সীমাসহ, bill আগাম জানা।
+### CDN cache header সিদ্ধান্ত
+| Content | Header | কেন |
+|---|---|---|
+| hashed asset `app.a1b2c3d.js` | `public, max-age=31536000, immutable` | নাম বদল = নতুন ফাইল |
+| HTML | `no-cache` | নইলে পুরনো asset-এর পেজ |
+| সাধারণ API | `max-age=60, stale-while-revalidate=300` | পুরনো দেখিয়ে পেছনে নতুন |
+| ব্যক্তিগত | `private, no-store` | public হলে অন্যের data ফাঁস 🔴 |
+- Purge ধীর/অনিশ্চিত → hash-নামে প্রয়োজনই এড়াও · origin শুধু CDN থেকে traffic নিক
+### Load balancer গভীরে
+| | L4 | L7 |
+|---|---|---|
+| দেখে | IP/port/TCP | host/path/header/cookie |
+| TLS | passthrough | terminate, certificate এখানে |
+| কাজ | DB/TCP, বিশাল scale প্রথম স্তর | web/API, canary weight, rate limit |
+- Health: active `/health` readiness (হালকা কিন্তু অর্থবহ) + passive error দেখে বাদ · ভারী DB query health-এ 🔴
+- Sticky: session memory/WebSocket-এ লাগতে পারে, load অসমান + instance মরলে session যায় → আসল সমাধান stateless + Redis
+- Draining: নতুন connection বন্ধ, চলমান শেষের সময় 30–60s উদাহরণ, তারপর সরাও · ছাড়া rolling deploy-এ request কাটে 🔴
+- Algorithm: round-robin / least-connections / weighted (canary %) — health ঠিক করা algorithm-এর চেয়ে জরুরি
+### Autoscaling সংকেত
+| Signal | কার জন্য | 🔴 |
+|---|---|---|
+| CPU | সাধারণ API | I/O-আটকানো app-এ CPU কম, তবু ধীর |
+| concurrency/request rate | HTTP | প্রতি instance ক্ষমতা মেপে নাও |
+| queue depth | worker, সবচেয়ে সৎ | — |
+| p95 latency | user-কষ্ট | দেরিতে প্রতিক্রিয়া, মিলিয়ে নাও |
+| schedule | জানা ভিড় | আগে বাড়িয়ে রাখো |
+- Min headroom (উঠতে মিনিট লাগে) · Max কঠিন সীমা (bill + DB রক্ষা) · scale-down ধীর · 20 inst × 10 pool = 200 DB conn হিসাব · stateless ছাড়া কাজই করে না
+### Cost control হাতিয়ার
+| নিয়ন্ত্রণ | সংখ্যা/নিয়ম |
+|---|---|
+| Budget alert | 50% / 80% / 100% — bill-এর আগে |
+| Tagging | project/env প্রতিটা resource-এ |
+| Right-sizing | মাপা ব্যবহার; 10% CPU-র বড় instance অপচয় |
+| Idle শিকার | অব্যবহৃত disk/snapshot/test server/অনাথ LB নিয়মিত মুছো |
+| Reserved | স্থির কাজে 1–3y ছাড়; অনিশ্চিতে নয় |
+| Spot | batch/CI runner; prod web-এ সাবধানে |
+| Egress | data বেরোনো দামি; CDN + একই region |
+| Storage/log | archive tier, retention/cardinality বাঁধা |
+| Non-prod | রাত/ছুটিতে বন্ধ-ছোট; 168h/সপ্তাহ প্রায়ই নয় |
+| Unit cost | প্রতি tenant / ১০০০ request, শুধু মাস নয় |
+🔴 সাশ্রয়ে backup/monitoring কাটা সবচেয়ে দামি সাশ্রয়
+
+---
+
+## 🛡️ 20. SECURITY SCANNING জাল, প্রমাণ নয় [Part 20]
+
+> 🇧🇩 সহজ বাংলায়: SAST code পড়ে, DAST চলমান app আক্রমণ করে, dependency scan জানা ছিদ্র মেলায়।
+| | SAST | DAST | Dependency/image |
+|---|---|---|---|
+| Tool | CodeQL, Semgrep | OWASP ZAP, Burp | Dependabot, Renovate, Trivy |
+| কোথায় | PR, দ্রুত, নতুন code-এ জোর | staging, ধীর | PR + সাপ্তাহিক schedule + build-এর পর gate |
+| পায় | injection pattern, hardcoded secret | header/auth/XSS প্রমাণ | জানা CVE পুরনো library-তে |
+| সীমা | false positive, logic ধরে না | সব পথ ঘোরে না | শুধু জানা ছিদ্র |
+- ক্রম: secret scan সবার আগে PR-এ → SAST PR → dep scan PR+schedule (নতুন CVE পুরনো code-কেও ঝুঁকিতে ফেলে) → image scan deploy gate (critical/high আটকাও, waiver-এ মেয়াদ) → DAST staging
+- Dependabot PR: CI সবুজ + changelog, major আলাদা; জমালে বিশাল ভাঙন · lockfile commit · typosquatting যাচাই · dependency কম রাখো
+🔴 scan সবুজ ≠ নিরাপদ: tenant isolation-এর logic ভুল কোনো scanner ধরে না, test+review-এর কাজ
+
+---
+
+## 🌿 21. BRANCHING + VERSIONING প্রতিশ্রুতি [Part 21]
+
+> 🇧🇩 সহজ বাংলায়: branch কতদিন আলাদা, version নম্বর কী প্রতিশ্রুতি দেয়।
+| | Trunk-based | GitFlow |
+|---|---|---|
+| Branch আয়ু | ঘণ্টা–১/২ দিন, ছোট PR, main-এ ঘন merge | সপ্তাহ–মাস, develop/release/hotfix জাল |
+| Release | main থেকে যেকোনো সময়, flag-এ অসম্পূর্ণ লুকিয়ে | release branch স্থির করে পরীক্ষা |
+| কখন | SaaS/web, ঘন deploy, শক্ত CI+flag | একাধিক version একসাথে support, নির্ধারিত চক্র |
+| 🔴 | test/flag ছাড়া সরাসরি main | দিনে ২ deploy-এর দলে develop শুধু যন্ত্রণা |
+- মাঝের পথ: main সবসময় deploy-যোগ্য, ছোট feature branch, tag/release থেকে deploy, hotfix main হয়ে ফেরে
+```
+v1.4.2  MAJOR ভাঙন · MINOR নতুন কিন্তু compatible · PATCH শুধু fix
+0.x.y = API স্থির নয় · v2.0.0-beta.1 pre-release
+git tag -a v1.4.2 -m "…" && git push origin v1.4.2   # tag push → CI release
+changelog: Added/Changed/Fixed/Removed/Security, user-এর ভাষায়
+  commit hash-এর তালিকা changelog নয় 🔴 · Conventional Commits feat:/fix:/feat!:
+তিন পরিচয়: artifact=SHA (ঠিক code) · release=semver (প্রতিশ্রুতি) · deploy রেকর্ড=কোথায় কখন
+🔴 breaking-এ minor bump · tag সরিয়ে আবার বসানো
+```
+
+---
+
+## ⏪ 22. ROLLBACK DRILL মহড়া দেওয়া পথ [Part 22]
+
+> 🇧🇩 সহজ বাংলায়: বিপদের আগে সিদ্ধান্ত, সীমা, দায়িত্ব লেখা; বিপদে শুধু চালানো।
+```
+আগে থেকে: আগের artifact প্রস্তুত (মুছবে না) · সীমা লেখা (উদা. error rate
+  স্পষ্ট বেশি ৫m ধরে / p95 দ্বিগুণ, দল SLO অনুযায়ী বসাবে) · কে সিদ্ধান্ত/কে চালায়
+  নামসহ · rollback অনুমতি আগেই দেওয়া · migration backward-compatible
+  · ত্রৈমাসিক মহড়া, সময় মাপা
+বিপদে: ① confirm 1-2m dashboard+deploy marker+আসল flow
+  ② decide 1m সীমা ছাড়ালে, সন্দেহে rollback-এর দিকে ("আরেকটু দেখি" 🔴)
+  ③ announce দল/user  ④ switch আগের artifact (image tag/symlink/
+  kubectl rollout undo) বা flag OFF  ⑤ worker-ও আগের code + restart 🔴
+  ⑥ DB: expand-only হলে ছোঁবে না; ধ্বংসাত্মক হলে forward-fix/restore কঠিন সিদ্ধান্ত
+  ⑦ verify health+error rate স্বাভাবিক+smoke, 15-30m নজর
+  ⑧ deploy freeze → timeline → postmortem (দোষ নয় ব্যবস্থা) → fix staging→canary
+rollback জানা নিরাপদ ও দ্রুত · forward-fix শুধু rollback অসম্ভব/সংশোধন নিশ্চিত ছোট হলে
+চাপে নতুন code deploy = দ্বিতীয় বিপদ 🔴
+```
+🔵 *"Rollback is a rehearsed drill with pre-agreed thresholds: confirm, decide fast, switch back, restart workers, verify recovery, then postmortem."*
+
+### ⚡ DRILLS 13–20: উত্তর ঢেকে বলো
+| # | Drill | উত্তর এক লাইনে |
+|---|---|---|
+| 13 | fork PR secret ঝুঁকি? | `pull_request_target`+fork checkout এড়াও, permissions কম, self-hosted-এ fork code নয় |
+| 14 | pipeline 40m? | ধীর stage মাপো, cache ঠিক, parallel+shard, সস্তা আগে |
+| 15 | অর্ধেক user পুরনো পেজ? | HTML cache পুরনো asset দেখাচ্ছে / এক instance আপডেট হয়নি |
+| 16 | pod restart-loop, DB ধীর? | liveness-এ DB check; readiness-এ dependency, liveness শুধু process |
+| 17 | Terraform plan-এ destroy? | থামো, কারণ পড়ো, drift/import যাচাই, না বুঝে apply নয় |
+| 18 | রাতে ৩বার মিথ্যা alert? | `for:`+সীমা ঠিক, user-কষ্টে alert, runbook; fatigue আসল বিপদ |
+| 19 | deploy-পর error সীমা ছাড়াল, expand-only migration? | rollback drill: ঘোষণা, switch, worker, verify, freeze, postmortem; DB ছোঁবে না |
+| 20 | tenant data ফাঁস, scan সবুজ? | scanner logic ধরে না; isolation test + tenant scope + review |
+- [ ] Parts 14–22: প্রতিটা 🔵 line নোট ছাড়া · YAML/table মুখে ব্যাখ্যা · drill 13–20
+
+---
 ## ⚡ DRILLS: cover answers, say aloud
 
 > 🇧🇩 সহজ বাংলায়: উত্তর ঢেকে জোরে বলো, তারপর মিলিয়ে দেখো।
@@ -793,7 +1093,7 @@ senior point: know the order of magnitude + which line grows with users (AI/log/
 
 ---
 
-## ✅ COVERAGE CHECKLIST: 46/46 Qs encoded (tick when you can say it cold)
+## ✅ COVERAGE CHECKLIST: 71/71 Qs encoded (tick when you can say it cold)
 
 > 🇧🇩 সহজ বাংলায়: ৪৬টা প্রশ্নের তালিকা। না দেখে বলতে পারলেই টিক।
 - [ ] Q1 Docker solves env drift · Q2 image/container/VM shared kernel · Q3 layers+cache order · Q4 multi-stage+non-root+size

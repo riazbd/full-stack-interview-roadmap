@@ -736,6 +736,35 @@ EVERY branch ends: ADR + revisit trigger + rollback/undo story
 
 ---
 
+## 🥊 APPENDIX B — Hostile bank Q36–Q43: প্রশ্ন → কাঠামো → 🔵 লাইন → 🔴 ফাঁদ
+> 🇧🇩 সহজ বাংলায়: এই ৮টা প্রশ্ন জ্ঞান নয়, চাপে মর্যাদা পরীক্ষা করে। নিয়ম একটাই: রাগ নয়, আত্মরক্ষার লম্বা গল্প নয় — ছোট জবাব, প্রমাণ, এগিয়ে যাওয়া। প্রতিটা জোরে বলো timer দিয়ে, ৬০ সেকেন্ডের মধ্যে।
+
+| Q | Hostile প্রশ্ন | কাঠামো | 🔵 Say this | 🔴 Trap |
+|---|---|---|---|---|
+| Q36 | "SE is just coding with meetings." | Coding = এক অংশ; বাকিটা requirement, design, test, deploy, maintain — যেখানে আসল খরচ | "Coding is where software is typed. Engineering is everything that decides whether the right thing survives production, change, and time." | Meeting নিয়ে রসিকতায় যোগ দেওয়া |
+| Q37 | "Why not microservices? Everyone serious does." | Team/load বাধ্য না করলে monolith/modular; বণ্টিত system-এর খরচ (network, consistency, ops) আগে বলো | "I would not add microservices until the team or the load forces it. A modular monolith gives us boundaries without distributed-systems cost." | Fashion-এ রাজি হওয়া বা উল্টো ধর্মযুদ্ধ |
+| Q38 | "Estimate 3 days, took 8. Trust you?" | দায় নাও, কারণ নির্দিষ্ট (অজানা dependency/scope বদল), পরের বার পদ্ধতি: range+assumption+early warning | "That estimate was mine and it was wrong because I missed ___. Now I give a range with assumptions, and I warn as soon as the risk appears, not at the deadline." | অজুহাতের তালিকা, অন্যের দোষ |
+| Q39 | "Tests slow us down." | আজ ধীর, কাল দ্রুত: regression ধরা, refactor-এর সাহস, prod bug-এর খরচ তুলনা | "Tests slow the first hour and speed up every month after. The expensive bug is the one production finds." | "100% coverage" প্রতিশ্রুতি |
+| Q40 | "Client wants Friday. Cut tests/review, ship." | ঝুঁকি লিখিতভাবে স্পষ্ট করো, scope কাটার প্রস্তাব দাও, মান কাটা নয়; সিদ্ধান্ত মালিকের, পরিণতি জানিয়ে | "I can ship Friday if we cut scope. If we cut tests and review instead, here is the risk in writing — that decision needs your sign-off." | চুপচাপ মেনে পরে দোষ নেওয়া |
+| Q41 | "Full-stack = mediocre at everything." | T-shaped: গভীর এক-দুই জায়গায়, পুরো পথে কাজ চালানোর মতো; প্রমাণ উদাহরণে | "My depth is backend and databases; my breadth means I can own a feature from schema to screen. Let me show you with an example." | সবকিছুতে expert দাবি |
+| Q42 | "Legacy is garbage. Rewrite in 2 weeks, yes?" | Rewrite = লুকানো নিয়ম হারানো; strangler: characterization test, ধাপে ধাপে বদল, ব্যবসায়িক যুক্তি | "A rewrite throws away rules nobody wrote down. I would strangle it: tests around current behaviour, replace piece by piece, value every week." | ২ সপ্তাহে হ্যাঁ বলা |
+| Q43 | "Agile = no planning. Velocity dropped — slacking?" | Agile = ছোট পরিকল্পনা বারবার, পরিকল্পনাহীনতা নয়; velocity দলের planning সংখ্যা, ব্যক্তির রিপোর্ট কার্ড নয় | "Velocity measures the team's forecasting, not a person's worth. It dropped because ___; here is what I changed." | Velocity বাড়াতে estimate ফোলানো |
+
+## 🔵 APPENDIX C — প্রতি Part-এর এক লাইন (পুরো poster মুখে)
+> 🇧🇩 সহজ বাংলায়: ৯টা Part, ৯টা বাক্য — এগুলো বলতে পারলে পুরো software engineering-এর কঙ্কাল মুখে আছে।
+
+| Part | 🔵 Line |
+|---|---|
+| 1 What SE is [Q1–Q4] | "Software engineering is building software that survives change, scale, and time — coding is only one phase of it." |
+| 2 SDLC [Q5–Q7] | "Most of a system's life is maintenance, so I optimise for reading and changing, not just writing." |
+| 3 Roles + ladder [Q8–Q10] | "Seniority is scope and ambiguity handled, not years or syntax speed." |
+| 4 Principles [Q11–Q16] | "SOLID, DRY, KISS, YAGNI all serve one goal: change in one place, not ten." |
+| 5 Architecture [Q17–Q21] | "Architecture is trade-offs with triggers: I choose the simplest shape that survives the known load, and I name what would change my mind." |
+| 6 Testing [Q22–Q24] | "Many fast unit tests, fewer integration tests, very few end-to-end — each layer catches a different failure." |
+| 7 Process [Q25–Q29] | "Process exists to make work visible and limit work in progress; if it does neither, it is ceremony." |
+| 8 Quality [Q30] | "Quality attributes need numbers: 99.9% availability still allows about 43 minutes of downtime a month." |
+| 9 Senior mindset [Q31–Q35] | "Debt is a loan with interest; I take it deliberately, write down the repayment, and never pretend it is free." |
+
 ## ✅ COVERAGE CHECKLIST — 43/43 Qs encoded (tick when you can say it cold)
 
 > 🇧🇩 সহজ বাংলায়: ৪৩টা প্রশ্নের তালিকা। না দেখে বলতে পারলেই টিক।

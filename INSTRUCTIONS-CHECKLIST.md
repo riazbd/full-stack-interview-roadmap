@@ -34,6 +34,20 @@ Nav: [README](README.md) · [ANTI-SLOP](ANTI-SLOP.md) · [DESIGN](DESIGN.md) · 
 | 24 | Research first, then finish, then deliver; no sudden invented Q&A | Done | Content grounded in two research reports + topic sources; claims cited in resources/ANTI-SLOP |
 | 25 | Ultimate design/architecture/everything, finish completely, no partial claim | Done | Final push + readback verification, evidence in final report |
 
+| 26 | Bangladesh interviewer-proof: no personal/tricky/nervous question missing | Done | topics/visuals/audio bangladesh-interviewer, 80 Q + deep E/F |
+| 27 | Job-hopping + dropout deep answers 30s/2min/hostile chain | Done | bangladesh-interviewer Part E1/E2 + audio |
+| 28 | Credibility: 5 years eto kaj kemne, timeline/proof/shrink claims | Done | bangladesh-interviewer Part F |
+| 29 | Research sources incorporated + cited | Done | Sources section in bangladesh-interviewer |
+| 30 | CI/CD + DevOps detail, no hole | Done | devops-production 841->1754 lines, visual+audio expanded, MP3 regenerated |
+| 31 | Visual for everything, audit Q-by-Q, poster count | Done | 14->20 posters incl beyond-technical/extras/BD/global/FDE/roles; HTML 20 tracks |
+| 32 | HTML screenshot-worthy, how to open in Bangla in README | Done | JS check OK, print CSS, poster nav links, README steps |
+| 33 | Whole world not only BD: global module | Done | global-interview topic/visual/audio |
+| 34 | FD functional dependency deep | Done | schema-design Part 11 + visual wall + audio |
+| 35 | FDE Forward Deployed Engineer thakbe | Done | forward-deployed-engineer topic/visual/audio, README/HTML/checklist |
+| 36 | Independent gap audit, Riaz not gap-finder | Done | GAP-AUDIT.md 61 items 16 deep/28 shallow/17 missing pre-fill; roles-and-domains fill |
+| 37 | BD and Intl strictly separate, never mix | Done | Separate modules/posters/tracks; comparison labelled only |
+| 38 | Piecemeal must not corrupt: consolidate, additive, verify, 10-pass | Done | This checklist single source; additive only; final verification below |
+
 Earlier today, handled outside repo: daily 10 job applications + freelance/contract applications running; CV job/freelance circular-wise, MHS Planet ending Dec 2026.
 
 ## 10-pass review

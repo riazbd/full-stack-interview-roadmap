@@ -816,4 +816,143 @@ CREATE INDEX idx_bookings_resource_start ON bookings(resource_id, lower(during))
 
 ---
 
+## FD DEEP WALL: functional dependency, keys, BCNF (Part 11)
+> 🇧🇩 সহজ বাংলায়: FD মানে X এক হলে Y এক হতেই হবে। Closure, key, normal form, সব হিসাব এই এক দেয়ালে।
+
+### FD basics: symbols and terms
+| Symbol / term | Meaning | Example / test |
+|---|---|---|
+| `X -> Y` | X determines Y: equal X forces equal Y, every legal instance | `employee_id -> employee_name` |
+| Determinant / dependent | Left side X / right side Y | dept_id is dependent in `employee_id -> dept_id` |
+| Trivial FD | `Y ⊆ X`, always true, no information | `AB -> B`, strip before testing: `AB -> BC` means `AB -> C` |
+| Nontrivial FD | `Y ⊄ X` | `A -> BC` |
+| Completely nontrivial | `X ∩ Y = ∅` | `A -> B` |
+| `F+` | Closure of F: every FD implied by F | Armstrong derives exactly this |
+| `X+` | Attribute closure: all A with `X -> A` in `F+` | `X -> Y` holds iff `Y ⊆ X+` |
+| Semantic rule | FD comes from meaning, not sample rows | Data refutes an FD, never proves one |
+| Not unique, not 1:1 | Many X share one Y, FD does not reverse | many employees, one dept_id |
+
+### Armstrong axioms + derived rules
+| Rule | Statement | Use |
+|---|---|---|
+| Reflexivity | `Y ⊆ X` ⇒ `X -> Y` | Source of trivial FDs |
+| Augmentation | `X -> Y` ⇒ `XZ -> YZ` | Add same set both sides |
+| Transitivity | `X -> Y`, `Y -> Z` ⇒ `X -> Z` | Chain determinations |
+| Union | `X -> Y`, `X -> Z` ⇒ `X -> YZ` | Merge same left side |
+| Decomposition | `X -> YZ` ⇒ `X -> Y`, `X -> Z` | Singleton right sides |
+| Pseudotransitivity | `X -> Y`, `YZ -> W` ⇒ `XZ -> W` | `A->B`, `BC->D` ⇒ `AC->D` |
+| Composition | `X -> Y`, `Z -> W` ⇒ `XZ -> YW` | Combine independent FDs |
+| Sound + complete | Derives exactly `F+` | No false FD, no missing FD |
+
+### Attribute closure X+ : algorithm + worked
+```
+result = X
+repeat: for each Y -> Z in F, if Y ⊆ result then result = result ∪ Z
+until result stops changing        ← iterate, one pass is the classic error
+```
+| Step | `(AC)+` under `F = {A->B, BC->D, D->E}` | `A+` same F |
+|---|---|---|
+| Start | {A,C} | {A} |
+| Fire | `A->B` ⇒ {A,B,C} | `A->B` ⇒ {A,B} |
+| Fire | `BC->D` ⇒ {A,B,C,D} | `BC->D` blocked, no C |
+| Fire | `D->E` ⇒ {A,B,C,D,E} all | `D->E` blocked, no D |
+| Verdict | AC is a superkey | `A+ = {A,B}`, not a key |
+
+### Key finding from FDs: the shortcut procedure
+| Step | Rule | Worked: `R(A,B,C,D,E)`, `F = {A->B, BC->D, D->E}` |
+|---|---|---|
+| 1 Essential | Never on a right side ⇒ in every candidate key | A, C never determined ⇒ every key ⊇ {A,C} |
+| 2 Never-key | Only on right sides ⇒ in no candidate key | E only determined ⇒ E in no key |
+| 3 Middle | Both sides: try adding, smallest first, closure each | B, D are middle, test {A,C} before adding any |
+| 4 Test | Closure = all + minimal (drop each attr, retest) | `(AC)+` = all, `A+={A,B}`, `C+={C}` ⇒ AC candidate key |
+| 5 Prune | Supersets of a found key are superkeys, skip | ABC, ACD, ACE superkeys, not candidate |
+| Result | Candidate keys / prime / non-prime | Only key AC · prime A,C · non-prime B,D,E |
+
+| Term | Definition | Trap |
+|---|---|---|
+| Superkey | `X+` = all attributes | Superset of superkey is superkey |
+| Candidate key | Minimal superkey | Several can exist, find all when asked |
+| Primary key | Chosen candidate key | Others stay as alternate keys, UNIQUE |
+| Prime attribute | In at least one candidate key | Not "in the primary key" |
+| Non-prime | In no candidate key | 2NF/3NF tests care about these |
+
+### Minimal (canonical) cover: 3 steps
+| Step | Action | Test | Worked: `F = {A->BC, B->C, A->B, AB->C}` |
+|---|---|---|---|
+| 1 Singleton RHS | Split `X->YZ` into `X->Y`, `X->Z`, dedupe | Decomposition rule | `{A->B, A->C, B->C, AB->C}` |
+| 2 Extraneous LHS attr | Drop a from X if `(X-{a})+` still contains RHS | Closure under current set | `B+={B,C}` ⇒ A extraneous in `AB->C`, becomes `B->C` dup |
+| 3 Redundant FD | Drop `X->A` if A in `X+` without that FD | Closure under set minus FD | `A->C` implied by `A->B->C`, drop it |
+| Result | Same `F+`, smallest writing, not always unique | Say "a minimal cover" | `{A->B, B->C}` |
+
+### Normal forms as FD tests: the ladder
+| Form | Plain words | FD test | Violation example | Fix |
+|---|---|---|---|---|
+| 1NF | Atomic cells, no repeating groups | Values single, rows identifiable | `items_csv`, `phone1,phone2` | Child table / junction |
+| 2NF | No partial dependence on part of a key | No `X->A`, A non-prime, X proper subset of a candidate key | `(order,product)` key, `product_id->product_name` | Move name to products |
+| 3NF | No transitive dependence via non-key | Every nontrivial `X->A`: X superkey or A prime | `order->customer->city`, city on every order | City in customers |
+| BCNF | Every determinant is a key | Every nontrivial `X->Y`: X superkey, no exception | `teacher->subject`, teacher not a key | Split, watch preservation |
+| Ladder | BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF | Test every FD, every candidate key | PK-only testing misses alternate-key violations | Closure per determinant |
+| Auto-2NF | All candidate keys single-attribute + 1NF ⇒ 2NF | Partial needs composite key | No composite key, no partial dependency | Still test 3NF/BCNF |
+| Snapshot | History fact, full-key dependence | `(order,product)->unit_price_at_sale` | Price at sale ≠ current product price | Keep on order line, not a violation |
+
+### 3NF vs BCNF: the one-clause difference
+```
+Teaching(student_id, subject, teacher)
+F = { (student_id, subject) -> teacher,  teacher -> subject }
+Keys: (student_id, subject) and (student_id, teacher) ⇒ every attribute prime
+teacher -> subject : teacher+ = {teacher, subject}, not superkey
+⇒ BCNF violated · subject prime ⇒ 3NF satisfied · redundancy: subject repeats per student
+BCNF split: TeacherSubject(teacher, subject) + StudentTeacher(student_id, teacher)
+⇒ lossless YES (join on teacher, key of first) · dependency-preserving NO
+   (student, subject) -> teacher spans both tables, two Maths teachers per student unchecked
+```
+| | 3NF | BCNF |
+|---|---|---|
+| FD test | X superkey or A prime | X superkey always |
+| Differ only when | Candidate keys overlap | Same condition |
+| Decomposition | Lossless + preserving always exists (synthesis) | Lossless always, preserving not guaranteed |
+| Stance | Default OLTP target | Take it when free, most tables already there |
+
+### Decomposition verdicts: lossless + dependency-preserving
+| Property | Question | Test | Fail example |
+|---|---|---|---|
+| Lossless join | Join back = original, no spurious rows? | Binary split: `(R1∩R2)+` contains R1 or R2, join attr key of one side | `R(A,B,C)`, `A->B`, split `(A,C)`+`(B,C)`: `C+={C}`, join invents `(a1,b2,c1)` |
+| Dependency-preserving | Each FD checkable in one table, no join? | Every minimal-cover FD fits inside one piece | Teaching BCNF split loses `(student,subject)->teacher` check |
+| BCNF decomposition | Split on violating FD repeatedly | Always lossless | Preservation can be lost |
+| 3NF synthesis | Group minimal cover by LHS, add key table if needed, drop subsets | Always lossless + preserving | May keep prime-attribute redundancy |
+| More tables | Count decides nothing | Intersection test decides | Lossy and lossless splits, same table count |
+
+### Worked normalize: OrderLine in 5 steps
+```
+OrderLine(order_id, product_id, qty, product_name, category_id, category_name)
+F = { (order_id,product_id)->qty, product_id->product_name,category_id, category_id->category_name }
+Key: order_id+product_id never on RHS, closure = all ⇒ only key (order_id, product_id)
+Tests: product_id->product_name partial ⇒ 2NF ✗ · category_id->category_name transitive ⇒ 3NF/BCNF ✗ ⇒ 1NF only
+Split by determinant:
+  order_items(order_id, product_id, qty)           BCNF, key (order_id, product_id)
+  products(product_id, product_name, category_id)  BCNF, key product_id
+  categories(category_id, category_name)           BCNF, key category_id
+Verify: joins on product_id, category_id, each key of one side ⇒ lossless
+        each FD inside one table ⇒ dependency-preserving · unit_price_at_sale stays, full-key FD
+```
+
+### 🔴 FD TRAP WALL
+| Trap | Correct move |
+|---|---|
+| FD inferred from sample rows | Meaning decides, data only refutes |
+| `X->Y` read as Y unique / 1:1 / reversible | Many X share Y, reverse needs its own rule |
+| Normal form tested on primary key only | Every candidate key, every FD |
+| Prime = in primary key | Prime = in any candidate key |
+| Partial dependency hunted under single-attr key | 2NF automatic there, test 3NF/BCNF |
+| Closure stopped after one pass | Iterate to fixed point |
+| First key found, search stopped | Essential attrs first, then all combinations |
+| "BCNF always better" | Teaching counterexample, preservation cost |
+| Snapshot column called violation | Check its FD, full-key history stays |
+| Split assumed lossless | Intersection closure test, every time |
+| Redundancy tested against full F | Test against F minus the FD itself |
+| Slogans for an `F = {...}` question | Compute closures on paper, show verdict |
+
+
+---
+
 ⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/schema-design.md) · [Glossary](../glossary-bangla.md) · Prev: [SQL](sql.md) · Next: [Laravel + PHP](laravel-php.md)

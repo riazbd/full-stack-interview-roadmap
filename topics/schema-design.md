@@ -978,4 +978,298 @@ Range overlap rule stated □; Postgres exclusion constraint with tstzrange + Gi
 
 ---
 
+## Part 11 — Functional dependency deep dive
+
+> 🇧🇩 **সহজ বাংলায়:** এই অংশটা theory-র গভীরে যাওয়ার জায়গা। BCS, bank IT, university viva আর কিছু senior interview-তে সরাসরি FD দিয়ে candidate key বের করতে, BCNF কিনা যাচাই করতে, decomposition lossless কিনা বলতে দেওয়া হয়। মুখস্থ সংজ্ঞা দিয়ে এখানে পার পাওয়া যায় না, হাতে হিসাব করে দেখাতে হয়। তাই প্রতিটা নিয়মের পাশে হিসাবসহ উদাহরণ আছে।
+
+Parts 1 to 10 taught design by judgement. This part teaches the maths underneath normalization, so a question like "given these FDs, find every candidate key" becomes a procedure you run, not a guess. Notation used throughout: `R(A,B,C,D)` is a relation (table) with attributes (columns) A, B, C, D. `X`, `Y`, `Z` stand for sets of attributes. `X -> Y` is read "X determines Y".
+
+### Q: What is a functional dependency, exactly? Trivial vs nontrivial?
+
+> 🇧🇩 **সহজ বাংলায়:** FD মানে একটা নিয়ম: দুইটা row-তে X-এর মান এক হলে Y-এর মানও এক হতেই হবে। যেমন employee_id এক হলে employee_name একই হবে, কারণ একই কর্মচারীর নাম দুই রকম হতে পারে না। খেয়াল করুন, উল্টাটা সত্য নয়: নাম এক হলেই একই কর্মচারী নয়, দুজন কর্মচারীর নাম এক হতে পারে।
+
+A **functional dependency (FD)** `X -> Y` is a constraint on every legal instance of the relation: for any two tuples (rows) t1 and t2, if `t1[X] = t2[X]` then `t1[Y] = t2[Y]`. X is the **determinant**, Y is the **dependent**. Example: `employee_id -> employee_name, dept_id` says one employee id always carries the same name and department.
+
+Three facts that decide most follow-up questions:
+
+1. An FD is a **business rule about meaning**, declared from how the world works. Sample data can disprove an FD (find two rows breaking it), sample data can never prove one. Seeing 10,000 rows where `city -> zip` holds does not make it a rule.
+2. `X -> Y` does **not** mean Y is unique, and does not mean one-to-one. Many different X values can share the same Y: many employees share one `dept_id`, so `employee_id -> dept_id` holds while `dept_id -> employee_id` fails.
+3. FDs do not reverse. `employee_id -> employee_name` gives you nothing about `employee_name -> employee_id`.
+
+**Trivial FD:** `Y` is a subset of `X`, for example `AB -> B` or `A -> A`. It holds in every relation, always, and carries no information. Normal-form tests ignore trivial FDs. **Nontrivial FD:** `Y` is not a subset of `X`, for example `A -> BC` where C is outside `{A}`. **Completely nontrivial:** `X` and `Y` share no attribute at all, for example `A -> B`. When checking a normal form, first strip the trivial part: `AB -> BC` is really the nontrivial claim `AB -> C`, since `AB -> B` is free.
+
+**Interview line:** "X determines Y means equal X values force equal Y values in every legal instance. It is a semantic constraint, so data can refute it but never prove it." (বাংলা মানে: X এক হলে Y এক হতেই হবে, এটা অর্থের নিয়ম, নমুনা data দিয়ে প্রমাণ হয় না।)
+
+**Trap / not-say:** Do not say "the column is unique, so there is an FD" as the definition. Uniqueness of X makes X a key, which then determines everything. The FD itself is the weaker, more general claim, and most determinants in real schemas are not unique.
+
+### Q: Armstrong's axioms and the derived rules?
+
+> 🇧🇩 **সহজ বাংলায়:** Armstrong-এর তিনটা নিয়ম হলো FD থেকে নতুন FD বের করার বৈধ চাল। এই তিনটা চাল দিয়েই সব সত্য FD বের করা যায়, একটাও বাদ যায় না, একটাও ভুল বের হয় না। বাকি নিয়মগুলো এই তিনটারই সাজানো রূপ, পরীক্ষায় দ্রুত হিসাবের জন্য।
+
+Given a set of FDs F, some FDs are implied by F even if nobody wrote them down. The set of all implied FDs is the **closure of F**, written `F+`. Armstrong's axioms are the three inference rules that derive exactly `F+`, no more (sound) and no less (complete):
+
+| Rule | Statement | Plain words |
+|---|---|---|
+| Reflexivity | If `Y ⊆ X` then `X -> Y` | A set determines any part of itself. This is where trivial FDs come from. |
+| Augmentation | If `X -> Y` then `XZ -> YZ` for any Z | Adding the same attributes to both sides keeps the FD. |
+| Transitivity | If `X -> Y` and `Y -> Z` then `X -> Z` | Determination chains through a middle set. |
+
+Derived rules, each provable from the three axioms, used to speed up hand calculation:
+
+| Rule | Statement | Where you use it |
+|---|---|---|
+| Union | `X -> Y` and `X -> Z` give `X -> YZ` | Merging FDs with the same left side, for example `A -> B`, `A -> C` become `A -> BC`. |
+| Decomposition | `X -> YZ` gives `X -> Y` and `X -> Z` | Splitting a right side into single attributes, step 1 of minimal cover. |
+| Pseudotransitivity | `X -> Y` and `YZ -> W` give `XZ -> W` | Chaining when the second FD needs extra attributes. |
+| Composition | `X -> Y` and `Z -> W` give `XZ -> YW` | Combining two independent determinations. |
+| Self-determination | `X -> X` | Reflexivity with `Y = X`. The starting point of every closure. |
+
+Worked micro-derivation. Given `A -> B` and `BC -> D`, prove `AC -> D`: augment `A -> B` with C to get `AC -> BC`, then transitivity with `BC -> D` gives `AC -> D`. That two-step pattern, augment then chain, is pseudotransitivity, and it is the move behind most key calculations.
+
+**Interview line:** "Armstrong's axioms are reflexivity, augmentation, and transitivity. They are sound and complete, so they derive exactly the implied FDs." (বাংলা মানে: তিনটা নিয়মেই সব অন্তর্নিহিত FD বের হয়, ভুল একটাও বের হয় না।)
+
+**Trap / not-say:** Augmentation adds the same set to both sides. `A -> B` does not give `AC -> B` by augmentation alone in one named step on paper, although `AC -> B` is still true (augment to `AC -> BC`, then decomposition). In a viva, show the steps you claim.
+
+### Q: Attribute closure X+ — the algorithm, worked end to end?
+
+> 🇧🇩 **সহজ বাংলায়:** X+ মানে X জানা থাকলে FD গুলো ব্যবহার করে আর যা যা নিশ্চিতভাবে জানা যায়, তার পুরো তালিকা। হিসাবটা সহজ: X দিয়ে শুরু করুন, যেই FD-র বাম দিক পুরোটা হাতে আছে তার ডান দিক যোগ করুন, নতুন কিছু যোগ না হওয়া পর্যন্ত ঘুরতে থাকুন। এক পাক ঘুরে থামবেন না, এটাই সবচেয়ে সাধারণ ভুল।
+
+The **attribute closure** `X+` under F is every attribute determined by X: `A ∈ X+` exactly when `X -> A` is in `F+`. Algorithm:
+
+```
+closure(X, F):
+    result = X
+    repeat:
+        for each FD (Y -> Z) in F:
+            if Y ⊆ result and Z ⊄ result:
+                result = result ∪ Z
+    until result stops changing
+    return result
+```
+
+Worked example, used again for keys below. `R(A,B,C,D,E)`, `F = { A -> B, BC -> D, D -> E }`.
+
+Compute `(AC)+`: start `{A,C}`. `A -> B` fires, result `{A,B,C}`. Now `BC -> D` has its whole left side present, result `{A,B,C,D}`. Now `D -> E` fires, result `{A,B,C,D,E}`. Nothing new fires, stop. `(AC)+` is all attributes.
+
+Compute `A+`: start `{A}`, `A -> B` fires, result `{A,B}`. `BC -> D` needs C, which never arrives. `D -> E` needs D. Stop: `A+ = {A,B}`. A alone determines only B.
+
+Compute `C+`: start `{C}`, no FD fires, `C+ = {C}`.
+
+Two uses to state aloud: `X -> Y` holds under F exactly when `Y ⊆ X+`, and X is a superkey exactly when `X+` is every attribute. Closure is the one tool behind key finding, minimal cover, and every normal-form test in this part.
+
+**Interview line:** "I compute the closure by starting from X and repeatedly adding right sides whose left sides are fully present, until nothing changes." (বাংলা মানে: বাম দিক হাতে এলেই ডান দিক যোগ, থামা পর্যন্ত ঘোরা।)
+
+**Trap / not-say:** One pass through the FD list is not enough. In `(AC)+` above, `D -> E` only became usable after `BC -> D` fired. Iterate to a fixed point, every time.
+
+### Q: Superkey, candidate key, primary key, prime attributes — and finding every candidate key from FDs?
+
+> 🇧🇩 **সহজ বাংলায়:** Superkey মানে যার closure-এ সব column আসে। Candidate key হলো সবচেয়ে ছোট superkey, একটা column সরালেই আর কাজ করে না। Primary key হলো candidate গুলোর মধ্য থেকে বেছে নেওয়া একটা। Prime attribute মানে যেকোনো একটা candidate key-তে আছে এমন column, শুধু primary key-তে থাকলেই prime নয়।
+
+Definitions, in dependency order:
+
+- **Superkey:** X with `X+` = all attributes. X uniquely identifies a row. Any superset of a superkey is also a superkey.
+- **Candidate key:** a minimal superkey. Removing any single attribute breaks it: for every attribute a in X, `(X - {a})+` is not all attributes.
+- **Primary key:** the one candidate key you choose for the table. The rest are **alternate keys**, enforced with UNIQUE constraints.
+- **Prime attribute:** an attribute belonging to at least one candidate key. **Non-prime:** in no candidate key.
+
+Finding every candidate key from F, step by step:
+
+1. **Essential attributes:** attributes that never appear on any right side. Nothing determines them, so every candidate key must contain them. Start from this set.
+2. **Never-key attributes:** attributes that appear only on right sides, never on a left side. They determine nothing and something determines them, so no candidate key contains them. Cross them out of the search.
+3. **Middle attributes:** appear on both sides. Try adding them to the essential set, smallest combinations first, and compute the closure of each try.
+4. A try whose closure is everything, and which contains no smaller working try, is a candidate key. Supersets of a found candidate key are superkeys, skip them.
+5. Stop when every combination either works or contains a found key. In the worst case this search is exponential, which is why interview problems keep it to five or six attributes.
+
+Worked on `R(A,B,C,D,E)`, `F = { A -> B, BC -> D, D -> E }` from the closure question:
+
+- Right sides mention B, D, E. Never on a right side: A and C. Every key contains A and C.
+- Only on a right side: E. E is in no candidate key.
+- Middle attributes: B and D, but first test the essential set alone. `(AC)+ = {A,B,C,D,E}`, all attributes, computed above. AC already works.
+- Minimality: `A+ = {A,B}`, `C+ = {C}`, neither is everything, so AC is minimal.
+- Any other candidate key would have to contain A and C and be minimal, so it would have to equal AC. **The only candidate key is AC.** Prime attributes: A, C. Non-prime: B, D, E. Superkeys: AC and every superset of AC, for example ABC, ACD, ACE, ABCDE.
+
+Notice what the essential-attribute step bought: instead of testing 31 subsets, one closure settled the question. That shortcut is the mark-earning move in a timed question.
+
+**Interview line:** "Attributes never on a right side are in every key, attributes only on a right side are in none. I start from the essential set, add middle attributes smallest first, and test closures." (বাংলা মানে: ডান দিকে কখনো না আসা column প্রতিটা key-তে থাকবেই, সেখান থেকে শুরু করি।)
+
+**Trap / not-say:** Do not call the primary key "the candidate key" when several exist, and do not define prime as "in the primary key". Both errors break the 3NF test later, where prime means in any candidate key. Also do not stop at the first key found when the question asks for every candidate key.
+
+### Q: Minimal cover (canonical cover) — the three steps, worked?
+
+> 🇧🇩 **সহজ বাংলায়:** একই অর্থের FD অনেকভাবে লেখা যায়, বাড়তি অংশসহ। Minimal cover হলো সবচেয়ে ছোট লেখা যার অর্থ হুবহু একই। তিন ধাপ: ডান দিক একটা করে column করুন, বাম দিকের বাড়তি column ফেলুন, তারপর পুরো বাড়তি FD ফেলুন। এই ছোট রূপ থেকেই 3NF decomposition বানানো হয়।
+
+A **minimal cover** (canonical cover) of F is the smallest FD set equivalent to F, meaning it has the same closure `F+`. Equivalent sets imply exactly the same FDs, so swapping F for its minimal cover changes nothing semantically. Three steps, in this order:
+
+1. **Singleton right sides.** Split every `X -> YZ` into `X -> Y` and `X -> Z` (decomposition rule). Remove duplicates.
+2. **Remove extraneous left-side attributes.** Attribute a in X is extraneous in `X -> A` if `(X - {a})+`, computed under the current set, still contains A. The smaller left side already does the job, so drop a.
+3. **Remove redundant FDs.** FD `X -> A` is redundant if `A ∈ X+` computed under the set without that FD. The others already imply it, so drop it.
+
+Worked example. `F = { A -> BC, B -> C, A -> B, AB -> C }`.
+
+- Step 1: split `A -> BC` into `A -> B` and `A -> C`. Set: `{A -> B, A -> C, B -> C, AB -> C}` (the duplicate `A -> B` merged).
+- Step 2: check `AB -> C`. Is A extraneous? `B+` under the current set is `{B,C}`, which contains C, so B alone determines C and A adds nothing. Drop A: `AB -> C` becomes `B -> C`, a duplicate. Set: `{A -> B, A -> C, B -> C}`.
+- Step 3: check each FD for redundancy. `A -> C`: without it, `A+` from `{A -> B, B -> C}` is `{A,B,C}`, contains C, so `A -> C` is redundant, drop it. `A -> B`: without it, `A+ = {A}`, no B, keep. `B -> C`: without it, `B+ = {B}`, no C, keep.
+- **Minimal cover: `{A -> B, B -> C}`.** Same meaning as the original four FDs: A determines B, B determines C, so by transitivity A determines C, which was the only extra claim.
+
+Minimal covers are not always unique. Different removal orders in steps 2 and 3 can give different covers, all equivalent. Saying "a minimal cover" instead of "the minimal cover" is the precise phrasing.
+
+**Interview line:** "Singleton right sides, strip extraneous left-side attributes, then drop redundant FDs, testing each removal with a closure." (বাংলা মানে: ডান দিক ভাঙুন, বামের বাড়তি ফেলুন, বাড়তি FD ফেলুন, প্রতিবার closure দিয়ে যাচাই।)
+
+**Trap / not-say:** Test redundancy against the set without the FD in question. Testing `A -> C` against the full set always succeeds, since the FD itself puts C in the closure, and you would wrongly keep or drop everything.
+
+### Q: 1NF, 2NF, 3NF, BCNF as FD tests — partial and transitive dependency?
+
+> 🇧🇩 **সহজ বাংলায়:** Normal form গুলো আসলে FD-র ওপর শর্ত। 2NF বলে, key-র এক অংশের ওপর non-prime column নির্ভর করতে পারবে না। 3NF বলে, non-prime column অন্য non-prime column-এর মাধ্যমে key-র ওপর নির্ভর করতে পারবে না। BCNF সবচেয়ে কড়া: যেই নির্ধারণ করবে, তাকেই key হতে হবে।
+
+State each form twice: the plain-words version from `sql.md` Part 10, and the FD test a theory question expects.
+
+**1NF:** every attribute value is atomic (one value per cell, no lists, no repeating groups like `phone1, phone2, phone3`), and each row is identifiable. Atomic is relative to how you query: a date stored whole is atomic if you never query its parts separately, a JSON array of ids you join on is not.
+
+**2NF:** 1NF, plus no **partial dependency**: no non-prime attribute depends on a proper subset of any candidate key. FD test: there is no nontrivial `X -> A` with A non-prime and X a proper subset of a candidate key. Partial dependency needs a composite key to exist, so a table whose candidate keys are all single attributes is automatically in 2NF once it is in 1NF. Example: key `(order_id, product_id)`, and `product_id -> product_name`. Product name depends on half the key, so it repeats on every order line for that product. That repetition is the update anomaly: rename the product, miss one row, two names for one product.
+
+**3NF:** 2NF, plus no **transitive dependency** of a non-prime attribute on a key through another non-prime attribute. FD test, the one to recite: for every nontrivial `X -> A`, either X is a superkey or A is prime. Example: `order_id -> customer_id` and `customer_id -> customer_city`, so `order_id -> customer_city` holds transitively. City is stored on every order, and a customer who moves leaves stale cities behind. City belongs in the customers table.
+
+**BCNF (Boyce-Codd Normal Form):** for every nontrivial `X -> Y`, X is a superkey. Every determinant is a superkey, no prime-attribute exception. BCNF implies 3NF implies 2NF implies 1NF. Each step removes a class of redundancy, and each violation names its own anomaly: the determinant's facts repeat on every row sharing that determinant, so updating them means updating many rows (update anomaly), a fact about the determinant cannot be recorded until a full row exists (insert anomaly), and deleting the last such row erases the fact (delete anomaly).
+
+**Interview line:** "2NF removes partial dependence on part of a key, 3NF removes transitive dependence through non-key attributes, and BCNF requires every determinant to be a superkey." (বাংলা মানে: 2NF আংশিক নির্ভরতা, 3NF ঘুরপথে নির্ভরতা, BCNF-তে নির্ধারক মানেই key।)
+
+**Trap / not-say:** Do not test 2NF and 3NF against the primary key only. The tests quantify over every candidate key and every FD. A table can look clean against its chosen primary key and still violate 3NF through an alternate key. Also, a snapshot column is not a violation: `unit_price_at_sale` on an order line depends on the whole `(order_id, product_id)` key, not on `product_id` alone, because the same product sells at different prices on different days. The FD is different, so the verdict is different.
+
+### Q: 3NF vs BCNF — where they differ, with the classic example?
+
+> 🇧🇩 **সহজ বাংলায়:** 3NF আর BCNF-এর ফারাক একটাই: ডান দিকের column prime হলে 3NF ছাড় দেয়, BCNF দেয় না। এই ছাড়ের কারণে 3NF-তে কিছু redundancy থেকে যেতে পারে, কিন্তু বিনিময়ে সব FD এক table-এর ভেতরেই যাচাই করা যায়। BCNF ভাঙলে মাঝে মাঝে সেই যাচাই join ছাড়া হয় না।
+
+The difference is one clause. 3NF allows `X -> A` with X not a superkey when A is prime. BCNF allows no exception. The two forms therefore differ only when candidate keys overlap, meaning an attribute sits in some candidate key while also being determined by a non-key.
+
+Classic example, dressed as a school timetable. `Teaching(student_id, subject, teacher)` with rules: each student takes a subject from exactly one teacher, and each teacher teaches exactly one subject.
+
+```
+F = { (student_id, subject) -> teacher,
+      teacher -> subject }
+```
+
+Candidate keys: `(student_id, subject)` determines teacher, so its closure is everything, and neither part alone determines anything, so it is a key. `(student_id, teacher)`: teacher determines subject, so the closure is everything, also a key. Every attribute is prime, since each appears in some key.
+
+Test the FDs. `(student_id, subject) -> teacher`: left side is a key, fine everywhere. `teacher -> subject`: teacher alone is not a superkey, since `teacher+ = {teacher, subject}`, no student. BCNF is violated. But subject is prime, so 3NF is satisfied. **The table is in 3NF and not in BCNF.** The redundancy is visible: a teacher's subject repeats on every row for every student that teacher teaches. Reassign the teacher to a new subject and every one of those rows must change.
+
+Decompose to BCNF: `TeacherSubject(teacher, subject)` and `StudentTeacher(student_id, teacher)`. The repetition is gone. The cost appears in the next question: the rule `(student_id, subject) -> teacher` now spans both tables, so the database cannot check it inside one table. A student could be enrolled with two teachers who both teach Mathematics, and no single-table constraint objects.
+
+| | 3NF | BCNF |
+|---|---|---|
+| FD test | `X -> A` needs X superkey or A prime | `X -> Y` needs X superkey, always |
+| Redundancy | Some can remain, through prime attributes | None from FDs |
+| Decomposition guarantee | Lossless and dependency-preserving decomposition always exists | Lossless always exists, dependency preservation does not |
+| Practical stance | Default target for OLTP schemas | Reach it when it costs nothing, which is most tables |
+
+In practice most well-designed tables land in BCNF without trying, because overlapping candidate keys are uncommon. The senior answer names the trade-off instead of reciting a winner: BCNF for zero FD redundancy, 3NF when preserving a checkable constraint matters more.
+
+**Interview line:** "BCNF removes the prime-attribute exception that 3NF allows. I design to 3NF by default, take BCNF when it is free, and say out loud when BCNF would cost dependency preservation." (বাংলা মানে: BCNF-তে prime-এর ছাড় নেই, খরচ না হলে BCNF, নইলে 3NF।)
+
+**Trap / not-say:** "BCNF is always better" is the not-say. The Teaching example is the standing counterexample: BCNF there deletes a constraint the business cares about. Also do not claim a table is in BCNF because it is in 3NF and "looks clean". Run the FD test.
+
+### Q: Lossless join and dependency preservation — how do you test a decomposition?
+
+> 🇧🇩 **সহজ বাংলায়:** Table ভাঙলে দুটো প্রশ্ন। এক, join করে আসল table হুবহু ফেরত পাওয়া যাবে তো, বাড়তি ভুয়া row আসবে না তো? এটা lossless। দুই, পুরনো নিয়মগুলো প্রতিটা নতুন table-এর ভেতরেই যাচাই করা যাবে তো, join ছাড়া? এটা dependency preservation। দুটোই চাই, মাঝে মাঝে একটা ছাড়তে হয়।
+
+A **decomposition** splits R into smaller relations R1, R2, and so on, whose attributes union to R's attributes. Two properties decide whether the split is safe.
+
+**Lossless join:** joining the projections back gives exactly the original relation, no rows lost and no spurious rows invented. Test for a binary split R into R1 and R2: the decomposition is lossless exactly when the common attributes determine one side, that is `(R1 ∩ R2)+` contains R1 or contains R2. In words, the join column must be a key of at least one side, so each row matches exactly one partner. For splits into three or more, apply the test step by step, or use the chase (tableau) test, which generalises the same idea.
+
+Lossy example. `R(A,B,C)`, `F = {A -> B}`, split into `R1(A,C)` and `R2(B,C)`. Intersection is `{C}`, and `C+ = {C}` determines neither side, so the split is lossy. See it concretely: rows `(a1,b1,c1)` and `(a2,b2,c1)` project to R1 rows `(a1,c1)`, `(a2,c1)` and R2 rows `(b1,c1)`, `(b2,c1)`. Joining on C pairs everything with everything, producing four rows including the invented `(a1,b2,c1)` and `(a2,b1,c1)`. Information about which B went with which A is destroyed.
+
+Lossless contrast: split the same R into `R1(A,B)` and `R2(A,C)`. Intersection `{A}`, `A+ = {A,B}` contains R1, so lossless. A is the key of R1, each A matches one B.
+
+**Dependency preservation:** every original FD can be checked within a single decomposed table, without joining. Precisely, the union of the FDs projected onto each piece must imply all of F. Practical test: take a minimal cover of F and check that each FD in it fits inside one piece. If some FD spans pieces, enforcing it needs a join, a trigger, or application code, all weaker than a constraint.
+
+Now the Teaching decomposition from the previous question, judged on both properties. `TeacherSubject(teacher, subject)`, `StudentTeacher(student_id, teacher)`. Intersection is `{teacher}`, and `teacher+ = {teacher, subject}` contains the first piece, so the join is **lossless**. The FD `(student_id, subject) -> teacher` fits in neither piece, so the decomposition is **not dependency-preserving**. That pair of verdicts, lossless yes and preserving no, is the standard exam answer for this example, and the reason 3NF survives as a design target.
+
+Guarantees worth reciting: BCNF decomposition (repeatedly split on a violating FD, putting the determinant and its dependents in one piece) is always lossless, not always dependency-preserving. 3NF synthesis (group a minimal cover by left side into tables, add a table holding a candidate key if no piece contains one, drop pieces contained in others) is always both lossless and dependency-preserving.
+
+**Interview line:** "A binary split is lossless when the common attributes are a key of one side. It is dependency-preserving when every FD of a minimal cover fits inside one piece." (বাংলা মানে: মিলের column এক পাশের key হলে lossless, প্রতিটা নিয়ম এক table-এ মাপলে preserving।)
+
+**Trap / not-say:** More tables does not mean safer. The lossy split above has the same table count as the lossless one. The intersection test decides, not the count. Also, lossless does not imply dependency-preserving, and the Teaching example proves the gap.
+
+### Q: Worked example — normalize this table, start to finish?
+
+> 🇧🇩 **সহজ বাংলায়:** পুরো পদ্ধতিটা এক নজরে: আগে FD লিখুন, তারপর key বের করুন, তারপর প্রতিটা FD ধরে কোন normal form ভাঙছে দেখুন, শেষে ভেঙে যাচাই করুন join lossless কিনা আর নিয়মগুলো টিকে আছে কিনা। Table দেখে সরাসরি ভাঙতে যাবেন না, FD না লিখলে যুক্তি দাঁড়ায় না।
+
+Given one wide table from an order screen export:
+
+```
+OrderLine(order_id, product_id, qty, product_name, category_id, category_name)
+```
+
+Step 1, state the FDs from meaning, and say the assumptions aloud: quantity is per order line, a product has one name and one category, a category has one name.
+
+```
+F = { (order_id, product_id) -> qty,
+      product_id -> product_name, category_id,
+      category_id -> category_name }
+```
+
+Step 2, candidate keys. Never on a right side: order_id and product_id, so every key contains both. `(order_id, product_id)+`: qty from the first FD, product_name and category_id from the second, category_name from the third. Closure is everything, and neither attribute alone determines anything, so the only candidate key is `(order_id, product_id)`. Prime: order_id, product_id. Non-prime: qty, product_name, category_id, category_name.
+
+Step 3, test each FD. `product_id -> product_name`: product_id is a proper subset of the key and product_name is non-prime, a partial dependency, so 2NF fails already. `category_id -> category_name`: category_id is not a superkey and category_name is non-prime, so 3NF and BCNF fail too, a transitive chain `(order_id, product_id) -> category_id -> category_name`. Verdict: the table is in 1NF only, assuming atomic cells.
+
+Step 4, decompose by determinant, one table per fact:
+
+```
+order_items(order_id, product_id, qty)            key (order_id, product_id)
+products(product_id, product_name, category_id)   key product_id
+categories(category_id, category_name)            key category_id
+```
+
+Step 5, verify. Each piece: every determinant is its key, so each piece is in BCNF. Lossless: order_items joins products on product_id, a key of products; the result joins categories on category_id, a key of categories. Dependency-preserving: each original FD lives inside exactly one piece. The anomalies are gone: renaming a category touches one row, a category can exist before any product uses it, deleting the last order line for a product keeps the product and its category.
+
+One deliberate non-move: if the export also carried `unit_price_at_sale`, it stays in order_items. Its FD is `(order_id, product_id) -> unit_price_at_sale`, full-key dependence, because the price charged is a fact about that sale, not about the product. Moving it to products would rewrite history on every price change.
+
+**Interview line:** "I state the FDs first, find the keys, test each FD against the normal forms, decompose by determinant, then verify lossless join and dependency preservation." (বাংলা মানে: FD, key, পরীক্ষা, ভাঙন, যাচাই, এই ক্রম প্রতিবার।)
+
+**Trap / not-say:** Do not decompose by eyeballing repeated values in sample rows. Repetition in data suggests an FD, the business rule confirms it. If the rule is actually "a product can sit in several categories", the FD `product_id -> category_id` is false and the whole decomposition changes. Assumptions first, tables second.
+
+### Q: Interview traps — the three FD question shapes, with answers?
+
+> 🇧🇩 **সহজ বাংলায়:** FD প্রশ্ন তিন আকারে আসে: FD দিয়ে key বের করো, এই ভাঙন lossless আর preserving কিনা বলো, এই table normalize করো। তিনটারই পদ্ধতি ওপরে আছে। নিচের drill গুলো না দেখে করুন, তারপর উত্তর মেলান।
+
+**Shape 1, given FDs find every candidate key.** Drill: `R(A,B,C,D,E)`, `F = {A -> B, CD -> E, B -> D, E -> A}`. Find all candidate keys and the prime attributes.
+
+<details><summary>Answer</summary>
+
+Right sides mention B, E, D, A. Never on a right side: C only, so every key contains C. No attribute is right-side-only, since A, B, D, E all appear on left sides too, so all four are middle attributes. Test C with one partner at a time. `(CA)+`: A gives B, B gives D, CD gives E, closure is everything, key. `(CB)+`: B gives D, CD gives E, E gives A, everything, key. `(CD)+`: CD gives E, E gives A, A gives B, everything, key. `(CE)+`: E gives A, A gives B, B gives D, everything, key. Singletons: `C+ = {C}`, and C must be in every key, so nothing smaller works, and every larger set containing C plus two partners contains one of these keys. Candidate keys: AC, BC, CD, CE. Every attribute appears in some key, so all five are prime and there are no non-prime attributes. A table like this can violate BCNF while passing 3NF, exactly the Teaching pattern.
+</details>
+
+**Shape 2, is this decomposition lossless and dependency-preserving?** Drill: `R(A,B,C,D)`, `F = {A -> B, B -> C, C -> D}`. Judge two splits. Split one: `R1(A,B)`, `R2(B,C)`, `R3(C,D)`. Split two: `R1(A,C)`, `R2(B,D)`.
+
+<details><summary>Answer</summary>
+
+Split one is lossless: R1 and R2 share B, and `B+ = {B,C,D}` contains R2, so that join is exact; the result shares C with R3, and `C+ = {C,D}` contains R3. It is also dependency-preserving: `A -> B` fits in R1, `B -> C` in R2, `C -> D` in R3. Split two is lossy and not preserving: the pieces share no attribute at all, so the join is a Cartesian product inventing rows, and no original FD fits inside either piece. Same relation, same FDs, opposite verdicts. The intersection test, not table count, decides.
+</details>
+
+**Shape 3, normalize this table.** Drill: `EmployeeProject(emp_id, project_id, hours, emp_name, dept_id, dept_name, project_name)`. Rules: hours are per employee per project, an employee has one name and one department, a department has one name, a project has one name.
+
+<details><summary>Answer</summary>
+
+FDs: `(emp_id, project_id) -> hours`, `emp_id -> emp_name, dept_id`, `dept_id -> dept_name`, `project_id -> project_name`. Never on a right side: emp_id and project_id, and their closure reaches everything, so the only candidate key is `(emp_id, project_id)`. Partial dependencies: emp_name and dept_id depend on emp_id alone, project_name on project_id alone, so 2NF fails. Transitive: dept_name through dept_id, so 3NF and BCNF fail. Decompose by determinant: `employee_project(emp_id, project_id, hours)`, `employees(emp_id, emp_name, dept_id)`, `departments(dept_id, dept_name)`, `projects(project_id, project_name)`. Every determinant is now a key of its table, so BCNF. Joins run on emp_id, dept_id, project_id, each a key of one side, so lossless. Each FD sits in one table, so dependency-preserving.
+</details>
+
+Rapid-fire FD traps, one line each:
+
+1. Inferring an FD from sample rows. Data refutes, meaning decides.
+2. Reading `X -> Y` as "Y is unique" or as one-to-one. Many X can share one Y.
+3. Reversing an FD for free. `A -> B` says nothing about `B -> A`.
+4. Testing normal forms against the primary key only. Every candidate key, every FD.
+5. Defining prime as "in the primary key". Prime means in any candidate key.
+6. Hunting partial dependencies under a single-attribute key. 2NF is automatic there.
+7. One closure pass, then stopping. Iterate until nothing changes.
+8. Claiming BCNF always wins. Teaching shows the dependency-preservation cost.
+9. Calling a snapshot column a normalization violation. Check its FD first.
+10. Splitting tables and assuming lossless. Run the intersection test.
+
+**Interview line:** "Give me the FDs and I will compute closures, keys, and the normal form on paper, then verify any decomposition for lossless join and dependency preservation." (বাংলা মানে: FD দিন, হিসাব কাগজে করে দেখাচ্ছি, অনুমান নয়।)
+
+**Trap / not-say:** Do not answer an FD question with normalization slogans. "Each fact stored once" earns nothing when the interviewer handed you `F = {...}` and a pen. Compute, show the closures, state the verdict.
+
+
+---
+
 ⬅ [README](../README.md) · [Visual poster](../visuals/schema-design.md) · [Glossary](../glossary-bangla.md) · Prev: [SQL](sql.md) · Next: [Laravel + PHP](laravel-php.md) ➡
