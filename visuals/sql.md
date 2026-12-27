@@ -1,9 +1,45 @@
-# 🍳 SQL — COCKPIT / PERIODIC TABLE (answer ANY SQL question from this sheet alone)
-🏠 **Memory Palace: THE KITCHEN** (small anchor only) — tables=trays · query=recipe · DB=head chef choosing *how*. Everything below is the full reference: matrices, numbers, decision trees, code shapes.
-> Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud | 🔢 number | Q# = coverage map at end (Q1–Q52 = every topic Q, in order)
+# SQL: Visual Cockpit
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/sql.md) · [Glossary](../glossary-bangla.md) · Next: [Schema Design](schema-design.md)
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** আগে ONE GLANCE আর HERO MAP দেখো, পুরো SQL-এর ছবিটা মাথায় বসবে।
+> তারপর একটা করে section পড়ো: table (টেবিল) থেকে query (ডেটা চাওয়ার প্রশ্ন) কীভাবে row (সারি) বাছে, জোড়ে আর হিসাব করে।
+> 🔴 মানে trap (ফাঁদ, ইন্টারভিউতে এখানেই আটকায়), 🔵 মানে মুখে বলার লাইন। শেষে drills নিজে লিখে যাচাই করো।
+> সব table cell মুখস্থ না করে নিয়মটা বোঝো: কোন ধাপে কোন row থাকে, কোনটা বাদ যায়।
+
+**Memory Palace: THE KITCHEN** - tables=trays · query=recipe · DB=head chef choosing *how*.
+> Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud | Q# = coverage map at end
 > Dialect: PostgreSQL first, MySQL noted. Running schema: `branches(id,name,city) customers(id,name,email,branch_id,created_at) products(id,sku,name,price,stock_qty) orders(id,customer_id,branch_id,status,total,created_at) order_items(id,order_id,product_id,qty,unit_price) payments(id,order_id,amount,method,paid_at) employees(id,name,manager_id,department,salary,hired_at)` · status ∈ pending/paid/shipped/cancelled · `$1`/`?` = bound parameter, NEVER paste user input (SQL injection).
 
-## 👁️ ONE GLANCE — whole SQL in one wall
+**সূচি (Contents):**
+
+- [ONE GLANCE: whole SQL in one wall](#one-glance-whole-sql-in-one-wall)
+- [HERO MAP: one query's journey](#hero-map-one-querys-journey)
+- [1 PIPELINE / WHERE / HAVING / DISTINCT (Q1–Q3)](#1-pipeline-where-having-distinct-q1q3)
+- [2 JOINS: FULL MATRIX (Q4–Q13) guest=LEFT, chair=RIGHT](#2-joins-full-matrix-q4q13-guestleft-chairright)
+- [3 GROUP BY + AGGREGATES (Q14–Q18)](#3-group-by-aggregates-q14q18)
+- [4 WINDOW FUNCTIONS: FULL GRID (Q19–Q22) rows stay](#4-window-functions-full-grid-q19q22-rows-stay)
+- [5 SUBQUERIES / CTE / SET OPS (Q23–Q26)](#5-subqueries-cte-set-ops-q23q26)
+- [6 NULL + CASE (Q27–Q28) three-valued logic](#6-null-case-q27q28-three-valued-logic)
+- [7 KEYS / CONSTRAINTS / DELETE (Q29–Q32) DB as bouncer](#7-keys-constraints-delete-q29q32-db-as-bouncer)
+- [7b DATA TYPES + SIZES (reference grid)](#7b-data-types-sizes-reference-grid)
+- [8 INDEXES: FULL MATRIX (Q33–Q37)](#8-indexes-full-matrix-q33q37)
+- [9 TRANSACTIONS / ISOLATION / LOCKING (Q40–Q45)](#9-transactions-isolation-locking-q40q45)
+- [10 NORMALIZATION / DENORMALIZATION (Q46–Q47)](#10-normalization-denormalization-q46q47)
+- [11 PAGINATION (Q48)](#11-pagination-q48)
+- [12 ERP REPORTS: canonical builds (Q49–Q52)](#12-erp-reports-canonical-builds-q49q52)
+- [13 OPTIMIZATION DECISION TREE + NUMBERS](#13-optimization-decision-tree-numbers)
+- [🔴 TRAP WALL + MCQ RAPID FIRE (15)](#trap-wall-mcq-rapid-fire-15)
+- [DRILLS: write <3 min each, answers in one line](#drills-write-3-min-each-answers-in-one-line)
+- [🔵 INTERVIEW LINES (say aloud)](#interview-lines-say-aloud)
+- [60-SECOND DRILL](#60-second-drill)
+- [OPERATOR / FUNCTION QUICK GRID (supporting density)](#operator-function-quick-grid-supporting-density)
+- [COVERAGE CHECKLIST: every topic Q → where encoded (52/52)](#coverage-checklist-every-topic-q-where-encoded-5252)
+- [LOCKING CHOICE TREE (Q42–Q44 visual)](#locking-choice-tree-q42q44-visual)
+
+## ONE GLANCE: whole SQL in one wall
+> 🇧🇩 সহজ বাংলায়: পুরো SQL এক নজরে: query কোন ক্রমে চলে, join/group/window/index/transaction-এর মূল নিয়ম এক দেয়ালে।
+
 ```
 ┌────────────────────────────── THE KITCHEN COCKPIT ──────────────────────────────┐
 │ PIPELINE  FROM/JOIN→WHERE→GROUP→HAVING→SELECT→DISTINCT→ORDER→LIMIT (alias@SELECT)│
@@ -20,15 +56,17 @@
 ```
 | Anchor | SQL | One-line truth |
 |---|---|---|
-| 🍳 Recipe≠cooking order | Execution order | Written SELECT-first, runs FROM-first |
-| 👰 Guest↔chair | JOIN | Type = what happens to unmatched |
-| 🥤 Blender | GROUP BY | Many rows → 1 scoop/group |
-| 🪟 Window counter | Window fn | Rows stay, neighbour info added |
-| 🍽️ Empty plate | NULL | Unknown ≠0 ≠'' ≠false |
-| 🌶️ Spice rack | Index | Sorted labels, log steps, writes pay rent |
-| 🔒 Locked fridge | Transaction | All-or-nothing, races controlled |
+| Recipe≠cooking order | Execution order | Written SELECT-first, runs FROM-first |
+| Guest↔chair | JOIN | Type = what happens to unmatched |
+| Blender | GROUP BY | Many rows → 1 scoop/group |
+| Window counter | Window fn | Rows stay, neighbour info added |
+| Empty plate | NULL | Unknown ≠0 ≠'' ≠false |
+| Spice rack | Index | Sorted labels, log steps, writes pay rent |
+| Locked fridge | Transaction | All-or-nothing, races controlled |
 
-## 🗺️ HERO MAP — one query's journey
+## HERO MAP: one query's journey
+> 🇧🇩 সহজ বাংলায়: একটা query-র যাত্রা: table থেকে row বাছাই, জোড়া, হিসাব, সাজানো, শেষে limit পর্যন্ত ধাপে ধাপে।
+
 ```mermaid
 flowchart LR
     A["1 FROM and JOIN<br/>bring trays, match rows"] --> B["2 WHERE<br/>row filter, no agg, no alias"]
@@ -43,7 +81,9 @@ flowchart LR
     K["Transaction and locks<br/>visibility and races"] -.-> A
 ```
 
-## 1️⃣ PIPELINE / WHERE / HAVING / DISTINCT (Q1–Q3)
+## 1 PIPELINE / WHERE / HAVING / DISTINCT (Q1–Q3)
+> 🇧🇩 সহজ বাংলায়: Pipeline (ধাপের সারি) মানে লেখার ক্রম আর চলার ক্রম আলাদা: WHERE row বাছে group-এর আগে, HAVING group বাছে হিসাবের পরে।
+
 ```
 WRITTEN: SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
 RUNS:  ①FROM/JOIN → ②WHERE → ③GROUP BY → ④HAVING → ⑤SELECT → ⑥DISTINCT → ⑦ORDER BY → ⑧LIMIT
@@ -53,12 +93,12 @@ RUNS:  ①FROM/JOIN → ②WHERE → ③GROUP BY → ④HAVING → ⑤SELECT →
 |---|---|---|---|---|
 | ① FROM/JOIN | tables→joined rows | ON conditions | alias, aggregates | cardinality decided here; wrong join=explosion |
 | ② WHERE | rows→fewer rows | raw columns, subqueries | alias, SUM/COUNT, window | filter EARLY = fewer rows downstream 🟢 |
-| ③ GROUP BY | rows→groups | grouping keys | — | hash/sort aggregate |
-| ④ HAVING | groups→fewer groups | aggregates, group keys | non-grouped raw col (PG rejects; loose MySQL picks random row ☠️) | only aggregate conditions here |
-| ⑤ SELECT | groups/rows→columns | alias AS born, CASE, window, scalar subq | — | projection; SELECT * = over-fetch |
+| ③ GROUP BY | rows→groups | grouping keys | - | hash/sort aggregate |
+| ④ HAVING | groups→fewer groups | aggregates, group keys | non-grouped raw col (PG rejects; loose MySQL picks random row ) | only aggregate conditions here |
+| ⑤ SELECT | groups/rows→columns | alias AS born, CASE, window, scalar subq | - | projection; SELECT * = over-fetch |
 | ⑥ DISTINCT | rows→unique rows | selected cols | ORDER BY non-selected col (PG error) | sort/hash dedupe cost |
-| ⑦ ORDER BY | rows→sorted | alias ✔, position, CASE | — | sort unless index provides order |
-| ⑧ LIMIT/OFFSET | sorted→page | — | meaningful without ORDER BY 🔴 | LIMIT w/o ORDER BY = arbitrary rows |
+| ⑦ ORDER BY | rows→sorted | alias , position, CASE | - | sort unless index provides order |
+| ⑧ LIMIT/OFFSET | sorted→page | - | meaningful without ORDER BY 🔴 | LIMIT w/o ORDER BY = arbitrary rows |
 ```sql
 SELECT branch_id, SUM(total) AS revenue FROM orders   -- alias born step 5
 WHERE status='paid' GROUP BY branch_id                 -- WHERE revenue>… 💥 alias not born
@@ -71,23 +111,25 @@ HAVING SUM(total)>100000 ORDER BY revenue DESC LIMIT 5;-- WHERE SUM(total)>… �
 | 🟢 Legit unique list | `SELECT DISTINCT city FROM branches` | keep |
 | 🔴 Smell after JOIN | `DISTINCT c.id,c.name … JOIN orders` (customer ×40) | ask WHY dupes → EXISTS semi-join; same bug later inflates SUM |
 | 🟢 Not a smell | `COUNT(DISTINCT customer_id)` unique customers | keep, different thing |
-🔵 *"FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT — aliases exist only from SELECT onwards."* 🔵 *"WHERE filters rows before grouping; HAVING filters groups after aggregation."*
+🔵 *"FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT - aliases exist only from SELECT onwards."* 🔵 *"WHERE filters rows before grouping; HAVING filters groups after aggregation."*
 
-## 2️⃣ JOINS — FULL MATRIX (Q4–Q13) 👰 guest=LEFT, chair=RIGHT
+## 2 JOINS: FULL MATRIX (Q4–Q13) guest=LEFT, chair=RIGHT
+> 🇧🇩 সহজ বাংলায়: Join মানে দুই table জোড়া দেওয়া; কোন ধরনের join-এ মিল না পাওয়া row থাকে আর কোনটায় বাদ যায়, সেটাই আসল কথা।
+
 ```
 customers: 1 Rahim · 2 Karim · 3 Selina(no order)     orders: 10/cust1/500 · 11/cust1/300 · 12/cust9/700(orphan if no FK)
 INNER→ Rahim10, Rahim11 │ LEFT→ +Selina,NULL,NULL │ FULL→ +Selina,NULL +NULL,12,700 │ ANTI→ Selina │ SEMI→ Rahim(once) │ CROSS→ 3×3=9
 ```
 | Join | Rows kept (L=left,R=right) | Unmatched→ | Dupes? | NULLs introduced | 🟢 Use when | 🔴 Trap / cost | MySQL |
 |---|---|---|---|---|---|---|---|
-| INNER `JOIN` | matched pairs only | both dropped | 1 per match (1:N→N rows) | no | matches only; FK guarantees match; invoice+customer name | forgotten/wrong ON=CROSS: 10k×10k=100M rows 💥 | ✔ |
-| LEFT [OUTER] | ALL L + matches | L kept, R cols NULL | 1 per match, ≥1 per L | yes, right side | "all X, Y if exists"; zero-sales branch=0; never-sold | `COUNT(*)`=1 fake → `COUNT(o.id)`=0; WHERE on R→INNER | ✔ |
-| RIGHT [OUTER] | ALL R + matches | R kept, L cols NULL | 1 per match | yes, left side | almost never: swap sides + LEFT (readability) | reader confusion | ✔ |
-| FULL OUTER | ALL L + ALL R, matched once | both kept, other side NULL | matched once (≠INNER+LEFT+RIGHT) | both sides | reconciliation: ERP payments vs bank lines, orphans both sides, `WHERE p.id IS NULL OR b.id IS NULL` | claiming 3× rows | ✘ simulate LEFT UNION RIGHT |
-| CROSS | every L×R, no ON | n/a (all pair) | \|L\|×\|R\| | no | branch×12 months grid, size×colour variants; one side tiny (12, 5) | two big tables; comma `FROM a,b` hides it | ✔ |
-| SELF | same table, 2 aliases e/m | per INNER/LEFT chosen | per match | if LEFT (CEO manager NULL) | employee↔manager, earn>manager, 1 hierarchy level | no alias=ambiguous 💥; qualify e.name/m.name; all levels→recursive CTE | ✔ |
-| ANTI | L with ZERO matches | matched L dropped | no | test `r.id IS NULL` | never ordered/sold, unpaid, win-back | `=NULL` never true; `NOT IN`+NULL=∅ ☠️ | ✔ pattern |
-| SEMI | L with ≥1 match, ONCE | unmatched dropped | NO (key point) | no | has-any: ordered in 2026, has admin role; no R cols needed | JOIN+DISTINCT slower, hides intent | ✔ EXISTS/IN |
+| INNER `JOIN` | matched pairs only | both dropped | 1 per match (1:N→N rows) | no | matches only; FK guarantees match; invoice+customer name | forgotten/wrong ON=CROSS: 10k×10k=100M rows | |
+| LEFT [OUTER] | ALL L + matches | L kept, R cols NULL | 1 per match, ≥1 per L | yes, right side | "all X, Y if exists"; zero-sales branch=0; never-sold | `COUNT(*)`=1 fake → `COUNT(o.id)`=0; WHERE on R→INNER | |
+| RIGHT [OUTER] | ALL R + matches | R kept, L cols NULL | 1 per match | yes, left side | almost never: swap sides + LEFT (readability) | reader confusion | |
+| FULL OUTER | ALL L + ALL R, matched once | both kept, other side NULL | matched once (≠INNER+LEFT+RIGHT) | both sides | reconciliation: ERP payments vs bank lines, orphans both sides, `WHERE p.id IS NULL OR b.id IS NULL` | claiming 3× rows | simulate LEFT UNION RIGHT |
+| CROSS | every L×R, no ON | n/a (all pair) | \|L\|×\|R\| | no | branch×12 months grid, size×colour variants; one side tiny (12, 5) | two big tables; comma `FROM a,b` hides it | |
+| SELF | same table, 2 aliases e/m | per INNER/LEFT chosen | per match | if LEFT (CEO manager NULL) | employee↔manager, earn>manager, 1 hierarchy level | no alias=ambiguous ; qualify e.name/m.name; all levels→recursive CTE | |
+| ANTI | L with ZERO matches | matched L dropped | no | test `r.id IS NULL` | never ordered/sold, unpaid, win-back | `=NULL` never true; `NOT IN`+NULL=∅ | pattern |
+| SEMI | L with ≥1 match, ONCE | unmatched dropped | NO (key point) | no | has-any: ordered in 2026, has admin role; no R cols needed | JOIN+DISTINCT slower, hides intent | EXISTS/IN |
 ```sql
 -- SELF: earn more than manager          -- ANTI (2 spellings)              -- SEMI
 SELECT e.name,e.salary,m.name,m.salary   SELECT c.* FROM customers c        SELECT c.* FROM customers c
@@ -96,7 +138,7 @@ FROM employees e JOIN employees m        LEFT JOIN orders o                 WHER
 WHERE e.salary>m.salary; -- LEFT for CEO WHERE o.id IS NULL;                  AND o.created_at>='2026-01-01');
 -- or NOT EXISTS (SELECT 1 …) — prefer when R big/complex
 ```
-### ON vs WHERE in LEFT JOIN (Q11) — branch that vanished
+### ON vs WHERE in LEFT JOIN (Q11): branch that vanished
 ```
 LEFT JOIN orders o ON o.branch_id=b.id AND o.status='paid'  ✔ filter R BEFORE seating → new branch kept, COUNT(o.id)=0
 LEFT JOIN orders o ON o.branch_id=b.id WHERE o.status='paid' ✘ bouncer AFTER: NULL-status row deleted → LEFT≡INNER, branch GONE
@@ -131,12 +173,14 @@ flowchart TD
     G -->|"Yes"| H["Pre-aggregate child first<br/>or sum child measure"]
     G -->|"No"| I["Aggregate directly<br/>group by id not name"]
 ```
-🔵 *"LEFT keeps all left rows with NULLs; right filters go in ON or it becomes INNER."* 🔵 *"1:N multiplies parent rows — pre-aggregate child or EXISTS before summing parent money."*
+🔵 *"LEFT keeps all left rows with NULLs; right filters go in ON or it becomes INNER."* 🔵 *"1:N multiplies parent rows - pre-aggregate child or EXISTS before summing parent money."*
 
-## 3️⃣ GROUP BY + AGGREGATES (Q14–Q18) 🥤
+## 3 GROUP BY + AGGREGATES (Q14–Q18)
+> 🇧🇩 সহজ বাংলায়: Group by মানে একই মানের row-গুলোকে এক দলে ফেলা, তারপর প্রতি দলে count/sum/average হিসাব করা।
+
 | Rule | Detail |
 |---|---|
-| Output | 1 row/group; every SELECT col grouped OR aggregated (PG; MySQL ONLY_FULL_GROUP_BY same; loose MySQL random row ☠️) |
+| Output | 1 row/group; every SELECT col grouped OR aggregated (PG; MySQL ONLY_FULL_GROUP_BY same; loose MySQL random row ) |
 | Group by ID not name | two "Main Branch" (Dhaka/Chattogram) merge if GROUP BY name 🔴 |
 | PG PK bonus | `GROUP BY c.id` allows selecting c.name (functional dependency on PK) |
 | `SELECT * … GROUP BY branch_id` | PG error, loose-MySQL garbage 🔴 |
@@ -166,16 +210,18 @@ FROM orders GROUP BY branch_id;
 -- PG shorthand: SUM(total) FILTER (WHERE status='paid') · dynamic categories→pivot in app (cols known at write time)
 -- Daily cash/card/bKash per branch = same shape on payments.method
 ```
-| Date grouping (Q18) | ✔ | 🔴 |
+| Date grouping (Q18) | | 🔴 |
 |---|---|---|
 | Month bucket | `DATE_TRUNC('month',created_at)` PG · `DATE_FORMAT(created_at,'%Y-%m-01')` MySQL | `EXTRACT(MONTH…)` alone merges Jan-25+Jan-26 (YoY Jan doubles) |
 | Filter | half-open `>= '2026-01-01' AND < '2027-01-01'` index-friendly | `EXTRACT(YEAR FROM created_at)=2026` function kills index |
 | Grain | raw timestamp groups by second (useless) → truncate first | `DATE(created_at)=day` in WHERE (rewrite range) |
 | Timezone | store UTC timestamptz, report `DATE_TRUNC('month', created_at AT TIME ZONE 'Asia/Dhaka')` | 01:00 Dhaka = prev UTC day; decide once, document |
 | Week/quarter | `DATE_TRUNC('week'/'quarter',…)`; ISO week starts Monday | mixing week definitions across reports |
-🔵 *"COUNT(*) rows, COUNT(col) skips NULLs — LEFT JOIN zeros are real only with COUNT(right.id)."* 🔵 *"SUM(CASE…) pivots in one pass; SUM/AVG of empty is NULL, COALESCE totals."*
+🔵 *"COUNT(*) rows, COUNT(col) skips NULLs - LEFT JOIN zeros are real only with COUNT(right.id)."* 🔵 *"SUM(CASE…) pivots in one pass; SUM/AVG of empty is NULL, COALESCE totals."*
 
-## 4️⃣ WINDOW FUNCTIONS — FULL GRID (Q19–Q22) 🪟 rows stay
+## 4 WINDOW FUNCTIONS: FULL GRID (Q19–Q22) rows stay
+> 🇧🇩 সহজ বাংলায়: Window function-এ row বাদ যায় না; প্রতিটা row-এর পাশে তার দলের বা আগের-পরের row-এর তথ্য যোগ হয়।
+
 ```
 GROUP BY: 5 rows→1 row (faces lost) · WINDOW: 5 rows→5 rows+extra col · OVER (PARTITION BY branch ORDER BY salary DESC [frame])
 salary 100,100,90,80 → ROW_NUMBER 1,2,3,4 (unique, tie arbitrary) · RANK 1,1,3,4 (Olympic skip) · DENSE_RANK 1,1,2,3 (no skip)
@@ -184,7 +230,7 @@ salary 100,100,90,80 → ROW_NUMBER 1,2,3,4 (unique, tie arbitrary) · RANK 1,1,
 | Function | Syntax shape | Returns | 🟢 Pattern | 🔴 Trap |
 |---|---|---|---|---|
 | ROW_NUMBER | `ROW_NUMBER() OVER (PARTITION BY g ORDER BY t DESC, id DESC)` | 1,2,3 unique | latest-per-group rn=1, top-N rn<=3, dedupe | tie order arbitrary w/o id tiebreak |
-| RANK | same OVER | 1,1,3 | competition, tied top salesperson both paid (rnk=1) | top-3 may return >3 rows — say so |
+| RANK | same OVER | 1,1,3 | competition, tied top salesperson both paid (rnk=1) | top-3 may return >3 rows - say so |
 | DENSE_RANK | same OVER | 1,1,2 | 2nd-highest distinct salary dr=2 | `LIMIT 1 OFFSET 1` wrong under top tie 🔴 |
 | NTILE(n) | `NTILE(4) OVER (ORDER BY total)` | bucket 1..n | quartiles/deciles of customers | bucket sizes differ ≤1 |
 | LAG/LEAD | `LAG(x,1,0) OVER (PARTITION BY g ORDER BY t)` | prev/next row val, offset, default | MoM change, salary-change detect, days since prev order | forget PARTITION → leaks prev customer 🔴; first row NULL (honest "no previous") |
@@ -195,7 +241,7 @@ salary 100,100,90,80 → ROW_NUMBER 1,2,3,4 (unique, tie arbitrary) · RANK 1,1,
 | NTH_VALUE | `NTH_VALUE(x,2) OVER (…)` | nth in frame | 2nd order per customer | same frame trap |
 | PERCENT_RANK/CUME_DIST | `PERCENT_RANK() OVER (ORDER BY x)` | 0..1 relative rank | percentile position | PERCENT_RANK first row=0 |
 | Frame clauses | `ROWS/RANGE/GROUPS BETWEEN a AND b` · UNBOUNDED/n PRECEDING/CURRENT ROW/n FOLLOWING | window slice | strict row-by-row: `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` | ORDER BY w/o frame = RANGE UNBOUNDED PRECEDING..CURRENT ROW |
-| Named WINDOW | `WINDOW w AS (PARTITION BY g ORDER BY t)` reuse | — | many windows same partition | readability only |
+| Named WINDOW | `WINDOW w AS (PARTITION BY g ORDER BY t)` reuse | - | many windows same partition | readability only |
 ```sql
 -- Latest per group (Q20)                         -- Top-N / running / LAG canonical shapes
 WITH ranked AS (SELECT o.*, ROW_NUMBER() OVER    -- aggregate grain FIRST (daily/monthly), then window
@@ -210,17 +256,19 @@ SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev,
   SUM(revenue) OVER (ORDER BY month) AS running FROM monthly;
 -- 2nd highest: SELECT MAX(salary) FROM employees WHERE salary<(SELECT MAX(salary) FROM employees);
 ```
-🔵 *"ROW_NUMBER unique, RANK skips, DENSE_RANK doesn't — choose by tie behaviour; latest-per-group is rn=1 outside."*
+🔵 *"ROW_NUMBER unique, RANK skips, DENSE_RANK doesn't - choose by tie behaviour; latest-per-group is rn=1 outside."*
 
-## 5️⃣ SUBQUERIES / CTE / SET OPS (Q23–Q26) 📦
+## 5 SUBQUERIES / CTE / SET OPS (Q23–Q26)
+> 🇧🇩 সহজ বাংলায়: Subquery মানে query-র ভিতরে আরেকটা query; CTE দিয়ে জটিল query ধাপে ধাপে নাম দিয়ে লেখা যায়।
+
 | Tool | Shape | Returns | 🟢 Use | 🔴 Trap / cost |
 |---|---|---|---|---|
-| Scalar subq | `salary > (SELECT AVG(salary) FROM employees)` | exactly ≤1 row, 1 col | vs single value; above-average earners | >1 row = runtime error 💥; 0 rows = NULL → comparison UNKNOWN |
-| IN (list/subq) | `id IN (SELECT product_id FROM order_items)` · `status IN ('paid','shipped')` | membership bool | small explicit lists; list membership | NOT IN + NULL = ∅ ☠️; huge lists → JOIN/EXISTS |
+| Scalar subq | `salary > (SELECT AVG(salary) FROM employees)` | exactly ≤1 row, 1 col | vs single value; above-average earners | >1 row = runtime error ; 0 rows = NULL → comparison UNKNOWN |
+| IN (list/subq) | `id IN (SELECT product_id FROM order_items)` · `status IN ('paid','shipped')` | membership bool | small explicit lists; list membership | NOT IN + NULL = ∅ ; huge lists → JOIN/EXISTS |
 | EXISTS | `EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.total>50000)` | bool, short-circuits at 1st match | has-any, semi/anti, NULL-safe | correlated in SELECT per row slow at scale → LEFT JOIN+GROUP BY, measure |
 | Correlated | inner refs outer row `c.id` | per outer row | EXISTS patterns | SELECT-list correlated COUNT per row = hidden N+1-ish |
 | Derived table | `FROM (SELECT … GROUP BY …) t` | named-by-alias rows | pre-aggregate then join 1:1 | nesting 4 deep unreadable → CTE |
-| CTE `WITH` | `WITH paid AS (…), totals AS (… FROM paid) SELECT …` | named steps, reuse, debug one alone | multi-step reports (due: paid→invoice→diff) | PG12+ inlines (not fence, not auto faster/slower); `AS MATERIALIZED` compute-once deliberately; MySQL 8 ✔ |
+| CTE `WITH` | `WITH paid AS (…), totals AS (… FROM paid) SELECT …` | named steps, reuse, debug one alone | multi-step reports (due: paid→invoice→diff) | PG12+ inlines (not fence, not auto faster/slower); `AS MATERIALIZED` compute-once deliberately; MySQL 8 |
 | Recursive CTE | anchor UNION ALL self-join step | level-by-level tree | org under director, categories, BOM unknown depth; headcount+salary rollup | cycle→infinite: path array `NOT (e.id=ANY(path))` or `level<20`; UNION dedupes/masks cycles, standard UNION ALL+guard; fixed 2 levels→self-join; hot deep trees→closure/materialized path |
 | UNION | stack + dedupe | unique rows | true dedupe needed | sort/hash cost |
 | UNION ALL | stack, keep dupes | all rows | **default**: payments+refunds feed + literal `'payment' AS kind` | ORDER BY only at very end; branch ORDER BY w/o LIMIT/parens error |
@@ -236,17 +284,19 @@ SELECT * FROM org ORDER BY level,name;  -- stop: no new rows; add cycle/depth gu
 ```
 🔵 *"EXISTS short-circuits; CTEs name steps top-down; recursive = anchor UNION ALL self-joining step + guard."*
 
-## 6️⃣ NULL + CASE (Q27–Q28) 🍽️ three-valued logic
+## 6 NULL + CASE (Q27–Q28) three-valued logic
+> 🇧🇩 সহজ বাংলায়: NULL মানে অজানা মান, শূন্য বা খালি লেখা না; NULL-এর সাথে তুলনা করলে উত্তরও অজানা হয়।
+
 ```
 NULL=UNKNOWN/missing ≠0 ≠'' ≠false · any cmp (=,<,<> ,!=) with NULL → UNKNOWN · WHERE/HAVING/ON keep only TRUE → UNKNOWN rows vanish silently 👻
 Truth: TRUE AND UNKNOWN=UNKNOWN · FALSE AND UNKNOWN=FALSE · TRUE OR UNKNOWN=TRUE · NOT UNKNOWN=UNKNOWN
 ```
-| # | Rule | ✔ | 🔴 |
+| # | Rule | | 🔴 |
 |---|---|---|---|
 | 1 | test | `IS NULL` / `IS NOT NULL` | `=NULL`,`<>NULL` always UNKNOWN (COUNT=0 MCQ) |
 | 2 | equality | `IS DISTINCT FROM 'paid'` (NULL counts different) / `IS NOT DISTINCT FROM` null-safe eq | `col<>'paid'` drops NULL-status rows too |
 | 3 | aggregates | ignore NULL except COUNT(*) | AVG denominator excludes NULL |
-| 4 | NOT IN ☠️ | `NOT EXISTS` or `NOT IN (… WHERE x IS NOT NULL)` | one NULL in list → every `id<>NULL` UNKNOWN → EMPTY, no error (guest order NULL customer_id; win-back sent to nobody) |
+| 4 | NOT IN | `NOT EXISTS` or `NOT IN (… WHERE x IS NOT NULL)` | one NULL in list → every `id<>NULL` UNKNOWN → EMPTY, no error (guest order NULL customer_id; win-back sent to nobody) |
 | 5 | UNIQUE | many NULLs allowed (PG/MySQL default, NULLs distinct); PG15+ `NULLS NOT DISTINCT` option | assuming one NULL max |
 | 6 | functions | `COALESCE(a,b,0)` first non-NULL · `NULLIF(a,b)` NULL if a=b → `x/NULLIF(y,0)` no div0 · `GREATEST/LEAST` PG ignore NULLs? (PG: return NULL only if all NULL; MySQL: any NULL→NULL 🟡) | arithmetic `x+NULL=NULL` propagates |
 | 7 | design | NOT NULL default; nullable FK = "optionally linked" deliberate | nullable everything |
@@ -257,9 +307,11 @@ Truth: TRUE AND UNKNOWN=UNKNOWN · FALSE AND UNKNOWN=FALSE · TRUE OR UNKNOWN=TR
 | Simple | `CASE status WHEN 'pending' THEN 0 WHEN 'paid' THEN 1 ELSE 2 END` | custom ORDER BY | NULL status never matches WHEN |
 | In aggregate | `SUM(CASE WHEN…THEN x ELSE 0 END)` | pivot Q16 | missing ELSE→NULL groups |
 | Elsewhere | WHERE/ORDER BY/GROUP BY CASE | conditional logic | giant duplicated CASE domain logic → app/lookup table |
-🔵 *"NULL is unknown, comparisons never true, NOT IN with NULL returns nothing — IS NULL and NOT EXISTS."*
+🔵 *"NULL is unknown, comparisons never true, NOT IN with NULL returns nothing - IS NULL and NOT EXISTS."*
 
-## 7️⃣ KEYS / CONSTRAINTS / DELETE (Q29–Q32) 🔑 DB as bouncer
+## 7 KEYS / CONSTRAINTS / DELETE (Q29–Q32) DB as bouncer
+> 🇧🇩 সহজ বাংলায়: Key আর constraint (বাধা/নিয়ম) দিয়ে ডেটাবেস নিজেই ভুল ডেটা ঢুকতে দেয় না, app ভুল করলেও।
+
 | Key choice | Size | Insert pattern | 🟢 Use | 🔴 Cost |
 |---|---|---|---|---|
 | BIGINT identity/AUTO_INCREMENT | 8 B | sequential, append-right B-tree | internal PK default, ERP tables, InnoDB clustered | guessable/enumerable `/orders/1042` leaks volume → public UUID ref + authz (never unguessability alone) |
@@ -267,8 +319,8 @@ Truth: TRUE AND UNKNOWN=UNKNOWN · FALSE AND UNKNOWN=FALSE · TRUE OR UNKNOWN=TR
 | UUID v4 `gen_random_uuid()` | 16 B | random → page splits, fragmented index/table (InnoDB) | public/merged/offline multi-writer ids | 2× bigint, slower joins/indexes, unreadable |
 | UUID v7 (time-ordered) | 16 B | roughly sequential | modern compromise public+locality | DB support varies (PG18 native uuidv7; else app/ext) 🟡 |
 | Natural (email/SKU/NID) | varies | changes in real life | UNIQUE constraint, business key | as PK: email change poisons FKs; leaks meaning |
-| Composite PK | sum cols | — | junction `(order_id,product_id)`, tenant `(tenant_id,id)`, balances `(product_id,branch_id)` | wider FKs; NULL not allowed in PK cols |
-| No PK 🔴 | — | — | never | ambiguous update/delete, replication/dedupe break ("ORM didn't make one") |
+| Composite PK | sum cols | - | junction `(order_id,product_id)`, tenant `(tenant_id,id)`, balances `(product_id,branch_id)` | wider FKs; NULL not allowed in PK cols |
+| No PK 🔴 | - | - | never | ambiguous update/delete, replication/dedupe break ("ORM didn't make one") |
 ```sql
 CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- MySQL BIGINT AUTO_INCREMENT
   email TEXT NOT NULL UNIQUE, name TEXT NOT NULL);
@@ -287,7 +339,7 @@ CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- 
 | PRIMARY KEY | unique + NOT NULL, 1/table | `id … PRIMARY KEY` | clustered in InnoDB, plain unique B-tree in PG |
 | UNIQUE (composite) | no duplicate combo; NULLs distinct default | `UNIQUE(employee_id,work_date)` attendance · `UNIQUE(tenant_id,email)` | race-proof vs app check-then-insert (two admins same SKU → 2nd fails cleanly) |
 | Partial unique (PG) | unique only where predicate | `CREATE UNIQUE INDEX … ON products(sku) WHERE deleted_at IS NULL` live-only; `lower(email) WHERE deleted_at IS NULL` | soft-delete reuse answer; MySQL no partial index → generated-col trick 🟡 |
-| CHECK | per-row boolean (UNKNOWN passes! 🟡 `CHECK(price>=0)` allows NULL price → add NOT NULL) | `price>=0, qty>0, check_out>check_in, total=subtotal-discount+tax, (debit>0)<>(credit>0)` | cross-row (Dr=Cr, stock across ledger) ✘ plain CHECK → txn/trigger/balance+CHECK |
+| CHECK | per-row boolean (UNKNOWN passes! 🟡 `CHECK(price>=0)` allows NULL price → add NOT NULL) | `price>=0, qty>0, check_out>check_in, total=subtotal-discount+tax, (debit>0)<>(credit>0)` | cross-row (Dr=Cr, stock across ledger) plain CHECK → txn/trigger/balance+CHECK |
 | NOT NULL | value required | default posture | nullable only if unknown is real state |
 | DEFAULT | omitted→value | `status DEFAULT 'pending', created_at DEFAULT now(), qty DEFAULT 0` | explicit NULL insert still NULL unless NOT NULL |
 | EXCLUDE (PG GiST) | no overlapping ranges | booking `EXCLUDE USING gist (resource WITH =, during WITH &&) WHERE status<>'cancelled'` | needs btree_gist for = on bigint |
@@ -295,17 +347,19 @@ CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- 
 🟢 App validation (Laravel/Zod) = UX; constraints = truth under concurrency. Need BOTH.
 | Op | Rows | WHERE | Triggers | Txn | Space/identity | 🟢 Use |
 |---|---|---|---|---|---|---|
-| DELETE | selected | ✔ | fires | ✔ rollback | reclaimed later (vacuum); identity continues | one bad row; habits: WHERE first, SELECT first, txn, check count, COMMIT |
-| TRUNCATE | ALL, fast minimal logging | ✘ | PG statement triggers only; MySQL DDL implicit commit 🟡 | PG ✔ transactional; MySQL ✘ | optional RESTART IDENTITY; FK refs block (PG CASCADE truncates those too 💣) | staging import empty + COPY (millions rows, minutes faster) |
-| DROP | table+data+indexes gone | — | — | PG ✔ / MySQL DDL | — | remove table entirely |
+| DELETE | selected | | fires | rollback | reclaimed later (vacuum); identity continues | one bad row; habits: WHERE first, SELECT first, txn, check count, COMMIT |
+| TRUNCATE | ALL, fast minimal logging | | PG statement triggers only; MySQL DDL implicit commit 🟡 | PG transactional; MySQL | optional RESTART IDENTITY; FK refs block (PG CASCADE truncates those too ) | staging import empty + COPY (millions rows, minutes faster) |
+| DROP | table+data+indexes gone | - | - | PG / MySQL DDL | - | remove table entirely |
 🔵 *"Surrogate bigint internally, UNIQUE on natural values, UUID where public/merged."* 🔵 *"CASCADE owned children only, RESTRICT history; constraints beat app checks under races."*
 
-## 7b️⃣ DATA TYPES + SIZES (reference grid)
+## 7b DATA TYPES + SIZES (reference grid)
+> 🇧🇩 সহজ বাংলায়: কোন তথ্যের জন্য কোন data type (ডেটার ধরন) আর কত জায়গা লাগে, তার হিসাব এই grid-এ।
+
 | Type PG / MySQL | Bytes | Range / precision | 🟢 Use | 🔴 Trap |
 |---|---|---|---|---|
 | SMALLINT | 2 | −32,768..32,767 | small codes | status/qty overflow |
 | INT / INTEGER | 4 | ±2,147,483,647 | counts, qty | ids/logs overflow → BIGINT |
-| BIGINT | 8 | ±9.22×10¹⁸ | PKs, paisa minor units, counters | — |
+| BIGINT | 8 | ±9.22×10¹⁸ | PKs, paisa minor units, counters | - |
 | NUMERIC(p,s)/DECIMAL(p,s) | variable (~2 B per 4 digits + overhead) | exact decimal, p total digits s after point | money `NUMERIC(12,2)` max 9,999,999,999.99; `(14,2)` max 999,999,999,999.99 | MySQL bare DECIMAL=(10,0) eats paisa 🔴; slower than int, exactness worth it |
 | REAL/FLOAT | 4 | ~6 decimal digits | measurements | money drift 0.1+0.2≠0.3 🔴 |
 | DOUBLE PRECISION | 8 | ~15 decimal digits | geo/science | money 🔴 phantom dues 0.000002 |
@@ -315,7 +369,7 @@ CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- 
 | DATE | 4 PG | calendar day, no zone | birth/due/work_date | datetime for pure date → zone bugs |
 | TIMESTAMPTZ PG | 8 | instant, stored UTC, shown session zone | created_at/paid_at events | TIMESTAMP w/o tz = naive wall clock 🟡 |
 | DATETIME MySQL | 5–8 (fsp) | naive, store UTC by convention | events (app converts Dhaka) | TIMESTAMP MySQL 4 B, 1970–2038 range 🔴 |
-| INTERVAL PG | 16 | duration | `+ INTERVAL '1 month'` | — |
+| INTERVAL PG | 16 | duration | `+ INTERVAL '1 month'` | - |
 | UUID PG / BINARY(16) MySQL | 16 | 128-bit | public ids | CHAR(36) uuid = 36 B + slow 🔴 |
 | JSONB PG / JSON MySQL | variable binary | queryable, GIN-indexable PG | sparse/variable attrs, audit old/new | JSON (text) PG no ops/index like JSONB; everything-JSONB loses FK/types |
 | BYTEA/BLOB | variable | binary | tiny special cases only | files in txn DB bloat backup/replication → object storage |
@@ -324,7 +378,9 @@ CREATE TABLE customers (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- 
 | ENUM PG/MySQL | 4 PG | fixed label set | truly fixed sets | adding value awkward, removing near-impossible → TEXT+CHECK / lookup table |
 | Row/page numbers | PG page 8 KB · InnoDB page 16 KB · PG index tuple max ≈2,704 B (⅓ page) · InnoDB index key max 3,072 B (DYNAMIC) · PG max columns 1,600 · MySQL max columns 1,016 | | | |
 
-## 8️⃣ INDEXES — FULL MATRIX (Q33–Q37) 🌶️
+## 8 INDEXES: FULL MATRIX (Q33–Q37)
+> 🇧🇩 সহজ বাংলায়: Index মানে বইয়ের সূচির মতো সাজানো তালিকা: খোঁজা দ্রুত হয়, কিন্তু লেখার সময় বাড়তি খরচ পড়ে।
+
 ```
 B-TREE sorted balanced tree: ROOT[500] → branch[100|300][700|900] → leaves sorted+linked [10][42][87]→[100][150]→…→row ptr
 1M rows ≈ 3–4 page reads (fanout ~100s/page) · equality ✔ range ✔ ORDER BY…LIMIT ✔ LIKE 'abc%' ✔ (prefix) · LIKE '%abc' ✘
@@ -362,7 +418,7 @@ SARGABLE = bare column vs constant: created_at>='2026-12-27' AND <'2026-12-28' �
 | Leading wildcard | trigram GIN or full-text |
 | Stale statistics after bulk import | `ANALYZE orders;` PG / `ANALYZE TABLE` MySQL; plan flip index→seq explained |
 | Not leftmost prefix | reorder composite or add index for that pattern |
-| OR across columns `a=? OR b=?` | may BitmapOr (PG) or seq; sometimes UNION ALL of two indexed queries wins — check plan |
+| OR across columns `a=? OR b=?` | may BitmapOr (PG) or seq; sometimes UNION ALL of two indexed queries wins - check plan |
 | ORDER BY + LIMIT with matching index | no Sort node; without → sort all matches then limit |
 | `!=` / `NOT IN` / `IS NOT NULL` | usually large fraction → seq scan legit |
 | Type mismatch param (text vs bigint) | implicit cast kills index; bind correct type |
@@ -370,7 +426,7 @@ SARGABLE = bare column vs constant: created_at>='2026-12-27' AND <'2026-12-28' �
 | Node | Meaning | 🟢/🔴 read |
 |---|---|---|
 | Seq Scan | read whole table | 🔴 big table + selective filter · 🟢 small/most-rows |
-| Index Scan | B-tree dive + heap fetch per row | selective ✔; many rows→random I/O |
+| Index Scan | B-tree dive + heap fetch per row | selective ; many rows→random I/O |
 | Index Only Scan | answer in index (visibility map) | fastest; Heap Fetches>0 → vacuum |
 | Bitmap Index+Heap Scan | collect row ptrs, fetch in page order | medium selectivity, OR conditions |
 | Nested Loop join | for each outer, probe inner (index) | 🟢 small outer + indexed inner · 🔴 huge loops= count |
@@ -401,7 +457,9 @@ Verify in query log / debugbar / pg_stat_statements — count queries per reques
 ```
 🔵 *"B-tree log page reads; equality first, range/sort last; covering avoids table visit, partial hot subset, expression matches function, GIN containment."* 🔵 *"Reproduce → EXPLAIN ANALYZE expensive node + est/actual gap → one fix → re-measure."*
 
-## 9️⃣ TRANSACTIONS / ISOLATION / LOCKING (Q40–Q45) 🔒
+## 9 TRANSACTIONS / ISOLATION / LOCKING (Q40–Q45)
+> 🇧🇩 সহজ বাংলায়: Transaction মানে কয়েকটা কাজ একসাথে হয় পুরোপুরি হবে, নয়তো একটাও না; একই ডেটা নিয়ে দুজন লড়লে কে জিতবে তাও এখানে।
+
 | ACID | Meaning | Example | Mechanism |
 |---|---|---|---|
 | Atomicity | all-or-nothing | debit+credit transfer; order+items+stock+payment | BEGIN…COMMIT/ROLLBACK; crash mid-way undoes |
@@ -412,16 +470,16 @@ Verify in query log / debugbar / pg_stat_statements — count queries per reques
 ### Isolation × anomalies matrix (Q41)
 | Anomaly | Dirty read (uncommitted seen, may rollback) | Non-repeatable (same row changes) | Phantom (new matching rows) | Lost update | Write skew |
 |---|---|---|---|---|---|
-| READ UNCOMMITTED | possible 👻 | possible | possible | possible | possible |
-| READ COMMITTED | prevented ✔ | possible | possible | possible w/o lock/atomic | possible |
-| REPEATABLE READ (standard) | ✔ | prevented ✔ | possible (standard) | mostly prevented | possible |
-| SERIALIZABLE | ✔ | ✔ | prevented ✔ | ✔ | prevented ✔ |
+| READ UNCOMMITTED | possible | possible | possible | possible | possible |
+| READ COMMITTED | prevented | possible | possible | possible w/o lock/atomic | possible |
+| REPEATABLE READ (standard) | | prevented | possible (standard) | mostly prevented | possible |
+| SERIALIZABLE | | | prevented | | prevented |
 | Level | PG behaviour | MySQL InnoDB behaviour | Default? | Cost |
 |---|---|---|---|---|
-| READ UNCOMMITTED | = READ COMMITTED (never dirty, MVCC) | dirty reads possible | — | — |
+| READ UNCOMMITTED | = READ COMMITTED (never dirty, MVCC) | dirty reads possible | - | - |
 | READ COMMITTED | each STATEMENT sees latest committed snapshot; row locks re-check updated row | statement snapshot-ish, locks rows read FOR UPDATE | **PG default** | least blocking/aborts |
 | REPEATABLE READ | snapshot at first statement, stable whole txn; phantoms prevented in practice (snapshot isolation); serialization error 40001 on write conflict | snapshot at first read; gap/next-key locks prevent phantoms in locking reads | **MySQL InnoDB default** | stale reads long txn; retries |
-| SERIALIZABLE | SSI: detects dangerous rw-dependencies incl. write-skew, aborts 40001 → **retry mandatory** | strict 2PL-ish, shared locks on reads, more blocking/deadlocks | — | most aborts/blocking |
+| SERIALIZABLE | SSI: detects dangerous rw-dependencies incl. write-skew, aborts 40001 → **retry mandatory** | strict 2PL-ish, shared locks on reads, more blocking/deadlocks | - | most aborts/blocking |
 ```
 MVCC one-liner: readers don't block writers, writers don't block readers; each txn sees snapshot row versions; vacuum reclaims dead versions.
 🟢 Default for CRUD. RR/SER for multi-step aggregate invariants ("discount budget not exceeded") + retry loop. 🔴 blanket SER instead of atomic decrement.
@@ -433,7 +491,7 @@ stock=1: A reads 1✔ B reads 1✔ A buys→0 B buys→−1 💥   🔴 if(stock
 ```
 | Fix | Code shape | 🟢 When | Cost/failure mode |
 |---|---|---|---|
-| ① Atomic conditional UPDATE ✔✔ | `UPDATE products SET stock_qty=stock_qty-$qty WHERE id=$id AND stock_qty>=$qty` + check affected rows (1=sold,0=sold out→rollback) | simple decrement, hot rows, flash sale 200 buyers/10 units → exactly 10 succeed | must check rowcount 🔴 forgetting = silent oversell |
+| ① Atomic conditional UPDATE | `UPDATE products SET stock_qty=stock_qty-$qty WHERE id=$id AND stock_qty>=$qty` + check affected rows (1=sold,0=sold out→rollback) | simple decrement, hot rows, flash sale 200 buyers/10 units → exactly 10 succeed | must check rowcount 🔴 forgetting = silent oversell |
 | ② Pessimistic `FOR UPDATE` | `BEGIN; SELECT … FOR UPDATE; decide; UPDATE; INSERT order; COMMIT;` others queue | decision needs multiple rows/reads, short hot section | blocking, deadlock risk, 🔴 hold across API call = timeout cascade; lock late commit early |
 | ③ Optimistic version | `UPDATE docs SET body=$b, version=version+1 WHERE id=$id AND version=$seen` 0 rows→reload/retry | cold rows, user think-time (article/profile edit), low contention | retry UX; hot row → retry storms |
 | Backstop CHECK | `CHECK(stock_qty>=0)` | always | catches forgotten code path, error not graceful alone |
@@ -462,8 +520,10 @@ ON CONFLICT (idempotency_key) DO NOTHING RETURNING id;  -- empty→already done,
 ```
 🔵 *"Atomic conditional update + affected-rows + CHECK; never read-then-write."* 🔵 *"Pessimistic short hot, optimistic cold edits, SKIP LOCKED queues; deadlock retry from BEGIN."*
 
-## 🔟 NORMALIZATION / DENORMALIZATION (Q46–Q47)
-| Form | Rule 🔢 | Violation example | Fix |
+## 10 NORMALIZATION / DENORMALIZATION (Q46–Q47)
+> 🇧🇩 সহজ বাংলায়: Normalization মানে একই তথ্য বারবার না রেখে ঠিক জায়গায় একবার রাখা, যাতে বদলালে সব জায়গায় মিল থাকে।
+
+| Form | Rule | Violation example | Fix |
 |---|---|---|---|
 | 1NF atomic | no repeating groups/comma lists | `items_csv='3,5,9'`, phone1/phone2/phone3 | junction/child rows |
 | 2NF whole-key | non-key depends on WHOLE composite key | qty on products (depends order+product pair) | qty on order_items |
@@ -483,18 +543,22 @@ BAD orders(id,customer_name,customer_phone,items_csv,branch_city) → customers/
 | 🔴 Day-one "for performance" | no measurement, indexes untried | copy drifts → two revenues, finance finds both |
 🔵 *"1NF atomic, 2NF whole-key, 3NF nothing-but-the-key; denormalize only measured pain + refresh plan."*
 
-## 1️⃣1️⃣ PAGINATION (Q48)
+## 11 PAGINATION (Q48)
+> 🇧🇩 সহজ বাংলায়: Pagination মানে পাতা ধরে ডেটা দেখানো; OFFSET গভীরে গেলে ধীর আর সরে যায়, keyset শেষ দেখা মান থেকে শুরু করে।
+
 | | OFFSET `LIMIT 20 OFFSET 100000` | KEYSET/cursor `WHERE (created_at,id)<($last_ts,$last_id) ORDER BY created_at DESC,id DESC LIMIT 20` |
 |---|---|---|
 | DB work | scans+discards 100,000 rows, linearly slower deep (export page ~5000 timeout) | index seek to cursor, ~equal ms any depth |
 | Stability | inserts between pages → dupes/skips drift | stable under inserts |
-| Page numbers | ✔ "page 7 of 42", jump anywhere | ✘ next/prev only (cursor opaque to client) |
+| Page numbers | "page 7 of 42", jump anywhere | next/prev only (cursor opaque to client) |
 | 🟢 Use | admin grids, shallow depth | feeds, infinite scroll, APIs, big tables, exports |
 | Needs | ORDER BY unique tiebreak | index `(created_at DESC,id DESC)`, tuple comparison PG; MySQL expand `(created_at<$ts OR (created_at=$ts AND id<$id))` |
 🔴 LIMIT w/o ORDER BY undefined · ORDER BY created_at alone nondeterministic ties → add id · `COUNT(*)` total per page on huge filter → cache/approximate/`EXPLAIN` estimate when acceptable.
 🔵 *"OFFSET discards and drifts; keyset seeks by last sort key, fast and stable at any depth."*
 
-## 1️⃣2️⃣ ERP REPORTS — canonical builds (Q49–Q52)
+## 12 ERP REPORTS: canonical builds (Q49–Q52)
+> 🇧🇩 সহজ বাংলায়: ERP report-এর তৈরি নকশা: খালি মাসে শূন্য দেখানো, stock-এর খাতা, বকেয়া আর প্রতি দলে সেরা N বের করা।
+
 ```sql
 -- Q49 Branch×month zeros: grid CROSS + LEFT + filter in ON + COALESCE (empty month=0 not missing; averages honest)
 WITH months AS (SELECT generate_series(DATE '2026-01-01',DATE '2026-12-01',INTERVAL '1 month')::date AS month)
@@ -546,7 +610,9 @@ WHERE r.rn<=3 ORDER BY b.name,r.rn;  -- RANK instead if ties both appear (>3 row
 | Never-sold products qty 0 | LEFT JOIN items + COALESCE(SUM(qty),0) |
 | Salary > manager / 2nd highest | self-join / MAX<MAX or DENSE_RANK=2 |
 
-## 1️⃣3️⃣ OPTIMIZATION DECISION TREE + NUMBERS
+## 13 OPTIMIZATION DECISION TREE + NUMBERS
+> 🇧🇩 সহজ বাংলায়: Query ধীর হলে কোন ধাপে দেখবা আর কোন সংখ্যা দেখে সিদ্ধান্ত নিবা, তার গাছ-ছবি (decision tree)।
+
 ```mermaid
 flowchart TD
     A["Slow query reported"] --> B["Reproduce with prod-like volume and params<br/>pg stat statements or slow log"]
@@ -569,7 +635,7 @@ flowchart TD
     M --> O
     N --> O
 ```
-| Number hook 🔢 | Value |
+| Number hook | Value |
 |---|---|
 | B-tree depth | 1M rows ≈3–4 page reads; 100M ≈4–5 (fanout 100s) |
 | CROSS accident | 10k×10k=100M rows |
@@ -582,7 +648,9 @@ flowchart TD
 | Connection math | each PG connection ~MBs RAM; pool (PgBouncer txn mode) before raising max_connections |
 
 ## 🔴 TRAP WALL + MCQ RAPID FIRE (15)
-| # | ☠️ | ✔ |
+> 🇧🇩 সহজ বাংলায়: সবচেয়ে বেশি ধরা খাওয়ার জায়গাগুলো আর ছোট MCQ: উত্তর দেখার আগে নিজে বলো।
+
+| # | | |
 |---|---|---|
 | 1 | alias/SUM/window in WHERE | HAVING / outer query |
 | 2 | LEFT+WHERE on right | filter in ON |
@@ -601,7 +669,9 @@ flowchart TD
 | 15 | SUM(DISTINCT total) fix; HAVING row filter; DISTINCT+ORDER BY non-selected | pre-agg; WHERE; select it or drop DISTINCT |
 MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL keep · DELETE row/WHERE/txn vs TRUNCATE whole/fast · money NUMERIC never FLOAT.
 
-## 🧪 DRILLS — write <3 min each, answers in one line
+## DRILLS: write <3 min each, answers in one line
+> 🇧🇩 সহজ বাংলায়: নিজে হাতে query লেখার অনুশীলনী; প্রতিটা ৩ মিনিটের মধ্যে, উত্তর এক লাইনে মিলিয়ে নাও।
+
 | # | Drill | Answer shape |
 |---|---|---|
 | 1 | never ordered | NOT EXISTS anti-join |
@@ -618,35 +688,41 @@ MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL 
 | 12 | index branch/status/created+total | `(branch_id,status,created_at DESC) INCLUDE(total)` equality→range+covering |
 
 ## 🔵 INTERVIEW LINES (say aloud)
-1. *"FROM/JOIN→WHERE→GROUP→HAVING→SELECT→ORDER→LIMIT; alias born at SELECT."*
-2. *"WHERE rows before grouping, HAVING groups after aggregation."*
-3. *"LEFT keeps left+NULLs; right filters in ON else INNER; anti NOT EXISTS never NOT IN."*
-4. *"EXISTS semi-join once per left row; 1:N multiplies parent — pre-aggregate before summing money."*
-5. *"COUNT(*) rows, COUNT(col) non-NULL; SUM/AVG empty NULL, COALESCE; SUM(CASE) pivots one pass."*
-6. *"ROW_NUMBER unique, RANK skips, DENSE doesn't; latest/top-N rn filter outside; LAG neighbours."*
-7. *"Recursive CTE anchor UNION ALL step + cycle guard; UNION ALL default over UNION."*
-8. *"NULL unknown, cmp never true, NOT IN+NULL empty — IS NULL, COALESCE, NULLIF."*
-9. *"Bigint surrogate, natural UNIQUE, UUID public; CASCADE owned, RESTRICT history, index PG FKs."*
-10. *"B-tree log reads, equality→range, covering/partial/expression/GIN; ignored: function, cast, %wildcard, low selectivity, stale stats."*
-11. *"EXPLAIN ANALYZE: expensive node + est/actual gap, one fix, re-measure; N+1 eager load."*
-12. *"ACID; RC no dirty, RR no non-repeatable, SER no phantom/write-skew at retry cost; PG RC default, MySQL RR."*
-13. *"Oversell atomic UPDATE+rowcount+CHECK; pessimistic hot, optimistic cold, SKIP LOCKED queue, deadlock consistent order+retry BEGIN, idempotency key+UNIQUE."*
-14. *"1NF atomic, 2NF whole-key, 3NF nothing-but-key; snapshot history correct; denormalize measured+refresh."*
-15. *"Keyset seeks last key stable any depth; OFFSET discards+drifts; grid CROSS+LEFT+COALESCE zeros."*
+> 🇧🇩 সহজ বাংলায়: ইন্টারভিউতে মুখে বলার তৈরি লাইন; প্রতিটার শেষে বাংলায় মানে দেওয়া আছে।
 
-## ⏱️ 60-SECOND DRILL
+1. *"FROM/JOIN→WHERE→GROUP→HAVING→SELECT→ORDER→LIMIT; alias born at SELECT."* 🇧🇩 মানে: চলার ক্রম FROM থেকে LIMIT; alias (ডাকনাম) SELECT-এ জন্ম নেয়, তার আগে ব্যবহার করা যায় না।
+2. *"WHERE rows before grouping, HAVING groups after aggregation."* 🇧🇩 মানে: WHERE group করার আগে row বাছে, HAVING হিসাবের পরে group বাছে।
+3. *"LEFT keeps left+NULLs; right filters in ON else INNER; anti NOT EXISTS never NOT IN."* 🇧🇩 মানে: LEFT join বাঁ দিকের সব row রাখে; ডান দিকের শর্ত ON-এ না দিলে সেটা INNER হয়ে যায়; মিল নেই খুঁজতে NOT EXISTS।
+4. *"EXISTS semi-join once per left row; 1:N multiplies parent - pre-aggregate before summing money."* 🇧🇩 মানে: EXISTS প্রতি বাঁ row একবারই দেখে; এক-অনেক join টাকার হিসাব ফুলিয়ে দেয়, আগে যোগ করে নাও।
+5. *"COUNT(*) rows, COUNT(col) non-NULL; SUM/AVG empty NULL, COALESCE; SUM(CASE) pivots one pass."* 🇧🇩 মানে: COUNT(*) সব row গোনে, COUNT(column) NULL বাদে; খালি হলে SUM/AVG NULL দেয়, COALESCE দিয়ে শূন্য বসাও।
+6. *"ROW_NUMBER unique, RANK skips, DENSE doesn't; latest/top-N rn filter outside; LAG neighbours."* 🇧🇩 মানে: ROW_NUMBER প্রতিটা আলাদা নম্বর, RANK নম্বর লাফ দেয়, DENSE দেয় না; সেরা বা সর্বশেষ বাছতে বাইরে filter করো।
+7. *"Recursive CTE anchor UNION ALL step + cycle guard; UNION ALL default over UNION."* 🇧🇩 মানে: Recursive CTE ধাপে ধাপে গাছ বেয়ে ওঠে, চক্রে আটকানোর পাহারা রাখো; সাধারণত UNION ALL-ই ঠিক।
+8. *"NULL unknown, cmp never true, NOT IN+NULL empty - IS NULL, COALESCE, NULLIF."* 🇧🇩 মানে: NULL অজানা, তুলনায় সত্য হয় না, NOT IN-এ NULL থাকলে ফল খালি; IS NULL আর COALESCE ব্যবহার করো।
+9. *"Bigint surrogate, natural UNIQUE, UUID public; CASCADE owned, RESTRICT history, index PG FKs."* 🇧🇩 মানে: ভিতরে bigint পরিচয়, ব্যবসার মান UNIQUE, বাইরে UUID; নিজের জিনিস CASCADE, ইতিহাস RESTRICT দিয়ে বাঁচাও।
+10. *"B-tree log reads, equality→range, covering/partial/expression/GIN; ignored: function, cast, %wildcard, low selectivity, stale stats."* 🇧🇩 মানে: Index সাজানো তালিকা বলে খোঁজা দ্রুত; column-এ function বা শুরুতেই % থাকলে index কাজ করে না।
+11. *"EXPLAIN ANALYZE: expensive node + est/actual gap, one fix, re-measure; N+1 eager load."* 🇧🇩 মানে: EXPLAIN ANALYZE দিয়ে দেখো কোন ধাপ সবচেয়ে দামি, একটা ঠিক করে আবার মাপো; N+1 eager load-এ সারাও।
+12. *"ACID; RC no dirty, RR no non-repeatable, SER no phantom/write-skew at retry cost; PG RC default, MySQL RR."* 🇧🇩 মানে: Isolation যত কড়া, ভুল তত কম, কিন্তু আবার চেষ্টার খরচ তত বেশি; PostgreSQL-এ RC, MySQL-এ RR সাধারণ।
+13. *"Oversell atomic UPDATE+rowcount+CHECK; pessimistic hot, optimistic cold, SKIP LOCKED queue, deadlock consistent order+retry BEGIN, idempotency key+UNIQUE."* 🇧🇩 মানে: Stock কমানো এক atomic UPDATE-এ করো; গরম row-তে lock, ঠান্ডায় version, queue-তে SKIP LOCKED, retry-তে idempotency key।
+14. *"1NF atomic, 2NF whole-key, 3NF nothing-but-key; snapshot history correct; denormalize measured+refresh."* 🇧🇩 মানে: তথ্য এক জায়গায় একবার রাখো; ইতিহাসের snapshot ঠিক আছে; denormalize শুধু মেপে, হালনাগাদের ব্যবস্থাসহ।
+15. *"Keyset seeks last key stable any depth; OFFSET discards+drifts; grid CROSS+LEFT+COALESCE zeros."* 🇧🇩 মানে: Keyset শেষ দেখা মান থেকে শুরু করে বলে গভীর পাতাতেও স্থির; OFFSET বাদ দেয় আর সরে যায়; খালি ঘরে শূন্য বসাও।
+
+## 60-SECOND DRILL
+> 🇧🇩 সহজ বাংলায়: ৬০ সেকেন্ডে পুরো বিষয়টা মুখে বলার অনুশীলনী: থামা যাবে না, ধাপ বাদ দেওয়া যাবে না।
+
 ```
 0-10 pipeline F-W-G-H-S-D-O-L alias@SELECT WHERE/HAVING · 10-25 joins matrix+ON/WHERE+multiplication
 25-35 COUNT/SUM-NULL/pivot · RN/RANK/DENSE 100,100,90 · LAG/running/rn=1 · 35-45 NULL 6 rules, B-tree equality→range, ignored list, EXPLAIN 4 steps
 45-60 ACID, isolation ladder+defaults, atomic oversell, deadlock/idempotency, keyset vs OFFSET. Say 3 🔵 lines.
 ```
 
-## 🧰 OPERATOR / FUNCTION QUICK GRID (supporting density)
+## OPERATOR / FUNCTION QUICK GRID (supporting density)
+> 🇧🇩 সহজ বাংলায়: Operator আর function-এর ছোট তালিকা: কোনটা কী করে, দ্রুত দেখে নেওয়ার জন্য।
+
 | Area | Forms | 🔴 |
 |---|---|---|
 | Compare | `= <> != < <= > >=` · `BETWEEN a AND b` inclusive both ends · `IN (…)` · `IS NULL` · `IS DISTINCT FROM` | BETWEEN timestamps end-day misses 23:59:59.999 → half-open range |
 | Logic | AND binds tighter than OR → parenthesize `(a OR b) AND c` · NOT | precedence bugs in WHERE |
-| Pattern | `LIKE 'abc%'` prefix index ✔ · `ILIKE` PG case-insens · `%` any run, `_` one char, ESCAPE | `'%abc'` no B-tree → trigram GIN |
+| Pattern | `LIKE 'abc%'` prefix index · `ILIKE` PG case-insens · `%` any run, `_` one char, ESCAPE | `'%abc'` no B-tree → trigram GIN |
 | String | `lower/upper/trim/length/substring/concat ||` PG · MySQL CONCAT | function on col in WHERE kills index unless expr index |
 | Numeric | `ROUND(x,2)` half-away PG numeric · `ABS/CEIL/FLOOR` · `x/NULLIF(y,0)` · int/int = int division PG/MySQL DIV | `1/2=0` PG int → `1.0/2` or cast for % |
 | Date | `now()/CURRENT_DATE` · `created_at + INTERVAL '30 days'` · `AGE/EXTRACT(epoch…)` · `DATE_TRUNC` | EXTRACT in WHERE filter; naive vs tz |
@@ -656,7 +732,9 @@ MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL 
 | Returning | PG `RETURNING id` insert/update/delete · MySQL last_insert_id | assuming MySQL RETURNING (MariaDB only) |
 | CTE write | PG data-modifying CTE `WITH moved AS (DELETE … RETURNING *) INSERT … SELECT FROM moved` | side-effect ordering surprises |
 
-## ✅ COVERAGE CHECKLIST — every topic Q → where encoded (52/52)
+## COVERAGE CHECKLIST: every topic Q → where encoded (52/52)
+> 🇧🇩 সহজ বাংলায়: কোন প্রশ্নের উত্তর কোথায় আছে তার তালিকা; বাদ পড়ল কিনা এখানে যাচাই করো।
+
 | Q# | Topic question | Encoded in |
 |---|---|---|
 | Q1 | Execution order | §1 pipeline table+code, hero map |
@@ -685,7 +763,7 @@ MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL 
 | Q24 | CTEs | §5 table, PG12 inline/MATERIALIZED |
 | Q25 | Recursive CTE | §5 table+org code+cycle guard |
 | Q26 | UNION/ALL/INTERSECT/EXCEPT | §5 table |
-| Q27 | NULL rules | §6 8-rule table, NOT IN ☠️ |
+| Q27 | NULL rules | §6 8-rule table, NOT IN |
 | Q28 | CASE | §6 CASE table |
 | Q29 | PK surrogate/natural/UUID | §7 key table |
 | Q30 | FK ON DELETE | §7 FK table, PG FK index |
@@ -712,9 +790,10 @@ MCQ: COUNT WHERE col=NULL→0 · defaults PG RC/MySQL RR · UNION dedupe vs ALL 
 | Q51 | Due ageing | §12 code |
 | Q52 | Top N per group | §12 code |
 | + | 12 drills + 15 MCQ + exit checklist | drills table, trap wall/MCQ, 🔵 lines |
-🏠 Next rooms: Schema = Land Registry Office · Laravel = Restaurant Brigade · Node = Cha Stall · React = Theatre Stage
 
-## 🔀 LOCKING CHOICE TREE (Q42–Q44 visual)
+## LOCKING CHOICE TREE (Q42–Q44 visual)
+> 🇧🇩 সহজ বাংলায়: একই ডেটা দুজন একসাথে বদলাতে চাইলে কোন lock (তালা) ব্যবহার করবা, তার সিদ্ধান্তের ছবি।
+
 ```mermaid
 flowchart TD
     A["Concurrent write conflict possible?"] -->|"No"| B["Plain update with constraints"]
@@ -727,3 +806,7 @@ flowchart TD
     D --> H
     E --> H
 ```
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/sql.md) · [Glossary](../glossary-bangla.md) · Next: [Schema Design](schema-design.md)

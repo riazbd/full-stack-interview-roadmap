@@ -1,12 +1,24 @@
-# System Design — EXTREME DENSITY Visual 🏠 Whole City (University + 10 Years, One Glance)
+# System Design: EXTREME DENSITY Visual 🏠 Whole City
 
-> Source encoded in full: [`topics/system-design-scenarios.md`](../topics/system-design-scenarios.md) — **24 Qs + 10 drills**, every one mapped in the Coverage Checklist at the end.
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/system-design-scenarios.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [api-auth-security](api-auth-security.md) · পরেরটা / Next: [dsa-oop-cs](dsa-oop-cs.md) ➡
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** প্রথমে ONE GLANCE বাক্সটা ৬০ সেকেন্ড দেখো, তারপর ঢেকে রেখে মুখে বলো পুরো শহরটা (user → CDN → load balancer মানে ট্রাফিক পুলিশ → app → cache/DB/queue)।
+> তারপর 40-MINUTE CLOCK-এর ক্রমটা মুখস্থ করো: প্রশ্ন করা, সংখ্যা হিসাব, সহজ design, API+data, তারপর গভীরে যাওয়া। Interview-তে এই ক্রমটাই তোমাকে বাঁচাবে।
+> টেবিলগুলো মুখস্থ না করে "কখন কোনটা, খরচ কী, ভাঙলে কী হয়" এই তিন প্রশ্নে পড়ো। 🔴 মানে ফাঁদ, 🔵 মানে মুখে বলার লাইন (নিচে বাংলায় মানেও আছে)।
+> শেষে ১০টা drill থেকে দিনে ১টা করে টাইমার দিয়ে বলো। আটকে গেলে deep-dive topic ফাইলে যাও, পোস্টারে ফিরে আসো।
+
+**সূচি / Contents:** [👁️ ONE GLANCE: The Whole City on One Wall](#one-glance-the-whole-city-on-one-wall) · [🗺️ HERO MAP: One Request Through the City + Every Side Street](#hero-map-one-request-through-the-city-every-side-street) · [⏰ THE 40-MINUTE CLOCK: Fixed Order, Never Freeze (Q1)](#the-40-minute-clock-fixed-order-never-freeze-q1) · [🎯 REQUIREMENTS GRID (Q2): Functional = WHAT, Non-functional = HOW WELL](#requirements-grid-q2-functional-what-non-functional-how-well) · [🔢 ESTIMATION MEGA-TABLE (Q3): Order of Magnitude Is Enough, Peak Is Mandatory](#estimation-mega-table-q3-order-of-magnitude-is-enough-peak-is-mandatory) · [🧱 BUILDING-BLOCKS MATRIX: When / Cost / Failure (the whole toolbox on one table)](#building-blocks-matrix-when-cost-failure-the-whole-toolbox-on-one-table) · [🪜 SCALING LADDER: Climb in Order, Thresholds on Every Rung](#scaling-ladder-climb-in-order-thresholds-on-every-rung) · [🧅 CACHE DEEP CARD: Layers, Patterns, Invalidation, Stampede](#cache-deep-card-layers-patterns-invalidation-stampede) · [🗄️ SQL vs NoSQL: Access Pattern Decides, Fashion Doesn't](#sql-vs-nosql-access-pattern-decides-fashion-doesnt) · [🎫 QUEUES + OUTBOX: Dual-Write Is the Villain](#queues-outbox-dual-write-is-the-villain) · [🚧 RATE LIMITER CARD: Algorithms Grid](#rate-limiter-card-algorithms-grid) · [🎡 CONSISTENT HASHING: The `% N` Problem, Drawn](#consistent-hashing-the-n-problem-drawn) · [🔺 CAP + CONSISTENCY GRID: Choose Per Feature, Never Per System](#cap-consistency-grid-choose-per-feature-never-per-system) · [🛟 REPLICATION / FAILOVER / BACKUP: Three Different Animals](#replication-failover-backup-three-different-animals) · [🎟️ RELIABILITY TOOLKIT: Idempotency, Retries, Timeouts, Breaker, Bulkhead](#reliability-toolkit-idempotency-retries-timeouts-breaker-bulkhead) · [🏢 MODULAR MONOLITH vs MICROSERVICES + SAGA](#modular-monolith-vs-microservices-saga) · [🎛️ OBSERVABILITY + SLO: Operating Is Half the Senior Job](#observability-slo-operating-is-half-the-senior-job) · [🛂 SECURITY + MULTI-TENANCY INSIDE DESIGN: IDOR Is the Top Breach](#security-multi-tenancy-inside-design-idor-is-the-top-breach) · [✍️ API + DATA MODEL TEMPLATE (Q4/Q5: Fill This, Every Drill)](#api-data-model-template-q4q5-fill-this-every-drill) · [🏙️ THE 10 DRILLS: Dense Spec Cards (requirements / estimates / API / schema / bottleneck)](#the-10-drills-dense-spec-cards-requirements-estimates-api-schema-bottleneck) · [🏁 CLOSING STRONG: Last 5 Minutes (reserve them, always)](#closing-strong-last-5-minutes-reserve-them-always) · [🔴 TRAP WALL: Say These, Room Goes Quiet](#trap-wall-say-these-room-goes-quiet) · [🔵 INTERVIEW LINES: Pocket Set (one breath each, drill aloud)](#interview-lines-pocket-set-one-breath-each-drill-aloud) · [✅ COVERAGE CHECKLIST: All 24 Qs + 10 Drills Encoded (tick only when sayable aloud, timed, no notes)](#coverage-checklist-all-24-qs-10-drills-encoded-tick-only-when-sayable-aloud-timed-no-notes) · [⏱️ 60-SECOND RECALL DRILL (cover page, timer, speak aloud)](#60-second-recall-drill-cover-page-timer-speak-aloud)
+
+
+> Source encoded in full: [`topics/system-design-scenarios.md`](../topics/system-design-scenarios.md): **24 Qs + 10 drills**, every one mapped in the Coverage Checklist at the end.
 > Legend: 🟣 metaphor | 🔴 trap | 🟢 use when | 🟡 careful/cost | 🔵 say aloud | 🔢 number hook | 🏠 room | 👁️ one glance
 > **Mantra: Clarify → Numbers → Simple first → API+data → Happy path → 2–3 deep dives → Failure + cost.**
 > 🔴 Never open with Kafka / microservices / sharding. That is building a flyover before counting rickshaws.
 > Glossary in one breath: **QPS** requests/sec · **latency** time for ONE request · **throughput** requests finished/sec · **bottleneck** slowest part limiting all · **SPOF** single point of failure · **trade-off** gain X, pay Y, no free win.
 
-## 👁️ ONE GLANCE — The Whole City on One Wall
+## 👁️ ONE GLANCE: The Whole City on One Wall
+
+> 🇧🇩 সহজ বাংলায়: পুরো শহরটা এক নজরে: user থেকে DB পর্যন্ত রাস্তা। এই ছবিটা মাথায় থাকলে যেকোনো design প্রশ্নে আটকাবা না।
 
 ```text
                          🏠 WHOLE CITY = SYSTEM DESIGN
@@ -41,7 +53,9 @@
 
 🔵 *"Let me clarify scope and scale first, then design the simplest version that works and evolve it."*
 
-## 🗺️ HERO MAP — One Request Through the City + Every Side Street
+## 🗺️ HERO MAP: One Request Through the City + Every Side Street
+
+> 🇧🇩 সহজ বাংলায়: একটা request (অনুরোধ) শহরের ভেতর দিয়ে কীভাবে যায়, আর পাশের গলিগুলো (queue, cache, storage) কোথায়।
 
 ```mermaid
 flowchart LR
@@ -61,7 +75,9 @@ flowchart LR
     A -.-> OBS["🎛️ Logs·metrics·traces<br/>RED · p50/p95/p99 · alerts"]
 ```
 
-## ⏰ THE 40-MINUTE CLOCK — Fixed Order, Never Freeze (Q1)
+## ⏰ THE 40-MINUTE CLOCK: Fixed Order, Never Freeze (Q1)
+
+> 🇧🇩 সহজ বাংলায়: ৪০ মিনিটের নির্দিষ্ট ক্রম। ঘড়ি ধরে এই ক্রমে এগোলে মাঝপথে ফাঁকা মাথা (freeze) হবে না।
 
 | Min | Step | Say / draw exactly | 🔴 Trap |
 |---|---|---|---|
@@ -91,7 +107,9 @@ flowchart TD
     J --> K["🏁 Close: breaks-first + SPOF + 10x + monitor"]
 ```
 
-## 🎯 REQUIREMENTS GRID (Q2) — Functional = WHAT, Non-functional = HOW WELL
+## 🎯 REQUIREMENTS GRID (Q2): Functional = WHAT, Non-functional = HOW WELL
+
+> 🇧🇩 সহজ বাংলায়: Functional মানে সিস্টেম কী করবে, non-functional মানে কত ভালোভাবে করবে (গতি, নির্ভরযোগ্যতা)। আগে এই দুইটা পরিষ্কার করো।
 
 | Ask this | Decides | Example fork |
 |---|---|---|
@@ -107,7 +125,9 @@ flowchart TD
 🔵 *"Functionally X; non-functionally read-heavy, p95 <200ms, strong consistency only for money/stock."*
 🔴 Listing non-functionals you never use again in the design.
 
-## 🔢 ESTIMATION MEGA-TABLE (Q3) — Order of Magnitude Is Enough, Peak Is Mandatory
+## 🔢 ESTIMATION MEGA-TABLE (Q3): Order of Magnitude Is Enough, Peak Is Mandatory
+
+> 🇧🇩 সহজ বাংলায়: হিসাব মানে মোটামুটি সংখ্যা: কত user, প্রতি সেকেন্ডে কত request (QPS), কত data। Peak (সবচেয়ে ব্যস্ত সময়) ধরতেই হবে।
 
 ### Powers & conversions (memorise this row, derive everything)
 
@@ -118,7 +138,7 @@ flowchart TD
 | 1 KB / MB / GB / TB | 10³/10⁶/10⁹/10¹² B | 1 char ASCII | 1 B | UUID | 16 B (36 as text) |
 | Tweet/message row | ~200–500 B | Image | ~200KB–2MB | 1 min video | ~10–100MB |
 
-### Formulas — the only four you need
+### Formulas: the only four you need
 
 | Quantity | Formula | Worked example (say it like this) |
 |---|---|---|
@@ -160,7 +180,7 @@ flowchart TD
 | 99% | 3.65 days | 7.3 h | Single server + backups may pass |
 | 99.9% | 8.8 h | 43 min | Replica + automated failover |
 | 99.99% | 52 min | 4.3 min | Multi-AZ, tested failover, on-call |
-| 99.999% | 5.3 min | 26 s | Multi-region, huge cost — justify or refuse |
+| 99.999% | 5.3 min | 26 s | Multi-region, huge cost: justify or refuse |
 
 | One node, rough ceiling | Ballpark | Bottleneck that bites first |
 |---|---|---|
@@ -174,7 +194,9 @@ flowchart TD
 🔵 *"Average ~1k QPS, peak ~3k, so one well-indexed Postgres plus cache is enough to start."*
 🔴 Average-QPS sizing for a sale spike · >5 min on maths · false precision ("exactly 1,157 QPS").
 
-## 🧱 BUILDING-BLOCKS MATRIX — When / Cost / Failure (the whole toolbox on one table)
+## 🧱 BUILDING-BLOCKS MATRIX: When / Cost / Failure (the whole toolbox on one table)
+
+> 🇧🇩 সহজ বাংলায়: সব হাতিয়ার এক টেবিলে: কখন ব্যবহার করবা, খরচ কী, ভাঙলে কী হয়।
 
 | Block 🟣 city object | 🟢 Use when (signal) | Mechanism in one line | 🟡 Cost / price | 💥 Failure mode → defence |
 |---|---|---|---|---|
@@ -197,7 +219,9 @@ flowchart TD
 | **Saga** 🪢 chain with undo knots | Truly distributed txn | Steps + compensations + persisted state machine | Complexity; no isolation | Step emailed/charged, no compensation exists |
 | **Modular monolith** 🏢 one building, locked rooms | One team, cross-module txns | Modules, own tables, internal interfaces/events | Scale whole app together | Shared DB "microservices" = distributed monolith |
 
-## 🪜 SCALING LADDER — Climb in Order, Thresholds on Every Rung
+## 🪜 SCALING LADDER: Climb in Order, Thresholds on Every Rung
+
+> 🇧🇩 সহজ বাংলায়: Scale মানে বড় করা। সিঁড়ির ধাপে ধাপে ওঠো, সস্তা ধাপ আগে, shard (DB ভাগ করা) সবার শেষে।
 
 ```text
  QPS/users ──►  10        100        1k         10k        100k       1M+
@@ -221,7 +245,7 @@ flowchart TD
 | 🔴 Trap | "Just add servers" while sessions/files live on each server → random breakage | |
 
 **DB scaling order (Q: recite it):** ① index + fix queries (EXPLAIN, kill N+1) → ② connection pooling (PgBouncer: 500 app conns → ~50 DB conns) → ③ cache hot reads → ④ read replicas (stale OK?) → ⑤ partitioning (date/tenant, one DB) → ⑥ sharding (natural key, proven overflow) → ⑦ denormalise / specialised stores.
-🔵 *"I scale the DB in order: index, pool, cache, replica, partition — sharding only with proof."*
+🔵 *"I scale the DB in order: index, pool, cache, replica, partition: sharding only with proof."*
 🟣 Most systems die from a missing index, not from needing shards. Postgres handles far more than most products reach.
 
 ### Load balancer deep card (L4 vs L7, algorithms)
@@ -236,17 +260,19 @@ flowchart TD
 
 🔵 *"L7 LB, health checks, least-connections because request durations vary."*
 
-### Stateless card — "cattle, not pets"
+### Stateless card: "cattle, not pets"
 
 | State | ❌ On app server | ✅ Lives in |
 |---|---|---|
 | Session | Local file/memory | Redis, or JWT in token itself |
 | Uploads | Local disk | S3-compatible object storage |
-| Cache | Per-server memory (divergent, stale) | Shared Redis |
+| Cache | Per-server memory (divergent, stale) | Shared Redis | Cache-aside, TTL, লিখলে মুছে ফেলা, hot key-তে lock। |
 | Config/logs | Baked in / local files | Environment/secrets manager; logs shipped out |
 | 🟡 Exception | WebSocket/voice = stateful connections → sticky routing or session registry (`presence:user→server_id` TTL) | |
 
-## 🧅 CACHE DEEP CARD — Layers, Patterns, Invalidation, Stampede
+## 🧅 CACHE DEEP CARD: Layers, Patterns, Invalidation, Stampede
+
+> 🇧🇩 সহজ বাংলায়: Cache মানে কাছের কপি, যাতে বারবার DB-তে যেতে না হয়। কপি পুরনো হলে কী করবা, সেটাই আসল প্রশ্ন।
 
 ```text
  USER ─► [browser cache] ─► [CDN edge] ─► [Redis app cache] ─► [DB buffer cache] ─► DISK
@@ -259,7 +285,7 @@ flowchart TD
 |---|---|---|---|
 | **Cache-aside** (default) | App: check cache → miss → read DB → fill cache | General hot reads | First miss slow; stale window |
 | Write-through | Write cache + DB together | Read-after-write hot data | Write latency; cache pollution |
-| Write-behind | Write cache, flush DB async | Extreme write bursts | 🔴 Data loss if cache dies — never money |
+| Write-behind | Write cache, flush DB async | Extreme write bursts | 🔴 Data loss if cache dies: never money |
 | Read-through | Cache library loads on miss | Clean app code | Library lock-in |
 | TTL only | Expire after T seconds | Config, catalogue 60s | Stale up to T |
 | Delete-on-write | DB commit → `DEL key` | Price/product updates | Race: fill-after-delete (short TTL saves) |
@@ -267,16 +293,18 @@ flowchart TD
 | Stampede defence 🐃 thundering herd | How |
 |---|---|
 | Lock/mutex | One request rebuilds; others wait or serve stale |
-| TTL jitter | Randomise expiry ±10% — keys never expire together |
+| TTL jitter | Randomise expiry ±10%: keys never expire together |
 | Pre-warm | Fill hot keys before sale/launch |
 | Stale-while-revalidate | Serve stale, refresh in background |
 | Negative caching | Cache "not found" briefly (stops DB hammering) |
 | **Redis dies?** | Fall through to DB + rate-limit; cache is never the only copy of money/stock truth |
 
-Key design: `cache:tenant42:products` — 🔴 `cache:products` in multi-tenant = data leak. Always: key + TTL + invalidation + Redis-down answer, or "add Redis" scores zero.
+Key design: `cache:tenant42:products`: 🔴 `cache:products` in multi-tenant = data leak. Always: key + TTL + invalidation + Redis-down answer, or "add Redis" scores zero.
 🔵 *"Cache-aside with TTL plus delete-on-write, and a lock against stampede on hot keys."*
 
-## 🗄️ SQL vs NoSQL — Access Pattern Decides, Fashion Doesn't
+## 🗄️ SQL vs NoSQL: Access Pattern Decides, Fashion Doesn't
+
+> 🇧🇩 সহজ বাংলায়: কোন DB নেবে তা ঠিক করে data কীভাবে খুঁজবা (access pattern), ফ্যাশন না।
 
 ```mermaid
 flowchart TD
@@ -302,7 +330,9 @@ flowchart TD
 
 🔵 *"Postgres is my source of truth; specialised stores are derived views I can rebuild."*
 
-## 🎫 QUEUES + OUTBOX — Dual-Write Is the Villain
+## 🎫 QUEUES + OUTBOX: Dual-Write Is the Villain
+
+> 🇧🇩 সহজ বাংলায়: Queue মানে লাইনে দাঁড় করানো কাজ। Outbox হলো DB-তেই event লিখে রাখা, যাতে কাজ হারিয়ে না যায়।
 
 ```text
  ❌ DUAL-WRITE BUG                ✅ TRANSACTIONAL OUTBOX
@@ -317,7 +347,7 @@ flowchart TD
 
 | Rule | Detail |
 |---|---|
-| 🟢 Queue for | Email/SMS/PDF/webhook/image/AI jobs — slow or unreliable side work |
+| 🟢 Queue for | Email/SMS/PDF/webhook/image/AI jobs: slow or unreliable side work |
 | 🔴 Never queue | Work user needs in THIS response (stock check, auth) |
 | Worker contract | Idempotent (safe twice) · bounded retries + backoff + jitter · DLQ + alert |
 | Ordering | Per-entity only (partition/FIFO group); global order = throughput killer |
@@ -325,7 +355,9 @@ flowchart TD
 
 🔵 *"Transactional outbox so the event cannot be lost between commit and publish; workers idempotent with a DLQ."*
 
-## 🚧 RATE LIMITER CARD — Algorithms Grid
+## 🚧 RATE LIMITER CARD: Algorithms Grid
+
+> 🇧🇩 সহজ বাংলায়: Rate limit মানে একজন user কতবার ডাকতে পারবে তার সীমা; বেশি ডাকলে 429 উত্তর দাও।
 
 | Algorithm | Shape | 🟢 Use | 🟡 Flaw |
 |---|---|---|---|
@@ -334,10 +366,12 @@ flowchart TD
 | **Token bucket** ⭐ | Tokens refill steadily; burst spends saved tokens | **Default**: APIs, per-user/IP | Tune capacity+refill |
 | Leaky bucket | Queue drains at fixed rate | Smooth output to fragile downstream | Adds latency |
 
-Store: **Redis atomic increment + expiry** (Lua for token bucket) — shared across servers. Response: **429 + `Retry-After`**. Layers: edge/gateway (IP) + app per-account on expensive endpoints (login, OTP, AI tokens/min/tenant). Example: OTP 5/hr/phone + 20/hr/IP; login exponential delay. 🟡 Shared NAT (office/university): IP-only blocks innocents → IP **+ account**.
+Store: **Redis atomic increment + expiry** (Lua for token bucket): shared across servers. Response: **429 + `Retry-After`**. Layers: edge/gateway (IP) + app per-account on expensive endpoints (login, OTP, AI tokens/min/tenant). Example: OTP 5/hr/phone + 20/hr/IP; login exponential delay. 🟡 Shared NAT (office/university): IP-only blocks innocents → IP **+ account**.
 🔵 *"Token bucket in Redis, per user and per IP, 429 with Retry-After; stricter on auth and AI."*
 
-## 🎡 CONSISTENT HASHING — The `% N` Problem, Drawn
+## 🎡 CONSISTENT HASHING: The `% N` Problem, Drawn
+
+> 🇧🇩 সহজ বাংলায়: সার্ভার বাড়ালে-কমালে যাতে সব data নড়ে না যায়, তার কৌশল। শুধু ছোট অংশ সরে।
 
 ```text
  ❌ hash(key) % N :  N 4→5 remaps ~80% of keys → cache cold → DB stampede
@@ -350,7 +384,9 @@ Store: **Redis atomic increment + expiry** (Lua for token bucket) — shared acr
 ```
 🔵 *"Consistent hashing with virtual nodes so scaling the cache moves only a small fraction of keys."*
 
-## 🔺 CAP + CONSISTENCY GRID — Choose Per Feature, Never Per System
+## 🔺 CAP + CONSISTENCY GRID: Choose Per Feature, Never Per System
+
+> 🇧🇩 সহজ বাংলায়: Consistency মানে সবাই একই সত্য দেখবে কিনা। টাকার জায়গায় শক্ত, like-count-এ ঢিলা হলেও চলে; feature অনুযায়ী বেছে নাও।
 
 ```text
         C  Consistency: every read sees latest write
@@ -360,7 +396,7 @@ Store: **Redis atomic increment + expiry** (Lua for token bucket) — shared acr
     ╱_______╲                     AP = always answer, may be stale
    A Availability: every request gets an answer (maybe old data)
    🔴 "We are CP and AP" = instant fail.  Single-DB system? CAP mostly
-      irrelevant — SAY SO. It bites with replicas / multi-region / distributed stores.
+      irrelevant: SAY SO. It bites with replicas / multi-region / distributed stores.
 ```
 
 | Model | Promise | 🟢 Feature | Mechanism |
@@ -382,7 +418,9 @@ Store: **Redis atomic increment + expiry** (Lua for token bucket) — shared acr
 🔵 *"Strong where money or stock is involved, eventual where stale is harmless; I choose per feature."*
 🔴 Claiming strong consistency from an async replica.
 
-## 🛟 REPLICATION / FAILOVER / BACKUP — Three Different Animals
+## 🛟 REPLICATION / FAILOVER / BACKUP: Three Different Animals
+
+> 🇧🇩 সহজ বাংলায়: Replication মানে কপি রাখা, failover মানে মরলে অন্যটা দায়িত্ব নেওয়া, backup মানে পুরনো অবস্থায় ফেরা। তিনটা আলাদা জিনিস।
 
 | | Replication | Failover | Backup |
 |---|---|---|---|
@@ -396,12 +434,14 @@ Store: **Redis atomic increment + expiry** (Lua for token bucket) — shared acr
     ▲                        │                        apps reconnect via
     └──── writes only        └── reads (stale OK)     proxy/DNS, no code change
  SPOF LIST (name yours!): LB · DB primary · Redis · queue · single region · DNS
- Multi-region: only when users/law/latency demand — it multiplies consistency pain.
+ Multi-region: only when users/law/latency demand: it multiplies consistency pain.
  Saying why NOT yet is the senior move.
 ```
 🔵 *"Managed primary with replica failover, tested backups, and I can name my remaining SPOFs."*
 
-## 🎟️ RELIABILITY TOOLKIT — Idempotency, Retries, Timeouts, Breaker, Bulkhead
+## 🎟️ RELIABILITY TOOLKIT: Idempotency, Retries, Timeouts, Breaker, Bulkhead
+
+> 🇧🇩 সহজ বাংলায়: Idempotency মানে একই কাজ দুইবার হলেও ফল একবারের মতো। Timeout, retry, circuit breaker মিলে সিস্টেমকে বাঁচায়।
 
 ```text
  THE CORE FEAR: server DID the work, reply died on the wire. Client retries.
@@ -425,12 +465,14 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 
 ## 🏢 MODULAR MONOLITH vs MICROSERVICES + SAGA
 
+> 🇧🇩 সহজ বাংলায়: আগে একটা বড় app ভেতরে ভাগ করে বানাও (modular monolith); microservice ভাগ করো প্রমাণ পেলে, ফ্যাশনে না।
+
 | | Modular monolith ⭐ default | Microservices |
 |---|---|---|
 | Shape | 1 deployable, strict modules, own tables, internal interfaces/events, no cross-module joins | Many deployables, each owns data, network between |
 | Buys | Cross-module ACID txn, 1 deploy, 1 DB, fast dev | Team independence, independent scale/deploy, failure isolation |
 | Costs | Scale whole app; module discipline by convention+tests | Distributed txn (saga), network failure, observability, DevOps army |
-| 🟢 Split when | — | Team size forces / scaling profile differs hugely / isolation / release cadence conflicts (e.g. voice media workers ≠ web app) |
+| 🟢 Split when |: | Team size forces / scaling profile differs hugely / isolation / release cadence conflicts (e.g. voice media workers ≠ web app) |
 | 🔴 Trap | God module, no boundaries | **Shared DB microservices = distributed monolith: all costs, no benefits**; split by layer (all-controllers service) |
 
 ```text
@@ -441,9 +483,11 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
       (already emailed/charged the user) · saga inside one DB (just use a txn!)
  ERP order+stock+invoice: ONE transaction in monolith vs weeks of saga. Choose boring.
 ```
-🔵 *"Start modular monolith, split by evidence: team, scale, or failure isolation — not by fashion."*
+🔵 *"Start modular monolith, split by evidence: team, scale, or failure isolation: not by fashion."*
 
-## 🎛️ OBSERVABILITY + SLO — Operating Is Half the Senior Job
+## 🎛️ OBSERVABILITY + SLO: Operating Is Half the Senior Job
+
+> 🇧🇩 সহজ বাংলায়: Observability মানে ভেতরে কী হচ্ছে বাইরে থেকে দেখতে পাওয়া: logs, metrics, traces। SLO মানে সেবার মানের প্রতিশ্রুতি।
 
 | Pillar | What | Senior detail |
 |---|---|---|
@@ -451,13 +495,15 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | **Metrics** | Numbers over time | **RED per endpoint: Rate, Errors, Duration**; queue depth, DLQ size, DB conns, replica lag |
 | **Traces** | One request across services | p95 spike → trace → slow query → missing index (vs hours of guessing) |
 | **SLO** | Target: 99.9% success, p95 <300ms | **Error budget**: budget burnt → stop features, fix reliability |
-| **Alerts** | On **symptoms** (user pain) | Error rate/p95/DLQ — not every CPU blip (alert fatigue) |
+| **Alerts** | On **symptoms** (user pain) | Error rate/p95/DLQ: not every CPU blip (alert fatigue) |
 | **Health** | `/health` liveness + readiness | Readiness checks dependencies, liveness does not restart-loop |
 
-🔴 **Average latency hides pain** — always p50/p95/p99. p99 = your angriest 1% (often your biggest customer).
+🔴 **Average latency hides pain**: always p50/p95/p99. p99 = your angriest 1% (often your biggest customer).
 🔵 *"SLOs on availability and p95, RED metrics, structured logs with correlation IDs, alerts on symptoms."*
 
-## 🛂 SECURITY + MULTI-TENANCY INSIDE DESIGN — IDOR Is the Top Breach
+## 🛂 SECURITY + MULTI-TENANCY INSIDE DESIGN: IDOR Is the Top Breach
+
+> 🇧🇩 সহজ বাংলায়: Multi-tenant মানে অনেক কোম্পানি এক সিস্টেমে। একজনের data অন্যজন দেখলে সেটাই সবচেয়ে বড় বিপদ (IDOR)।
 
 | Rule | Mechanism |
 |---|---|
@@ -470,7 +516,9 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 
 🔵 *"Tenant scoping enforced server-side on every query, derived from the authenticated token."*
 
-## ✍️ API + DATA MODEL TEMPLATE (Q4/Q5 — Fill This, Every Drill)
+## ✍️ API + DATA MODEL TEMPLATE (Q4/Q5: Fill This, Every Drill)
+
+> 🇧🇩 সহজ বাংলায়: প্রতিটা drill-এ এই ছাঁচে API আর table আঁকো, নিজে থেকে বানাতে যেও না।
 
 ```text
  API (3-6 only):   POST /urls {long_url, alias?} → 201 {code}
@@ -483,27 +531,29 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
  PROTOCOL:         REST default · WebSocket only server-push (chat/presence/voice)
                    GraphQL only if client shapes vary a lot
  HLD NARRATION:    walk ONE request; name stateless (app) vs stateful (DB/cache/queue);
-                   add CDN/queue/replica only when a number demands it — say which number
+                   add CDN/queue/replica only when a number demands it: say which number
 ```
 🔵 *"The hot access pattern is point lookup by code, so I optimise for that and keep everything else secondary."*
 
-## 🏙️ THE 10 DRILLS — Dense Spec Cards (requirements / estimates / API / schema / bottleneck)
+## 🏙️ THE 10 DRILLS: Dense Spec Cards (requirements / estimates / API / schema / bottleneck)
+
+> 🇧🇩 সহজ বাংলায়: ১০টা অনুশীলনী প্রশ্ন। প্রতিটায় requirements, হিসাব, API, schema, bottleneck (সবচেয়ে সরু জায়গা) বলতে হবে।
 
 > Practise each aloud, 40-min timer, full arc: Requirements → Estimates → API → Schema → Architecture → Bottlenecks → Trade-offs → 🔵 line. Rate limiter (§ above) is drill 11.
 
-### Drill 1️⃣ URL Shortener — read-heavy point lookup
+### Drill 1️⃣ URL Shortener: read-heavy point lookup
 | Slot | Spec |
 |---|---|
 | Requirements | Create short link, redirect fast, custom alias?, expiry, approx click count. Out: analytics dashboard, QR, abuse (rate-limit+blocklist mention) |
-| Estimates | 10M creates/day ≈100 write/s avg, 300 peak · R:W 100:1 → 10k read/s avg, 30k peak · row 500B → 5GB/day, 1.8TB/yr |
+| Estimates | 10M creates/day ≈100 write/s avg, 300 peak · R:W 100:1 → 10k read/s avg, 30k peak · row 500B → 5GB/day, 1.8TB/yr | গড়ে সেকেন্ডে হাজার request, peak-এ তিন হাজার; শুরুতে index-ওয়ালা Postgres আর cache-ই যথেষ্ট। |
 | API | `POST /urls {long_url, alias?, expires_at?} → {code}` · `GET /{code} → 302` · `DELETE /urls/{code}` owner-only |
-| Schema | `urls(code PK, long_url, user_id, created_at, expires_at, click_count)` — lookup by code ONLY |
+| Schema | `urls(code PK, long_url, user_id, created_at, expires_at, click_count)`: lookup by code ONLY |
 | Architecture | LB→stateless app→**Redis code→URL**→Postgres. Code = **base62(unique ID)**, 7 chars=62⁷≈3.5T; ID from DB sequence/counter/Snowflake. 🔴 random+collision loop at scale; hashing long URL (same URL, diff user/expiry) |
 | Bottleneck | Viral hot link → cache + CDN edge redirect · hit ratio >95% · clicks: Redis counter/queue flush async, **never DB write per redirect** |
 | Trade-off | **302** temporary (analytics/expiry work) vs **301** permanent browser-cached (max speed, no tracking) · sequence IDs predictable → random offset/obfuscate · delete → delete cache key |
 | 🔵 Line | *"Read-heavy point lookup: cache-first redirect, base62 of a unique ID, async click counting."* |
 
-### Drill 2️⃣ Notification System — lanes, dedupe, provider limits
+### Drill 2️⃣ Notification System: lanes, dedupe, provider limits
 | Slot | Spec |
 |---|---|
 | Requirements | Email/SMS/push/in-app, templates, preferences/opt-out, scheduled+immediate, no spam duplicates, delivery status. Out: campaign builder |
@@ -512,10 +562,10 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Schema | `notifications(id, user_id, channel, template, status[queued/sent/delivered/failed], dedupe_key UNIQUE, attempts, created_at)` · `preferences(user_id, channel, opted_out)` · `devices(user_id, push_token)` |
 | Architecture | Validate→write+**outbox**→**queue PER CHANNEL** (slow SMS never blocks push)→workers→SES/Twilio/FCM/APNs, per-provider rate limit, backoff retries, DLQ. **Priority lanes: OTP/transactional ≫ marketing.** In-app row + WS/polling badge. Provider webhooks update status idempotently |
 | Bottleneck | Provider outage → queue absorbs + breaker + secondary provider · duplicates → `dedupe_key` UNIQUE · dead push tokens → prune on provider feedback |
-| Trade-off | **At-least-once + dedupe** (chosen) vs at-most-once (loss) · marketing delayable, OTP never — separate lanes |
-| 🔵 Line | *"Queue per channel with priority, dedupe keys, provider rate limits, DLQ — transactional and marketing never share a lane."* |
+| Trade-off | **At-least-once + dedupe** (chosen) vs at-most-once (loss) · marketing delayable, OTP never: separate lanes |
+| 🔵 Line | *"Queue per channel with priority, dedupe keys, provider rate limits, DLQ: transactional and marketing never share a lane."* |
 
-### Drill 3️⃣ Chat + Presence — connections are the cost, not QPS
+### Drill 3️⃣ Chat + Presence: connections are the cost, not QPS
 | Slot | Spec |
 |---|---|
 | Requirements | 1:1 + group, presence, typing, history, receipts?, offline push. Out: voice/video calls |
@@ -527,7 +577,7 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Trade-off | Persist-then-deliver (safe, slower) vs deliver-first (fast, loss) · read receipts = write cost, optional/sampled |
 | 🔵 Line | *"Stateful WebSocket gateways, pub/sub routing, presence as Redis TTL heartbeats, messages persisted with time-ordered IDs."* |
 
-### Drill 4️⃣ File Upload — bytes never touch your app
+### Drill 4️⃣ File Upload: bytes never touch your app
 | Slot | Spec |
 |---|---|
 | Requirements | Up to 2GB, resume, virus scan, thumbnails, private permissioned files, fast download. Out: transcoding detail |
@@ -539,31 +589,31 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Trade-off | Direct-to-storage (scales, more client logic) vs through-app (simple, kills bandwidth/memory). At scale: always direct |
 | 🔵 Line | *"Presigned multipart direct to object storage; app handles auth and metadata, workers scan and process async."* |
 
-### Drill 5️⃣ Job Scheduler — at-least-once, claimed atomically
+### Drill 5️⃣ Job Scheduler: at-least-once, claimed atomically
 | Slot | Spec |
 |---|---|
 | Requirements | Run at time / recurring cron, at-least-once, nothing lost, run visibility, retries. Out: workflow DAGs (mention) |
-| Estimates | 1M schedules, 10k executions/min peak · precision ~1min usually — ask if seconds matter |
+| Estimates | 1M schedules, 10k executions/min peak · precision ~1min usually: ask if seconds matter |
 | API | `POST /schedules {cron, payload, timezone}` · `GET /schedules/{id}/runs` |
 | Schema | `schedules(id, cron_expr, timezone, next_run_at, payload, enabled)` idx `next_run_at` · `runs(id, schedule_id, scheduled_for, status, attempts, started_at, finished_at)` **UNIQUE(schedule_id, scheduled_for)** |
-| Architecture | Poll `next_run_at ≤ now` (indexed, small batches) or timing wheel/delayed queue. Claim: **`SELECT … FOR UPDATE SKIP LOCKED`** — many schedulers, zero double-fire. Enqueue→idempotent workers. Next run in schedule's timezone (DST traps!). Alternative: leader+standby (simpler, less available) |
+| Architecture | Poll `next_run_at ≤ now` (indexed, small batches) or timing wheel/delayed queue. Claim: **`SELECT … FOR UPDATE SKIP LOCKED`**: many schedulers, zero double-fire. Enqueue→idempotent workers. Next run in schedule's timezone (DST traps!). Alternative: leader+standby (simpler, less available) |
 | Bottleneck | Midnight thundering herd (everyone's daily job) → jitter/spread · long job overlaps next run → policy ask: skip/queue/parallel |
 | Trade-off | At-least-once + idempotent workers vs exactly-once (not realistically achievable end-to-end) · DB polling vs delayed queue |
-| 🔵 Line | *"Indexed next_run_at, SKIP LOCKED claiming, unique run per scheduled time, idempotent workers — at-least-once by design."* |
+| 🔵 Line | *"Indexed next_run_at, SKIP LOCKED claiming, unique run per scheduled time, idempotent workers: at-least-once by design."* |
 
-### Drill 6️⃣ Payment / Order — correctness ≫ scale
+### Drill 6️⃣ Payment / Order: correctness ≫ scale
 | Slot | Spec |
 |---|---|
 | Requirements | Order, reserve stock, pay via provider, confirm, refund, **never double-charge, never oversell**, audit trail. Out: recommendations |
 | Estimates | Even 100 orders/s is serious; sale peak 10× · money data kept years |
 | API | `POST /orders` + `Idempotency-Key` · `POST /orders/{id}/pay` · webhook `POST /webhooks/payment` **verify signature** |
 | Schema | `orders(id, user_id, status, total, idempotency_key UNIQUE)` · `order_items` · `payments(id, order_id, provider_ref UNIQUE, status, amount)` · `inventory(sku, stock)` · `ledger` append-only · `outbox` · state: `CREATED→RESERVED→PAID→CONFIRMED / FAILED→RELEASED / REFUNDED` |
-| Architecture | ONE txn: order + **atomic `UPDATE inventory SET stock=stock-? WHERE sku=? AND stock>=?`** (check rows affected) — no oversell, no long locks. Provider call **outside txn** (never hold DB locks over network). **Webhook = source of truth**; return URL = UX only. Webhook: verify sig, idempotent by `provider_ref`, transition once. Unknown/timeout → query provider; **daily reconciliation job** provider vs DB. Refund = new ledger entry, never edit history |
+| Architecture | ONE txn: order + **atomic `UPDATE inventory SET stock=stock-? WHERE sku=? AND stock>=?`** (check rows affected): no oversell, no long locks. Provider call **outside txn** (never hold DB locks over network). **Webhook = source of truth**; return URL = UX only. Webhook: verify sig, idempotent by `provider_ref`, transition once. Unknown/timeout → query provider; **daily reconciliation job** provider vs DB. Refund = new ledger entry, never edit history |
 | Bottleneck | Hot SKU row lock in flash sale → reservation tokens/queue, careful counter sharding · provider outage → pending orders + breaker + honest user message |
 | Trade-off | Reserve-then-pay (stock held, needs expiry TTL) vs pay-then-reserve (oversell/refund risk). Usually reserve + short TTL |
 | 🔵 Line | *"Atomic stock decrement, idempotency keys, webhook as truth, append-only ledger, reconciliation job."* |
 
-### Drill 7️⃣ Autocomplete / Typeahead — precompute, never query live
+### Drill 7️⃣ Autocomplete / Typeahead: precompute, never query live
 | Slot | Spec |
 |---|---|
 | Requirements | Suggestions while typing, <100ms, top ~10, personalisation?, typo tolerance (stretch). Out: full search page |
@@ -584,11 +634,11 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Schema | **Shared DB, shared schema, `tenant_id` + composite idx `(tenant_id,…)`** ⭐ default · schema-per-tenant (middle) · DB-per-tenant (strong isolation, ops×N, big/regulated). RLS second wall. Money/stock in txns; append-only audit; soft delete where needed |
 | Architecture | **Modular monolith** (bounded contexts, no cross-module table access) + Postgres primary + **replica for reports** + Redis cache/sessions + queue (PDF/email/imports) + object storage docs + feature flags per tenant/plan + jobs carry tenant context + backups/PITR + per-tenant export. Customisation = config/fields/workflows, never forks |
 | Bottleneck | **Noisy neighbour** report slows all → replica, query timeouts, per-tenant rate limits, pool fairness · reports → replica + pre-aggregated summary tables async |
-| Trade-off | Shared schema (cheap, isolation by discipline+RLS+tests) vs DB-per-tenant (isolation, migration pain×N) — start shared, isolated tier for enterprise. Monolith: one team, cross-module txns |
+| Trade-off | Shared schema (cheap, isolation by discipline+RLS+tests) vs DB-per-tenant (isolation, migration pain×N): start shared, isolated tier for enterprise. Monolith: one team, cross-module txns |
 | 🔴 Trap | Tenant scope forgotten in background job or cache key (`cache:products` vs `cache:tenant42:products`) = leak |
 | 🔵 Line | *"Modular monolith, shared schema with tenant_id + RLS, replica for reports, queue for heavy work; split only on evidence."* |
 
-### Drill 9️⃣ Real-Time Voice AI Receptionist — latency budget is the design
+### Drill 9️⃣ Real-Time Voice AI Receptionist: latency budget is the design
 | Slot | Spec |
 |---|---|
 | Requirements | Answer calls, understand speech, respond naturally, book/answer via business tools, transfer to human, transcript. First audio <~1s after user stops. Out: outbound campaigns |
@@ -597,10 +647,10 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Schema | `calls(id, tenant_id, caller, started_at, duration, outcome)` · `transcripts(call_id, turns JSONB)` · `bookings` normal business tables · usage/cost per call |
 | Architecture | **Stateful session per call (sticky). Streaming pipeline:** audio→streaming STT (partials)→turn detection/endpointing→LLM token streaming + tool calls→**sentence-by-sentence TTS** (audio starts before full answer). **Barge-in:** user talks over agent → cancel TTS + LLM instantly. Budget latency per stage, p50/p95; small/fast model simple turns, larger complex (routing). Fallbacks: provider failure→apology+human transfer; silence handling; voicemail detection. Post-call async: summary, CRM, quality eval. Escalation carries transcript summary |
 | Bottleneck | Latency chain (every 100ms counts) · provider rate limits · concurrent session memory · jitter/packet loss |
-| Trade-off | Cascaded STT→LLM→TTS (controllable, debuggable, tools, provider choice) vs speech-to-speech (lower latency, less control/observability) — state choice + why |
+| Trade-off | Cascaded STT→LLM→TTS (controllable, debuggable, tools, provider choice) vs speech-to-speech (lower latency, less control/observability): state choice + why |
 | 🔵 Line | *"Streaming pipeline with sentence-level TTS and barge-in cancellation; I budget latency per stage and measure p95 to first audio."* |
 
-### Drill 🔟 RAG over Company Documents — ACL before LLM, citations always
+### Drill 🔟 RAG over Company Documents: ACL before LLM, citations always
 | Slot | Spec |
 |---|---|
 | Requirements | Answer from private docs **with citations**, per-user/tenant permissions, docs update, "I don't know" when not found |
@@ -612,14 +662,16 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Trade-off | Big chunks (context, noise) vs small (precision, lost context) · vector-only vs hybrid (hybrid wins names/codes) · fine-tuning = last resort |
 | 🔵 Line | *"Hybrid retrieval with ACL filtering before the LLM, reranking, citations, and evals split into retrieval vs generation failure."* |
 
-### Awareness card — News Feed / Collaborative Editor (name it, don't fake depth)
+### Awareness card: News Feed / Collaborative Editor (name it, don't fake depth)
 | | Feed | Editor |
 |---|---|---|
 | Fork | Fan-out **on write** (push to followers, fast read, celebrity writes explode) vs **on read** (merge at read, slow many-follows) vs **hybrid** ⭐ normal=write, celebrity=read merged at request | **OT** (operational transform) vs **CRDT** (conflict-free replicated types) |
 | Anchor | Celebrity → 50M followers cannot fan out on write | Presence via WebSocket; **operation log + snapshots** = truth |
-| 🔵 | *"Hybrid fan-out for feed; CRDT/OT awareness for editors, with an operation log as source of truth."* 🔴 Pretending deep expertise — awareness + honesty wins | |
+| 🔵 | *"Hybrid fan-out for feed; CRDT/OT awareness for editors, with an operation log as source of truth."* 🔴 Pretending deep expertise: awareness + honesty wins | |
 
-## 🏁 CLOSING STRONG — Last 5 Minutes (reserve them, always)
+## 🏁 CLOSING STRONG: Last 5 Minutes (reserve them, always)
+
+> 🇧🇩 সহজ বাংলায়: শেষ ৫ মিনিট রেখে দাও: কী আগে ভাঙবে, কীভাবে দেখবা, পরের সস্তা ধাপ কী।
 
 ```text
  "At 10x: replicas + cache first; shard only if writes saturate.
@@ -627,11 +679,13 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
   Monitor: p95, error rate, queue depth, DLQ, DB connections, replica lag.
   Deliberately NOT built: X, because numbers don't demand it yet."
  🔵 "Here is what breaks first, how I would see it, and the cheapest next step."
- Interviewer asks "what breaks first?" — you already answered. That IS the senior signal.
+ Interviewer asks "what breaks first?": you already answered. That IS the senior signal.
  🔴 Ending with a new-technology list instead of failure / cost / monitoring.
 ```
 
-## 🔴 TRAP WALL — Say These, Room Goes Quiet
+## 🔴 TRAP WALL: Say These, Room Goes Quiet
+
+> 🇧🇩 সহজ বাংলায়: এই কথাগুলো বললে interviewer বুঝবে তুমি মুখস্থ বলছ, বুঝে বলছ না।
 
 | ❌ Say this | ✅ Say instead |
 |---|---|
@@ -648,41 +702,45 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 | Designing for Google at 10k users | Size to given numbers; name the 10× evolution path |
 | Queue push after commit, hope | Transactional outbox; idempotent workers; DLQ+alert |
 
-## 🔵 INTERVIEW LINES — Pocket Set (one breath each, drill aloud)
+## 🔵 INTERVIEW LINES: Pocket Set (one breath each, drill aloud)
 
-| Topic | Line |
-|---|---|
-| Open | "Clarify scope and scale first, then simplest version that works, then evolve." |
-| Estimates | "Avg ~1k QPS, peak ~3k — one indexed Postgres plus cache to start." |
-| Scaling | "App horizontally (stateless); DB vertically first, splitting is expensive." |
-| LB | "L7, health checks, least-connections — durations vary." |
-| Stateless | "App servers are cattle, not pets: disposable, stateless, replaceable." |
-| CDN | "CDN for static/public; private API bypasses, app cache instead." |
+> 🇧🇩 সহজ বাংলায়: এক নিঃশ্বাসে বলার লাইন। প্রতিটার পাশে বাংলায় মানে আছে, জোরে জোরে অনুশীলন করো।
+
+| Topic | Line | 🇧🇩 বাংলায় মানে |
+|---|---|---|
+| Open | "Clarify scope and scale first, then simplest version that works, then evolve." | আগে scope আর scale পরিষ্কার করি, তারপর সবচেয়ে সহজ চলনসইটা, তারপর বড় করি। |
+| Estimates | "Avg ~1k QPS, peak ~3k: one indexed Postgres plus cache to start." |
+| Scaling | "App horizontally (stateless); DB vertically first, splitting is expensive." | App বাড়াই কপি করে (stateless), DB আগে বড় মেশিনে, ভাগ করা খরচ বেশি। |
+| LB | "L7, health checks, least-connections: durations vary." | L7 balancer, health check, least-connections; কারণ কাজের সময় একেকটার একেক রকম। |
+| Stateless | "App servers are cattle, not pets: disposable, stateless, replaceable." | App server গরু-ছাগলের মতো: মরলে বদলে ফেলি, পোষা প্রাণী না। |
+| CDN | "CDN for static/public; private API bypasses, app cache instead." | Static জিনিস CDN-এ, private API সরাসরি app-এ। |
 | Cache | "Cache-aside + TTL + delete-on-write + stampede lock on hot keys." |
-| DB order | "Index, pool, cache, replica, partition — shard only with proof." |
-| SQL/NoSQL | "Postgres is truth; specialised stores are rebuildable derived views." |
-| Queue | "Outbox so events can't be lost; idempotent workers with DLQ." |
-| Rate limit | "Token bucket in Redis, user+IP, 429 + Retry-After; stricter auth/AI." |
-| Hashing | "Consistent hashing + virtual nodes: only ~1/N keys move." |
-| CAP | "Strong for money/stock, eventual where stale is harmless — per feature." |
-| Failover | "Replica failover, tested backups, I can name my SPOFs." |
-| Reliability | "Idempotency keys, bounded retry+backoff+jitter, timeouts, breaker." |
-| Monolith | "Modular monolith; split by team/scale/isolation evidence, not fashion." |
-| Saga | "Persisted state machine + compensations; every step idempotent." |
-| Observability | "SLO availability+p95, RED metrics, correlation IDs, symptom alerts." |
-| Tenancy | "Tenant scope server-side on every query, from the token." |
-| Close | "What breaks first, how I'd see it, cheapest next step." |
+| DB order | "Index, pool, cache, replica, partition: shard only with proof." | Index, pool, cache, replica, partition; shard শুধু প্রমাণ পেলে। |
+| SQL/NoSQL | "Postgres is truth; specialised stores are rebuildable derived views." | Postgres-ই সত্য, বাকি store আবার বানানো যায় এমন কপি। |
+| Queue | "Outbox so events can't be lost; idempotent workers with DLQ." | Outbox যাতে event না হারায়, worker idempotent, ব্যর্থ হলে DLQ। |
+| Rate limit | "Token bucket in Redis, user+IP, 429 + Retry-After; stricter auth/AI." | Redis-এ token bucket, user+IP ধরে, 429 আর Retry-After; auth/AI-তে কড়া। |
+| Hashing | "Consistent hashing + virtual nodes: only ~1/N keys move." | Consistent hashing-এ সার্ভার বদলালে অল্প key সরে। |
+| CAP | "Strong for money/stock, eventual where stale is harmless: per feature." | টাকা/stock-এ শক্ত consistency, বাকিতে ঢিলা; feature অনুযায়ী। |
+| Failover | "Replica failover, tested backups, I can name my SPOFs." | Replica দায়িত্ব নেয়, backup পরীক্ষা করা, SPOF কোনগুলো জানি। |
+| Reliability | "Idempotency keys, bounded retry+backoff+jitter, timeouts, breaker." | Idempotency key, সীমিত retry, timeout, circuit breaker। |
+| Monolith | "Modular monolith; split by team/scale/isolation evidence, not fashion." | Modular monolith আগে; ভাগ করি দল/scale-এর প্রমাণে, ফ্যাশনে না। |
+| Saga | "Persisted state machine + compensations; every step idempotent." | ধাপগুলো DB-তে লেখা, উল্টো কাজ (compensation) তৈরি, প্রতিটা ধাপ idempotent। |
+| Observability | "SLO availability+p95, RED metrics, correlation IDs, symptom alerts." | SLO, RED metrics, correlation ID, লক্ষণ দেখে alert। |
+| Tenancy | "Tenant scope server-side on every query, from the token." | প্রতিটা query-তে server থেকে tenant বসাই, token থেকে নিয়ে। |
+| Close | "What breaks first, how I'd see it, cheapest next step." | কী আগে ভাঙবে, কীভাবে দেখব, পরের সস্তা ধাপ কী। |
 
-## ✅ COVERAGE CHECKLIST — All 24 Qs + 10 Drills Encoded (tick only when sayable aloud, timed, no notes)
+## ✅ COVERAGE CHECKLIST: All 24 Qs + 10 Drills Encoded (tick only when sayable aloud, timed, no notes)
 
-### Part 1 — Framework (5 Qs)
+> 🇧🇩 সহজ বাংলায়: সব প্রশ্ন এই পোস্টারে আছে কিনা তার তালিকা। টিক দাও শুধু না দেখে, টাইমার দিয়ে বলতে পারলে।
+
+### Part 1: Framework (5 Qs)
 - [ ] Q1 40-min framework: clarify→estimates→API/data→HLD→deep dives→failure, clock kept → §⏰
 - [ ] Q2 Functional vs non-functional: 4–6 questions, out-of-scope, assumptions stated → §🎯
 - [ ] Q3 Back-of-envelope: QPS/storage/bandwidth, 10⁵ s/day, peak 2–3×, latency ladder → §🔢
 - [ ] Q4 API + data model: 3–6 endpoints, PK/index, hot access pattern, protocol choice → §✍️
 - [ ] Q5 High-level design: happy-path walk, stateless vs stateful, add blocks on numbers → §🗺️✍️
 
-### Part 2 — Building blocks (17 Qs)
+### Part 2: Building blocks (17 Qs)
 - [ ] Q6 Vertical vs horizontal: DB vertical first, app horizontal, stateless prerequisite → §🪜
 - [ ] Q7 Load balancing: L4/L7, 4 algorithms, health/drain, sticky last resort, LB SPOF → §🧱🪜
 - [ ] Q8 Stateless tier: sessions/files/cache externalised, WS exception → §🧱
@@ -701,7 +759,7 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 - [ ] Q21 Observability + SLO: logs/metrics/traces, RED, p95, error budget → §🎛️
 - [ ] Q22 Security + multi-tenancy: authN/Z, IDOR, tenant scope everywhere → §🛂
 
-### Part 3 — Drills (10 + awareness) — each: req / estimates / API / schema / arch / bottleneck / trade-off / 🔵
+### Part 3: Drills (10 + awareness): each: req / estimates / API / schema / arch / bottleneck / trade-off / 🔵
 - [ ] Drill 1 URL shortener: base62, 302 vs 301, async clicks, hot link
 - [ ] Drill 2 Notifications: per-channel queues, priority lanes, dedupe_key, provider limits
 - [ ] Drill 3 Chat+presence: WS gateways, pub/sub, presence TTL, persist-then-deliver
@@ -713,12 +771,14 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
 - [ ] Drill 9 Voice AI: streaming STT→LLM→sentence TTS, barge-in, per-stage latency budget
 - [ ] Drill 10 RAG: hybrid retrieval, ACL-in-query, rerank, citations, split evals
 - [ ] Q23 Feed/editor awareness: hybrid fan-out, OT vs CRDT, honesty over fake depth
-- [ ] Rate limiter as its own drill (§🚧) — token bucket design end-to-end
+- [ ] Rate limiter as its own drill (§🚧): token bucket design end-to-end
 
-### Part 4 — Closing (1 Q)
+### Part 4: Closing (1 Q)
 - [ ] Q24 Finish strong: breaks-first, SPOFs, 10× path, cost, monitoring, deliberate omissions → §🏁
 
 ## ⏱️ 60-SECOND RECALL DRILL (cover page, timer, speak aloud)
+
+> 🇧🇩 সহজ বাংলায়: পোস্টার ঢেকে ৬০ সেকেন্ডে পুরোটা মুখে বলো। যেখানে আটকাবা, সেখানেই আবার পড়তে হবে।
 
 ```text
  0-10s  City walk: CDN→LB→stateless app→Redis→Postgres→outbox→queue→workers
@@ -727,5 +787,9 @@ State machines everywhere money/state flows: `PENDING → PAID → CONFIRMED / F
  30-40s Ladder: index→pool→cache→replica→partition→shard LAST; CAP per feature
  40-50s Reliability: idempotency key · backoff+jitter · timeout · breaker · DLQ
  50-60s One drill card from memory: req, numbers, API, schema, bottleneck, 🔵 line
- Missed an object twice? Scene too boring — make it bigger, louder, more absurd. 🏠
+ Missed an object twice? Scene too boring: make it bigger, louder, more absurd. 🏠
 ```
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/system-design-scenarios.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [api-auth-security](api-auth-security.md) · পরেরটা / Next: [dsa-oop-cs](dsa-oop-cs.md) ➡

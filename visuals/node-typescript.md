@@ -1,12 +1,44 @@
-# 🍵 Node.js + TypeScript — EXTREME-DENSITY Visual Cockpit
-### 🏠 Memory Palace: **Cha Stall** — ONE waiter, MANY tables. He never stands still waiting for water to boil.
-> 🟣 metaphor anchor | 🔴 trap | 🟢 use | 🟡 careful | 🔵 interview line | 🔢 number/default | ⚖️ decision tree
-> **How to read:** §0–2 = one glance. §3+ = university+10yrs cockpit. Every topic Q1–Q18 encoded; checklist at end maps Q#→§.
+# Node.js + TypeScript: Visual Cockpit
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/node-typescript.md) · [Glossary](../glossary-bangla.md) · Prev: [Laravel + PHP](laravel-php.md) · Next: [React + Next.js](react-nextjs.md)
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** আগে §0 আর §1: একজন waiter (একটাই JS thread), অনেক table (connection), সে কারো জন্য দাঁড়িয়ে থাকে না।
+> তারপর event loop (কাজের পালা ঘোরার নিয়ম) আর order prediction ভালো করে বোঝো, এখানেই বেশি প্রশ্ন আসে।
+> TypeScript অংশে মনে রাখো: type শুধু লেখার সময়, runtime-এ (চলার সময়) থাকে না।
+> 🔴 trap, 🔵 বলার লাইন; শেষে §19 drill না দেখে বলো।
+
+### Memory Palace: **Cha Stall**: ONE waiter, MANY tables. He never stands still waiting for water to boil.
+> Legend: 🔴 trap | 🟢 use when | 🟡 careful | 🔵 say aloud
 > **Versions assumed:** Node 20/22 LTS, TypeScript 5.x, `strict:true`. Defaults = Node/V8 defaults, verify with `node -v`, flags, container limits.
 
 ---
 
-## §0 👁️ ONE GLANCE — see this, remember everything
+**সূচি (Contents):**
+
+- [§0 ONE GLANCE: one wall](#0-one-glance-one-wall)
+- [§1 HERO DIAGRAM](#1-hero-diagram)
+- [§2 METAPHOR ANCHORS (only anchors: truth in §3+)](#2-metaphor-anchors-only-anchors-truth-in-3)
+- [§3 Q1 EVENT LOOP PHASES: the waiter's round](#3-q1-event-loop-phases-the-waiters-round)
+- [§4 Q2 ORDER PREDICTION: nextTick/microtask/immediate/timer](#4-q2-order-prediction-nexttickmicrotaskimmediatetimer)
+- [§5 Q3 LIBUV + THREAD POOL](#5-q3-libuv-thread-pool)
+- [§6 Q4 NON-BLOCKING I/O: concurrency patterns](#6-q4-non-blocking-io-concurrency-patterns)
+- [§7 Q5 CPU-BOUND + WORKER THREADS](#7-q5-cpu-bound-worker-threads)
+- [§8 Q6 STREAMS + BACKPRESSURE (+Q7 buffers)](#8-q6-streams-backpressure-q7-buffers)
+- [§9 Q8 ESM vs COMMONJS](#9-q8-esm-vs-commonjs)
+- [§10 Q9–Q13 TYPESCRIPT COCKPIT](#10-q9q13-typescript-cockpit)
+- [§11 Q14 ERROR HANDLING](#11-q14-error-handling)
+- [§12 Q15 MEMORY: stack/heap/off-heap, leaks, flags](#12-q15-memory-stackheapoff-heap-leaks-flags)
+- [§13 Q16 GRACEFUL SHUTDOWN](#13-q16-graceful-shutdown)
+- [§14 Q17 CLUSTER vs REPLICAS + HTTP defaults](#14-q17-cluster-vs-replicas-http-defaults)
+- [§15 Q18 p99 DEBUGGING: split the time](#15-q18-p99-debugging-split-the-time)
+- [§16 DECISION TREES](#16-decision-trees)
+- [§17 🔴 TRAP WALL](#17-trap-wall)
+- [§18 🔵 INTERVIEW LINES](#18-interview-lines)
+- [§19 60-SECOND RECALL + DRILLS](#19-60-second-recall-drills)
+- [§20 COVERAGE CHECKLIST Q#→§ (all 18 encoded)](#20-coverage-checklist-q-all-18-encoded)
+
+## §0 ONE GLANCE: one wall
+> 🇧🇩 সহজ বাংলায়: পুরো Node এক নজরে: একজন waiter, অনেক table, সে কারো জন্য দাঁড়িয়ে থাকে না।
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -22,10 +54,11 @@
 │ GOLDEN ORDER: sync ▶ nextTick ▶ microtask ▶ timers/poll/check/close         │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
-**1 breath:** one waiter, never waits, kettles whistle when ready — TS labels vanish before stall opens.
+**1 breath:** one waiter, never waits, kettles whistle when ready - TS labels vanish before stall opens.
 **Mnemonics:** **Tea-Please-I-Poll-Check-Close** (phases) · **Sync, Whisper, VIP, Round** (race) · **unknown=sealed box, any=poison, never=impossible**.
 
-## §1 🎬 HERO DIAGRAM
+## §1 HERO DIAGRAM
+> 🇧🇩 সহজ বাংলায়: কাজের যাত্রার ছবি: অনুরোধ আসে, অপেক্ষার কাজ পেছনে যায়, তৈরি হলে উত্তর যায়।
 
 ```mermaid
 flowchart LR
@@ -42,43 +75,45 @@ flowchart LR
     B -.-> H["🚰 Streams<br/>backpressure"]
 ```
 
-## §2 🟣 METAPHOR ANCHORS (only anchors — truth in §3+)
+## §2 METAPHOR ANCHORS (only anchors: truth in §3+)
+> 🇧🇩 সহজ বাংলায়: মনে রাখার ছবি শুধু আঁকড়ে ধরার জন্য; আসল নিয়ম পরের section-গুলোতে।
 
-| # | Concept | 🟣 Scene | ⚙️ Truth |
+| # | Concept | Scene | Truth |
 |---|---|---|---|
 |1|Event loop|Waiter circling tables forever|Phases run callback queues; JS 1 thread/process|
 |2|Non-blocking I/O|Order taken, kettle on, serve next table|Waits outside JS thread; callback resumes|
-|3|Blocking|Waiter frozen watching kettle 🧊|Sync code freezes EVERY request|
+|3|Blocking|Waiter frozen watching kettle |Sync code freezes EVERY request|
 |4|libuv|Back-room burners+helpers|C lib: OS async I/O + thread pool|
 |5|Thread pool 4|Only 4 helpers; 5th job queues|fs/DNS-lookup/crypto/zlib, NOT sockets|
 |6|nextTick|Owner's whisper, before next step|Drains first, between any callbacks|
-|7|Microtask|VIP note atop order pad 📌|Promise.then/queueMicrotask, drains fully|
+|7|Microtask|VIP note atop order pad |Promise.then/queueMicrotask, drains fully|
 |8|setImmediate|"After this round of tables"|Check phase, after poll|
 |9|setTimeout(0)|"~1ms, when bell rings"|Timers phase, clamped ≥1ms|
 |10|Starvation|Whispering non-stop, no table served|Recursive nextTick/microtask starves I/O|
-|11|CPU-bound|Grinding 10kg spices at counter 🌶️|Blocks loop → p99 explodes|
+|11|CPU-bound|Grinding 10kg spices at counter |Blocks loop → p99 explodes|
 |12|Workers|Second grinder in back room|Parallel JS, postMessage/SharedArrayBuffer|
-|13|Streams|Pipe 🚰 cup by cup, not giant bucket|Chunked, constant memory 5GB CSV|
-|14|Backpressure|Slow sipper: "slow down!" ✋|Consumer pauses producer via pipeline|
-|15|Buffer|Raw bytes, steel glass, no label 🥛|Fixed bytes off-heap; encoding→text|
-|16|ESM/CJS|Printed menu vs handwritten khata 📒|Static async vs sync dynamic require|
+|13|Streams|Pipe cup by cup, not giant bucket|Chunked, constant memory 5GB CSV|
+|14|Backpressure|Slow sipper: "slow down!" |Consumer pauses producer via pipeline|
+|15|Buffer|Raw bytes, steel glass, no label |Fixed bytes off-heap; encoding→text|
+|16|ESM/CJS|Printed menu vs handwritten khata |Static async vs sync dynamic require|
 |17|interface/type|Expandable guest list vs sealed card|Merge+extends vs unions/tuples|
-|18|Generics|Tiffin carrier 🍱 label says rice/curry|`<T>` + extends constraint + inference|
+|18|Generics|Tiffin carrier label says rice/curry|`<T>` + extends constraint + inference|
 |19|Discriminated union|🔴 refund token / 🟢 delivery token|Literal tag narrows branch|
 |20|Narrowing|Funnel sieves shrink possibilities|typeof/instanceof/in/equality guards|
 |21|Utility types|Photocopy: Partial faint, Pick crop, Omit cut|Derive DTOs, no duplication|
-|22|unknown/any/never|Sealed box 📦 / poison ☠️ / impossible shelf|Check-first / no-check / exhaustive|
-|23|zod|Bouncer checking real ID 🪪|Runtime validation at boundary|
+|22|unknown/any/never|Sealed box / poison / impossible shelf|Check-first / no-check / exhaustive|
+|23|zod|Bouncer checking real ID |Runtime validation at boundary|
 |24|Op vs programmer error|Gas finished vs menu on fire|Handle vs crash+clean restart|
-|25|Unhandled rejection|Ticket fell on floor 🧾|Modern Node crashes; handle every promise|
-|26|Leak|Unwashed glasses fill stall 🥛🥛🥛|Refs kept alive; heap baseline rises|
-|27|Shutdown|Closing: no new, finish seated, lock 🔒|SIGTERM drain + force timeout|
+|25|Unhandled rejection|Ticket fell on floor |Modern Node crashes; handle every promise|
+|26|Leak|Unwashed glasses fill stall |Refs kept alive; heap baseline rises|
+|27|Shutdown|Closing: no new, finish seated, lock |SIGTERM drain + force timeout|
 |28|Cluster/replicas|4 identical stalls, one queue|Process/core or containers; state external|
 |29|p99|100th customer waited 10 min|Tail latency; averages hide pain|
 
 ---
 
-## §3 🎡 Q1 EVENT LOOP PHASES — the waiter's round
+## §3 Q1 EVENT LOOP PHASES: the waiter's round
+> 🇧🇩 সহজ বাংলায়: Event loop মানে কাজের পালা: কোন ধাপে timer, কোন ধাপে তৈরি I/O-র উত্তর চলবে।
 
 ```mermaid
 flowchart LR
@@ -94,22 +129,22 @@ flowchart LR
     CL --> T
     PO -.->|"no immediate, timers pending:<br/>poll waits w/ timeout"| PO
 ```
-⚠️ Diagram simplified: nextTick+microtask drain after EVERY individual callback, in every phase — not once per loop.
+Diagram simplified: nextTick+microtask drain after EVERY individual callback, in every phase - not once per loop.
 
 ### §3.1 Phase mega-table
 
-| # | Phase | Runs | 🔢/detail |
+| # | Phase | Runs | /detail |
 |---|---|---|---|
 |0|Main script|Top-level sync code first, always|Registers timers/I/O; loop starts after script + drains|
-|⚡|nextTick queue|`process.nextTick(cb)`|Highest priority; Node-internal + emit-after-constructor pattern; recursive = starvation|
-|📌|Microtask queue|Promise reactions, `queueMicrotask`, `await` continuations|V8 queue; nextTick queue is checked BEFORE microtasks, and re-checked between microtasks queued during drain|
-|1|Timers|setTimeout/setInterval whose expiry passed|Expiry = minimum, not exact; delay clamped: <1→1ms, >2³¹−1 (2147483647≈24.8 days)→1ms + warning 🔢|
+||nextTick queue|`process.nextTick(cb)`|Highest priority; Node-internal + emit-after-constructor pattern; recursive = starvation|
+||Microtask queue|Promise reactions, `queueMicrotask`, `await` continuations|V8 queue; nextTick queue is checked BEFORE microtasks, and re-checked between microtasks queued during drain|
+|1|Timers|setTimeout/setInterval whose expiry passed|Expiry = minimum, not exact; delay clamped: <1→1ms, >2³¹−1 (2147483647≈24.8 days)→1ms + warning |
 |2|Pending|Some system callbacks deferred from prev iteration (TCP errors)|Rarely user-visible|
 |3|Idle/prepare|Internal libuv only|Skip in interviews, name it|
 |4|Poll|Retrieve new I/O events; run I/O callbacks (socket data, fs done, DNS done); block waiting if nothing else scheduled|Poll timeout computed from nearest timer; if check queue non-empty, poll doesn't block|
 |5|Check|`setImmediate(cb)`|Runs right after poll ⇒ inside I/O callback, immediate beats setTimeout(0) guaranteed|
 |6|Close|Close callbacks: `socket.on('close')`, `server.on('close')`|Abrupt close events queued here|
-|—|Exit condition|Loop runs while ref'd handles/requests remain|`unref()` timers/sockets don't keep process alive; `ref()` re-adds|
+|-|Exit condition|Loop runs while ref'd handles/requests remain|`unref()` timers/sockets don't keep process alive; `ref()` re-adds|
 
 ### §3.2 What blocks, what doesn't
 
@@ -119,11 +154,12 @@ flowchart LR
 |Rule of thumb: >~10–50ms sync in request path regularly → move/chunk/worker|Measure: `monitorEventLoopDelay`, loop delay p99, CPU profile|
 
 🔵 *"One JS thread through timers→pending→poll(I/O)→check(setImmediate)→close, draining nextTick then microtasks between every callback."*
-🔴 "Single-threaded = no parallelism" — I/O, pool, workers parallel; only JS execution serial per process.
+🔴 "Single-threaded = no parallelism" - I/O, pool, workers parallel; only JS execution serial per process.
 
 ---
 
-## §4 🏁 Q2 ORDER PREDICTION — nextTick/microtask/immediate/timer
+## §4 Q2 ORDER PREDICTION: nextTick/microtask/immediate/timer
+> 🇧🇩 সহজ বাংলায়: কোন code আগে চলবে তার ভবিষ্যদ্বাণী: sync, তারপর nextTick/microtask, তারপর timer আর I/O।
 
 ### §4.1 Queue order table (memorise)
 
@@ -133,10 +169,10 @@ flowchart LR
 |2|nextTick|`process.nextTick`|Before microtasks; drains fully incl. newly queued|
 |3|Microtask|Promise.then/catch/finally, queueMicrotask, await resume|After nextTick; nextTick queued inside microtask runs before next microtask batch continues*|
 |4|Macrotask phases|Timers, poll I/O, check, close|One callback → back to priority 2–3 drain|
-|—|setTimeout(0) vs setImmediate top-level|Timers vs check|🔴 NOT guaranteed: depends process startup time vs 1ms clamp|
-|—|setTimeout(0) vs setImmediate in I/O cb|Poll just ran, check next|🟢 setImmediate ALWAYS first|
+|-|setTimeout(0) vs setImmediate top-level|Timers vs check|🔴 NOT guaranteed: depends process startup time vs 1ms clamp|
+|-|setTimeout(0) vs setImmediate in I/O cb|Poll just ran, check next|🟢 setImmediate ALWAYS first|
 
-*Precise: Node drains nextTick queue, then microtask queue; nextTicks queued during microtask drain are processed before returning to loop phases (observed in Ex.2 E after G — microtasks already queued finish first in that interleaving; interview-safe rule = nextTick before microtasks before phases).
+*Precise: Node drains nextTick queue, then microtask queue; nextTicks queued during microtask drain are processed before returning to loop phases (observed in Ex.2 E after G - microtasks already queued finish first in that interleaving; interview-safe rule = nextTick before microtasks before phases).
 
 ### §4.2 Worked outputs (verified patterns)
 
@@ -184,27 +220,29 @@ f(); console.log('2');            // 1 2 3
 
 ---
 
-## §5 🔥 Q3 LIBUV + THREAD POOL
+## §5 Q3 LIBUV + THREAD POOL
+> 🇧🇩 সহজ বাংলায়: Libuv পেছনের সাহায্যকারী: file আর crypto-র কাজ thread pool-এ, network socket অপারেটিং system-ই সামলায়।
 
-| Uses pool (default **4** 🔢) | Does NOT use pool |
+| Uses pool (default **4** ) | Does NOT use pool |
 |---|---|
-|`fs.*` most async file ops (open/read/write/stat…)|Network sockets TCP/UDP/HTTP — OS async epoll (Linux) / kqueue (macOS) / IOCP (Windows)|
+|`fs.*` most async file ops (open/read/write/stat…)|Network sockets TCP/UDP/HTTP - OS async epoll (Linux) / kqueue (macOS) / IOCP (Windows)|
 |`dns.lookup()` → getaddrinfo (system resolver, /etc/hosts)|`dns.resolve*()` → c-ares, network DNS queries|
 |Async crypto: `pbkdf2`, `scrypt`, `randomBytes`, `randomFill`, keygen|Timers, your JS, Promise/microtask|
 |`zlib` gzip/deflate/brotli async|Child process spawn (OS process)|
-|Some `crypto` + fs in native addons via libuv work queue|DB driver network I/O (socket) — but driver may have own pool|
+|Some `crypto` + fs in native addons via libuv work queue|DB driver network I/O (socket) - but driver may have own pool|
 
 ```bash
 UV_THREADPOOL_SIZE=16 node server.js   # 🔢 default 4, max 1024, MUST set before process start
 # 20 parallel scrypt/fs on default: 4 run, 16 queue in libuv — latency, not parallelism
 ```
-⚖️ Pool queueing (fs/crypto heavy, CPU idle-ish, loop delay low) → raise pool, measure · CPU-bound JS → workers (pool does NOT run your JS 🔴) · slow DB → query/pool/index, not UV size.
+Pool queueing (fs/crypto heavy, CPU idle-ish, loop delay low) → raise pool, measure · CPU-bound JS → workers (pool does NOT run your JS 🔴) · slow DB → query/pool/index, not UV size.
 Scenario: login scrypt/bcrypt-async saturates 4 threads, fs waits behind → raise pool / separate auth / rate-limit login.
 🔵 *"libuv = event loop + async I/O; fs, dns.lookup, crypto, zlib on 4-thread pool by default; network uses OS async."*
 
 ---
 
-## §6 🪑 Q4 NON-BLOCKING I/O — concurrency patterns
+## §6 Q4 NON-BLOCKING I/O: concurrency patterns
+> 🇧🇩 সহজ বাংলায়: Non-blocking মানে অপেক্ষা না করে পরের কাজে যাওয়া; একসাথে অনেক অনুরোধ সামলানোর কৌশল এখানে।
 
 ```js
 // 🟢 Concurrent independent: total ≈ slowest, not sum
@@ -221,12 +259,13 @@ for (const id of ids) await fetchUser(id);
 |API/BFF/gateway, realtime chat/websockets, proxies, I/O aggregation, streaming|Video transcode, ML inference in JS, huge crypto/parse in-process → worker/native/queue/other service|
 |10k mostly-idle connections, small memory/conn vs thread-per-request|Sync APIs in handler; CPU per request high → replicas help throughput, not single-request latency|
 
-🔢 Connection math: each socket buffers + TLS state; DB pool is real limit (replicas × pool ≤ DB max_connections). Backpressure + timeouts protect waiter.
-🔵 *"Node registers I/O and serves others meanwhile — excels at many connections; CPU must leave main thread."*
+Connection math: each socket buffers + TLS state; DB pool is real limit (replicas × pool ≤ DB max_connections). Backpressure + timeouts protect waiter.
+🔵 *"Node registers I/O and serves others meanwhile - excels at many connections; CPU must leave main thread."*
 
 ---
 
-## §7 🌶️ Q5 CPU-BOUND + WORKER THREADS
+## §7 Q5 CPU-BOUND + WORKER THREADS
+> 🇧🇩 সহজ বাংলায়: ভারী হিসাব (CPU কাজ) waiter-কে আটকে দেয়; সেটা worker thread-এ পাঠাও, মূল thread ফাঁকা রাখো।
 
 ```mermaid
 flowchart TD
@@ -259,7 +298,8 @@ import { monitorEventLoopDelay } from 'node:perf_hooks'; // detect blockage, §1
 
 ---
 
-## §8 🚰 Q6 STREAMS + BACKPRESSURE (+Q7 buffers)
+## §8 Q6 STREAMS + BACKPRESSURE (+Q7 buffers)
+> 🇧🇩 সহজ বাংলায়: Stream মানে ডেটা টুকরো টুকরো করে পাঠানো, পুরোটা মেমোরিতে না তুলে; backpressure মানে গ্রহীতা ধীর হলে পাঠানোও ধীর করা।
 
 ```mermaid
 flowchart LR
@@ -288,7 +328,7 @@ const toBatch = new Transform({ objectMode:true,
 await pipeline(createReadStream('big.csv'), csvParser(), toBatch);
 // 5GB file, flat RAM. Errors propagate, streams destroyed. 🔴 readFile 5GB / collect chunks array
 ```
-|🔢 Number|Value|
+| Number|Value|
 |---|---|
 |Readable default highWaterMark|16KB (16384 bytes); object mode 16 objects|
 |fs.createReadStream chunk|64KB default highWaterMark|
@@ -297,7 +337,7 @@ await pipeline(createReadStream('big.csv'), csvParser(), toBatch);
 |HTTP|req/res are streams; `pipeline(req, transform, res)`; respect client disconnect `close`/AbortSignal|
 
 🔴 `.pipe()` alone: errors NOT forwarded, no cleanup → `pipeline` · ignore write() false → memory flood · `split(',')` CSV parse (quoted commas) · no error handler.
-🔵 *"Stream chunks with pipeline, batch writes, respect backpressure — memory flat at any file size."*
+🔵 *"Stream chunks with pipeline, batch writes, respect backpressure - memory flat at any file size."*
 
 ### §8.1 Q7 Buffers
 
@@ -312,7 +352,7 @@ crypto.timingSafeEqual(a,b); // secret compare, same length; 🔴 === timing lea
 ```
 |Fact|Detail|
 |---|---|
-|Where|Off V8 heap (external memory); heapUsed misses buffer bloat → watch RSS/external 🔢|
+|Where|Off V8 heap (external memory); heapUsed misses buffer bloat → watch RSS/external |
 |Pool|Small allocUnsafe slices from 8KB pool (Buffer.poolSize=8192); alloc ≥ poolSize/2 gets own allocation|
 |Encodings|utf8 (default), utf16le, latin1/binary, base64, base64url, hex, ascii|
 |Bangla/emoji|`'ঢাকা'.length` = UTF-16 code units; Buffer length = UTF-8 bytes; chunk-wise toString corrupts split chars → decoder/concat|
@@ -322,7 +362,8 @@ crypto.timingSafeEqual(a,b); // secret compare, same length; 🔴 === timing lea
 
 ---
 
-## §9 📒 Q8 ESM vs COMMONJS
+## §9 Q8 ESM vs COMMONJS
+> 🇧🇩 সহজ বাংলায়: ESM আর CommonJS দুই ধরনের module পদ্ধতি; এক project-এ একটাই রাখো, মেশালে boot-এই ভাঙে।
 
 | Dimension | ESM `import/export` | CJS `require/module.exports` |
 |---|---|---|
@@ -343,11 +384,12 @@ import { createRequire } from 'node:module'; const require = createRequire(impor
 const mod = await import('./esm-only.mjs'); // from CJS
 ```
 🔴 Package flips ESM-only → prod boot crash; test startup in CI · default-export double-wrap `mod.default.default` · mixing systems randomly.
-🔵 *"ESM static+async+top-level await; CJS sync require; interop direction matters — one system per project, test boot."*
+🔵 *"ESM static+async+top-level await; CJS sync require; interop direction matters - one system per project, test boot."*
 
 ---
 
-## §10 🏷️ Q9–Q13 TYPESCRIPT COCKPIT
+## §10 Q9–Q13 TYPESCRIPT COCKPIT
+> 🇧🇩 সহজ বাংলায়: TypeScript-এর পুরো ছবি: type লেখার সময় যাচাই হয়, চলার সময় মুছে যায়।
 
 ### §10.1 Q9 interface vs type
 
@@ -355,8 +397,8 @@ const mod = await import('./esm-only.mjs'); // from CJS
 |---|---|---|
 |Shapes|Object/function/class contracts|`Anything`: union, primitive, tuple, mapped, conditional, template literal|
 |Extend|`extends A,B`; class `implements`|Intersection `A & B`|
-|Declaration merging|✅ Same name merges (lib augmentation)|🔴 Duplicate identifier error|
-|Computed|🔴 No union/mapped directly|✅ `type Keys = keyof T` etc.|
+|Declaration merging| Same name merges (lib augmentation)|🔴 Duplicate identifier error|
+|Computed|🔴 No union/mapped directly| `type Keys = keyof T` etc.|
 |Error messages|Often cleaner named shape|Can expand huge inline|
 |🟢 Rule|Public object contracts, implements|Unions/compositions/DTO derivations. Consistent > dogma; runtime: BOTH erased|
 
@@ -417,7 +459,7 @@ function assertUser(x:unknown): asserts x is User { if(!isUser(x)) throw new Err
 |`Array.isArray(x)`|Array vs other|
 |Equality `x===null`, discriminant `x.kind==='ok'`|Literal union members|
 |Truthiness `if(x)`|Removes null/undefined/''/0/false 🟡 0/'' may be valid|
-|Custom guard `x is T`, assertion `asserts x is T`|Anything — compiler trusts you 🔴 wrong guard = lie|
+|Custom guard `x is T`, assertion `asserts x is T`|Anything - compiler trusts you 🔴 wrong guard = lie|
 |Control flow|Assignment, early return, `?.`/`??` chains narrow; closure capture can lose narrowing (let vs const)|
 
 🔴 Optional-everything mega-interface (`paidAt?;reason?` allows invalid combos) · `as Payment` bypass · `!` non-null assertion everywhere.
@@ -458,8 +500,8 @@ type PublicUser = Pick<User,'id'|'name'>;
 
 | Type | Meaning | Use |
 |---|---|---|
-|`any`|Checking OFF, contagious to callers ☠️|Temporary migration escape + comment only|
-|`unknown`|Anything, prove before use 📦|External input, catch variable (strict), JSON.parse result|
+|`any`|Checking OFF, contagious to callers |Temporary migration escape + comment only|
+|`unknown`|Anything, prove before use |External input, catch variable (strict), JSON.parse result|
 |`never`|Impossible/empty|Exhaustiveness, function never returns (throw/loop)|
 |`void`|No useful return|Callbacks; ≠ undefined exactly|
 |`object` / `{}`|Non-primitive / almost anything 🔴|Prefer Record<string,unknown> for dictionaries|
@@ -476,7 +518,7 @@ const data = CreateOrder.parse(req.body);  // throws ZodError → 422; data type
 const safe = CreateOrder.safeParse(req.body); // {success,data|error} no throw
 // env: z.object({PORT:z.coerce.number(), DATABASE_URL:z.string().url()}).parse(process.env)
 ```
-|tsconfig strict family 🔢|`strict:true` enables: strictNullChecks, noImplicitAny, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, noImplicitThis, alwaysStrict, useUnknownInCatchVariables. Add: `noUncheckedIndexedAccess` (arr[i] → T\|undefined 🟢), `exactOptionalPropertyTypes`, `noFallthroughCasesInSwitch`, `forceConsistentCasingInFileNames`|
+|tsconfig strict family |`strict:true` enables: strictNullChecks, noImplicitAny, strictFunctionTypes, strictBindCallApply, strictPropertyInitialization, noImplicitThis, alwaysStrict, useUnknownInCatchVariables. Add: `noUncheckedIndexedAccess` (arr[i] → T\|undefined 🟢), `exactOptionalPropertyTypes`, `noFallthroughCasesInSwitch`, `forceConsistentCasingInFileNames`|
 |---|---|
 |Boundary rule|req.body/params/query, env, queue msg, webhook, DB JSON, third-party API = `unknown` → zod/valibot/ajv validate → typed inside. `as User` on input = lying 🔴|
 |Catch|`catch(e)` e:unknown → `e instanceof Error ? e.message : String(e)`|
@@ -485,7 +527,8 @@ const safe = CreateOrder.safeParse(req.body); // {success,data|error} no throw
 
 ---
 
-## §11 💥 Q14 ERROR HANDLING
+## §11 Q14 ERROR HANDLING
+> 🇧🇩 সহজ বাংলায়: Error দুই ধরনের: আশা করা ভুল সামলাও, code-এর বাগ হলে crash করে নতুন করে শুরু করো।
 
 ```mermaid
 flowchart TD
@@ -520,7 +563,8 @@ const res = await fetch(url,{ signal: AbortSignal.timeout(3000) }); // 🔢 3s e
 
 ---
 
-## §12 🧠 Q15 MEMORY — stack/heap/off-heap, leaks, flags
+## §12 Q15 MEMORY: stack/heap/off-heap, leaks, flags
+> 🇧🇩 সহজ বাংলায়: Memory কোথায় যায়, leak (মেমোরি আটকে থাকা) কীভাবে হয় আর কীভাবে ধরবা।
 
 ```
  CALL STACK (plates)        HEAP (warehouse, GC 🧹)          OFF-HEAP
@@ -530,7 +574,7 @@ const res = await fetch(url,{ signal: AbortSignal.timeout(3000) }); // 🔢 3s e
  LIFO, recursion tower      │ baseline rising = LEAK         watch RSS + external
  too tall → RangeError 💥   sawtooth up/down = healthy GC
 ```
-### §12.1 🔢 Memory numbers + flags
+### §12.1 Memory numbers + flags
 
 | Knob | Default / typical | Note |
 |---|---|---|
@@ -539,7 +583,7 @@ const res = await fetch(url,{ signal: AbortSignal.timeout(3000) }); // 🔢 3s e
 |Stack size|~984KB default thread stack (`--stack-size` KB)|Deep recursion → RangeError: Maximum call stack|
 |`process.memoryUsage()`|`rss, heapTotal, heapUsed, external, arrayBuffers`|Trend baseline, not single sample|
 |GC|Scavenge (young, frequent, short) + Mark-Compact (old, longer pauses)|`--expose-gc` manual gc() debugging only; `--trace-gc`|
-|Container OOM|RSS > cgroup limit → SIGKILL (exit 137 🔢)|Heap limit must respect cgroup, leave room off-heap+overhead|
+|Container OOM|RSS > cgroup limit → SIGKILL (exit 137 )|Heap limit must respect cgroup, leave room off-heap+overhead|
 
 ### §12.2 Leak causes + hunt
 
@@ -556,7 +600,8 @@ const res = await fetch(url,{ signal: AbortSignal.timeout(3000) }); // 🔢 3s e
 
 ---
 
-## §13 🔒 Q16 GRACEFUL SHUTDOWN
+## §13 Q16 GRACEFUL SHUTDOWN
+> 🇧🇩 সহজ বাংলায়: Server বন্ধ করার নিয়ম: নতুন অনুরোধ থামাও, চলমান শেষ করো, তারপর বের হও।
 
 ```mermaid
 sequenceDiagram
@@ -588,7 +633,8 @@ process.on('SIGINT',()=>shutdown('SIGINT'));
 
 ---
 
-## §14 🏪 Q17 CLUSTER vs REPLICAS + HTTP defaults
+## §14 Q17 CLUSTER vs REPLICAS + HTTP defaults
+> 🇧🇩 সহজ বাংলায়: একটা process-এর বদলে অনেকগুলো চালানো; state (অবস্থা) বাইরে রাখো, pool-এর হিসাব মেলাও।
 
 | | Cluster (1 machine) | Containers/replicas (cloud 🟢 default) | Worker threads |
 |---|---|---|---|
@@ -603,20 +649,21 @@ import cluster from 'node:cluster'; import os from 'node:os';
 if(cluster.isPrimary){ for(let i=0;i<os.availableParallelism();i++) cluster.fork();
   cluster.on('exit',()=>cluster.fork()); } else startServer();
 ```
-|🔢 Math/trap|Rule|
+| Math/trap|Rule|
 |---|---|
 |DB connections|replicas × pool-per-replica ≤ DB max. 10×20=200 > limit → queue/timeout. Budget pool small (e.g. 5–10/replica) + PgBouncer|
 |Rate limit/session/cache in memory|4 replicas = 4× limit / random logout → Redis|
 |Local uploads|Lost on other replica → S3/object storage|
 |Sticky sessions|Only if unavoidable; websockets + Redis adapter preferred|
-|HTTP server defaults|keepAliveTimeout 5s 🔢, headersTimeout 60s, requestTimeout 300s (Node 18+), maxHeaderSize 16KB; tune vs LB idle timeout (LB > app keep-alive or race 502s)|
+|HTTP server defaults|keepAliveTimeout 5s , headersTimeout 60s, requestTimeout 300s (Node 18+), maxHeaderSize 16KB; tune vs LB idle timeout (LB > app keep-alive or race 502s)|
 |Socket/pool client|Undici/fetch Agent connections per origin; set timeouts connect/headers/body|
 
 🔵 *"Replicas behind LB, state in Redis/DB, DB connections budgeted across replicas."*
 
 ---
 
-## §15 📈 Q18 p99 DEBUGGING — split the time
+## §15 Q18 p99 DEBUGGING: split the time
+> 🇧🇩 সহজ বাংলায়: p99 ধীর হলে সময়টা ভাগ করে দেখো কোথায় যাচ্ছে; আন্দাজে ঠিক করতে যেয়ো না।
 
 ```
 p50 median ──────●          average hides tail 🔴
@@ -642,11 +689,12 @@ setInterval(()=>logger.info({p99LoopMs:h.percentile(99)/1e6}),30_000);
 ```
 🔴 Optimise from average · add cache/cluster blindly · retry storm client×server · no timeout = tail ∞ · load-test happy path only.
 Scenario: p99 spike every minute = cron/report in same process blocks loop+pool → separate worker.
-🔵 *"Split p99 across app/DB/downstream with tracing; check loop delay, GC, locks, pools — then fix biggest slice."*
+🔵 *"Split p99 across app/DB/downstream with tracing; check loop delay, GC, locks, pools - then fix biggest slice."*
 
 ---
 
-## §16 ⚖️ DECISION TREES
+## §16 DECISION TREES
+> 🇧🇩 সহজ বাংলায়: কোন পরিস্থিতিতে কোন পথ নিবা তার সিদ্ধান্তের ছবি।
 
 ```
 SLOW? loop delay high→CPU/sync→worker/chunk · DB span high→query/index/pool ·
@@ -661,6 +709,7 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 ```
 
 ## §17 🔴 TRAP WALL
+> 🇧🇩 সহজ বাংলায়: যে ভুলগুলোতে ধরা খাওয়া নিশ্চিত, এক দেয়ালে।
 
 - 🔴 Serial `await` loop independent calls; unbounded `Promise.all(10000)` floods DB.
 - 🔴 Blocking handler: readFileSync, giant JSON.parse, sync bcrypt, ReDoS regex.
@@ -676,23 +725,25 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 - 🔴 In-memory session/rate-limit per replica; pool multiplication; local uploads.
 - 🔴 Average latency; cluster fixes single CPU request; worker-per-request.
 
-## §18 🔵 INTERVIEW LINES (verbatim bank)
+## §18 🔵 INTERVIEW LINES
+> 🇧🇩 সহজ বাংলায়: মুখে বলার তৈরি লাইন, বাংলায় মানে সহ।
 
-- 🔵 "One waiter, many tables: single JS thread, non-blocking I/O via libuv — scales connections, not CPU."
-- 🔵 "nextTick/microtasks drain between callbacks; setImmediate yields to I/O, recursive nextTick starves it."
-- 🔵 "Thread pool default 4: fs, dns.lookup, crypto, zlib — not network sockets."
-- 🔵 "5GB CSV: pipeline stream, batch 1000, backpressure, flat memory."
-- 🔵 "Buffers raw bytes off-heap; decoder for streamed text."
-- 🔵 "ESM static/async vs CJS sync; interop direction, one system, test boot."
-- 🔵 "Interface contracts merge; type does unions — consistent, not religion."
-- 🔵 "Generics preserve relationships, keyof constraints keep safety."
-- 🔵 "Discriminated union + never exhaustiveness."
-- 🔵 "Pick safe fields, then Partial." · "unknown+zod at boundary; types erased."
-- 🔵 "Operational handle, programmer crash-restart, timeouts everywhere."
-- 🔵 "Bounded caches, snapshot-diff leak proof." · "Stop-Drain-Close-Exit."
-- 🔵 "Replicas, external state, pool math." · "p99: split time first, never guess."
+- 🔵 "One waiter, many tables: single JS thread, non-blocking I/O via libuv - scales connections, not CPU." 🇧🇩 মানে: একজন waiter অনেক table সামলায় কারণ অপেক্ষার কাজ পেছনে যায়; connection বাড়ে, CPU-র শক্তি বাড়ে না।
+- 🔵 "nextTick/microtasks drain between callbacks; setImmediate yields to I/O, recursive nextTick starves it." 🇧🇩 মানে: nextTick আর microtask প্রতি callback-এর ফাঁকে শেষ হয়; বারবার nextTick দিলে I/O আটকে যায়।
+- 🔵 "Thread pool default 4: fs, dns.lookup, crypto, zlib - not network sockets." 🇧🇩 মানে: Thread pool-এ ৪ জন সাহায্যকারী file, DNS, crypto, compression-এর জন্য; network socket তাদের কাজ না।
+- 🔵 "5GB CSV: pipeline stream, batch 1000, backpressure, flat memory." 🇧🇩 মানে: বড় file টুকরো করে পড়ো, দলে দলে লেখো, গ্রহীতা ধীর হলে ধীর করো; মেমোরি সমান থাকে।
+- 🔵 "Buffers raw bytes off-heap; decoder for streamed text." 🇧🇩 মানে: Buffer কাঁচা byte রাখে heap-এর বাইরে; টুকরো লেখা জোড়া দিতে decoder লাগে।
+- 🔵 "ESM static/async vs CJS sync; interop direction, one system, test boot." 🇧🇩 মানে: ESM আগে থেকে জানা আর async, CommonJS সঙ্গে সঙ্গে; একটাই পদ্ধতি রাখো, চালু হয় কিনা পরীক্ষা করো।
+- 🔵 "Interface contracts merge; type does unions - consistent, not religion." 🇧🇩 মানে: Interface চুক্তি আর মিলিয়ে বাড়ানো যায়, type union পারে; যেকোনো একটা ধারাবাহিকভাবে মানো।
+- 🔵 "Generics preserve relationships, keyof constraints keep safety." 🇧🇩 মানে: Generic সম্পর্কটা ধরে রাখে, keyof দিয়ে সীমা বাঁধলে ভুল key ধরাই পড়ে।
+- 🔵 "Discriminated union + never exhaustiveness." 🇧🇩 মানে: আলাদা চিহ্নওয়ালা union নিলে প্রতিটা ধরন আলাদা করে সামলানো যায়, বাদ পড়লে never ধরে দেয়।
+- 🔵 "Pick safe fields, then Partial." · "unknown+zod at boundary; types erased." 🇧🇩 মানে: আগে নিরাপদ field বেছে নাও, তারপর Partial; বাইরের ডেটা unknown ধরে zod দিয়ে যাচাই করো।
+- 🔵 "Operational handle, programmer crash-restart, timeouts everywhere." 🇧🇩 মানে: আশা করা ভুল সামলাও, code-এর বাগে crash করে নতুন শুরু; সব বাইরের ডাকে timeout রাখো।
+- 🔵 "Bounded caches, snapshot-diff leak proof." · "Stop-Drain-Close-Exit." 🇧🇩 মানে: Cache-এর সীমা বাঁধো, leak প্রমাণে দুই snapshot মেলাও; বন্ধে থামাও, শেষ করো, তারপর বের হও।
+- 🔵 "Replicas, external state, pool math." · "p99: split time first, never guess." 🇧🇩 মানে: অনেক process চালাও, অবস্থা বাইরে রাখো, database pool-এর হিসাব মেলাও; p99-তে আগে সময় ভাগ করে দেখো।
 
-## §19 ⏱️ 60-SECOND RECALL + DRILLS
+## §19 60-SECOND RECALL + DRILLS
+> 🇧🇩 সহজ বাংলায়: ৬০ সেকেন্ডে পুরোটা বলা আর নিজেকে যাচাই করার drill।
 
 ```
 0s 🧑 WAITER 1 thread never waits; blocking=frozen waiter
@@ -716,7 +767,8 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 |Heap baseline rises, Map cache|Bounded LRU/TTL or Redis; snapshot diff proof|
 |Avg fine p99 5s loop-delay p99 2s|Main thread blocked; CPU profile→worker/queue|
 
-## §20 ✅ COVERAGE CHECKLIST Q#→§ (all 18 encoded)
+## §20 COVERAGE CHECKLIST Q#→§ (all 18 encoded)
+> 🇧🇩 সহজ বাংলায়: কোন প্রশ্নের উত্তর কোন section-এ আছে তার তালিকা।
 
 | Q | Topic question | § | Q | Topic question | § |
 |---|---|---|---|---|---|
@@ -729,7 +781,7 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 |Q7|Buffers/encoding traps|§8.1|Q16|Graceful shutdown SIGTERM|§13|
 |Q8|ESM vs CommonJS|§9|Q17|Cluster/containers/replicas|§14|
 |Q9|interface vs type|§10.1|Q18|p99 latency debugging|§15|
-|—|Drills/exit/interview lines|§16–19|—|Memory limits/flags|§12.1|
+|-|Drills/exit/interview lines|§16–19|-|Memory limits/flags|§12.1|
 
 - [ ] Phases in order + drain rule; predict Ex.1–5 outputs cold.
 - [ ] Pool 4 users/non-users; resize pre-start; starvation fix.
@@ -741,3 +793,7 @@ SCALE? state external? pool math done? SIGTERM drain? readiness separate? → re
 - [ ] Operational vs programmer; timeouts/retry/breaker.
 - [ ] Leak hunt + heap flags; shutdown sequence; pool math; p99 split.
 - [ ] Said every 🔵 line aloud without reading.
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/node-typescript.md) · [Glossary](../glossary-bangla.md) · Prev: [Laravel + PHP](laravel-php.md) · Next: [React + Next.js](react-nextjs.md)

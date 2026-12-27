@@ -1,5 +1,15 @@
 # 🚑 REAL-WORLD SCENARIOS — The Emergency Room · EXTREME-DENSITY VISUAL
-### 🏠 Memory Palace: **Emergency Room** · University + 10 years on ONE board · Look → triage → operate → prevent
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/real-world-scenarios.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [ai-llm](ai-llm.md) · পরেরটা / Next: [behavioral-hr](behavioral-hr.md) ➡
+
+> 🇧🇩 **এই পোস্টারটা কীভাবে পড়বা:** এটা emergency room: production-এ আগুন লাগলে আগে রক্ত বন্ধ (mitigate মানে ক্ষতি থামানো), তারপর কারণ খোঁজা। প্রথমে ONE GLANCE আর triage flowchart দেখো।
+> প্রতিটা incident card একই ছাঁচে পড়ো: লক্ষণ, প্রথম check, ক্ষতি থামানো, আসল fix, ভবিষ্যতে প্রতিরোধ। ছাঁচটা মুখস্থ হলে ২২টা গল্পই বলতে পারবা।
+> Command grid মুখস্থ না করে "কোন প্রশ্নের উত্তর কোন command দেয়" সেটা বোঝো।
+> শেষে 60-SECOND SCRIPT INDEX থেকে দিনে ৩টা করে টাইমার দিয়ে বলো; বাংলায় মানে টেবিলে আছে।
+
+**সূচি / Contents:** [👁️ 0. ONE GLANCE — THE WHOLE ER ON ONE BOARD](#0-one-glance-the-whole-er-on-one-board) · [🗺️ 1. UNIVERSAL TRIAGE FLOWCHART (large — walk ANY incident down this)](#1-universal-triage-flowchart-large-walk-any-incident-down-this) · [⌨️ 3. COMMAND CHEAT-GRID (first checks, actual commands — read-only first, prod-safe)](#3-command-cheat-grid-first-checks-actual-commands-read-only-first-prod-safe) · [🃏 4. THE 22 INCIDENT CARDS — full card each: symptom · signals · first checks⌨️ · mitigate · fix · prevent · metrics · line](#4-the-22-incident-cards-full-card-each-symptom-signals-first-checks-mitigate-fix-prevent-metrics-line) · [🔀 5. CROSS-CUTTING MEGA-TABLES (patterns interviewers probe across cards)](#5-cross-cutting-mega-tables-patterns-interviewers-probe-across-cards) · [🔢 NUMBER HOOKS](#number-hooks) · [🧱 TRAP WALL](#trap-wall) · [⚡ DRILLS (2 min aloud each, then check — full set topic Part 23)](#drills-2-min-aloud-each-then-check-full-set-topic-part-23) · [🧭 6. SYMPTOM → ORGAN DIAGNOSTIC MATRIX (first fork in every diagnosis)](#6-symptom-organ-diagnostic-matrix-first-fork-in-every-diagnosis) · [🧮 7. FORMULAS & BACK-OF-ENVELOPE MATHS (say the maths, sound senior)](#7-formulas-back-of-envelope-maths-say-the-maths-sound-senior) · [📣 8. COMMUNICATION TEMPLATES (copy, fill, send — 1 talker, updates on promised clock)](#8-communication-templates-copy-fill-send-1-talker-updates-on-promised-clock) · [🔬 9. HYPOTHESIS LOG (diagnose like a scientist, not a gambler)](#9-hypothesis-log-diagnose-like-a-scientist-not-a-gambler) · [⌨️ 10. DEEP COMMAND EXPANSION (second wave, after §3 grid)](#10-deep-command-expansion-second-wave-after-3-grid) · [🎤 11. 60-SECOND SCRIPT INDEX — all 22 (Situation→Action→Result+Prevent, fill ____, time aloud)](#11-60-second-script-index-all-22-situationactionresultprevent-fill-____-time-aloud) · [🔔 12. ALERT CATALOGUE (prevention made concrete — threshold + window + first runbook step)](#12-alert-catalogue-prevention-made-concrete-threshold-window-first-runbook-step) · [🛡️ 13. GUARDRAIL CATALOGUE (make the incident impossible, not just unlikely)](#13-guardrail-catalogue-make-the-incident-impossible-not-just-unlikely) · [⏱️ 14. INCIDENT TIMELINE TEMPLATE (fill live; interview story source later)](#14-incident-timeline-template-fill-live-interview-story-source-later) · [✅ COVERAGE CHECKLIST (tick only when sayable closed-book, timed)](#coverage-checklist-tick-only-when-sayable-closed-book-timed)
+
+### 🏠 Memory Palace: **Emergency Room** · ONE board · Look → triage → operate → prevent
 > Deep dive (968 lines, 22 incidents): [`../topics/real-world-scenarios.md`](../topics/real-world-scenarios.md) · [master map](master-map.md) · **Honesty law: every `____` = YOUR real number/fact. Never invent metric/users/launch/revenue.** "Measured with ____, ____ → ____" > fake precision, always.
 > **Legend (all visuals):** 🟣 metaphor · 🔴 trap/never · 🟢 use-when · 🟡 careful/threshold · 🔵 interview line (say verbatim) · 🔢 number hook · 🚨 severity · ⌨️ actual command/query · 📟 signal/metric
 
@@ -10,6 +20,8 @@
 
 ---
 ## 👁️ 0. ONE GLANCE — THE WHOLE ER ON ONE BOARD
+
+> 🇧🇩 সহজ বাংলায়: পুরো emergency room এক বোর্ডে: কোন লক্ষণ দেখলে কোন দিকে যাবা।
 ```
 ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
 ║ ①CONFIRM→②MITIGATE→③COMMUNICATE→④DIAGNOSE→⑤FIX→⑥VERIFY→⑦PREVENT   (order NEVER changes)   ║
@@ -51,6 +63,8 @@
 
 ---
 ## 🗺️ 1. UNIVERSAL TRIAGE FLOWCHART (large — walk ANY incident down this)
+
+> 🇧🇩 সহজ বাংলায়: Triage মানে আগে বাছাই: কতটা জরুরি, ক্ষতি থামাও, তারপর কারণ। যেকোনো incident-এ এই ছবি ধরে হাঁটো।
 ```mermaid
 flowchart TD
     A["🚨 ALERT / user report / you spot it"] --> B{"① CONFIRM 0-2m<br/>real? which endpoint/users/tenants/region?<br/>error% · p50/p95/p99 · since WHEN exactly?"}
@@ -128,6 +142,8 @@ flowchart TD
 
 ---
 ## ⌨️ 3. COMMAND CHEAT-GRID (first checks, actual commands — read-only first, prod-safe)
+
+> 🇧🇩 সহজ বাংলায়: প্রথম check-এর আসল command। আগে শুধু দেখো (read-only), production-এ হাত দিও না।
 ### 🐧 Linux / host (organ: is the box dying?)
 | Question | Command | Read it as |
 |---|---|---|
@@ -189,6 +205,8 @@ SELECT pg_cancel_backend(<pid>);   -- gentle cancel   |   pg_terminate_backend(<
 
 ---
 ## 🃏 4. THE 22 INCIDENT CARDS — full card each: symptom · signals · first checks⌨️ · mitigate · fix · prevent · metrics · line
+
+> 🇧🇩 সহজ বাংলায়: ২২টা ঘটনার কার্ড: লক্ষণ, প্রথম check, ক্ষতি থামানো, fix, প্রতিরোধ। এক ছাঁচে সব পড়ো।
 > Read a card as: 🚨see it → 📟prove it → 🩹stop bleeding → 🔍diagnose in order → 🛠️fix matched to cause → 🛡️prevent → 🔵say it (60s skeleton in topic file; numbers = your `____`).
 
 ### 🫀 ORGAN A — App/API speed (1, 13) + SQL (2)
@@ -485,6 +503,8 @@ SELECT pg_cancel_backend(<pid>);   -- gentle cancel   |   pg_terminate_backend(<
 
 ---
 ## 🔀 5. CROSS-CUTTING MEGA-TABLES (patterns interviewers probe across cards)
+
+> 🇧🇩 সহজ বাংলায়: বারবার ফিরে আসা pattern: check-then-act ফাঁদ, retry-এর নিয়ম, rollback কখন নিরাপদ।
 ### A. "Check-then-act" family — one pattern, four costumes
 | Scenario | Unsafe gap | Atomic/DB answer | Proof test |
 |---|---|---|---|
@@ -514,6 +534,8 @@ SELECT pg_cancel_backend(<pid>);   -- gentle cancel   |   pg_terminate_backend(<
 `index/paginate → cache/CDN/serve-stale → queue async → scale stateless app → read replica → pool tune (after slow-query fix) → partition/shard (last, proven need)` 🔴 Kafka/microservices/sharding as first answer = junior signal.
 
 ## 🔢 NUMBER HOOKS
+
+> 🇧🇩 সহজ বাংলায়: মনে রাখার সংখ্যা: threshold (সীমা) আর সময়ের হিসাব।
 ```
 7 moves in order · 15m clock 2+2+3+5+3 · 4 golden signals · p95≠average · SEV-1 money/data first
 1 item/N buyers/1 winner · 2× every webhook+retry assumed · disk 70/85%+growth · hit% 95→40=stampede
@@ -521,6 +543,8 @@ arrival>completion=∞ backlog · rollback severe+unknown in minutes · RPO/RTO 
 ```
 
 ## 🧱 TRAP WALL
+
+> 🇧🇩 সহজ বাংলায়: এই ভুলগুলো incident-কে আরও বড় করে।
 | 🔴 Never | 🟢 Instead |
 |---|---|
 | solution before scope/what-changed | confirm→mitigate→communicate→diagnose |
@@ -534,6 +558,8 @@ arrival>completion=∞ backlog · rollback severe+unknown in minutes · RPO/RTO 
 | speed over money/data · "we" for your work | 💰🔐 first · I=mine, we=team |
 
 ## ⚡ DRILLS (2 min aloud each, then check — full set topic Part 23)
+
+> 🇧🇩 সহজ বাংলায়: ২ মিনিট করে জোরে বলো, তারপর মিলিয়ে দেখো।
 ```
 1 p95↑ post-deploy errors normal → scope/time→rollback?→split app/DB/external, slow query/new path
 2 1 seat 2 booked, 2 protections → atomic/lock + DB constraint (+idempotency+concurrency test)
@@ -551,6 +577,8 @@ Rapid: avg vs p95? p95 · pool bigger? no · UUID IDOR? no · retry pay? idempot
 
 ---
 ## 🧭 6. SYMPTOM → ORGAN DIAGNOSTIC MATRIX (first fork in every diagnosis)
+
+> 🇧🇩 সহজ বাংলায়: লক্ষণ দেখে কোন organ (অংশ) অসুস্থ তা বাছাই: diagnosis-এর প্রথম মোড়।
 | You see | Likely organ | Confirm with | Rule out | Go card |
 |---|---|---|---|---|
 | one endpoint slow, others fine | query/N+1/payload/vendor for that route | trace split, query count | global CPU/DB saturation | 1,2,13 |
@@ -570,6 +598,8 @@ Rapid: avg vs p95? p95 · pool bigger? no · UUID IDOR? no · retry pay? idempot
 | deadline/scope/conflict pain | process, not infra | critical path, impact analysis | technical fix | 18,19,20 |
 
 ## 🧮 7. FORMULAS & BACK-OF-ENVELOPE MATHS (say the maths, sound senior)
+
+> 🇧🇩 সহজ বাংলায়: মুখে মুখে হিসাব: queue কতক্ষণে খালি হবে, error rate কত। সংখ্যা বললে senior শোনায়।
 | Quantity | Formula | Worked shape (fill yours) | Decision it drives |
 |---|---|---|---|
 | Error rate | `5xx / total requests ×100` | ____/____ = ____% vs baseline ____% | SEV, rollback trigger |
@@ -586,6 +616,8 @@ Rapid: avg vs p95? p95 · pool bigger? no · UUID IDOR? no · retry pay? idempot
 | MTTR split | detect+mitigate+fix+verify minutes | ____+____+____+____ | where process improves |
 
 ## 📣 8. COMMUNICATION TEMPLATES (copy, fill, send — 1 talker, updates on promised clock)
+
+> 🇧🇩 সহজ বাংলায়: Incident-এর সময় কাকে কী লিখবা তার তৈরি ছাঁচ। একজনই কথা বলবে, সময়মতো update দেবে।
 ```
 INITIAL (≤15m):  "🔴 [SEV-_] [feature] impact: [who/what, error%/p95]. Started ~[time].
                   Suspect [change/vendor/unknown]. Mitigating: [rollback/flag/pause].
@@ -611,6 +643,8 @@ MONEY/DATA:      support/finance/security get exact IDs list; customers via appr
 | Data/money repair | counts reconciled ____, refunds/repairs linked IDs |
 
 ## 🔬 9. HYPOTHESIS LOG (diagnose like a scientist, not a gambler)
+
+> 🇧🇩 সহজ বাংলায়: Hypothesis মানে আন্দাজ। লিখে লিখে একটা একটা করে পরীক্ষা করো, জুয়া খেলো না।
 | # | Hypothesis | Prediction if true | Test (read-only first) | Result keep/kill |
 |---|---|---|---|---|
 | H1 | deploy ____ caused it | errors start deploy minute, new stack | overlay graphs, diff | ____ |
@@ -621,6 +655,8 @@ MONEY/DATA:      support/finance/security get exact IDs list; customers via appr
 Rule: change one variable, record result, kill hypotheses publicly in timeline. Guessing in prod = 🔴.
 
 ## ⌨️ 10. DEEP COMMAND EXPANSION (second wave, after §3 grid)
+
+> 🇧🇩 সহজ বাংলায়: দ্বিতীয় ধাপের command, যখন প্রথম grid-এ কারণ মেলেনি।
 ```sql
 -- PG: index usage / unused indexes (write-cost candidates, verify over time):
 SELECT relname, indexrelname, idx_scan FROM pg_stat_user_indexes ORDER BY idx_scan ASC LIMIT 15;
@@ -650,33 +686,37 @@ FROM performance_schema.events_statements_summary_by_digest ORDER BY AVG_TIMER_W
 | load sanity staging | parallel repro script N=____ concurrency, assert invariants | race proof cards 3/5/4 |
 
 ## 🎤 11. 60-SECOND SCRIPT INDEX — all 22 (Situation→Action→Result+Prevent, fill ____, time aloud)
-| # | Say: situation → action chain → result/prevent |
-|---|---|
-| 1 | p95 ____→____ after ____ → scope/what-changed/trace-split bottleneck ____ → mitigate+fix ____ → p95 ____, alert ____ |
-| 2 | query ____s ____ rows → slow log, EXPLAIN seq scan ____ → composite index concurrent+rewrite → ____ms, slow-log review |
-| 3 | oversold ____ → pause+list orders → atomic update+CHECK → parallel ____ buyers 1 win, CI concurrency test |
-| 4 | double charge ____ → scope IDs, pause retry, trace payment → idempotency+UNIQUE+webhook dedupe, refund gateway → reconcile+tests, 0 dup ____d |
-| 5 | double-booked ____ → freeze slot, conflict list → exclusion constraint/lock+UTC → parallel 1 win, daily audit |
-| 6 | A saw B ____ → disable feature, preserve logs, scope access → central tenant+RLS, audit siblings → cross-tenant CI tests |
-| 7 | mem ____→____ OOM → rolling restart, heap first → unbounded ____ bounded TTL/LRU → flat soak, growth alert |
-| 8 | backlog ____ oldest ____ → arrival/completion math, poison DLQ → scale+split priority+fix job → cleared ____, age alert |
-| 9 | hot key expiry DB ____% → serve stale → single-flight+jitter+SWR → hit ____%, stampede checklist |
-| 10 | deploy errors ____% → rollback ____m → diagnose preserved logs ____ → canary re-deploy, auto-rollback/test |
-| 11 | DB unreachable ____% → maintenance, stop retries → failover/runbook, verify data ____ → tested restore, pooling, alerts |
-| 12 | traffic ____× → bottleneck ____ → scale+CDN/cache+rate-limit+shed → errors ____% p95 ____, load test ____× |
-| 13 | list ____ queries → query log lazy loop → eager load+paginate → queries ____ p95 ____, count test |
-| 14 | IDOR invoice ____ → test accounts, urgent scope, log audit, siblings → policy deny-default 404 → cross-user tests |
-| 15 | migration ____ → stop, counts vs backup → batched idempotent/restore ____ → expand-contract, snapshot, staging volume |
-| 16 | disk 100% ____ → safe free ____ → rotation/object storage/separate volumes → 70/85+growth alerts |
-| 17 | vendor ____ down → not our key, fallback/queue, honest msg → timeout/breaker/backoff → drain no dup, dependency map |
-| 18 | req change ____ → assess impact, options triangle → written agreement option ____ → delivered ____, weekly demo |
-| 19 | miss forecast ____ → early warning+options → cut/phase/move chosen → core ____ rest ____, range estimates |
-| 20 | disagree ____ → their constraint, evidence/spike → decision ____ documented ADR → result ____, commit/escalate rule |
-| 21 | my bug ____ impact ____ → own, rollback ____m → root+regression+alert → postmortem actions mine, habit ____ |
-| 22 | legacy pain ____ → measure, characterization tests → strangler piece-by-piece shipping → lead time/bugs ____ |
+
+> 🇧🇩 সহজ বাংলায়: ২২টা গল্পের ৬০ সেকেন্ডের ছাঁচ, পাশে বাংলায় মানে। নিজের সংখ্যা বসিয়ে বলো।
+| # | Say: situation → action chain → result/prevent | 🇧🇩 বাংলায় মানে |
+|---|---|---|
+| 1 | p95 ____→____ after ____ → scope/what-changed/trace-split bottleneck ____ → mitigate+fix ____ → p95 ____, alert ____ | p95 বেড়ে গেছে: কোথায় আটকাচ্ছে বের করে fix, alert বসানো। |
+| 2 | query ____s ____ rows → slow log, EXPLAIN seq scan ____ → composite index concurrent+rewrite → ____ms, slow-log review | Query ধীর: EXPLAIN দেখে index, তারপর ms-এ নামানো। |
+| 3 | oversold ____ → pause+list orders → atomic update+CHECK → parallel ____ buyers 1 win, CI concurrency test | বেশি বিক্রি হয়ে গেছে: atomic update দিয়ে একজনই জিতবে। |
+| 4 | double charge ____ → scope IDs, pause retry, trace payment → idempotency+UNIQUE+webhook dedupe, refund gateway → reconcile+tests, 0 dup ____d | দুইবার টাকা কেটেছে: idempotency আর dedupe, ফেরত দিয়ে মেলানো। |
+| 5 | double-booked ____ → freeze slot, conflict list → exclusion constraint/lock+UTC → parallel 1 win, daily audit | একই slot দুজন পেয়েছে: constraint/lock দিয়ে একজনই পাবে। |
+| 6 | A saw B ____ → disable feature, preserve logs, scope access → central tenant+RLS, audit siblings → cross-tenant CI tests | এক tenant অন্যের data দেখেছে: feature বন্ধ, scope ঠিক, audit। |
+| 7 | mem ____→____ OOM → rolling restart, heap first → unbounded ____ bounded TTL/LRU → flat soak, growth alert | Memory ভরে OOM: সীমা বেঁধে দেওয়া, growth alert। |
+| 8 | backlog ____ oldest ____ → arrival/completion math, poison DLQ → scale+split priority+fix job → cleared ____, age alert | Queue জমে গেছে: হিসাব করে scale, বিষাক্ত job DLQ-তে। |
+| 9 | hot key expiry DB ____% → serve stale → single-flight+jitter+SWR → hit ____%, stampede checklist | Hot key মরে DB-তে চাপ: পুরনো উত্তর দাও, single-flight lock। |
+| 10 | deploy errors ____% → rollback ____m → diagnose preserved logs ____ → canary re-deploy, auto-rollback/test | Deploy-এর পর error: rollback আগে, কারণ পরে। |
+| 11 | DB unreachable ____% → maintenance, stop retries → failover/runbook, verify data ____ → tested restore, pooling, alerts | DB পাওয়া যাচ্ছে না: retry থামাও, failover, data যাচাই। |
+| 12 | traffic ____× → bottleneck ____ → scale+CDN/cache+rate-limit+shed → errors ____% p95 ____, load test ____× | Traffic বেড়ে গেছে: bottleneck ধরে scale, cache, rate limit। |
+| 13 | list ____ queries → query log lazy loop → eager load+paginate → queries ____ p95 ____, count test | List-এ অনেক query (N+1): eager load আর pagination। |
+| 14 | IDOR invoice ____ → test accounts, urgent scope, log audit, siblings → policy deny-default 404 → cross-user tests | অন্যের invoice দেখা যাচ্ছে (IDOR): policy দিয়ে বন্ধ, test। |
+| 15 | migration ____ → stop, counts vs backup → batched idempotent/restore ____ → expand-contract, snapshot, staging volume | Migration আটকেছে: গুনে মেলাও backup-এর সাথে, expand-contract। |
+| 16 | disk 100% ____ → safe free ____ → rotation/object storage/separate volumes → 70/85+growth alerts | Disk ১০০% ভরা: নিরাপদে খালি, rotation, ৭০/৮৫% alert। |
+| 17 | vendor ____ down → not our key, fallback/queue, honest msg → timeout/breaker/backoff → drain no dup, dependency map | Vendor বন্ধ: fallback/queue, সৎ বার্তা, timeout/breaker। |
+| 18 | req change ____ → assess impact, options triangle → written agreement option ____ → delivered ____, weekly demo | Requirement বদলেছে: প্রভাব হিসাব, বিকল্প দিয়ে লিখিত সিদ্ধান্ত। |
+| 19 | miss forecast ____ → early warning+options → cut/phase/move chosen → core ____ rest ____, range estimates | Deadline মিস হবে: আগেই জানাও, বিকল্প দাও। |
+| 20 | disagree ____ → their constraint, evidence/spike → decision ____ documented ADR → result ____, commit/escalate rule | মতের অমিল: ওদের সীমা বোঝো, প্রমাণ দাও, সিদ্ধান্ত লিখে রাখো। |
+| 21 | my bug ____ impact ____ → own, rollback ____m → root+regression+alert → postmortem actions mine, habit ____ | আমার bug: নিজে স্বীকার, rollback, regression test। |
+| 22 | legacy pain ____ → measure, characterization tests → strangler piece-by-piece shipping → lead time/bugs ____ | Legacy কোডের যন্ত্রণা: মেপে, test দিয়ে, টুকরো টুকরো বদলাও। |
 
 ---
 ## 🔔 12. ALERT CATALOGUE (prevention made concrete — threshold + window + first runbook step)
+
+> 🇧🇩 সহজ বাংলায়: কোন alert কখন বাজবে আর প্রথমে কী করবা তার তালিকা।
 | Alert | 🟡 Threshold starting point | Window | First step / card |
 |---|---|---|---|
 | Endpoint p95 latency | >2× baseline or >____ms | 10m | trace split §1 |
@@ -699,6 +739,8 @@ FROM performance_schema.events_statements_summary_by_digest ORDER BY AVG_TIMER_W
 | DLQ size | >0 critical, growth any | 15m | inspect poison §8 |
 
 ## 🛡️ 13. GUARDRAIL CATALOGUE (make the incident impossible, not just unlikely)
+
+> 🇧🇩 সহজ বাংলায়: Guardrail মানে বেড়া: ঘটনাটা যাতে ঘটতেই না পারে তার ব্যবস্থা।
 | Guardrail | Stops card | Cost/trade-off to name |
 |---|---|---|
 | DB constraints UNIQUE/CHECK/exclusion/FK | 3,4,5 | migration care, error handling UX |
@@ -715,6 +757,8 @@ FROM performance_schema.events_statements_summary_by_digest ORDER BY AVG_TIMER_W
 | Runbooks + pre-approved cleanup/kill list | 11,16 | keep updated or dangerous |
 
 ## ⏱️ 14. INCIDENT TIMELINE TEMPLATE (fill live; interview story source later)
+
+> 🇧🇩 সহজ বাংলায়: ঘটনার সময় ধরে ধরে লেখার ছাঁচ; পরে এটাই interview-এর গল্প হবে।
 ```
 [date/time TZ] detected by [alert/user ____] · SEV-__ · impact [who/error%/p95]
 [time] confirmed scope ____ · what changed [deploy/config/traffic/vendor ____]
@@ -728,6 +772,8 @@ My 60s story numbers: before ____ after ____ duration ____ prevention ____
 ```
 
 ## ✅ COVERAGE CHECKLIST (tick only when sayable closed-book, timed)
+
+> 🇧🇩 সহজ বাংলায়: না দেখে, টাইমার দিয়ে বলতে পারলেই টিক দাও।
 - [ ] 7 moves + 15m clock + SEV triage + golden signals/thresholds/patterns recited
 - [ ] Command grid: top/ps/df/du/lsof, PG activity/locks/statements/EXPLAIN, MySQL processlist, redis INFO/hotkeys, docker stats/logs/df, curl timing split
 - [ ] 1 slow API split · 2 EXPLAIN/index-killers/concurrent · 13 N+1 eager/batch/query-count test
@@ -739,3 +785,7 @@ My 60s story numbers: before ____ after ____ duration ____ prevention ____
 - [ ] Cross tables A–D explained without notes; trap wall one-liners instant
 - [ ] Every `____` I will say = real defensible number or honest range+method; 5 stories recorded 60s each, listened back
 > 🏁 Exit: any card → symptom, first 3 checks (with command), mitigation, fix, prevention, verify metric, 🔵line — in 60 seconds.
+
+---
+
+⬅ [README](../README.md) · [Master map](master-map.md) · [Deep-dive topic](../topics/real-world-scenarios.md) · [Glossary](../glossary-bangla.md) · ⬅ আগেরটা / Prev: [ai-llm](ai-llm.md) · পরেরটা / Next: [behavioral-hr](behavioral-hr.md) ➡
