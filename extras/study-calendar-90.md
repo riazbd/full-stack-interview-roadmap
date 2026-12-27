@@ -27,7 +27,7 @@ If an interview comes early, switch to the final 7 days at once. Come back to yo
 
 | Part of a study day | Time | Rule |
 |---|---:|---|
-| Core cards | 15 min | Say the answer aloud, then turn the card |
+| Core cards | 15 min | Say the answer aloud, then turn the card. They are in the app, or in [Anki](anki-README.md) |
 | Recorded speaking | 15 min | Pitch, project or story. Twice a week, use 10 minutes for the [spoken gate](#the-spoken-gate) |
 | Main work | 2 h | The current week's list below |
 

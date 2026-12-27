@@ -21,6 +21,10 @@ English: [anki-cards.tsv](anki-cards.tsv) holds **415 cards** built from the Q&A
 | `interview::laravel-php` | 19 | [topics/laravel-php.md](../topics/laravel-php.md) |
 | `interview::node-typescript` | 18 | [topics/node-typescript.md](../topics/node-typescript.md) |
 
+> 🇧🇩 **আগে এটা জানুন:** এই ১১০টা core card এখন [app](../index.html)-এর ভেতরেই আছে (অনুশীলন → Core card)। তাহলে Anki লাগবে না। Anki চাইলে শুধু Anki ব্যবহার করুন, দুটো একসঙ্গে নয়।
+
+**The 110 core cards are now inside the app** (অনুশীলন → Core card). Use Anki only if you already like it. Do not run both.
+
 ## আগে এটা করো: ১১০টা core card / Do this first: keep 110 core cards
 
 > 🇧🇩 **সহজ বাংলায়:** ৪১৫টা card একসঙ্গে চালালে review-এর চাপে ডুবে যাবে। ১০০টা সবার জন্য, আর ১০টা তোমার backend-এর জন্য: Node অথবা Laravel। বাকিগুলো মুছবে না, শুধু suspend করবে।

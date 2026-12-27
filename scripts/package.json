@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Only for building app/data. The website itself needs no install.",
+  "scripts": { "build": "node build-app-data.mjs", "check": "node build-app-data.mjs --check" },
+  "devDependencies": { "mermaid": "13.0.0", "playwright-core": "1.66.1" }
+}

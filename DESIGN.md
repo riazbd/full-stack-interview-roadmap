@@ -9,7 +9,8 @@
 কারণটা এক লাইনে বলতে না পারলে সেটা বাদ।
 
 - রঙ মানেই অর্থ: লাল = ফাঁদ, সবুজ = কখন ব্যবহার করবে,
-  হলুদ = সাবধান, নীল = ইন্টারভিউতে বলার লাইন।
+  কমলা = সাবধান, নীল = ইন্টারভিউতে বলার লাইন।
+  হলুদ (yellow) মানে শুধু একটা কথা: "আপনি এখন এখানে"।
 - বাংলা লেখা ছোট হবে না: 17–18px, লাইনের ফাঁক বেশি।
   ইংরেজি term ইংরেজিতেই থাকবে, কারণ ইন্টারভিউয়ার ওই শব্দটাই বলবে।
 - পোস্টারের জায়গা বদলাবে না। কোন জিনিস কোথায় আছে,
@@ -33,8 +34,8 @@ goes.
    the intuition, the example, and the trap. Translating the term away
    would train the reader for a conversation that will never happen.
 3. **Density with hierarchy.** One poster per topic, readable in one
-   glance and findable in under five seconds. Density is the point;
-   hierarchy is what makes density usable instead of a wall.
+   glance and findable in under five seconds. Density is for posters
+   and laptop tables only. The app shows one thing at a time.
 
 What this rules out by construction: the first-order defaults (purple
 gradient hero, gradient text, glass panels, neon glow, aurora blobs,
@@ -46,6 +47,33 @@ decorative `01 / 02 / 03` numbering, mono micro-labels, an arrow on
 every link, one accented word in the headline). Avoiding a cliché by
 walking into the next cliché is still a cliché. The research behind
 this distinction is summarised in ANTI-SLOP.md, Taxonomy 9.
+
+## The app: `index.html` and `app/`
+
+Direction: a **route board**. White page, one navy band, a line of stops,
+and one yellow that means "you are here". The older posters page uses the
+same colours and fonts.
+
+| Rule | Why |
+|---|---|
+| Four places: আজ, Topic, অনুশীলন, Interview. Bottom bar on a phone, left bar from 1000px | A menu sorted by format (listen, read, posters) hides the subject the reader came for |
+| আজ shows one next step with one button. Today's three steps sit under it, the week is folded | A page of equal choices is a second task |
+| A row opens the work. The round stop beside it is the tick | Ticking by accident hid unfinished work |
+| One question per page. The `.md` file is rendered whole and cut afterwards | Headings, saved ticks and old links stay the same |
+| Order on a question page: simple Bangla, the line to say, the trap, then the details | This is what the interviewer hears first |
+| Only the say-aloud line gets a filled box. Lists are plain rows | If everything is a card, nothing stands out |
+| A question that was already read asks first and shows the answer after a tap | Remembering is the skill being trained |
+| No streaks, no overdue counts. "আজকের মতো যথেষ্ট" is a real state | The reader is already anxious |
+| No player until something plays, then one 60px bar | The page belongs to the text |
+| Interface text: আপনি, digits 0-9, no emoji, icon plus word | Emoji differ between systems, and Windows shows the flag as "BD" |
+
+Do not add: boxes around groups, cream backgrounds, gradients, shadows on
+still items, or a second yellow thing on a screen.
+
+**After you change any `.md` file**, run `npm run build` in `scripts/`
+(`npm install` once). It rebuilds the search list, the question list and the
+diagram pictures in `app/data/`. `npm run check` tells you if they are old,
+or if a link in `app/content.js` is broken.
 
 ## The two tests, applied to every element
 
@@ -64,17 +92,14 @@ Worked verdicts on elements already in `visuals/masterclass-visual.html`:
 
 | Element | Purpose sentence | Verdict |
 |---|---|---|
-| Amber accent | Highlighter pen on a printed cheat-sheet: marks progress, focus, and the current poster | Keep. One decorative hue, tied to study, not brand |
+| Yellow `--now` | "You are here": the active place and the next step | Keep. Never for text, thin lines or icons on white (1.56:1) |
 | Trap / when / careful / say colours | Each colour answers one interview question: where is the trap, when do I use it, what breaks, what do I say | Keep. Semantic only, never decoration |
-| Serif display face (Georgia) | Separates poster titles and spoken lines from dense table text at a glance | Keep, with the debt note below |
+| Anek Bangla 800 headings | One heavy face for Bangla and English titles, like a station sign | Keep |
 | Poster numbers (`01`–`12`) | The twelve posters are a fixed route; the number is a memory-palace address the reader returns to | Keep only while the route stays fixed and referenced by number. If numbers stop being cited, they become chrome and go |
-| ALL-CAPS eyebrow labels (`.eyebrow`, `.b-k`, block headings) | Block headings aid scanning inside a poster; the hero eyebrow aids nothing | Debt: keep block labels, remove or justify hero/brand eyebrows at next HTML edit |
-| One italic accented word in the hero headline (`h1 em`) | None found | Debt: a known template tell. Remove at next HTML edit |
-| Light theme warm paper background (`#faf9f6`) | Print and daylight reading; pairs with amber, not terracotta | Keep, watch: do not drift toward cream-plus-terracotta editorial styling |
-| Emoji in visual Markdown | Each emoji is a memory anchor tied to a room, row, or scene | Keep where mapped; unmapped emoji are decoration and get cut |
+| Emoji in visual Markdown | Each emoji is a memory anchor tied to a room, row, or scene | Keep where mapped in the files. The app removes them, and turns the four colour dots into labels |
 
 Debt items are recorded here instead of being silently blessed. The
-HTML file is the source of truth for current token values (next
+file `app/app.css` is the source of truth for current token values (next
 section); this file is the source of truth for what those values must
 justify.
 
@@ -99,26 +124,30 @@ values.
 
 ### Type
 
-| Role | Size | Line-height | Notes |
+| Role | Font | Phone (size/line) | Laptop |
 |---|---|---|---|
-| Poster table text (`--pz`) | 12.5px, user-adjustable, print 10.5px | 1.5 | Density exception. Never for Bangla prose |
-| UI small (nav, chips, notes) | 0.82–0.92rem | 1.45–1.55 | Labels and controls |
-| Body English | 16px | 1.6 | Reading column, max about 62–72ch |
-| Body Bangla | 17–18px | 1.7–1.8 | See Bangla rules below |
-| Bangla headings | 1.08rem and up | 1.3–1.4 | Weight carries emphasis |
-| Poster title | clamp(1.25rem, 2.6vw, 1.7rem) | 1.2 | Serif |
-| Section heading | clamp(1.7rem, 3.4vw, 2.5rem) | 1.12 | Serif |
-| Hero heading | clamp(2.3rem, 5.4vw, 4rem) | 1.06 | Serif, one per page |
+| আজ title | Anek Bangla 800 | 40/48 | 60/68 |
+| Page title | Anek Bangla 800 | 34/43 | 42/53 |
+| Section | Anek Bangla 800 | 26/35 | 30/41 |
+| Question | Noto Sans Bengali 600 | 24-26/38 | 28/43 |
+| Line to say aloud | Noto Sans Bengali 500 | 21/33 | 22/34 |
+| Reading text | Noto Sans Bengali 400 | 18/30 | 19/32 |
+| Table | Noto Sans Bengali 400 | 17/27 | 17/27 |
+| Labels | Noto Sans Bengali | 16/24 | 16/24 |
+| Bottom bar (smallest Bangla) | Noto Sans Bengali | 14/20 | not used |
+| Code | JetBrains Mono 400 | 14/22 | 16/26 |
+| Poster table text (`--pz`) | Noto Sans Bengali | 12.5px, adjustable | the same. Never for a Bangla sentence |
+
+Text column: 36rem.
 
 Hierarchy order: weight and colour first, size last. Three text colours
-maximum on any surface (`--ink`, `--ink-2`, `--ink-3`). De-emphasise
+maximum on any surface. De-emphasise
 the competing element before enlarging the important one.
 
 ### Radius, border, shadow, motion
 
-- Radius: `--radius` 10px for panels and posters, `--radius-s` 6px for
-  inputs and nav, 99px for pills and chips, 4px for code and kbd.
-  Four values, each with a job. No fifth.
+- Radius: 0 for bands, 4px for inline code, 6px for buttons, inputs and
+  boxes. Round only for stops, radio marks and the play button.
 - Border: 1px hairlines (`--line`, `--line-strong` for emphasis).
   A border plus a shadow plus a glow on the same element is soup.
 - Shadow: one token, `--shadow`, reserved for floating layers.
@@ -132,12 +161,9 @@ the competing element before enlarging the important one.
 
 ### Greys carry the page
 
-Four background steps (`--bg`, `--bg-raise`, `--bg-inset`, `--bg-hover`),
-three ink steps, two line steps. The greys are warm-neutral, matching
-paper and lamplight study rather than a blue-grey SaaS slate. If a
-screen reads clearly in greyscale, colour is free to mean something.
-If it only reads in colour, the hierarchy is broken and colour is
-hiding it.
+White, one pale blue-grey (`--sub`), navy ink in two strengths, one line
+colour. If a screen reads clearly in greyscale, colour is free to mean
+something. If it only reads in colour, the hierarchy is broken.
 
 **Grayscale-first rule.** Design and review every new surface in
 greyscale first: rank the three most important elements by size,
@@ -145,107 +171,65 @@ weight, position, and spacing alone. Add colour after, only where it
 encodes meaning. Meaning must also survive greyscale through a text
 label, position, or shape, never colour alone.
 
-### Hues: one decorative, four semantic
+### Hues: one marker, four meanings
 
-At most three hues may appear as decoration on any surface; in
-practice this repo uses one, amber. The remaining hues are semantic
-signals with fixed meanings everywhere, in HTML and Markdown alike:
-
-| Token | Meaning | Interview question it answers |
+| Token | Meaning | Question it answers |
 |---|---|---|
-| `--accent` (amber) | Study marker: progress, focus, current item, Bangla summary edge | Where am I, what is next |
+| `--now` (yellow) | The active place and the next step | Where am I |
 | `--trap` (red) | Trap, wrong answer, failure mode | Where will I be caught |
-| `--when` (green) | When to use it, correct condition | When does this apply |
-| `--careful` (amber family) | Caution, cost, trade-off | What does this cost me |
-| `--say` (blue) | The line to say aloud in the interview | What do I actually say |
+| `--when` (green) | When to use it, correct answer | When does this apply |
+| `--careful` (brown-orange) | Caution, cost, trade-off | What does this cost me |
+| `--say` (blue) | The line to say aloud, and links in text | What do I actually say |
 
-`--careful` and `--accent` share the amber family on purpose, so the
-palette holds four hue families total and only amber ever decorates.
-Poster edge colours (`--pc`) reuse these same values; a poster never
-introduces a new hue. Gradients have no job in this system: the single
-SVG gradient in the master map encodes route direction, and no
-purple or violet gradient appears anywhere. `scripts/anti-slop-lint`
-flags one if it ever does.
+Each colour comes with a word or an icon, never alone. No gradients, except
+the one that shows the route direction in the master map.
+`scripts/anti-slop-lint` flags new ones.
 
 Contrast floor: 4.5:1 for body text on its actual background, checked
-in both themes. Focus is always visible: 2px `--focus` outline,
-2px offset.
+in both themes, and 3:1 for control edges. Focus is always visible: 3px
+`--focus` outline, 2px offset, yellow on navy.
 
-## Tokens (source: visuals/masterclass-visual.html)
+## Tokens (source: app/app.css)
 
-Values below are copied from the HTML file as it stands. Where this
-file and the HTML disagree, the HTML describes reality and this file
-records the debt; fix the HTML or amend this file in the same change.
+Change them there, here, and in `visuals/masterclass-visual.html` together.
 
 ```css
-:root{
-  --font:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,
-         "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Times New Roman","Noto Serif Bengali",serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,
-         "Liberation Mono",monospace;
-  --pz:12.5px;              /* poster table size, user-adjustable */
-  --radius:10px; --radius-s:6px;
-  --side:264px; --max:1180px;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-[data-theme="dark"]{
-  --bg:#0e0f11; --bg-raise:#15171a; --bg-inset:#1b1e22; --bg-hover:#20242a;
-  --ink:#ece9e2; --ink-2:#b6b2a8; --ink-3:#8a877e;
-  --line:#262a30; --line-strong:#343a42;
-  --accent:#d9a441; --accent-ink:#171204;
-  --accent-soft:rgba(217,164,65,.12);
-  --trap:#f0766b;  --trap-bg:rgba(240,118,107,.10);
-  --when:#5fc98a;  --when-bg:rgba(95,201,138,.10);
-  --careful:#e3b341; --careful-bg:rgba(227,179,65,.10);
-  --say:#7db3e8;   --say-bg:rgba(125,179,232,.10);
-  --code-bg:#1d2126; --shadow:0 12px 32px rgba(0,0,0,.42);
-  --focus:#e8bc5a;
-}
-[data-theme="light"]{
-  --bg:#faf9f6; --bg-raise:#ffffff; --bg-inset:#f1efe9; --bg-hover:#eceae2;
-  --ink:#1c1b18; --ink-2:#4c4a44; --ink-3:#76736a;
-  --line:#e3e0d6; --line-strong:#cfcaba;
-  --accent:#94650f; --accent-ink:#fff8ea;
-  --accent-soft:rgba(154,107,20,.10);
-  --trap:#b3372c;  --trap-bg:rgba(179,55,44,.07);
-  --when:#1e7a45;  --when-bg:rgba(30,122,69,.08);
-  --careful:#8a6108; --careful-bg:rgba(138,97,8,.09);
-  --say:#205d99;   --say-bg:rgba(32,93,153,.08);
-  --code-bg:#f0eee6; --shadow:0 12px 32px rgba(60,52,30,.14);
-  --focus:#94650f;
-}
+:root{color-scheme:light;
+ --bg:#FFFFFF;--sub:#EEF1F4;--band:#17212E;--band-ink:#FFFFFF;--band-ink-2:#C3CCD6;--band-rule:#4F5E70;
+ --ink:#17212E;--ink-2:#4A5665;--rule:#D3DAE1;--ctl:#75818F;
+ --now:#FFC72C;--now-ink:#17212E;--btn:#17212E;--btn-ink:#FFFFFF;
+ --plate:#FFC72C;--plate-ink:#17212E;--plate-btn:#17212E;--plate-btn-ink:#FFFFFF;
+ --trap:#A8261C;--trap-bg:#FCEBE9;--when:#17663A;--when-bg:#E7F4EC;
+ --careful:#8A4B00;--careful-bg:#FFF0DD;--say:#1B55A6;--say-bg:#E8F0FB;--focus:#17212E;
+ --text:"Noto Sans Bengali","Symbols","Bn Fallback","Latin Fallback",system-ui,sans-serif;
+ --head:"Anek Bangla","Symbols","Bn Fallback","Latin Fallback",system-ui,sans-serif;
+ --mono:"JetBrains Mono","Noto Sans Bengali",ui-monospace,monospace;
+ --read:18px;--pad:20px;--col:36rem;--bar:64px;--safe:env(safe-area-inset-bottom,0px);--mini:0px}
+[data-theme="dark"]{color-scheme:dark;
+ --bg:#12181F;--sub:#1B232D;--band:#232E3A;--band-ink:#F1F4F7;--band-ink-2:#B4BFCA;--band-rule:#5A6979;
+ --ink:#E3E8ED;--ink-2:#A7B2BE;--rule:#303B47;--ctl:#7C8998;
+ --now:#F2BC2E;--now-ink:#17212E;--btn:#E3E8ED;--btn-ink:#12181F;
+ --plate:#12181F;--plate-ink:#E3E8ED;--plate-btn:#F2BC2E;--plate-btn-ink:#17212E;
+ --trap:#FF9A8F;--trap-bg:#35201F;--when:#7FD3A0;--when-bg:#1A2E25;
+ --careful:#F0AE6B;--careful-bg:#33271A;--say:#97C0F7;--say-bg:#1B2A40;--focus:#F2BC2E}
 ```
-
-Known mismatches between this file's rules and the HTML today:
-
-1. Bangla summary text: fixed in the final audit. `.poster .bn p`,
-   `.sec-bn`, and `.audio-cta p` now render at 17px, line-height
-   1.7-1.75, with `letter-spacing:0` on every `lang="bn"` block.
-2. Eyebrow labels still fail the purpose test (verdict table above);
-   the italic accented hero word was de-emphasised in the final audit
-   (`h1 em` now inherits style and colour).
-3. Off-scale spacing values listed under Spacing.
-4. Small controls (chips, buttons) sit under a 44px touch target.
-   Acceptable for a desktop study tool, recorded so it is a decision
-   rather than an oversight; enlarge if mobile use grows.
 
 ## Bangla typography rules
 
-- Font stack: `"Hind Siliguri", "Noto Sans Bengali"` first, so Bangla
-  and Latin share one UI voice; Georgia with `"Noto Serif Bengali"`
-  for display. No webfont download: the file must open offline, so it
-  uses locally installed faces and falls back cleanly.
+- Fonts: Noto Sans Bengali for text, Anek Bangla 800 for headings,
+  JetBrains Mono for code. All three are in `app/fonts/` (158 KB in total,
+  open licences beside them), so every device shows the same letters and it
+  works offline. Some system fonts break words such as অদ্ভুত.
 - Every Bangla block carries `lang="bn"` (screen readers, hyphenation,
   font selection). The page itself is `lang="en"`.
-- Bangla body: 17–18px, line-height 1.7–1.8. At the same nominal size
-  Bangla reads smaller than Latin because marks sit above and below
-  the line; in mixed lines, set Bangla about 1.06–1.12× the Latin size.
+- Bangla body: 18px on a phone, 19px on a laptop, line-height 1.67. Noto
+  Sans Bengali holds both alphabets at matching sizes, so mixed lines need
+  no correction.
 - Letter-spacing: 0 for Bangla, always. Tracking breaks conjuncts and
   the headline stroke. (Latin micro-labels may track; Bangla never.)
 - No faux italics for Bangla. Emphasis comes from weight or colour.
-  Serif italic is reserved for English spoken lines.
-- No thin weights, nothing under 16px for Bangla prose. Poster tables
+- No thin weights, nothing under 16px for Bangla prose (14px only in the
+  bottom bar). Poster tables
   at 12.5px hold English terms and code; a Bangla sentence never goes
   into a poster table cell.
 - Switching happens at clause and concept boundaries: English term,

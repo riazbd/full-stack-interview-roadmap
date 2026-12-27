@@ -1,6 +1,6 @@
 # Full Stack / Senior Interview Roadmap
 
-> **🌐 Live web app (সহজ):** https://riazbd.github.io/full-stack-interview-roadmap/ — শুনুন, দেখুন, পড়ুন, সব এক tap-এ। GitHub ঘাঁটা লাগবে না।
+> **🌐 Live web app (সহজ):** https://riazbd.github.io/full-stack-interview-roadmap/ — খুললেই আজকের কাজটা সামনে আসবে। এক পাতায় একটা প্রশ্ন, core card, MCQ আর audio সব ভেতরে। GitHub ঘাঁটা লাগবে না।
 
 
 **Nav:** [Glossary 🇧🇩](glossary-bangla.md) · [The plan](extras/study-calendar-90.md) · [Practice rounds](extras/practice-rounds.md) · [Interview day](extras/interview-day.md) · [SQL & Schema](sql-and-schema.md) · [System Design](system-design.md) · [Project Defence](project-defence.md) · [Question Bank](question-bank.md) · [Behavioural & HR](topics/behavioral-hr.md) · [Resources](resources.md) · [Visuals](visuals/README.md)
@@ -21,7 +21,7 @@ When the [six exit tests](extras/study-calendar-90.md#six-exit-tests) pass, you 
 ## 🇧🇩 কীভাবে খুলবে (সহজ ধাপ)
 
 1. GitHub থেকে repo টা download/clone করো: `git clone https://github.com/riazbd/full-stack-interview-roadmap`
-2. Folder খুলে `visuals/masterclass-visual.html` file টা double-click করো, browser এ খুলবে, internet লাগবে না।
+2. পুরো app নিজের computer-এ চালাতে folder-এর ভেতরে `python -m http.server 8000` লেখো, তারপর browser-এ `http://localhost:8000` খোলো। শুধু poster page চাইলে `visuals/masterclass-visual.html` double-click করো, internet লাগবে না।
 3. শুনতে চাইলে **পুরো কোর্স শুনুন** চাপ দাও (মোট ২০টা track)। চোখ বন্ধ করে শোনা যাবে।
 4. Poster দেখতে চাইলে `visuals/` folder, পড়তে চাইলে `topics/` folder, MP3 শুনতে `audio/` folder।
 5. 🇧🇩 Bangladesh module আর 🌍 Global module **সম্পূর্ণ আলাদা** — আলাদা topic, poster, audio track। একটার tactic অন্যটায় মেশাবে না। তুলনা শুধু পার্থক্য বোঝার জন্য।
@@ -196,6 +196,7 @@ Open [visuals/masterclass-visual.html](visuals/masterclass-visual.html) and pres
 | [extras/english-phrases-bangla.md](extras/english-phrases-bangla.md) | 111 interview phrases with Bangla meaning and pronunciation |
 | [extras/beyond-technical.md](extras/beyond-technical.md) | Dress, documents, offer letter, probation/bond traps, references, rejection, multiple offers |
 | [DESIGN.md](DESIGN.md) | Design system: purpose and convergence tests, constrained scales, Bangla typography |
+| [scripts/build-app-data.mjs](scripts/build-app-data.mjs) | Run after editing any `.md`: rebuilds the app's search, question list and diagrams ([how](DESIGN.md)) |
 | [scripts/anti-slop-lint](scripts/anti-slop-lint) | Runnable anti-slop linter for this repo |
 
 ### Root files

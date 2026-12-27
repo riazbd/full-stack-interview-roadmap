@@ -2,509 +2,70 @@
 <html lang="bn" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview Masterclass — শুনুন · দেখুন · পড়ুন</title>
-<meta name="description" content="বাংলায় সহজ interview প্রস্তুতি: audio শুনুন, visual poster দেখুন, topic পড়ুন। Bangladesh ও International আলাদা।">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-<style>
-:root{--bg:#f7f7f5;--card:#fff;--text:#1a1a18;--muted:#5c5c58;--border:#e3e3de;--accent:#0f6b4f;--accent-soft:#e6f2ed;--warn:#fff4e0}
-[data-theme=dark]{--bg:#141412;--card:#1e1e1b;--text:#f0efe9;--muted:#a8a79f;--border:#33332f;--accent:#4cc9a0;--accent-soft:#1d2f28;--warn:#332a18}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.7}
-a{color:var(--accent)}button{font:inherit;cursor:pointer}
-.wrap{max-width:880px;margin:0 auto;padding:16px 16px 150px}
-header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px}
-header.top .logo{color:var(--text);text-decoration:none;font-weight:700;font-size:19px;flex:1}
-.iconbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;min-width:48px;min-height:48px;font-size:20px}
-h1{font-size:28px;line-height:1.35;margin:18px 0 4px}h2{font-size:22px;margin:28px 0 10px}
-.sub{color:var(--muted);margin:0 0 16px}
-.biggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bigbtn{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 16px;text-align:left;color:var(--text);min-height:118px}
-.bigbtn .em{font-size:34px;display:block}.bigbtn .t{font-size:22px;font-weight:700;display:block;margin-top:6px}
-.bigbtn .d{color:var(--muted);font-size:15px;display:block}
-.bigbtn:active{border-color:var(--accent);background:var(--accent-soft)}
-.search{width:100%;padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;margin:14px 0 4px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:10px 0}
-.row{text-decoration:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:8px 0;color:var(--text);min-height:64px}
-.row .grow{flex:1}.row .title{font-weight:600;display:block}.row .meta{color:var(--muted);font-size:14px;display:block}
-.ic{font-size:24px}.play{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:20px}
-[data-theme=dark] .play{color:#0c1a14}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;text-decoration:none;background:var(--accent-soft);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:10px 16px;min-height:48px;font-weight:600}
-.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mini button{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 14px;min-height:48px}
-.back{background:none;border:none;color:var(--accent);font-weight:700;padding:12px 0;min-height:48px;font-size:18px}
-#player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-#player .pt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#player audio{width:100%;margin-top:6px}
-#player .ctl{flex-wrap:wrap;display:flex;gap:8px;align-items:center}
-#player .ctl button{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;min-height:44px}
-.hidden{display:none!important}
-.reader{font-size:17px;overflow-wrap:break-word}
-.reader h1{font-size:26px}.reader h2{font-size:22px;border-bottom:1px solid var(--border);padding-bottom:6px}
-.reader h3{font-size:19px}.reader table{border-collapse:collapse}
-.reader .tw{overflow-x:auto;margin:12px 0}.reader .r{text-align:right}.reader .c{text-align:center}
-.reader th,.reader td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
-.reader th{background:var(--accent-soft)}
-.reader code{background:var(--accent-soft);padding:1px 6px;border-radius:6px;font-size:15px}
-.reader pre{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;overflow-x:auto}
-.reader pre code{background:none;padding:0}
-.reader blockquote{border-left:4px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--muted)}
-.reader :not(pre)>code,.reader a{overflow-wrap:anywhere}
-.reader :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:84px}
-.reader blockquote p{margin:6px 0}
-.reader details{border:1px solid var(--border);border-radius:12px;padding:0 14px;margin:10px 0;background:var(--card)}
-.reader details[open]{padding-bottom:10px}
-.reader summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0;min-height:44px}
-.reader .diagram{background:var(--accent-soft);border-radius:12px;padding:4px 14px 10px;margin:12px 0}
-.reader ul:has(>.task){padding-left:0}.reader .task{list-style:none;margin:4px 0}
-.task label{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer}
-.task label>span{min-width:0;overflow-wrap:anywhere}
-.task input{flex:none;width:24px;height:24px;margin:3px 0 0;accent-color:var(--accent)}
-.task input:checked+span{color:var(--muted)}
-#today h2{margin-top:4px}#today progress{width:100%;height:10px;accent-color:var(--accent)}
-:where(a,button,summary,input,pre,.tw):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#player .ctl [aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
-body:has(#player:not(.hidden)) .wrap{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
-.note{background:var(--warn);border-radius:14px;padding:14px 16px;margin:14px 0}
-@media(max-width:520px){.biggrid{grid-template-columns:1fr 1fr}.bigbtn{min-height:108px;padding:18px 14px}h1{font-size:25px}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview Masterclass</title>
+<meta name="description" content="Full-stack interview-এর প্রস্তুতি, বাংলায়। প্রতিদিন একটাই পরের কাজ, এক পাতায় একটা প্রশ্ন।">
+<meta name="theme-color" content="#17212E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FPjGhDNp/d8HkHb/NseG7AEe130AY1MRyBau59jGNEs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317212E'/><path d='M7 16h18' stroke='%2375818F' stroke-width='3'/><circle cx='16' cy='16' r='6' fill='%23FFC72C'/></svg>">
+<link rel="preload" href="app/fonts/noto-sans-bengali-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/app.css">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="#home">🎓 Interview Masterclass</a>
-  <button type="button" class="iconbtn" id="themeBtn" aria-label="Dark / light">🌙</button>
-</header>
-<main class="wrap" id="app"></main>
-
-<div id="player" class="hidden">
-  <div class="pt" id="playerTitle">—</div>
-  <audio id="audioEl" controls preload="metadata"></audio>
-  <div class="ctl">
-    <button id="prevBtn">⏮ আগের</button>
-    <button id="nextBtn">পরের ⏭</button>
-    <button data-speed="0.75">0.75×</button>
-    <button data-speed="1">1×</button>
-    <button data-speed="1.25">1.25×</button>
-    <button data-speed="1.5">1.5×</button>
-  </div>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M13 21h8" /><path d="m15 5 4 4" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<a class="skip" href="#app" data-act="skip">মূল লেখায় যান</a>
+<div id="side">
+<header class="top"><a class="brand" href="#today">Interview Masterclass</a><div class="tools"><a class="ib" href="#search" data-tab="search" aria-label="খুঁজুন"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="tx">খুঁজুন</span></a><button type="button" class="ib" data-act="theme"></button></div></header>
+<nav class="tabs" aria-label="মূল মেনু"><a href="#today" data-tab="today"><i><svg class="i" aria-hidden="true"><use href="#i-house"/></svg></i><span>আজ</span></a><a href="#topics" data-tab="topics"><i><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg></i><span>Topic</span></a><a href="#practice" data-tab="practice"><i><svg class="i" aria-hidden="true"><use href="#i-pencil-line"/></svg></i><span>অনুশীলন</span></a><a href="#interview" data-tab="interview"><i><svg class="i" aria-hidden="true"><use href="#i-briefcase-business"/></svg></i><span>Interview</span></a></nav>
 </div>
-
-<script>
-"use strict";
-const REPO="https://github.com/riazbd/full-stack-interview-roadmap/blob/main/";
-const PLAN="extras/study-calendar-90.md";
-const AUDIO=[
-["intro-and-plan","শুরু ও পুরা Plan","15 মিনিট"],
-["software-engineering","Software Engineering কী, সব Foundation","42 মিনিট"],
-["sql","SQL — Join, Index, সব Question","49 মিনিট"],
-["schema-design","Schema Design + FD (Functional Dependency)","48 মিনিট"],
-["laravel-php","Laravel + PHP","31 মিনিট"],
-["node-typescript","Node.js + TypeScript","31 মিনিট"],
-["react-nextjs","React + Next.js","61 মিনিট"],
-["api-auth-security","API, Auth ও Security","59 মিনিট"],
-["system-design","System Design","59 মিনিট"],
-["dsa-oop-cs","DSA, OOP ও CS Fundamental","57 মিনিট"],
-["devops-production","CI/CD + DevOps + Production","61 মিনিট"],
-["ai-llm","AI / LLM Systems","43 মিনিট"],
-["real-world-scenarios","Real-World Production সমস্যা","52 মিনিট"],
-["behavioral-hr","Behavioral ও HR Question","40 মিনিট"],
-["any-stack","যেকোনো Stack, যেকোনো Question","41 মিনিট"],
-["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer — Personal ও Tricky","24 মিনিট"],
-["global-interview","🌍 International Interview — US, EU, Remote","34 মিনিট"],
-["forward-deployed-engineer","FDE — Forward Deployed Engineer","29 মিনিট"],
-["roles-and-domains","সব Role ও Domain","19 মিনিট"],
-["beyond-technical","Technical-এর বাইরে — Salary, Offer, Joining","26 মিনিট"]];
-const TOPICS=[
-["software-engineering","Software Engineering Foundation"],["sql","SQL"],["schema-design","Schema Design + FD"],
-["laravel-php","Laravel + PHP"],["node-typescript","Node.js + TypeScript"],["react-nextjs","React + Next.js"],
-["api-auth-security","API, Auth ও Security"],["system-design-scenarios","System Design"],
-["dsa-oop-cs","DSA, OOP ও CS"],["devops-production","CI/CD + DevOps"],
-["ai-llm","AI / LLM"],["real-world-scenarios","Real-World সমস্যা"],
-["behavioral-hr","Behavioral ও HR"],["any-stack","যেকোনো Stack"],
-["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer"],["global-interview","🌍 International Interview"],
-["forward-deployed-engineer","FDE — Forward Deployed Engineer"],["roles-and-domains","সব Role ও Domain"]];
-const POSTERS=[
-["master-map","🗺️ পুরা Map এক Page-এ"],["software-engineering","Software Engineering"],
-["sql","SQL"],["schema-design","Schema + FD"],["laravel-php","Laravel + PHP"],
-["node-typescript","Node + TypeScript"],["react-nextjs","React + Next.js"],
-["api-auth-security","API, Auth, Security"],["system-design","System Design"],
-["dsa-oop-cs","DSA, OOP, CS"],["devops-production","CI/CD + DevOps"],
-["ai-llm","AI / LLM"],["real-world-scenarios","Real-World সমস্যা"],
-["behavioral-hr","Behavioral ও HR"],["any-stack","যেকোনো Stack"],
-["bangladesh-interviewer","🇧🇩 বাংলাদেশ Interviewer"],["global-interview","🌍 International"],
-["forward-deployed-engineer","FDE"],["roles-and-domains","সব Role ও Domain"],
-["beyond-technical","Technical-এর বাইরে"],["extras","অনুশীলনের সব যন্ত্র"]];
-/* [file, title, short note, group heading (only on the first row of a group)] */
-const EXTRAS=[
-["extras/study-calendar-90.md","🗓️ একটাই Plan — ১২ সপ্তাহ, 150 ঘণ্টা","৬০, ৩০, ৭ আর ১ দিনের পথও এখানে","আগে এগুলো"],
-["extras/practice-rounds.md","⏱️ Practice Rounds — 15টা timed exercise","Bug hunt, code review, design, পাশ নম্বর সহ"],
-["extras/anki-README.md","🃏 Anki Cards — 110টা core card","মোট 415টা, বাকিগুলো ঐচ্ছিক"],
-["extras/mock-interviews.md","🎤 Mock Interview — চাপের মধ্যে অনুশীলন","৮টা mock"],
-["project-defence.md","🛡️ নিজের Project বোঝানো"],
-["extras/company-prep-template.md","🏢 Company প্রস্তুতি — 75 মিনিট","দিন -4-এর মধ্যে শেষ","Interview ঠিক হলে"],
-["extras/interview-day.md","📅 Interview-day Card","আগের রাতে 45 মিনিট, তারপর থামা"],
-["sql-and-schema.md","🗄️ SQL ও Schema Sheet","৩ দিন আগে"],
-["system-design.md","🏗️ System Design Sheet","৩ দিন আগে"],
-["extras/beyond-technical.md","💰 Salary, Offer, Probation, Joining"],
-["extras/practice/bug-hunt-1/TASK.md","🐞 Bug Hunt 1 — clinic booking (Node)","","Bug hunt ও code review"],
-["extras/practice/bug-hunt-2/TASK.md","🐞 Bug Hunt 2 — shop page ও cache (Node)"],
-["extras/practice/bug-hunt-3/TASK.md","🐞 Bug Hunt 3 — invoice ও payment (PHP)"],
-["extras/practice/review-1-laravel.md","🔎 Code Review 1 — Laravel"],
-["extras/practice/review-2-node.md","🔎 Code Review 2 — Node + TypeScript"],
-["extras/practice/review-3-nextjs.md","🔎 Code Review 3 — Next.js"],
-["extras/practice/answers.md","✅ Bug Hunt ও Review-এর উত্তর","আগে নিজে করুন, তারপর খুলুন"],
-["extras/coding-drills.md","💻 Coding Drills — 15টা Pattern","","দরকার হলে"],
-["extras/erp-schema-drill.md","🧾 ERP Schema Drill — কাগজে 30 মিনিট"],
-["extras/version-card.md","🆕 Version Card — কোনটার কোন version, নতুন কী"],
-["extras/mcq-bank.md","📝 MCQ Bank — 240টা প্রশ্ন","উত্তর লুকানো, চাপ দিলে খোলে"],
-["question-bank.md","❓ Question Bank"],
-["extras/english-phrases-bangla.md","🗣️ Interview English — 111টা বাক্য"],
-["glossary-bangla.md","📚 Glossary — সহজ বাংলায় সব শব্দ"],
-["resources.md","🔗 Free Resources"]];
-const app=document.getElementById("app");
-const audioEl=document.getElementById("audioEl");
-const $=id=>document.getElementById(id);
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-/* localStorage can be blocked. The app must still work, so every read and write goes through here. */
-const store={
-  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-};
-
-/* ---------- audio ---------- */
-let cur=-1,savedAt=0;
-let speed=Number(store.get("speed",1))||1;
-function setSpeed(v){
-  speed=v;audioEl.defaultPlaybackRate=v;audioEl.playbackRate=v;store.set("speed",v);
-  document.querySelectorAll("[data-speed]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.speed)===v)));
-}
-function playTrack(i,from=0){
-  cur=i;const a=AUDIO[i];
-  $("player").classList.remove("hidden");
-  $("playerTitle").textContent="🎧 "+a[1]+" · "+a[2];
-  audioEl.src="audio/"+a[0]+".mp3";
-  if(from>0)audioEl.addEventListener("loadedmetadata",()=>{audioEl.currentTime=from},{once:true});
-  audioEl.play().catch(()=>{});
-  saveTrack(from);
-}
-function saveTrack(t){savedAt=t;store.set("resume",{file:AUDIO[cur][0],t:Math.floor(t)})}
-function resumeInfo(){
-  const r=store.get("resume",null);if(!r)return null;
-  const i=AUDIO.findIndex(a=>a[0]===r.file);
-  return i<0?null:{i,t:Number(r.t)||0};
-}
-function clock(t){return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")}
-audioEl.addEventListener("timeupdate",()=>{if(cur>=0&&audioEl.currentTime>0&&Math.abs(audioEl.currentTime-savedAt)>5)saveTrack(audioEl.currentTime)});
-audioEl.addEventListener("ended",()=>{if(cur<AUDIO.length-1)playTrack(cur+1);else saveTrack(0)});
-$("nextBtn").onclick=()=>{if(cur<AUDIO.length-1)playTrack(cur+1)};
-$("prevBtn").onclick=()=>{if(cur>0)playTrack(cur-1)};
-document.querySelectorAll("[data-speed]").forEach(b=>b.onclick=()=>setSpeed(Number(b.dataset.speed)));
-setSpeed(speed);
-
-/* ---------- theme ---------- */
-const themeBtn=$("themeBtn");
-function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("theme",t)}catch(e){}}
-themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-try{setTheme(localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){setTheme("light")}
-
-/* ---------- small building blocks ---------- */
-const linkRow=(href,icon,title,meta="")=>`<a class="row" href="${esc(href)}">${icon?`<span class="ic" aria-hidden="true">${icon}</span>`:""}<span class="grow"><span class="title">${esc(title)}</span>${meta?`<span class="meta">${esc(meta)}</span>`:""}</span><span aria-hidden="true">›</span></a>`;
-const playRow=(i,title,meta,from=0)=>`<button type="button" class="row" data-play="${i}" data-from="${from}"><span class="play" aria-hidden="true">▶</span><span class="grow"><span class="title">${esc(title)}</span><span class="meta">${esc(meta)}</span></span></button>`;
-const chip=(href,t)=>`<a class="chip" href="${esc(href)}">${esc(t)}</a>`;
-const backBtn=()=>`<button type="button" class="back" data-back>← ফিরে যান</button>`;
-const read=p=>"#read/"+p;
-
-/* ---------- Markdown ---------- */
-/* The same rule GitHub uses for heading links, so one link works in both places. */
-function slug(raw){
-  const text=raw.replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\([^)]*\)/g,"$1").replace(/[`*]/g,"");
-  return text.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu,"").replace(/ /g,"-");
-}
-/* Turn a link written in one file into an app link. "../topics/sql.md#joins" inside extras/ opens topics/sql.md at #joins. */
-function resolve(u,base){
-  if(/^(https?:|mailto:|tel:)/i.test(u))return {href:u,out:true};
-  if(/^[a-z][a-z0-9+.-]*:/i.test(u))return {href:"#home"};
-  const url=new URL(u,"http://x/"+base);
-  const path=decodeURIComponent(url.pathname.slice(1));let frag=url.hash.slice(1);
-  try{frag=decodeURIComponent(frag)}catch(e){}
-  if(path.endsWith(".md"))return {href:read(path)+(frag?"#"+frag:"")};
-  return {href:"."+url.pathname.replace(/^\/+/,"/")+url.hash,file:true};
-}
-function inline(src,base){
-  const keep=[];const hold=h=>"\u0000"+(keep.push(h)-1)+"\u0000";
-  let s=src.replace(/`([^`]+)`/g,(m,c)=>hold("<code>"+esc(c.replace(/\\\|/g,"|"))+"</code>"));
-  s=s.replace(/\\([\\`*_{}[\]()#+\-.!|<>~])/g,(m,c)=>hold(esc(c)));
-  s=esc(s).replace(/&lt;br\s*\/?&gt;/gi,"<br>").replace(/&lt;(\/?b)&gt;/gi,"<$1>");
-  s=s.replace(/\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)/g,(m,t,u)=>{
-    const r=resolve(u.replace(/&amp;/g,"&"),base);
-    return hold(`<a href="${esc(r.href)}"${r.out||r.file?' target="_blank" rel="noopener"':""}>`)+t+hold("</a>")});
-  s=s.replace(/(^|[\s(])(https?:\/\/[^\s<\u0000]*[^\s<\u0000.,;:)])/g,(m,a,u)=>a+hold(`<a href="${u}" target="_blank" rel="noopener">${u}</a>`));
-  s=s.replace(/\*\*(?=\S)(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*(?=[^\s*])([^*]*[^\s*])\*(?!\*)/g,"$1<em>$2</em>");
-  while(/\u0000\d+\u0000/.test(s))s=s.replace(/\u0000(\d+)\u0000/g,(m,n)=>keep[n]);
-  return s;
-}
-const RE={
-  fence:/^\s*```\s*(\S*)/,head:/^(#{1,6})\s+(.*?)\s*#*\s*$/,hr:/^\s*(-{3,}|\*{3,})\s*$/,quote:/^\s*>/,
-  item:/^(\s*)([-*+]|\d+[.)])(\s+)(.*)$/,open:/^\s*<details>/,close:/^\s*<\/details>/,
-  row:/^\s*\|.*\|\s*$/,rule:/^\s*\|[\s:|-]+\|\s*$/
-};
-const indent=l=>l.length-l.trimStart().length;
-const startsBlock=l=>RE.fence.test(l)||RE.head.test(l)||RE.hr.test(l)||RE.quote.test(l)||RE.item.test(l)||RE.open.test(l)||RE.close.test(l)||RE.row.test(l);
-function mdToHtml(md,path){
-  const ctx={path,slugs:new Map(),tasks:new Map(),done:store.get("ticks",{})[path]||{}};
-  return blocks(md.replace(/[\u0000\u0001]/g,"").replace(/\r\n?/g,"\n").split("\n"),ctx);
-}
-function blocks(L,ctx){
-  let h="",i=0;const t=s=>inline(s,ctx.path);
-  while(i<L.length){
-    const ln=L[i];let m;
-    if(!ln.trim()){i++;continue}
-    if(m=ln.match(RE.fence)){
-      let code="";i++;while(i<L.length&&!/^\s*```\s*$/.test(L[i]))code+=L[i++]+"\n";i++;
-      const pre=`<pre><code>${esc(code)}</code></pre>`;
-      h+=m[1]==="mermaid"?`<div class="diagram"><p>📊 এটা একটা ছবি (diagram)। <a href="${esc(REPO+encodeURI(ctx.path))}" target="_blank" rel="noopener">GitHub-এ ছবি হিসেবে দেখুন</a></p><details><summary>ছবির লেখাটা দেখুন</summary>${pre}</details></div>`:pre;
-      continue}
-    if(RE.open.test(ln)){
-      const sum=(ln.match(/<summary>(.*?)<\/summary>/)||[,"Answer / উত্তর"])[1];
-      const body=[];let depth=1,code=false;i++;
-      for(;i<L.length;i++){
-        if(RE.fence.test(L[i]))code=!code;
-        if(!code){if(RE.open.test(L[i]))depth++;if(RE.close.test(L[i])&&--depth===0){i++;break}}
-        body.push(L[i])}
-      h+=`<details><summary>${t(sum)}</summary>${blocks(body,ctx)}</details>`;continue}
-    if(RE.row.test(ln)&&RE.rule.test(L[i+1]||"")){
-      const cells=r=>r.trim().replace(/^\||\|$/g,"").replace(/\\\|/g,"\u0001").split("|").map(c=>c.replace(/\u0001/g,"\\|").trim());
-      const align=cells(L[i+1]).map(c=>c.endsWith(":")?(c.startsWith(":")?' class="c"':' class="r"'):"");
-      const row=(r,tag)=>"<tr>"+cells(r).map((c,k)=>`<${tag}${tag==="th"?' scope="col"':""}${align[k]||""}>${t(c)}</${tag}>`).join("")+"</tr>";
-      h+=`<div class="tw"><table><thead>${row(ln,"th")}</thead><tbody>`;i+=2;
-      while(i<L.length&&RE.row.test(L[i]))h+=row(L[i++],"td");
-      h+="</tbody></table></div>";continue}
-    if(m=ln.match(RE.head)){
-      const n=m[1].length,base=slug(m[2]),seen=ctx.slugs.get(base)||0;ctx.slugs.set(base,seen+1);
-      h+=`<h${n} id="h-${esc(seen?base+"-"+seen:base)}">${t(m[2])}</h${n}>`;i++;continue}
-    if(RE.hr.test(ln)){h+="<hr>";i++;continue}
-    if(RE.quote.test(ln)){
-      const q=[];while(i<L.length&&RE.quote.test(L[i]))q.push(L[i++].replace(/^\s*>\s?/,""));
-      h+="<blockquote>"+blocks(q,ctx)+"</blockquote>";continue}
-    if(RE.item.test(ln)){const r=list(L,i,ctx);h+=r.h;i=r.i;continue}
-    const p=[ln.trimStart()];i++;
-    while(i<L.length&&L[i].trim()&&!startsBlock(L[i]))p.push(L[i++].trimStart());
-    h+="<p>"+t(p.map((x,k)=>x.trimEnd()+(k===p.length-1?"":/ {2}$|\\$/.test(x)||/^\*\*[^*]+:\*\*/.test(p[k+1])?"<br>":" ")).join("").replace(/\\<br>/g,"<br>"))+"</p>";
-  }
-  return h;
-}
-function list(L,i,ctx){
-  const first=L[i].match(RE.item),base=first[1].length,ordered=/\d/.test(first[2]);
-  const num=parseInt(first[2],10);
-  let h=ordered?`<ol${num>1?` start="${num}"`:""}>`:"<ul>";
-  while(i<L.length){
-    const m=L[i].match(RE.item);
-    if(!m||m[1].length>base+1||m[1].length<base||/\d/.test(m[2])!==ordered||RE.hr.test(L[i]))break;
-    const off=m[1].length+m[2].length+Math.min(m[3].length,4),body=[m[4]];i++;
-    while(i<L.length){
-      const l=L[i];
-      if(!l.trim()){
-        let j=i;while(j<L.length&&!L[j].trim())j++;
-        if(j<L.length&&indent(L[j])>base+1){body.push("");i++;continue}
-        break}
-      if(indent(l)>base+1){body.push(l.slice(Math.min(indent(l),off)));i++;continue}
-      if(startsBlock(l))break;
-      body.push(l.trimStart());i++}
-    h+=item(body,ctx);
-    let j=i;while(j<L.length&&!L[j].trim())j++;
-    const nx=j<L.length&&L[j].match(RE.item);
-    if(j>i&&nx&&nx[1].length>=base&&nx[1].length<=base+1&&/\d/.test(nx[2])===ordered)i=j;
-  }
-  return {h:h+(ordered?"</ol>":"</ul>"),i};
-}
-function item(body,ctx){
-  const task=body[0].match(/^\[([ xX])\]\s+(.*)$/);
-  if(task)body[0]=task[2];
-  let inner=blocks(body,ctx),lead="";
-  const p=inner.match(/^<p>([\s\S]*?)<\/p>/);
-  if(p){lead=p[1];inner=inner.slice(p[0].length)}
-  if(!task)return "<li>"+lead+inner+"</li>";
-  /* A tick is saved under the words of its own line, so adding a line above does not move it. */
-  const text=body[0].replace(/\s+/g," ").trim(),n=ctx.tasks.get(text)||0;ctx.tasks.set(text,n+1);
-  const key=n?text+"#"+n:text,on=key in ctx.done?ctx.done[key]:task[1]!==" ";
-  return `<li class="task"><label><input type="checkbox" data-file="${esc(ctx.path)}" data-key="${esc(key)}"${on?" checked":""}><span>${lead}</span></label>${inner}</li>`;
-}
-document.addEventListener("change",e=>{
-  const b=e.target;if(!b.dataset||!b.dataset.key)return;
-  const all=store.get("ticks",{});(all[b.dataset.file]=all[b.dataset.file]||{})[b.dataset.key]=b.checked;store.set("ticks",all);
-  if(b.closest("#today"))weekProgress();
-});
-
-/* ---------- pages ---------- */
-function home(){
-  const r=resumeInfo();
-  app.innerHTML=`
-  <h1>Interview-এর সব প্রস্তুতি<br>এক জায়গায়</h1>
-  <p class="sub">বাংলায় সহজ করে। একটাই plan, তারপর থামা।</p>
-  <section class="card" id="today" aria-labelledby="todayTitle"><h2 id="todayTitle">📌 এই সপ্তাহের কাজ</h2><p class="sub">লোড হচ্ছে…</p></section>
-  <h2>Interview কত দিন পরে?</h2>
-  <div class="biggrid">
-    <a class="bigbtn" href="${read(PLAN)}#how-much-time-do-you-have"><span class="t">তারিখ নেই, বা ৩০ দিনের বেশি</span><span class="d">১২ সপ্তাহের plan, আর ৬০ বা ৩০ দিনের ছোট পথ</span></a>
-    <a class="bigbtn" href="${read(PLAN)}#the-final-7-days"><span class="t">৭ দিন</span><span class="d">নতুন topic বন্ধ। দিন ধরে ধরে কাজ</span></a>
-    <a class="bigbtn" href="#three"><span class="t">৩ দিন</span><span class="d">SQL sheet, design sheet, company 75 মিনিট</span></a>
-    <a class="bigbtn" href="${read("extras/interview-day.md")}"><span class="t">১ দিন</span><span class="d">শুধু এই card, 45 মিনিট, তারপর থামা</span></a>
-  </div>
-  <h2>খুঁজুন</h2>
-  <input class="search" id="q" type="search" aria-label="খুঁজুন" placeholder="🔍 যেমন: SQL, salary, FDE, bug">
-  <div id="results" aria-live="polite" style="margin-bottom:12px"></div>
-  <div class="biggrid">
-    <a class="bigbtn" href="#listen"><span class="em" aria-hidden="true">🎧</span><span class="t">শুনুন</span><span class="d">${AUDIO.length}টা audio · bus-এ বা হাঁটতে হাঁটতে</span></a>
-    <a class="bigbtn" href="#posters"><span class="em" aria-hidden="true">🖼️</span><span class="t">দেখুন</span><span class="d">Visual poster · এক নজরে সব</span></a>
-    <a class="bigbtn" href="#topics"><span class="em" aria-hidden="true">📖</span><span class="t">পড়ুন</span><span class="d">${TOPICS.length}টা topic · বাংলা + English line</span></a>
-    <a class="bigbtn" href="#extras"><span class="em" aria-hidden="true">🧰</span><span class="t">অনুশীলন</span><span class="d">Timed round · Bug hunt · Anki · Mock</span></a>
-  </div>
-  <h2>${r?"যেখানে থেমেছিলেন":"প্রথমে এইটা শুনুন"}</h2>
-  ${r?playRow(r.i,AUDIO[r.i][1],(r.t?clock(r.t)+" থেকে চলবে · মোট ":"")+AUDIO[r.i][2],r.t):playRow(0,AUDIO[0][1],AUDIO[0][2]+" · তারপর SQL থেকে এগোন")}
-  <h2>সরাসরি যান</h2>
-  <div class="chips">${chip("#bd","🇧🇩 বাংলাদেশ Interview")}${chip("#global","🌍 International Interview")}${chip("#fde","FDE")}${chip("#fd","FD — Functional Dependency")}${chip("#devops","CI/CD + DevOps")}</div>
-  <div class="note">🇧🇩 বাংলাদেশ আর 🌍 International <b>সম্পূর্ণ আলাদা</b> রাখা হয়েছে — process, salary, culture সব আলাদা। একটার কৌশল অন্যটায় মেশাবেন না।</div>`;
-  const q=$("q"),res=$("results");
-  q.oninput=()=>{
-    const v=q.value.trim().toLowerCase();if(!v){res.innerHTML="";return}
-    const hit=(...s)=>s.join(" ").toLowerCase().includes(v);let h="";
-    EXTRAS.forEach(e=>{if(hit(e[0],e[1],e[2]||""))h+=linkRow(read(e[0]),"🧰",e[1])});
-    AUDIO.forEach((a,i)=>{if(hit(a[0],a[1]))h+=playRow(i,a[1],"Audio · "+a[2])});
-    TOPICS.forEach(t=>{if(hit(t[0],t[1]))h+=linkRow(read("topics/"+t[0]+".md"),"📖",t[1],"পড়ুন")});
-    POSTERS.forEach(p=>{if(hit(p[0],p[1]))h+=linkRow(read("visuals/"+p[0]+".md"),"🖼️",p[1],"Poster দেখুন")});
-    res.innerHTML=h||`<p class="sub">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>`;
-  };
-  today();
-}
-/* The weeks come from the plan file itself, so the card and the plan cannot disagree. */
-let planMd=null;
-async function planWeeks(){
-  if(planMd===null){const r=await fetch(PLAN);if(!r.ok)throw new Error(r.status);planMd=await r.text()}
-  const d=document.createElement("div");d.innerHTML=mdToHtml(planMd,PLAN);
-  return [...d.querySelectorAll('h3[id^="h-week-"]')].map(h=>{
-    let u=h.nextElementSibling;while(u&&u.tagName!=="UL"&&!/^H[1-3]$/.test(u.tagName))u=u.nextElementSibling;
-    return {title:h.textContent,id:h.id.slice(2),ul:u&&u.tagName==="UL"?u:document.createElement("ul")}});
-}
-async function today(){
-  const box=$("today");let weeks;
-  try{weeks=await planWeeks();if(!weeks.length)throw new Error("no weeks")}
-  catch(e){if(box.isConnected)box.innerHTML=`<h2 id="todayTitle">📌 এই সপ্তাহের কাজ</h2><p><a href="${read(PLAN)}">Plan খুলুন</a></p>`;return}
-  if(!box.isConnected)return;
-  const left=weeks.findIndex(w=>w.ul.querySelector("input:not([checked])"));
-  const saved=store.get("week",null);
-  const n=Number.isInteger(saved)?Math.min(Math.max(saved,0),weeks.length):left<0?weeks.length:left;
-  const nav=`<div class="mini">${n>0?`<button type="button" data-week="${n-1}">← আগের সপ্তাহ</button>`:""}${n<weeks.length?`<button type="button" data-week="${n+1}">${n===weeks.length-1?"শেষ পরীক্ষা →":"পরের সপ্তাহ →"}</button>`:""}</div>`;
-  if(n===weeks.length){
-    box.innerHTML=`<h2 id="todayTitle" tabindex="-1">✅ ১২ সপ্তাহ শেষ</h2><p>এখন ছয়টা পরীক্ষা। সব পাশ হলে নতুন পড়া বন্ধ।</p>${linkRow(read(PLAN)+"#six-exit-tests","🎯","ছয়টা exit test")}${linkRow(read(PLAN)+"#ready-now-stop","🛑","Ready, now stop")}${nav}`;return}
-  const w=weeks[n];
-  box.innerHTML=`<h2 id="todayTitle" tabindex="-1">📌 ${esc(w.title)}</h2><p class="sub" id="weekCount"></p><progress id="weekBar" aria-labelledby="todayTitle"></progress><div class="reader"></div>
-  <p class="sub">পড়ার দিনে: card 15 মিনিট, মুখে বলা 15 মিনিট, তারপর উপরের কাজ 2 ঘণ্টা। <a href="${read(PLAN)}#${esc(w.id)}">পুরো plan</a></p>${nav}`;
-  box.querySelector(".reader").append(w.ul);
-  weekProgress();
-}
-function weekProgress(){
-  const c=[...document.querySelectorAll("#today .task input")],d=c.filter(x=>x.checked).length;
-  $("weekBar").max=c.length||1;$("weekBar").value=d;
-  $("weekCount").textContent=d===c.length?`সব ${c.length}টা কাজ শেষ। পরের সপ্তাহে যান।`:`${c.length}টার মধ্যে ${d}টা শেষ`;
-}
-function listen(){
-  const r=resumeInfo();
-  app.innerHTML=backBtn()+`<h1>🎧 শুনুন</h1><p class="sub">${AUDIO.length}টা track, মোট প্রায় 14 ঘণ্টা। একটা শেষ হলে পরেরটা নিজে চলবে।</p>`+
-  (r&&r.t?playRow(r.i,"যেখানে থেমেছিলেন: "+AUDIO[r.i][1],clock(r.t)+" থেকে",r.t):"")+
-  AUDIO.map((a,i)=>playRow(i,(i+1)+". "+a[1],a[2])).join("");
-}
-function listPage(title,sub,items,icon,prefix,before=""){
-  app.innerHTML=backBtn()+`<h1>${title}</h1><p class="sub">${sub}</p>`+before+items.map(it=>linkRow(read(prefix+it[0]+".md"),icon,it[1])).join("");
-}
-function extras(){
-  let h=backBtn()+`<h1>🧰 অনুশীলন</h1><p class="sub">আগে plan, তারপর timed round। বাকিগুলো দরকার হলে।</p>`,g="";
-  EXTRAS.forEach(e=>{if(e[3]&&e[3]!==g){g=e[3];h+=`<h2>${esc(g)}</h2>`}h+=linkRow(read(e[0]),"",e[1],e[2]||"")});
-  app.innerHTML=h+`<a class="row" href="extras/anki-cards.tsv" download><span class="grow"><span class="title">⬇️ Anki cards file নামান (.tsv)</span><span class="meta">415টা card, এর মধ্যে 110টা core · Anki app-এ import করুন</span></span></a>`;
-}
-function three(){
-  app.innerHTML=backBtn()+`<h1>৩ দিন বাকি</h1><p class="sub">নতুন topic নয়। এই কয়টা, তারপর আগের দিন শুধু interview-day card।</p>`+
-  linkRow(read("sql-and-schema.md"),"🗄️","SQL ও schema sheet")+linkRow(read("system-design.md"),"🏗️","System design sheet")+
-  linkRow(read("extras/company-prep-template.md"),"🏢","Company প্রস্তুতি","75 মিনিট · plan মেনে চললে দিন -4-এর মধ্যে")+
-  linkRow(read(PLAN)+"#the-final-7-days","🗓️","শেষ ৭ দিনের তালিকা","দিন -3, -2, -1")+linkRow(read("extras/interview-day.md"),"📅","Interview-day card","আগের রাতে 45 মিনিট, তারপর থামা");
-}
-function quick(title,sub,track,topic){
-  const i=AUDIO.findIndex(a=>a[0]===track);
-  app.innerHTML=backBtn()+`<h1>${title}</h1><p class="sub">${sub}</p>`+
-  playRow(i,"🎧 শুনুন",AUDIO[i][1]+" · "+AUDIO[i][2])+
-  linkRow(read("visuals/"+topic+".md"),"🖼️","Poster দেখুন","এক নজরে সব")+
-  linkRow(read("topics/"+topic+".md"),"📖","বিস্তারিত পড়ুন","বাংলা ব্যাখ্যা + English interview line");
-}
-
-/* ---------- reader and routing ---------- */
-let shown=null,visit=0; /* shown = the file now on screen; visit stops a slow file from replacing a newer page */
-/* Only Markdown files from this site. A link such as #read/https://other.site/x.md must not load. */
-function ownFile(path){
-  try{const root=new URL(".",location.href.split("#")[0]),u=new URL(path,root);
-    return u.origin===root.origin&&u.pathname.startsWith(root.pathname)&&u.pathname.endsWith(".md")&&!u.search}catch(e){return false}
-}
-async function reader(path,frag){
-  const mine=++visit;
-  if(shown!==path){
-    shown=null;app.innerHTML=backBtn()+`<p class="sub">লোড হচ্ছে…</p>`;
-    let md;
-    try{if(!ownFile(path))throw new Error("not our file");const r=await fetch(path);if(!r.ok)throw new Error(r.status);md=await r.text()}
-    catch(e){if(mine===visit)app.innerHTML=backBtn()+`<div class="note">এই file টা লোড করা যায়নি। Internet দেখে আবার চেষ্টা করুন, অথবা <a href="${esc(REPO+encodeURI(path))}" target="_blank" rel="noopener">GitHub-এ খুলুন</a>।</div>`;return}
-    if(mine!==visit)return;
-    app.innerHTML=backBtn()+`<div class="reader">${mdToHtml(md,path)}</div>`+backBtn();shown=path;
-    app.querySelectorAll(".reader pre,.reader .tw").forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute("role","region");e.setAttribute("aria-label",e.tagName==="PRE"?"Code":"Table")}});
-  }
-  const h=app.querySelector("h1");document.title=(h?h.textContent+" · ":"")+"Interview Masterclass";
-  return frag?jump(frag):null;
-}
-function jump(frag){
-  const el=document.getElementById("h-"+frag);if(!el)return null;
-  for(let d=el.closest("details");d;d=d.parentElement.closest("details"))d.open=true;
-  return el;
-}
-const PAGES={
-  "#listen":listen,"#extras":extras,"#three":three,
-  "#posters":()=>listPage("🖼️ দেখুন","এক নজরে পুরা topic। 60 second তাকিয়ে মনে রাখুন।",POSTERS,"🖼️","visuals/",`<a class="row" href="visuals/masterclass-visual.html"><span class="ic" aria-hidden="true">✨</span><span class="grow"><span class="title">Masterclass visual page</span><span class="meta">সব poster ছবি হিসেবে, এক page-এ</span></span><span aria-hidden="true">›</span></a>`),
-  "#topics":()=>listPage("📖 পড়ুন",TOPICS.length+"টা topic। কোন অংশ পড়বেন সেটা plan-এ লেখা আছে, সব পড়তে হবে না।",TOPICS,"📖","topics/"),
-  "#bd":()=>quick("🇧🇩 বাংলাদেশ Interview","Personal, tricky, nervous-making question — job change, dropout, পাঁচ বছরে এত কাজ, salary trap। International থেকে আলাদা।","bangladesh-interviewer","bangladesh-interviewer"),
-  "#global":()=>quick("🌍 International Interview","US, EU, remote, FAANG loop, visa, USD salary। বাংলাদেশ থেকে আলাদা।","global-interview","global-interview"),
-  "#fde":()=>quick("FDE — Forward Deployed Engineer","Customer-এর ভিতরে বসে সমস্যা বুঝে solution বানানো role।","forward-deployed-engineer","forward-deployed-engineer"),
-  "#fd":()=>quick("FD — Functional Dependency","Armstrong axioms, closure, candidate key, 1NF থেকে BCNF — schema poster-এর FD অংশে।","schema-design","schema-design"),
-  "#devops":()=>quick("CI/CD + DevOps","Pipeline, Docker, Kubernetes, Terraform, monitoring, rollback।","devops-production","devops-production")
-};
-/* Each history entry gets a number, so Back returns to the same place on the page. */
-if("scrollRestoration" in history)history.scrollRestoration="manual";
-let entry=0,top_=0,busy=false;
-const spots={};
-addEventListener("scroll",()=>{if(!busy)spots[entry]=scrollY},{passive:true});
-async function route(first){
-  busy=true;
-  const st=history.state,old=st&&st.n;
-  entry=old||++top_;if(!old)history.replaceState({n:entry},"");
-  if(entry>top_)top_=entry;
-  const spot=old?spots[entry]:undefined;
-  const hash=location.hash||"#home";let target=null;const mine=visit+1;
-  if(hash.startsWith("#read/")){
-    let rest=hash.slice(6);try{rest=decodeURIComponent(rest)}catch(e){}
-    const k=rest.indexOf("#");
-    target=await reader(k<0?rest:rest.slice(0,k),k<0?"":rest.slice(k+1));
-  }else{
-    visit++;shown=null;(Object.hasOwn(PAGES,hash)?PAGES[hash]:home)();
-    const h=app.querySelector("h1");document.title=hash==="#home"||!h?"Interview Masterclass — শুনুন · দেখুন · পড়ুন":h.textContent+" · Interview Masterclass";
-  }
-  if(visit!==mine)return;
-  if(spot!==undefined)scrollTo(0,spot);
-  else if(target)target.scrollIntoView();
-  else scrollTo(0,0);
-  if(first!==true){const f=target||app.querySelector("h1");if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
-  requestAnimationFrame(()=>{busy=false;spots[entry]=scrollY});
-}
-document.addEventListener("click",e=>{
-  const p=e.target.closest("[data-play]");if(p)return playTrack(Number(p.dataset.play),Number(p.dataset.from));
-  const w=e.target.closest("[data-week]");if(w){store.set("week",Number(w.dataset.week));return today().then(()=>$("todayTitle").focus({preventScroll:true}))}
-  if(e.target.closest("[data-back]")){if(entry>1&&history.length>1)history.back();else location.hash="#home";return}
-  /* Same link clicked twice: the address does not change, so scroll by hand. */
-  const a=e.target.closest('a[href^="#read/"]');
-  if(a&&a.hash===location.hash){const k=a.getAttribute("href").indexOf("#",1);if(k>0){e.preventDefault();const t=jump(a.getAttribute("href").slice(k+1));if(t)t.scrollIntoView()}}
-});
-addEventListener("hashchange",route);route(true);
-</script>
+<aside id="toc"></aside>
+<main id="app"><p class="lead">খুলছে…</p><noscript>এই app চালাতে JavaScript লাগে।</noscript></main>
+<section id="mini" aria-label="Audio">
+<button type="button" class="pp" data-act="toggle" aria-label="চালান"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button type="button" class="mt" data-act="sheet" aria-haspopup="dialog"><span id="mTitle"></span><span class="mm" id="mTime"></span></button>
+<button type="button" class="ib" data-act="back15" aria-label="15 সেকেন্ড পেছনে"><svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></button>
+<button type="button" class="ib" data-act="closeplayer" aria-label="Audio বন্ধ করুন"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+<i id="mBar"></i>
+</section>
+<dialog id="sheet" aria-labelledby="sTitle"><div class="in">
+<div class="dh"><h2 id="sTitle"></h2><button type="button" class="ib" data-act="closesheet" aria-label="বন্ধ করুন"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<input type="range" id="sSeek" min="0" max="100" value="0" aria-label="কোথায় চলছে"><div class="se"><span id="sNow">0:00</span><span id="sEnd">0:00</span></div>
+<div class="ctl"><button type="button" data-act="back15">15 সেকেন্ড পেছনে</button><button type="button" class="pp" data-act="toggle" aria-label="চালান"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button><button type="button" data-act="fwd15">15 সেকেন্ড সামনে</button></div>
+<div class="ctl"><button type="button" data-act="prevtrack">আগেরটা</button><button type="button" data-act="nexttrack">পরেরটা</button></div>
+<div class="seg" role="group" aria-label="গতি"><button type="button" data-speed="0.75">0.75×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1.25×</button><button type="button" data-speed="1.5">1.5×</button></div>
+</div></dialog>
+<dialog id="zoom" aria-label="ছবি"><div class="zb"><button type="button" class="ib" id="zoomOut" aria-label="ছোট করুন"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><button type="button" class="ib" id="zoomIn" aria-label="বড় করুন"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button type="button" class="ib" data-act="closezoom" aria-label="বন্ধ করুন"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="zoomBox" tabindex="0"></div></dialog>
+<audio id="audioEl" preload="none"></audio>
+<script src="app/md.js"></script>
+<script src="app/content.js"></script>
+<script src="app/app.js"></script>
 </body>
 </html>
