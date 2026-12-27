@@ -1,6 +1,27 @@
-# Full Stack / Senior Interview Roadmap
+# Full Stack / Senior Interview Roadmap — Complete Masterclass
 
-A complete, free-resource roadmap to become ready for **Full Stack Developer**, **Senior Full Stack Developer**, and **Senior Software Engineer** interviews — built from sourced research (December 2026), tailored to one candidate profile, but usable by any experienced full-stack developer who is rusty on fundamentals.
+A **complete masterclass solution** to become ready for **Full Stack Developer**, **Senior Full Stack Developer**, and **Senior Software Engineer** interviews — built from sourced research (December 2026), tailored to one candidate profile, but usable by any experienced full-stack developer who is rusty on fundamentals.
+
+This is not just a map of what to study. Every topic file in [`topics/`](topics/) is a self-contained masterclass that teaches from zero to senior: each concept answered as **What (ki), Why (keno), How (kivabe), When / When NOT (kokhon)**, with a **real-world scenario**, a one-line **interview answer** you can say aloud, the common **trap**, plus drills with answers and an exit checklist. Nothing skipped.
+
+## Topic masterclasses (start here, in this order)
+
+| # | Masterclass | What it makes you able to do |
+|---|---|---|
+| 1 | [SQL](topics/sql.md) | Write any join/window/report query, read EXPLAIN, fix slow queries, handle transactions/races |
+| 2 | [Schema Design](topics/schema-design.md) | Design ERP/SaaS schemas live: RBAC, inventory, accounting, payroll, multi-tenancy/RLS |
+| 3 | [Laravel + PHP](topics/laravel-php.md) | Explain lifecycle/container/Eloquent/N+1/queues and defend production choices |
+| 4 | [Node.js + TypeScript](topics/node-typescript.md) | Event loop, streams, worker threads, TS types — predict output, debug p99/memory |
+| 5 | [React + Next.js](topics/react-nextjs.md) | JS core, hooks, state, RSC/SSR/ISR, Web Vitals, browser internals |
+| 6 | [API, Auth & Security](topics/api-auth-security.md) | REST, idempotency, JWT/OAuth, IDOR, OWASP Top 10:2025 with fixes |
+| 7 | [System Design Scenarios](topics/system-design-scenarios.md) | Timed design framework + 10 worked drills incl. multi-tenant ERP, voice AI, RAG |
+| 8 | [DSA, OOP & CS](topics/dsa-oop-cs.md) | Pattern recognition, SOLID/patterns, OS/networking/HTTP/Git for MCQ + coding gates |
+| 9 | [DevOps & Production](topics/devops-production.md) | Docker, CI/CD, deployment, monitoring, incidents, Redis, backups |
+| 10 | [AI / LLM](topics/ai-llm.md) | RAG, agents, evals, voice-AI latency, cost, AI-assisted workflow answers |
+| 11 | [Real-World Scenarios](topics/real-world-scenarios.md) | 22 production incidents: first 15 minutes → diagnosis → fix → prevention → interview story |
+| 12 | [Behavioral & HR](topics/behavioral-hr.md) | STAR bank, salary negotiation scripts, red flags, questions to ask |
+
+How to use a masterclass file: read one section → close it → say the interview lines aloud from memory → do the drills timed → tick the exit checklist only when you can prove it without looking.
 
 ## Who this is for
 
