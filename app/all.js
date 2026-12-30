@@ -1,4 +1,4 @@
-/* The whole interview in 28 scenes. #all is a plain list. #all/<id> is one scene: one video (videos.js), one English line, one button,
+/* The whole interview in 28 scenes, and 12 more for other positions (JOBS, #jobs). #all is a plain list. #all/<id> is one scene: one video (videos.js), one English line, one button,
    and every question of that subject closed underneath.
    SCENES: id, g = starts a new group, name (n), big line (h), what it is (d), what experienced people know (scar), English line to say (say), and
    src = which questions belong here: [topic id, list], keep = html stays open under the film. In the list, "8" is a part of that topic and
@@ -29,7 +29,7 @@ const SCENES=[
 {id:"rag",n:"AI, RAG",h:"মুখস্থ নয়, বই খুলে পরীক্ষা",d:"RAG = AI-কে নিজের document খুঁজে দেওয়া।",
  scar:"ভুল উত্তর এলে আগে দেখুন ঠিক পাতাটা খুঁজে পেয়েছিল কি না, তারপর AI-কে দোষ দিন।",
  say:"RAG grounds the model in fresh private data with citations, and authorization lives in my backend, never in the prompt.",
- src:[["ai-llm"],["forward-deployed-engineer"]]},
+ src:[["ai-llm"]]},
 {id:"agent",n:"AI agent",h:"Model ভাবে, থামায় আপনার code",d:"Agent = model, tool আর একটা loop।",
  scar:"প্রতি ধাপে আগের সব কথা আবার পাঠাতে হয়। তাই loop লম্বা হলে খরচ বাড়ে, model খেইও হারায়। ধাপগুলো আগে থেকে জানা থাকলে agent নয়, সাধারণ workflow লিখুন।",
  say:"The exit belongs to my code: a step limit, a budget and a deadline. If the steps are known, I write a workflow instead.",
@@ -90,7 +90,7 @@ const SCENES=[
 {id:"plug",n:"Clean code",h:"Code বদলাবেন না, plug বদলান",d:"Interface = একটাই মাপ, যেটা সবাই মানে।",
  scar:"নতুন payment যোগ করতে পুরোনো code খুলতে হলে design-এ গলদ আছে। তবে এক রকম জিনিসের জন্য আগেভাগে interface বানাবেন না।",
  say:"I inject interfaces at the boundaries, so providers can change and tests can use fakes.",
- src:[["software-engineering"]]},
+ src:[["software-engineering"],["roles-and-domains",["q-design-patterns"]]]},
 {id:"test",n:"Testing",h:"Code ভাঙুন, test লাল হয়?",d:"Test = code ঠিক আছে কি না, তার প্রমাণ।",
  scar:"AI নিজে code লিখে নিজেই test লিখলে দুটোতেই একই ভুল থাকতে পারে। আর দুজন একসাথে চাপার bug নকল database-এ ধরা পড়ে না, আসলটা লাগে।",
  say:"I break the code on purpose. If no test fails, the test was checking nothing.",
@@ -107,7 +107,7 @@ const SCENES=[
  html:`<p class="lab">45 মিনিটের ভাগ</p><p>Scope 5, হিসাব 5, API 5, সহজ ছবি 10, দুটো জায়গা গভীরে 15, কোথায় ভাঙবে 5।</p>`,
  scar:"প্রথমেই Kafka আর sharding আঁকলে কাঁচা লাগে। একটা ভালো index-করা Postgres আর cache অনেক দূর যায়।",
  say:"Let me clarify scope and scale first, then I will design the simplest version that works and evolve it.",
- src:[["system-design-scenarios"],["devops-production",["11","12"]]]},
+ src:[["system-design-scenarios"],["devops-production",["11","12"]],["roles-and-domains",["q-cap-","q-consensus","q-vector","q-distributed","q-http2","q-websocket","q-search","q-maps","q-file"]]]},
 {id:"queue",n:"Queue, Redis",h:"উত্তর এখনই, কাজটা পেছনে",d:"Queue = কাজের লাইন, worker একটা একটা করে করে।",
  scar:"একই কাজ লাইনে দুবার আসতে পারে। তাই দুবার চললেও ফল যেন একবারই হয়। AI-র লম্বা কাজও এভাবেই চালান।",
  say:"The API returns 202 with a job id, a worker does the work, and the job is idempotent because it can arrive twice.",
@@ -122,38 +122,111 @@ const SCENES=[
  src:[["devops-production"],["real-world-scenarios"]]}
 ];
 
+/* The other positions, on their own page (#jobs), so the 28 above stay one path that ends. Same fields as a scene, and:
+   w = what the job is about (shown in the list), rounds = what the interview usually looks like, first = the scenes from the 28 that this position needs too.
+   The new questions are Part 1 to 12 of topics/roles-and-domains.md. A src entry can have a third field, its title on the page. */
+const RD="roles-and-domains",NOWQ="এখন যা জিজ্ঞেস করে",MOREQ="আরও প্রশ্ন";
+const JOBS=[
+{id:"fe",g:"যারা বানায়",n:"Frontend engineer",w:"React, widget, page-এর speed",h:"পুরোনো উত্তর পরে এলে ফেলে দিন",d:"Frontend interview = ছোট একটা widget বানানো, আর সেটা ভাঙে কি না দেখা।",
+ rounds:"ছোট একটা widget বানানো, React-এর প্রশ্ন, একটা screen-এর পুরো নকশা, আর AI-র লেখা UI যাচাই।",
+ scar:"Debounce দিলে request কমে, কিন্তু দুটো ধীর উত্তর উল্টো ক্রমে আসা থামে না। পুরোনোটা বাতিল করতে হয়।",
+ say:"Responses can arrive out of order, so I abort the old request and render only the answer for the current query.",
+ src:[[RD,["1"],NOWQ],[RD,["q-accessibility","q-web-performance"],MOREQ]],first:["render","loop","ts","pair","test"],more:[["extras/practice-rounds.md#e7-autocomplete-search","নিজে একটা autocomplete বানান"],["extras/practice-rounds.md#e9-accessible-tabs-and-modal","Keyboard দিয়ে চলে এমন tabs আর modal"]]},
+{id:"mobile",n:"Mobile app",w:"Flutter, React Native, offline",h:"আগে phone-এ লিখুন, পরে server-এ পাঠান",d:"Offline-first = net না থাকলেও app চলে।",
+ rounds:"একটা screen বানানো, Flutter বা React Native-এর প্রশ্ন, offline app-এর নকশা, আর আপনার নিজের publish করা app।",
+ scar:"Phone থেকে version ফেরত নেওয়া যায় না। তাই আগে অল্প মানুষকে দিন, আর নতুন জিনিস দূর থেকে বন্ধ করার সুইচ রাখুন।",
+ say:"The local database is the source of truth for the screen. Changes go through an outbox with unique ids, so retries are safe.",
+ src:[[RD,["2"],NOWQ],[RD,["q-mobile-engineer"],MOREQ]],first:["retry","auth","ts","pair","test"]},
+{id:"ml",n:"ML, data scientist",w:"Model, RAG, fine-tuning",h:"আগে prompt, তারপর বই, শেষে ট্রেনিং",d:"RAG = বই হাতে দেওয়া। Fine-tune = অভ্যাস শেখানো।",
+ rounds:"Python, ML-এর গোড়ার প্রশ্ন, LLM নিয়ে প্রশ্ন, আর একটা বড় ML design, যেমন জালিয়াতি ধরা।",
+ scar:"99% নম্বর দেখলে খুশি হবেন না, ভয় পান। প্রায়ই model এমন কিছু দেখে ফেলেছে, যা আসল সময়ে জানা থাকে না।",
+ say:"Missing knowledge points to retrieval, wrong behaviour points to fine-tuning, and I try a better prompt with an eval set before either.",
+ src:[[RD,["6"],NOWQ],[RD,["q-classic-ml"],MOREQ]],first:["evals","rag","dsa","run"]},
+{id:"fde",n:"Forward deployed",w:"Solutions-ও। Customer-এর সাথে বসে AI বসানো",h:"অস্পষ্ট কথা, আগে ছোট টুকরো করুন",d:"FDE = customer-এর অফিসে বসে তাদের আসল সমস্যাটা মেটানো।",
+ rounds:"অস্পষ্ট একটা সমস্যা ভাঙা, code, customer-এর সাথে কথা বলার অভিনয়, আর নিজের একটা কাজ demo করা।",
+ scar:"Demo সুন্দর হলেই কাজ শেষ নয়। তিন মাস পরে মানুষ রোজ ব্যবহার করছে কি না, সেটাই আসল নম্বর।",
+ say:"Before a solution I want to know whose day this changes, which step is slowest, and what one number would prove it worked.",
+ src:[[RD,["9"],NOWQ],["forward-deployed-engineer",null,"FDE, পুরোটা গভীরে"],[RD,["q-solutions-","q-presentationdemo","q-consultant"],MOREQ]],first:["agent","rag","guard","scale","pitch"]},
+{id:"data",g:"যারা data নিয়ে কাজ করে",n:"Data engineer",w:"Pipeline, Iceberg, SQL",h:"দুবার চালালেও ফল একই থাকবে",d:"Pipeline = data আনা, পরিষ্কার করা, রাখা।",
+ rounds:"কঠিন SQL, table সাজানো, একটা pipeline-এর নকশা, আর মাঝপথে ভেঙে গেলে কী করবেন।",
+ scar:"শুধু INSERT করলে দ্বিতীয়বার চালানোয় সব দ্বিগুণ। তাই প্রতিটা দিন আলাদা বাক্স, আর নতুনটা পুরোনোটার জায়গায় বসে।",
+ say:"Runs are parameterised by date and overwrite that date's partition, so a backfill is the same job with older dates.",
+ src:[[RD,["4"],NOWQ],[RD,["q-data-engineer","q-warehouse"],MOREQ]],first:["run","join","index","khata","queue"]},
+{id:"analyst",n:"Data analyst",w:"SQL, A/B test, সংখ্যার কারণ খোঁজা",h:"সংখ্যা কমেছে? আগে ভাগ করুন",d:"Case = একটা সংখ্যা কেন বদলাল, সেটা খুঁজে বের করা।",
+ rounds:"SQL, “সংখ্যা কমে গেল কেন” ধরনের গল্প, কিছু statistics, আর একটা chart সহজ করে বোঝানো।",
+ scar:"AI-র লেখা SQL চলে, তবু ভুল হতে পারে। প্রতিটা JOIN-এর পর row গুনুন: 1,000 থেকে 1,080 হলে টাকার যোগফলও ভুল।",
+ say:"First I check that the drop is real, then I break it into visits and conversion, cut it by segment, and match the date with what changed.",
+ src:[[RD,["5"],NOWQ],[RD,["q-metricsanalytics","q-ab-testing"],MOREQ]],first:["run","join","pair","hr"]},
+{id:"sre",g:"যারা চালু রাখে",n:"DevOps, SRE, platform",w:"Kubernetes, GitOps, দুর্ঘটনা",h:"মাসে 43 মিনিট, এর বেশি নয়",d:"Error budget = কতটুকু খারাপ থাকা চলবে, আগে থেকে ঠিক করা।",
+ rounds:"ভাঙা একটা system ঠিক করা, Linux আর network, Kubernetes বা Terraform হাতে-কলমে, আর একটা দুর্ঘটনার গল্প।",
+ scar:"AI যে Terraform লিখল, তার code নয়, plan পড়ুন। “1 to destroy” কথাটা ওখানেই ছোট করে লেখা থাকে।",
+ say:"I will say my guess, the command that tests it, and what result would prove me wrong.",
+ src:[[RD,["3"],NOWQ],[RD,["q-sre-","q-platform-","q-on-call","q-cost-engineering"],MOREQ]],first:["ship","down","queue","scale"]},
+{id:"qa",n:"QA, SDET",w:"Test case, Playwright, AI-র test",h:"লেখা বদলাবে, আসল কথাটা নয়",d:"AI-র উত্তর হুবহু মেলানো যায় না। যা বদলানো উচিত নয়, সেটা মেলান।",
+ rounds:"“এটা test করুন”, bug report, API আর automation, আর এখন AI-র উত্তর test করা।",
+ scar:"AI যে test লেখে, সে code-এর ভুলটাকেই ঠিক ধরে নিতে পারে। তাই code ইচ্ছে করে ভেঙে দেখুন, কোন test লাল হয়।",
+ say:"I assert on properties, not on exact text, run each case many times, and gate the release on a pass rate.",
+ src:[[RD,["7"],NOWQ],[RD,["q-qa-"],MOREQ]],first:["test","evals","read","retry"],more:[["extras/practice-rounds.md#e4-bug-hunt","Bug খোঁজার 3টা practice"]]},
+{id:"sec",n:"Security engineer",w:"Threat model, চাবি চুরি, AI-র ঝুঁকি",h:"তালা prompt-এ নয়, query-তে",d:"Threat model = কে, কোথা দিয়ে, কী নিতে পারে, সেটা আগে আঁকা।",
+ rounds:"একটা feature কীভাবে ভাঙবে সেটা বলা, code-এ ফুটো খোঁজা, আর এখন AI assistant-এর ঝুঁকি।",
+ scar:"চাবি এক মিনিটের জন্য public হলেও সেটা চুরি হয়ে গেছে ধরুন। আগে চাবি বদলান, commit পরে মুছবেন।",
+ say:"I map the trust boundaries first. My top risk is cross-tenant retrieval, so the tenant filter sits in the query, never in the prompt.",
+ src:[[RD,["8"],NOWQ],[RD,["q-security-","q-privacy"],MOREQ]],first:["auth","guard","mcp","ship","read"]},
+{id:"lead",g:"যারা পথ দেখায়",n:"Tech lead, manager",w:"মানুষ, deadline, AI আসার পর team",h:"লেখা এখন সস্তা, বোঝা দামি",d:"AI আসার পর code লেখা নয়, review-ই সরু জায়গা।",
+ rounds:"মানুষ নিয়ে প্রশ্ন, দেরি হওয়া project, একটা system design, আর AI আসার পর team-এ কী বদলেছে।",
+ scar:"পদ না থাকলে থাকার ভান করবেন না। “পদ ছিল না, কিন্তু দুজন junior-কে আমি দেখেছি”, এটা অনেক শক্ত উত্তর।",
+ say:"Writing got cheap and understanding did not, so I shrink the change, make the author prove it, and spend human review where the risk is.",
+ src:[[RD,["10"],NOWQ],[RD,["q-tech-lead","q-engineering-manager","q-staff","q-principal","q-estimation"],MOREQ]],first:["hr","scale","down","read"]},
+{id:"pm",n:"Product manager",w:"কী বানাবেন, কোনটা আগে, কোন সংখ্যা",h:"দশটা আবদার, বাছবেন তিনটা",d:"Product sense = একজন মানুষ, তার একটা কষ্ট, একটা সমাধান।",
+ rounds:"“এই app আরও ভালো করুন”, কোন সংখ্যা দেখবেন, কোনটা আগে করবেন। কোথাও AI দিয়ে একটা নমুনা বানাতেও বলে।",
+ scar:"“AI যোগ করো” শুনলে আগে জিজ্ঞেস করুন: ভুল হলে কতটা ক্ষতি, আর কেউ কি সেটা ধরতে পারবে?",
+ say:"I will pick one user and their worst moment, give three options, choose one, and tell you what number would prove me wrong.",
+ src:[[RD,["11"],NOWQ],[RD,["q-product-","q-growth"],MOREQ]],first:["hr","evals","rag","pitch"]},
+{id:"bank",g:"পরীক্ষা দিয়ে চাকরি",n:"ব্যাংক, সরকারি IT",w:"MCQ, লিখিত, viva",h:"100 কোন ঘরে? আগে ঘরের মাপ",d:"এটা interview নয়, পরীক্ষা: MCQ, লিখিত, তারপর viva।",
+ rounds:"আগে MCQ, তারপর লিখিত, শেষে viva। নম্বরের ভাগ পদ ধরে বদলায়, তাই আগে circular পড়ুন।",
+ scar:"কাজের অভিজ্ঞতা এখানে নম্বর দেয় না। কাগজে হাতে লিখে, ঘড়ি ধরে পুরোনো প্রশ্ন করুন।",
+ say:"In a bank, being correct matters more than being fast, and I have worked on systems where a mistake costs real money.",
+ src:[[RD,["12"],"পরীক্ষায় যা আসে"],[RD,["q-tcp","q-dns","q-process","q-scheduling"],MOREQ]],first:["run","join","khata","dsa","hr"],more:[["#mcq","240টা MCQ"]]}
+];
+const ALL=[...SCENES,...JOBS];
+
 /* Which questions belong to which scene. Every question of every topic is in exactly one. */
 const isId=x=>/^[a-z]/.test(x);
 function sceneUnits(id){
-  const ids={},parts={};SCENES.forEach(s=>s.src.forEach(([t,p])=>(p||[]).forEach(x=>{const m=isId(x)?ids:parts;(m[t]=m[t]||[]).push(x)})));
+  const ids={},parts={};ALL.forEach(s=>s.src.forEach(([t,p])=>(p||[]).forEach(x=>{const m=isId(x)?ids:parts;(m[t]=m[t]||[]).push(x)})));
   const named=(l,u)=>(l||[]).some(x=>isId(x)&&u[0].startsWith(x));
-  return SCENES.find(s=>s.id===id).src.map(([t,p])=>[t,(UNITS[T(t)]||[]).filter(u=>p?named(p,u)||p.includes(u[2])&&!named(ids[t],u):!named(ids[t],u)&&!(parts[t]||[]).includes(u[2]))]);
+  return ALL.find(s=>s.id===id).src.map(([t,p,name])=>[t,(UNITS[T(t)]||[]).filter(u=>p?named(p,u)||p.includes(u[2])&&!named(ids[t],u):!named(ids[t],u)&&!(parts[t]||[]).includes(u[2])),name]);
 }
 const sceneCount=id=>sceneUnits(id).reduce((n,x)=>n+x[1].length,0);
 const sceneDone=()=>{const d=store.get("all",{});return SCENES.filter(s=>d[s.id]).length};
+
+const groups=(L,to,done,no)=>{const G=[];L.forEach((s,i)=>{if(s.g)G.push([s.g,[]]);G[G.length-1][1].push(row(to+s.id,s.n,s.w||s.h,{lead:no?`<span class="no">${i+1}</span>`:"",end:done[s.id]?icon("check")+'<span class="sr">মাথায় আছে</span>':""}))});
+  return G.map(([t,r])=>`<section><h2>${t}</h2>${rows(...r)}</section>`).join("")};
+function pageJobs(){
+  show(`${crumb("#all","সব বিষয়")}<h1>আপনার position কোনটা?</h1><p class="note">Full-stack, backend বা AI engineer হলে <a class="in" href="#all">মূল ${SCENES.length}টা বিষয়</a> দেখুন। বাকিদের জন্য নিচে।</p>${groups(JOBS,"#jobs/",store.get("all",{}),false)}`,{tab:"today",title:"অন্য position"});
+}
 
 function pageAll(){
   const done=store.get("all",{}),next=SCENES.find(s=>!done[s.id]),n=sceneDone(),total=SCENES.reduce((n,s)=>n+sceneCount(s.id),0);
   let h=`<h1>পুরো interview, ${SCENES.length}টা ছবিতে</h1><p class="note">এক screen-এ একটা বিষয়। ভেতরে মোট ${total}টা প্রশ্ন, উত্তর সহ।</p>`;
   h+=next?`<a class="btn go" href="#all/${next.id}"><span>${n?`এরপর: ${next.n}`:"প্রথমটা দেখুন"}</span>${icon("arrow-right")}</a>`:`<p class="lead">সবগুলো দেখা শেষ। এবার বই বন্ধ করে English লাইনগুলো একবার মুখে বলুন।</p>`;
-  const G=[];SCENES.forEach((s,i)=>{if(s.g)G.push([s.g,[]]);G[G.length-1][1].push(row("#all/"+s.id,s.n,s.h,{lead:`<span class="no">${i+1}</span>`,end:done[s.id]?icon("check")+'<span class="sr">মাথায় আছে</span>':""}))});
-  h+=G.map(([t,r])=>`<section><h2>${t}</h2>${rows(...r)}</section>`).join("");
+  h+=`<p class="other"><a class="link" href="#jobs">অন্য position-এর interview?</a></p>`+groups(SCENES,"#all/",done,true);
   h+=`<details class="part more"><summary><span class="grow">আরও অনুশীলন</span></summary>${rows(row(read("project-defence.md"),"নিজের project বোঝানো","60 সেকেন্ড, 2 মিনিট আর 7 মিনিটের ছাঁচ"),row(read("extras/coding-drills.md"),"Coding, 15টা pattern","আগে দেখে, পরে না দেখে"),row(read("extras/practice-rounds.md"),"15টা practice round","সময় ধরে, pass mark সহ"),row(read("extras/mock-interviews.md"),"Mock interview","নম্বর দেওয়ার নিয়ম আর পাল্টা প্রশ্ন"),row("#mcq","240টা MCQ","লিখিত পরীক্ষা থাকলে"),row(read("extras/erp-schema-drill.md"),"ERP schema","কাগজে, 30 মিনিট"),row(read("extras/version-card.md"),"Version card","কোন version-এ কী বদলেছে"),row(read("extras/english-phrases-bangla.md"),"English বাক্য","আটকালে কী বলবেন"),row(read("extras/beyond-technical.md"),"পড়ার বাইরের সব","পোশাক, কাগজপত্র, offer letter, notice, joining"),row("#night","আগের দিনের 6টা কাজ"))}</details>`;
   show(h,{tab:"today",title:"পুরো interview"});
 }
 
 /* One scene: a video, the choice of videos, one English line. The drawing and the questions stay closed. */
-async function sceneList(id){
-  const at=SCENES.findIndex(s=>s.id===id),s=SCENES[at];if(!s)return pageAll;
+async function sceneList(id,job){
+  const LIST=job?JOBS:SCENES,at=LIST.findIndex(s=>s.id===id),s=LIST[at];if(!s)return job?pageJobs:pageAll;
   const [L,V]=await Promise.all([getJson("app/data/lines.json"),loadFilm(id)]);
   return ()=>{
-    const done=!!store.get("all",{})[id],nx=SCENES[at+1],pv=SCENES[at-1],to=nx?"#all/"+nx.id:"#all";
+    const done=!!store.get("all",{})[id],nx=job?null:SCENES[at+1],pv=job?null:SCENES[at-1],to=job?"#jobs":nx?"#all/"+nx.id:"#all";
     const ask=(t,by,u)=>{const x=by.get(u[0])||[u[0],u[1],"","","",""];return `<li><details><summary><span class="grow">${esc(x[1])}</span></summary>${x[3]?`<p>${esc(x[3])}</p>`:""}${x[4]?`<p class="en">“${esc(x[4])}”</p>`:""}${x[5]?`<p class="tr"><b>ফাঁদ:</b> ${esc(x[5])}</p>`:""}<a class="link" href="${esc(read(T(t)+"#"+u[0]))}">পুরোটা পড়ুন</a></details></li>`};
     const own=typeof s.html==="function"?s.html():s.html||"",W=watchList(id,V),say=s.say?`<p class="lab">মুখে বলুন</p><p class="say">“${s.say}”</p>`:"",scar=s.scar?`<p class="lab">অভিজ্ঞরা জানে</p><p>${s.scar}</p>`:"";
-    show(`${crumb("#all","সব বিষয়",`${at+1} / ${SCENES.length}`)}<article class="scene"><h1>${s.h.split(/(?<=[,:]) /).map(x=>`<span>${x}</span>`).join(" ")}</h1>${watchHtml(W)}${s.keep?own:""}${say}
-    <button type="button" class="btn go" data-got><span>${done?(nx?"পরেরটা":"তালিকায় ফিরুন"):nx?"মাথায় ঢুকেছে, পরেরটা":"মাথায় ঢুকেছে, শেষ"}</span>${icon("arrow-right")}</button>
+    show(`${job?crumb("#jobs","সব position",s.n):crumb("#all","সব বিষয়",`${at+1} / ${SCENES.length}`)}<article class="scene"><h1>${s.h.split(/(?<=[,:]) /).map(x=>`<span>${x}</span>`).join(" ")}</h1>${watchHtml(W)}${s.keep?own:""}${say}${job?`<p class="lab">কী কী থাকে</p><p>${s.rounds}</p>`:""}
+    <button type="button" class="btn go" data-got><span>${done?(nx?"পরেরটা":"তালিকায় ফিরুন"):job?"মাথায় ঢুকেছে":nx?"মাথায় ঢুকেছে, পরেরটা":"মাথায় ঢুকেছে, শেষ"}</span>${icon("arrow-right")}</button>
     <div class="pair">${pv?`<a class="link" href="#all/${pv.id}">আগেরটা</a>`:""}${done?`<button type="button" class="link" data-undo>দাগ তুলে দিন</button>`:nx?`<a class="link" href="${to}">পরে দেখব</a>`:""}</div></article>
-    <section><h2>প্রশ্ন আর উত্তর</h2><details class="part scene"><summary><span class="grow">এক নজরে, ছবিতে</span></summary><p class="note">${s.d}</p><div class="fig">${FIG[id]()}</div>${s.keep?"":own}${scar}${V?`<p class="lab">Film-এর কথাগুলো</p><p>${V.cap.map(c=>esc(c[1])).join(" ")}</p>`:""}</details>${sceneUnits(id).map(([t,us])=>{const by=new Map((L[T(t)]||[]).map(x=>[x[0],x]));return `<details class="part"><summary><span class="grow">${esc(subj(T(t)).t)}</span><span class="end">${us.length}টা</span></summary><ul class="qa">${us.map(u=>ask(t,by,u)).join("")}</ul></details>`}).join("")}${s.more?rows(...s.more.map(([h,t])=>row(read(h),t))):""}</section>`,{tab:"today",title:s.n});
+    <section><h2>প্রশ্ন আর উত্তর</h2><details class="part scene"><summary><span class="grow">এক নজরে, ছবিতে</span></summary><p class="note">${s.d}</p><div class="fig">${FIG[id]()}</div>${s.keep?"":own}${scar}${V?`<p class="lab">Film-এর কথাগুলো</p><p>${V.cap.map(c=>esc(c[1])).join(" ")}</p>`:""}</details>${sceneUnits(id).map(([t,us,name])=>{const by=new Map((L[T(t)]||[]).map(x=>[x[0],x]));return `<details class="part"><summary><span class="grow">${esc(name||subj(T(t)).t)}</span><span class="end">${us.length}টা</span></summary><ul class="qa">${us.map(u=>ask(t,by,u)).join("")}</ul></details>`}).join("")}${s.more?rows(...s.more.map(([h,t])=>row(h[0]==="#"?h:read(h),t))):""}</section>${job?`<section><h2>এগুলোও লাগবে</h2>${rows(...s.first.map(x=>SCENES.find(c=>c.id===x)).map(c=>row("#all/"+c.id,c.n,c.h)))}</section>`:""}`,{tab:"today",title:s.n});
     mountWatch(W,V,s.n);if(id==="run")runQuery();
     const mark=on=>{const d=store.get("all",{});d[id]=on;store.set("all",d)};
     main.querySelector("[data-got]").addEventListener("click",()=>{mark(true);location.hash=to});

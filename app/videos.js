@@ -31,10 +31,23 @@ retry:[["0Y0umRV_mx0","দুবার চাপলেও টাকা একব
 scale:[["yJ767wu_sUk","User 100 গুণ বাড়লে database কীভাবে সামলাবেন","বাংলা","7:51","Farabi Afridi"],["i7twT3x5yv8","System design interview, ধাপে ধাপে","English","9:53","ByteByteGo"]],
 queue:[["2tEt7dHjWmM","Service বন্ধ, তবু order হারায় না কেন","বাংলা","3:46","Three Minute Architect"],["cmDy0qvu7G4","Redis দিয়ে page তাড়াতাড়ি খোলে কীভাবে","বাংলা","5:37","5-Minute Engineering Bangla"]],
 ship:[["PthlSBCRYe8","Docker container, Laravel app দিয়ে","বাংলা","3:16","Tech with Monish"],["EZ0Qdc0TjMo","Code থেকে production, নিজে নিজে","বাংলা","2:57","Tech with Monish"],["0spp_CRM3tQ","Docker আরও গভীরে, 8 মিনিটে","English","8:02","TechWorld with Nana"]],
-down:[["XTauZ7fbhz8","Site বন্ধ না করে নতুন version ছাড়া","বাংলা","2:39","Tech with Monish"],["tLdRBsuvVKc","ভুলে পুরো database মুছে গেল: সত্যি ঘটনা","English","10:20","Kevin Fang"]]
+down:[["XTauZ7fbhz8","Site বন্ধ না করে নতুন version ছাড়া","বাংলা","2:39","Tech with Monish"],["tLdRBsuvVKc","ভুলে পুরো database মুছে গেল: সত্যি ঘটনা","English","10:20","Kevin Fang"]],
+/* the other positions (JOBS) */
+fe:[["9WAmKwUMrZ4","Interview-এ 7টা ভুল, আর ঠিক উত্তর","English","11:49","I Code It"],["_jIwEfa6PYg","Page কতটা তাড়াতাড়ি: LCP, INP, CLS","বাংলা","5:37","Sayudur Rahman"]],
+mobile:[["3CoIrA3c3Mc","Net না থাকলেও app চলে কীভাবে, Flutter-এ","English","6:32","DevVibe"],["T9I4AGvUWDE","Mobile system design interview, ধাপে ধাপে","English","7:45","Andrey Tech"],["ZsihQEex6zM","বাংলাদেশে Flutter শেখার পথ","বাংলা","5:01","Tech Khabo"]],
+ml:[["ORmqw7Io8aw","Model মুখস্থ করে ফেললে কী হয়, ছবিতে","বাংলা","5:07","Tensor Lab"],["zYGDpG-pTho","Prompt, RAG না fine-tune: কোনটা কখন","English","13:10","IBM Technology"]],
+fde:[["lO8RSjLYxh4","FDE-র কাজ কী, ব্যাংকের একটা গল্পে","বাংলা","9:32","Learn with Shohrab"],["tKPYOkx2brY","অস্পষ্ট প্রশ্ন ভেঙে ছোট করা","English","8:11","Sarthak Vinayaka"]],
+data:[["bivXBd6sxv0","Pipeline কী, রোজকার sales দিয়ে","বাংলা","2:06","Sazzadul Islam"],["kGT4PcTEPP8","Pipeline-এর পাঁচটা ধাপ, animation-এ","English","5:25","ByteByteGo"],["6tjSVXpHrE8","Apache Iceberg কেন এল","English","12:54","IBM Technology"]],
+analyst:[["rIel9IcLUtg","একটা সংখ্যা বদলে গেল, কেন? আসল প্রশ্ন","English","12:14","Emma Ding"],["CR6XjEwDSPs","Data analyst কী কাজ করেন","বাংলা","10:19","Tanvir Academy"]],
+sre:[["YAkt1H4t7KM","Kubernetes কীভাবে container সামলায়","বাংলা","3:04","Tech with Monish"],["y2ILKr8kCJU","Error budget, Google-এর দুজনের মুখে","English","6:18","Google Cloud Tech"],["f5EpcWp0THw","GitOps, ছবি দিয়ে","English","11:33","TechWorld with Nana"]],
+qa:[["PmeE5OXMXj0","AI-র উত্তর test করার 6টা ধাপ","English","7:42","Software Testing Mentor"],["anAyEoshY3E","SQA কী, শুরু থেকে","বাংলা","3:39","Ostad"]],
+sec:[["J3V4x5QtFus","STRIDE দিয়ে ঝুঁকি খোঁজা","English","3:29","Computing & Coding"],["e7G9EpjNcL0","AI-র চাবি চুরি, এক রাতে 55 লাখ টাকার বিল","বাংলা","3:44","Infosec Insider"],["eLuVtMOjR14","Package-এর ভেতর দিয়ে hack, 2026-এর ঘটনা","English","4:16","TuxCare"]],
+lead:[["Ip1nQnYrIEo","Team-এর কাজ খারাপ হলে: একটা mock interview","English","11:02","Exponent"],["EMNfisB2GN0","AI আসার পর একটা team-এ কী বদলাল","English","5:59","Out of Orbit"]],
+pm:[["WE0KeryvpXE","“এটা আরও ভালো করুন” প্রশ্নের উত্তর","English","8:27","Exponent"],["WwvDgTzbeKM","Product manager কী করেন","বাংলা","3:54","EKHON TV"]],
+bank:[["XvpijTAIrmc","Bangladesh Bank AD (ICT): কী পড়বেন, 2025-এর পরীক্ষা","বাংলা","11:52","Liton's IT Solution"],["HZVHHfydt1g","Subnetting, হাতে লিখে","বাংলা","11:27","ICT Help Center"]]
 };
 /* YouTube has no large picture of these */
-const SMALL=["4kWyFSQhJpc"];
+const SMALL=["4kWyFSQhJpc","WE0KeryvpXE"];
 const YT=/^[\w-]{11}$/,ytImg=(id,size)=>`https://i.ytimg.com/vi/${id}/${size}.jpg`;
 const PLAYSVG='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><path d="M32 24 58 40 32 56z"/></svg>';
 

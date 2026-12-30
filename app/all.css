@@ -2,6 +2,7 @@
 :root{--fig:#E1E6EB}[data-theme="dark"]{--fig:#2E3945}
 .go{margin:20px 0 0}
 .no{width:28px;flex:none;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.other{margin:12px 0 0}.in{text-decoration:underline;text-underline-offset:4px}
 .more{margin-top:48px}.more .rows{border-top:0;padding-left:16px}
 
 .scene h1{font-size:30px;line-height:38px;margin:0 0 4px}.scene h1 span{display:inline-block}.scene p{line-height:28px}.scene .note,.scene .lab{line-height:24px}

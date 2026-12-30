@@ -450,7 +450,7 @@ function pageInterview(){
   <section><h2>আপনার গল্প</h2>${rows(row(read("project-defence.md"),"আপনার project","Pitch, 2টা project, কঠিন প্রশ্ন"),row(read(MOCKS+"#6-story-bank-812-star-stories-many-questions-each"),"গল্পের খাতা","8টা সত্যি ঘটনা, STAR ছকে"))}</section>
   <section><h2>Company ঠিক হলে</h2>${rows(row(read(CO),"Company প্রস্তুতি","কী দেখবেন, recruiter-কে কী লিখবেন",{end:"75 মিনিট"}),row(read(CARD+"#7-salary-one-pager-fill-it-by-day--4-keep-it-in-your-pocket"),"বেতনের কাগজ","Range, সর্বনিম্ন সংখ্যা, কী বলবেন"),row(read(CARD+"#8-questions-to-ask-them-pick-3-tailored"),"তাদের কী জিজ্ঞেস করবেন","3টা বেছে নিন"))}</section>
   <section><h2>শেষ মুহূর্তের দুই পাতা</h2>${rows(row(read("sql-and-schema.md"),"SQL ও schema sheet"),row(read("system-design.md"),"System design sheet"))}</section>
-  <section><h2>কোন ধরনের interview?</h2><p class="note">দুইটার process আর বেতন আলাদা। একটার কৌশল অন্যটায় মেশাবেন না।</p>${rows(row(read(T("bangladesh-interviewer")),"বাংলাদেশ","ব্যক্তিগত আর tricky প্রশ্ন"),row(read(T("global-interview")),"International","US, EU, remote, নকল test-এর ফাঁদ"))}</section>
+  <section><h2>কোন ধরনের interview?</h2><p class="note">দুইটার process আর বেতন আলাদা। একটার কৌশল অন্যটায় মেশাবেন না।</p>${rows(row(read(T("bangladesh-interviewer")),"বাংলাদেশ","ব্যক্তিগত আর tricky প্রশ্ন"),row(read(T("global-interview")),"International","US, EU, remote, নকল test-এর ফাঁদ"),row("#jobs","অন্য position","Mobile, data, QA, security, manager, ব্যাংক"))}</section>
   <section><h2>সেদিন আর তার পরে</h2>${rows(row("#night","আগের দিন","6টা কাজ, এক পাতায়"),row("#hour","শেষ এক ঘণ্টা"),row(read(CARD+"#9-follow-up-email-templates"),"Email-এর নমুনা","ধন্যবাদ, খোঁজ নেওয়া, offer"),row(read("extras/beyond-technical.md"),"Offer, notice, joining","Technical-এর বাইরের সব"))}</section>`,{tab:"interview"});
 }
 function pageDays(k){
@@ -551,13 +551,14 @@ setSize();
 /* ---------- routes ---------- */
 /* Old addresses keep working, because people may have saved them. */
 const OLD={"#home":"#today","#posters":"#topics","#extras":"#practice","#three":"#days/3","#bd":read(T("bangladesh-interviewer")),"#global":read(T("global-interview")),"#fde":read(T("forward-deployed-engineer")),"#fd":read(T("schema-design")),"#devops":read(T("devops-production"))};
-const PAGES={"#all":pageAll,"#today":()=>{pageToday()},"#topics":pageTopics,"#practice":pagePractice,"#interview":pageInterview,"#listen":pageListen,"#speak":pageSpeak,"#cards":pageCards,"#settings":pageSettings,"#search":pageSearch,"#night":()=>pageNight(false),"#hour":()=>pageDay0(true),"#days/7":()=>pageDays(7),"#days/3":()=>pageDays(3)};
+const PAGES={"#all":pageAll,"#jobs":pageJobs,"#today":()=>{pageToday()},"#topics":pageTopics,"#practice":pagePractice,"#interview":pageInterview,"#listen":pageListen,"#speak":pageSpeak,"#cards":pageCards,"#settings":pageSettings,"#search":pageSearch,"#night":()=>pageNight(false),"#hour":()=>pageDay0(true),"#days/7":()=>pageDays(7),"#days/3":()=>pageDays(3)};
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 let entry=0,top_=0,busy=false,visit=0;const spots={};
 addEventListener("scroll",()=>{if(!busy)spots[entry]=scrollY},{passive:true});
 async function pick(hash){
   if(hash.startsWith("#read/")){let r=hash.slice(6);try{r=decodeURIComponent(r)}catch(e){}const k=r.indexOf("#");return reader(k<0?r:r.slice(0,k),k<0?"":r.slice(k+1))}
   if(hash.startsWith("#all/"))return sceneList(hash.slice(5));
+  if(hash.startsWith("#jobs/"))return sceneList(hash.slice(6),true);
   if(hash.startsWith("#glance/"))return glance(hash.slice(8));
   if(hash==="#cards/go"||hash==="#cards/gate"){if(!run||run.i>=run.q.length||!!run.gate!==(hash==="#cards/gate"))startCards(hash==="#cards/gate");return cardView}
   if(hash==="#mcq"){await loadBank();return pageMcq}

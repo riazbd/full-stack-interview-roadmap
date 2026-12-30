@@ -80,8 +80,17 @@ or if a link in `app/content.js` is broken.
 `#all` is a plain list of 28 subjects in five groups. `#all/<id>` is one
 subject. Text and pages are in `app/all.js`, drawings in
 `app/visuals.js`. Every question of all 18 topic files belongs to exactly
-one subject, with a short answer from `app/data/lines.json`. The build
+one subject or position, with a short answer from `app/data/lines.json`. The build
 stops if any question has no short answer.
+
+**Other positions: `#jobs`.** 12 more subjects, one for each position
+(frontend, mobile, ML, forward deployed, data engineer, data analyst, SRE,
+QA, security, lead, product, bank and government IT). They live on their own
+page, so the 28 stay one path that ends. A position page looks like a subject
+page, and also shows its name, the usual rounds, and which of the 28 it needs
+too. Its questions are Parts 1 to 12 of `topics/roles-and-domains.md`. The
+list is `JOBS` in `app/all.js`. Never state exam marks or a company's rounds
+as fixed: they change, so say where to check.
 
 An earlier version put 18 panels in six bright colours on one page. It
 hurt the eyes and nothing stood out, so these rules replace it:
@@ -99,7 +108,7 @@ hurt the eyes and nothing stood out, so these rules replace it:
 
 ## Videos
 
-Each of the 28 subjects opens with one video, then a short list to choose
+Each of the 28 subjects and 12 positions opens with one video, then a short list to choose
 from, then one English line to say. The drawing and the questions stay closed
 below. The list is `app/videos.js`; the player is there too.
 
