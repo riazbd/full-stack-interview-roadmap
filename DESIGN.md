@@ -75,6 +75,47 @@ still items, or a second yellow thing on a screen.
 diagram pictures in `app/data/`. `npm run check` tells you if they are old,
 or if a link in `app/content.js` is broken.
 
+## The 28 scenes: `#all`
+
+`#all` is a plain list of 28 subjects in five groups. `#all/<id>` is one
+subject. Text and pages are in `app/all.js`, drawings in
+`app/visuals.js`. Every question of all 18 topic files belongs to exactly
+one subject, with a short answer from `app/data/lines.json`. The build
+stops if any question has no short answer.
+
+An earlier version put 18 panels in six bright colours on one page. It
+hurt the eyes and nothing stood out, so these rules replace it:
+
+- **One subject per screen:** headline, one-line meaning, drawing, what
+  experienced people know, an English line to say, one button. Questions
+  stay closed until tapped.
+- **Three tones:** ink, grey and the yellow `--now`. Yellow marks the one
+  thing to look at, usually the answer. No coloured panels.
+- **Nothing moves by itself.** The running query waits for a tap.
+- **Few words in a drawing,** 14px or larger on a phone, labelled on the
+  drawing and not in a legend.
+- **Never write experience for the reader.** Their pitch, projects and
+  numbers come only from them.
+
+## Videos
+
+Each of the 28 subjects opens with one video, then a short list to choose
+from, then one English line to say. The drawing and the questions stay closed
+below. The list is `app/videos.js`; the player is there too.
+
+- **YouTube, chosen by hand.** Two or three for each subject. Bangla stands first,
+  unless it leaves out the main point. We do not make more films ourselves:
+  it takes too long.
+- **Check before adding one:** the language really spoken, the subject, and
+  that it plays inside the app. A Bangla title does not prove a Bangla voice.
+- **Our words, their name.** The list says what the video shows, with the
+  language, length and channel. No clickbait titles.
+- **Nothing of YouTube's player loads before a tap,** only its picture. The
+  player comes from `youtube-nocookie.com`; both addresses are in the
+  Content-Security-Policy of `index.html`.
+- **Our own two films** (`join`, `race`) stand first in their subjects. The
+  player is `app/film.js`, the files are in `app/films/`.
+
 ## The two tests, applied to every element
 
 Before any element ships, and again at audit time, it passes both:

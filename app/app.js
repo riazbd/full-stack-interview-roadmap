@@ -109,7 +109,7 @@ function pageToday(){
   if(fin)h+=plate("ছয়টা পরীক্ষা পাশ? তাহলে থামুন","দিনে 20 মিনিট card, আর নতুন company হলে 75 মিনিট",read(PLAN+"#six-exit-tests"),"Exit test দেখুন");
   else if(!next)h+=`<div class="plate rest"><p class="pt">আজকের মতো যথেষ্ট</p><p class="pm">App বন্ধ করুন। ${last?"বাকিটা কাল।":`কাল শুরু: ${w===0&&!taskDone(W[0].tasks[0])?esc(W[0].tasks[0].t):"card, 15 মিনিট"}।`}</p></div>`;
   else h+=plate(next.t,[next.m?mins(next.m):"",next.note].filter(Boolean).join(" · "),next.href,gap>3?"এখান থেকে আবার শুরু":"শুরু করুন");
-  h+=`</section>`;
+  h+=`</section>`+allHook();
   if(steps.length&&!fin)h+=`<section><h2>আজকের ${steps.length}টা ধাপ</h2><ul class="route">${steps.map(s=>`<li>
     <button type="button" class="tick" data-step="${s.k}" aria-pressed="${s.done}" aria-label="${esc(s.t)}: শেষ হয়েছে">${stop(s.done,s===next)}</button>
     <a href="${esc(s.href)}"><span class="t">${esc(s.t)}</span><span class="m">${s.m?mins(s.m):"শেষ"}</span></a></li>`).join("")}</ul></section>`;
@@ -126,10 +126,12 @@ function pageToday(){
   h+=`<section class="quiet">${rows(row("#interview",n===null?"Interview-এর তারিখ দিন":"Interview-এর তারিখ বদলান",n===null?"শেষ 7 দিনের কাজ নিজে থেকেই বদলে যাবে":""),row("#settings","Setting","Theme, progress অন্য device-এ নেওয়া"))}</section>`;
   show(h,{tab:"today",title:"আজ",band:true});
 }
+/* The way into the 28 scenes, on the other pages. */
+const allHook=slim=>{const n=sceneDone();return `<a class="ahook" href="#all"><span class="grow"><b>পুরো interview, ${SCENES.length}টা ছবিতে</b>${slim?"":`<small>${n?`${SCENES.length}টার ${n}টা মাথায় ঢুকেছে`:"এক screen-এ একটা বিষয়"}</small>`}</span>${icon("arrow-right")}</a>`};
 const plate=(t,m,href,b)=>`<div class="plate"><p class="pt">${esc(t)}</p>${m?`<p class="pm">${esc(m)}</p>`:""}${big(href,b)}</div>`;
 const checks=(list,name)=>`<ul class="checks">${list.map((t,i)=>{const k=name+today()+"-"+i;return `<li><label><input type="checkbox" data-mem="${k}"${store.get("mem",{})[k]?" checked":""}><span>${esc(t)}</span></label></li>`}).join("")}</ul>`;
 function pageNight(isToday){
-  show(`<div class="night">${isToday?"":crumb("#interview","Interview")}<h1>আগের দিন</h1><p class="note">এই 6টা কাজ, তারপর থামুন। এক রাতে interview-এর ফল ঠিক হয় না।</p>${checks(NIGHT,"n")}<a class="link" href="${read(PLAN+"#one-day-left")}">আজই জানলেন? দিনের বেলার 2 ঘণ্টার তালিকা</a></div>`,{tab:isToday?"today":"interview",title:"আগের দিন"});
+  show(`<div class="night">${isToday?"":crumb("#interview","Interview")}<h1>আগের দিন</h1><p class="note">এই 6টা কাজ, তারপর থামুন। এক রাতে interview-এর ফল ঠিক হয় না।</p>${allHook(true)}${checks(NIGHT,"n")}<a class="link" href="${read(PLAN+"#one-day-left")}">আজই জানলেন? দিনের বেলার 2 ঘণ্টার তালিকা</a></div>`,{tab:isToday?"today":"interview",title:"আগের দিন"});
 }
 function pageDay0(isLink){
   show(`<div class="night">${isLink?crumb("#interview","Interview"):""}<h1>শেষ এক ঘণ্টা</h1><p class="note">পড়া শেষ। এখন শুধু এই কয়টা।</p>${checks(HOUR,"h")}${rows(row(read(CARD+"#4-when-your-mind-goes-blank"),"মাথা ফাঁকা হলে কী বলবেন"))}</div>`,{tab:isLink?"interview":"today",title:"Interview-এর দিন"});
@@ -444,7 +446,7 @@ function pageInterview(){
   const n=interviewIn(),v=store.get("date","")||"";
   const seg=[["30+","দিন, বা তারিখ নেই",read(PLAN),n===null||n>7],["7","দিন","#days/7",n>3&&n<=7],["3","দিন","#days/3",n===2||n===3],["1","দিন","#night",n===1]];
   show(`<h1>Interview</h1><div class="date"><label for="date">Interview-এর তারিখ</label><div><input type="date" id="date" value="${esc(v)}">${v?act("cleardate","মুছুন","ghost small",""):""}</div><p class="note" role="status">${n===null?"তারিখ দিলে আজ-এর কাজ নিজে থেকে বদলাবে।":n>7?`আর ${n} দিন। শেষ 7 দিন পর্যন্ত plan চলবে।`:n>1?`আর ${n} দিন। আজ-এ এখন শেষ সপ্তাহের কাজ দেখাচ্ছে।`:n===1?"কাল interview। আজ শুধু 45 মিনিট।":n===0?"আজ interview।":"এই তারিখ পার হয়েছে।"}</p></div>
-  <h2>কত দিন বাকি?</h2><ul class="strip">${seg.map(([k,t,h,on])=>`<li><a href="${esc(h)}"${on&&n!==null?' class="now"':""}><b>${k}</b><span>${t}</span></a></li>`).join("")}</ul>
+  ${allHook()}<h2>কত দিন বাকি?</h2><ul class="strip">${seg.map(([k,t,h,on])=>`<li><a href="${esc(h)}"${on&&n!==null?' class="now"':""}><b>${k}</b><span>${t}</span></a></li>`).join("")}</ul>
   <section><h2>আপনার গল্প</h2>${rows(row(read("project-defence.md"),"আপনার project","Pitch, 2টা project, কঠিন প্রশ্ন"),row(read(MOCKS+"#6-story-bank-812-star-stories-many-questions-each"),"গল্পের খাতা","8টা সত্যি ঘটনা, STAR ছকে"))}</section>
   <section><h2>Company ঠিক হলে</h2>${rows(row(read(CO),"Company প্রস্তুতি","কী দেখবেন, recruiter-কে কী লিখবেন",{end:"75 মিনিট"}),row(read(CARD+"#7-salary-one-pager-fill-it-by-day--4-keep-it-in-your-pocket"),"বেতনের কাগজ","Range, সর্বনিম্ন সংখ্যা, কী বলবেন"),row(read(CARD+"#8-questions-to-ask-them-pick-3-tailored"),"তাদের কী জিজ্ঞেস করবেন","3টা বেছে নিন"))}</section>
   <section><h2>শেষ মুহূর্তের দুই পাতা</h2>${rows(row(read("sql-and-schema.md"),"SQL ও schema sheet"),row(read("system-design.md"),"System design sheet"))}</section>
@@ -489,7 +491,7 @@ const mapOf=f=>v=>isObj(v)&&Object.values(v).every(f),listOf=f=>v=>Array.isArray
 const SHAPE={
   ticks:mapOf(mapOf(isBool)),parts:mapOf(isInt),read:mapOf(mapOf(isInt)),last:mapOf(isText),
   lastDoc:v=>isObj(v)&&[v.p,v.s,v.t,v.d].every(isText),day:v=>isObj(v)&&isInt(v.d)&&mapOf(isBool)(v.done),days:listOf(isInt),
-  week:isInt,week60:isInt,week30:isInt,path:oneOf("90","60","30",null),moved:isBool,own:mapOf(isText),allopen:isBool,size:oneOf("","17","20","22"),
+  week:isInt,week60:isInt,week30:isInt,path:oneOf("90","60","30",null),moved:isBool,own:mapOf(isText),allopen:isBool,all:mapOf(isBool),size:oneOf("","17","20","22"),
   date:v=>isText(v)&&/^(\d{4}-\d\d-\d\d)?$/.test(v),cards:mapOf(v=>listOf(isInt)(v)&&v.length===4),newcards:v=>isObj(v)&&isInt(v.d)&&isInt(v.n),
   stack:v=>isText(v)&&/^[a-z]+$/.test(v),mcq:v=>isObj(v)&&listOf(isInt)(v.q)&&v.q.length>0&&isInt(v.i)&&listOf(isInt)(v.a)&&isBool(v.test)&&isText(v.cat),
   mcqseen:mapOf(isInt),mcqset:v=>isObj(v)&&[10,30,60].includes(v.n)&&isBool(v.test),resume:v=>isObj(v)&&isText(v.file)&&isInt(v.t),speed:v=>typeof v==="number"&&v>=.5&&v<=3};
@@ -549,12 +551,13 @@ setSize();
 /* ---------- routes ---------- */
 /* Old addresses keep working, because people may have saved them. */
 const OLD={"#home":"#today","#posters":"#topics","#extras":"#practice","#three":"#days/3","#bd":read(T("bangladesh-interviewer")),"#global":read(T("global-interview")),"#fde":read(T("forward-deployed-engineer")),"#fd":read(T("schema-design")),"#devops":read(T("devops-production"))};
-const PAGES={"#today":()=>{pageToday()},"#topics":pageTopics,"#practice":pagePractice,"#interview":pageInterview,"#listen":pageListen,"#speak":pageSpeak,"#cards":pageCards,"#settings":pageSettings,"#search":pageSearch,"#night":()=>pageNight(false),"#hour":()=>pageDay0(true),"#days/7":()=>pageDays(7),"#days/3":()=>pageDays(3)};
+const PAGES={"#all":pageAll,"#today":()=>{pageToday()},"#topics":pageTopics,"#practice":pagePractice,"#interview":pageInterview,"#listen":pageListen,"#speak":pageSpeak,"#cards":pageCards,"#settings":pageSettings,"#search":pageSearch,"#night":()=>pageNight(false),"#hour":()=>pageDay0(true),"#days/7":()=>pageDays(7),"#days/3":()=>pageDays(3)};
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 let entry=0,top_=0,busy=false,visit=0;const spots={};
 addEventListener("scroll",()=>{if(!busy)spots[entry]=scrollY},{passive:true});
 async function pick(hash){
   if(hash.startsWith("#read/")){let r=hash.slice(6);try{r=decodeURIComponent(r)}catch(e){}const k=r.indexOf("#");return reader(k<0?r:r.slice(0,k),k<0?"":r.slice(k+1))}
+  if(hash.startsWith("#all/"))return sceneList(hash.slice(5));
   if(hash.startsWith("#glance/"))return glance(hash.slice(8));
   if(hash==="#cards/go"||hash==="#cards/gate"){if(!run||run.i>=run.q.length||!!run.gate!==(hash==="#cards/gate"))startCards(hash==="#cards/gate");return cardView}
   if(hash==="#mcq"){await loadBank();return pageMcq}
@@ -568,7 +571,7 @@ async function route(first){
   const spot=old?spots[entry]:undefined,mine=++visit;
   let view;try{view=await pick(hash)}catch(e){view=()=>show(`<h1>পাতাটা খোলা গেল না</h1><p class="lead">Internet দেখে আবার চেষ্টা করুন।</p><div class="stack">${act("reload","আবার চেষ্টা করুন","","rotate-ccw")}</div>`)}
   if(mine!==visit)return;
-  document.body.classList.remove("wide");const target=view();
+  document.body.classList.remove("wide");stopFilm();const target=view();
   const el=target instanceof Element?target:null;
   if(spot!==undefined)scrollTo(0,spot);else if(el)el.scrollIntoView();else scrollTo(0,0);
   if(first!==true&&hash!=="#search"){const f=el||main.querySelector("h1,#ask");if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}

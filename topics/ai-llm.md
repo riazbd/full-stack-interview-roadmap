@@ -55,7 +55,7 @@ flowchart LR
 13. **Voice AI pipeline**: STT → LLM → TTS, latency budget, barge-in, turn-taking.
 14. **Provider failover**: survive an AI vendor outage.
 15. **AI-assisted development**: how you work with AI coding tools (interview answers).
-16. **AI in coding interviews**: policy: assume banned unless told.
+16. **AI in coding interviews**: assume banned unless told; how the AI-assisted and the debugging rounds work.
 
 **Simplest-first ladder (memorize):** prompt → structured output → RAG → tools/workflow → agent → fine-tune. Always justify why simpler rung was not enough. This one idea wins senior AI interviews.
 
@@ -427,6 +427,64 @@ Run each case several times, for example 3 to 5, and report the success rate. Ad
 **Interview line:** "I check the final state first, then the path: right tool, right arguments, no forbidden calls, steps, cost and latency. I run each case several times, and production failures become new cases." (বাংলা মানে: আগে শেষ ফল, তারপর পথ; প্রতিটা case কয়েকবার; production-এর ভুল নতুন case হয়।)
 **Trap:** One successful demo as proof. Or demanding one exact path when two paths are both correct.
 
+### Q: What is context engineering, and how is it different from prompt engineering?
+
+> 🇧🇩 **সহজ বাংলায়:** Prompt engineering মানে নির্দেশটা ভালো করে লেখা। Context engineering মানে model-এর টেবিলে কোন কোন কাগজ থাকবে সেটা ঠিক করা: নির্দেশ, tool, খুঁজে আনা পাতা, আগের কথা। টেবিলে কাগজের পাহাড় হলে model আসল কাগজটাই খুঁজে পায় না।
+
+**What (ki):** A prompt is the instruction you write. The **context** is everything the model sees in one call: system prompt, tool descriptions, retrieved pages, chat history and tool results. Context engineering is choosing what goes in, and what stays out, at every step.
+**Why (keno):** An agent adds text at each step, so the context keeps growing. Models recall details less well as it grows. This is called **context rot**. A bigger window does not remove the problem, and you pay for every token.
+**How (kivabe):**
+
+1. **Few tools,** each with one clear job. If you cannot say which tool fits, the model cannot either.
+2. **Fetch when needed.** Give the agent a search tool or a file path, not the whole document.
+3. **Trim tool results.** Return the 5 fields it needs, not 200 lines of JSON.
+4. **Compact.** When the history gets long, replace it with a short summary of decisions, open problems and next steps.
+5. **Notes outside.** Keep progress in a file or a table, so a new session can continue.
+
+**When / When NOT (kokhon):** Needed for agents and long chats. For one short classification call, a clear prompt is enough.
+**Real-world scenario:** A support agent forgets the order number after 20 steps, because each step added a full API response. Now the tool returns only status, date and amount, and the order number sits in a short state block that is sent every time.
+**Interview line:** "Prompt engineering is how I write the instruction. Context engineering is what the model sees at each step. I keep it small: few tools, fetch on demand, short tool results, and a summary when the history grows." (বাংলা মানে: নির্দেশ লেখা এক জিনিস, প্রতি ধাপে model কী দেখবে সেটা আরেক জিনিস; আমি কম আর দরকারি জিনিস রাখি।)
+**Trap:** "The window is huge now, so I send everything." It costs more, runs slower, and often answers worse.
+
+### Q: An agent works in a loop. How do you stop it, and how do you control the cost?
+
+> 🇧🇩 **সহজ বাংলায়:** Agent একই ভুল tool বারবার ডাকতে পারে, আর প্রতি ধাপে টাকা যায়। তাই থামার নিয়ম model-এর হাতে নয়, তোমার code-এ থাকবে: সর্বোচ্চ কয় ধাপ, কত টাকা, কত সময়।
+
+**What (ki):** The loop is: the model picks a tool, your code runs it, the result goes back, and it repeats. Your code owns the exit.
+**Why (keno):** Every step sends the history again, so later steps cost more than early ones. An agent that is stuck looks busy and burns money.
+**How (kivabe):**
+
+```ts
+for (let step = 0; step < MAX_STEPS; step++) {
+  if (spent > BUDGET || Date.now() > deadline) return handOver("limit reached");
+  const reply = await callModel(messages);
+  spent += reply.cost;
+  if (!reply.toolCall) return finish(reply.text);
+  // the same tool with the same arguments again: it is stuck
+  if (seenBefore(reply.toolCall)) return handOver("repeating itself");
+  messages.push(reply.message, await runTool(reply.toolCall));
+}
+return handOver("too many steps");
+```
+
+Cache the part of the prompt that does not change. Use a smaller model for easy steps. Log every step with its cost, so you can see which task is expensive.
+**When / When NOT (kokhon):** Always set limits. If you already know the steps, do not use a loop: write a workflow.
+**Real-world scenario:** A calendar API returns an error, and the agent tries the same call again and again. The repeat check stops it on the second try, and a person gets the ticket with the history.
+**Interview line:** "The exit belongs to my code, not the model: a step limit, a budget, a deadline, and a check for repeated calls. When a limit is hit, it hands over to a person with the history." (বাংলা মানে: থামার নিয়ম আমার code-এ; সীমা পার হলে ইতিহাস সহ মানুষের কাছে যায়।)
+**Trap:** "I tell it in the prompt to stop after 5 steps." That is a request, not a limit.
+
+### Q: One agent or several agents?
+
+> 🇧🇩 **সহজ বাংলায়:** আগে একটা agent দিয়ে শুরু। আলাদা agent তখনই, যখন কাজগুলো সত্যিই আলাদা আর একসাথে চালানো যায়, যেমন পাঁচটা জায়গায় আলাদা করে খোঁজা। না হলে খরচ বাড়ে, আর একজন আরেকজনের কথা ভুল বোঝে।
+
+**What (ki):** In a multi-agent design, a lead agent gives parts of the job to **subagents**. Each one has its own context and returns a short result.
+**Why (keno):** The gain is a clean context and parallel work. The price is more tokens, harder debugging, and details lost between agents.
+**How (kivabe):** Start with one agent and good tools. Split only when the parts do not depend on each other. Tell each subagent its goal, its limits and the shape of the answer. Let one agent own all the writes.
+**When / When NOT (kokhon):** Good for wide reading, such as searching many files or many suppliers. Bad for a chain where each step needs the full story, such as one booking.
+**Real-world scenario:** To compare 6 delivery companies, 6 subagents each read one contract and return the same 5 fields. The lead agent compares them. The booking itself stays with one agent.
+**Interview line:** "I start with one agent. I add subagents when the work splits into independent parts, mostly for reading, and I keep all writes in one place." (বাংলা মানে: একটা দিয়ে শুরু; কাজ আলাদা আলাদা হলে তবেই আরও agent; লেখার কাজ একজনের হাতে।)
+**Trap:** Giving agents job titles, such as manager, coder and tester, with no measured gain over one agent.
+
 ---
 
 ## Part 9: Structured output
@@ -575,6 +633,25 @@ Run each case several times, for example 3 to 5, and report the success rate. Ad
 **Real-world scenario:** Caller hears first sentence quickly while rest generates: conversation feels human-paced instead of long silence.
 **Interview line:** "Streaming optimises time-to-first-token, which is what users actually feel, especially in voice." (বাংলা মানে: প্রথম শব্দটা কত তাড়াতাড়ি শোনা যায়, কাস্টমার সেটাই টের পায়।)
 **Trap:** Streaming raw tokens to TTS word-by-word (choppy prosody) instead of sentence chunks.
+
+### Q: An AI call takes 40 seconds. Where does it run, and what does the user see?
+
+> 🇧🇩 **সহজ বাংলায়:** 40 সেকেন্ড ধরে user-কে সাদা screen দেখিয়ে রাখা যায় না, আর web request-ও মাঝপথে কেটে যেতে পারে। তাই কাজটা queue-তে দাও, সাথে সাথে একটা job নম্বর ফেরত দাও, আর পেছনে worker কাজ করুক। User দেখবে কাজ কতদূর হলো।
+
+**What (ki):** A long AI job is a background job. The request only creates it.
+**Why (keno):** Proxies and browsers cut long requests. A page refresh would lose the work, and a retry would pay for it twice.
+**How (kivabe):**
+
+1. `POST /reports` saves a row with status `queued`, adds a job, and returns `202` with the job id.
+2. A worker takes the job, calls the model, saves each finished step, and sets `done` or `failed`.
+3. The page gets progress over **SSE** (server-sent events), or asks every few seconds.
+4. The job has an idempotency key, a retry limit with backoff, and a place for failed jobs (a dead-letter queue).
+5. Limit how many run at once, so you stay under the provider's rate limit.
+
+**When / When NOT (kokhon):** For a chat answer that starts in 1 second, stream it in the same request. Use a queue when the work is long, expensive, or must survive a refresh.
+**Real-world scenario:** A shop owner asks for a report on 2,000 reviews. The page shows "420 of 2,000 read". They close the laptop, come back later, and the report is there.
+**Interview line:** "Short answers I stream. Long jobs go to a queue: the API returns 202 with a job id, a worker does the work, and the page shows progress over SSE. The job is idempotent, so a retry does not pay twice." (বাংলা মানে: ছোট উত্তর সরাসরি stream; লম্বা কাজ queue-তে, user অগ্রগতি দেখে, আর retry-তে দুবার টাকা যায় না।)
+**Trap:** Raising the server timeout to 5 minutes and calling it solved.
 
 ---
 
@@ -733,6 +810,99 @@ Run each case several times, for example 3 to 5, and report the success rate. Ad
 **Interview line:** "AI code passes the same CI gates as mine, plus I verify every API it invents against real docs." (বাংলা মানে: AI-র code-ও আমার code-এর মতোই সব পরীক্ষা পাস করতে হয়।)
 **Trap:** Merging because "tests pass" when AI also wrote tests asserting its own wrong behaviour.
 
+### Q: "AI can write code now. Why should we hire you?"
+
+> 🇧🇩 **সহজ বাংলায়:** রেগে যেও না, AI-কে ছোটও কোরো না। বলো: লেখাটা সস্তা হয়েছে, কিন্তু কী বানাতে হবে, কোনটা ভুল, আর রাতে ভেঙে গেলে কে ধরবে, সেটা এখনো মানুষের কাজ। তারপর নিজের একটা সত্যি উদাহরণ দাও।
+
+**What (ki):** This question tests how you see your job, not whether you like AI.
+**Why (keno):** Writing code became cheaper. Deciding what to build, checking it, and owning it in production did not.
+**How (kivabe):** Three short parts: agree, name your part, prove it.
+
+1. **Agree:** "Yes, and I use it every day."
+2. **Your part:** unclear requirements, data model, security, trade-offs, review, production.
+3. **Proof:** one real case where you caught something AI got wrong. Use only a case that happened to you.
+
+**When / When NOT (kokhon):** Say only what is true. If you use AI little, say which part you use it for and what you are learning.
+**Real-world scenario:** AI wrote an invoice list in two minutes. It had no tenant filter. The person who knew the business rule found it in review. That person is the reason to hire someone.
+**Interview line:** "AI made typing cheap. You hire me for what is still expensive: finding out what to build, designing the data, seeing what is wrong in code that looks right, and answering for it in production." (বাংলা মানে: লেখা সস্তা হয়েছে; কী বানাব, কোথায় ভুল, আর দায়িত্ব কার, সেটার জন্যই আমাকে নেবেন।)
+**Trap:** "AI code is bad, so you need me." It is often good. The value is in knowing when it is not.
+
+### Q: How do you give a coding agent the context of your project?
+
+> 🇧🇩 **সহজ বাংলায়:** নতুন developer এলে তাকে যা বলতে, agent-কেও তাই বলো: কীভাবে চালাবে, কীভাবে test করবে, কোনটা ছোঁয়া নিষেধ। এটা থাকে project-এর AGENTS.md বা CLAUDE.md file-এ। আর যে নিয়ম কখনো ভাঙা যাবে না, সেটা লেখায় নয়, CI-তে রাখো।
+
+**What (ki):** A short instruction file in the repository that coding agents read when they start. `AGENTS.md` is an open format that many tools read. Claude Code reads `CLAUDE.md`.
+**Why (keno):** The agent can read your code. It cannot read a decision from a meeting, or know which environment variable the tests need.
+**How (kivabe):**
+
+- **Write:** commands to install, run and test; rules that the code does not show; files it must not touch; why a strange thing is strange.
+- **Leave out:** anything it can find by reading the code. A long file gets ignored.
+- **Give it a check to run:** tests, type check, lint. Then it can find its own mistakes.
+- **Hard rules go into tools, not text.** A sentence is a request. A CI check, a hook, a denied permission or branch protection is a rule.
+
+**When / When NOT (kokhon):** Worth it for any project you return to. For a throwaway script, one good prompt is enough.
+**Real-world scenario:** The agent kept editing generated API files. One line in the file helped, but not every time. A CI check that fails when those files change by hand ended it.
+**Interview line:** "I keep a short AGENTS.md with commands, limits and the decisions the code does not show, and I give the agent tests to run. Rules that must never break live in CI, not in the prompt." (বাংলা মানে: ছোট একটা নির্দেশ-file, চালানোর মতো test, আর যে নিয়ম ভাঙা যাবে না সেটা CI-তে।)
+**Trap:** A 600-line instruction file, or trusting "never do this" as if it were a permission.
+
+### Q: How do you review a pull request that an AI wrote?
+
+> 🇧🇩 **সহজ বাংলায়:** AI-র code দেখতে সবসময় সুন্দর, তাই চোখ ঠকে। সুন্দর কিনা দেখো না, জিজ্ঞেস করো: ঠিক কাজটাই করেছে কি? অন্য কোম্পানির data বেরোচ্ছে কি? দুজন একসাথে চাপলে কী হবে? যা চাইনি এমন কিছু বদলেছে কি?
+
+**What (ki):** The same review as for a person, with a different order of doubt. A person's weak code often looks weak. AI code looks clean even when the idea is wrong.
+**Why (keno):** Code is now written faster than it can be read. Review became the slow and important step.
+**How (kivabe):** Read in this order:
+
+1. **The task.** Does it solve the problem that was asked? Is anything changed that nobody asked for?
+2. **Data and permission.** Tenant filter, ownership check, input validation.
+3. **Two at once, and failure.** Retry, race, timeout, half-finished writes.
+4. **Invented things.** Functions, options or packages that do not exist or are old.
+5. **Tests.** Would they fail if the code were wrong?
+6. **Size.** If it is too big to understand, send it back in parts.
+
+**When / When NOT (kokhon):** Read money, login, permissions and migrations line by line. For a small internal page, tests and a quick look can be enough.
+**Real-world scenario:** A clean 300-line change adds "export customers". The query filters by `status` but not by `tenant_id`. Every test passes, because the test data has one tenant.
+**Interview line:** "Clean code is not evidence. I check the task first, then data access, concurrency and failure, then invented APIs, then whether the tests would really fail. If it is too big to understand, I ask for smaller parts." (বাংলা মানে: দেখতে সুন্দর মানেই ঠিক নয়; আগে কাজ, তারপর data আর permission, তারপর একসাথে চাপ, তারপর test।)
+**Trap:** Asking a second AI to review and stopping there. It is a useful extra reader. It does not carry the responsibility.
+
+### Q: The agent wrote the tests too, and they all pass. Are you done?
+
+> 🇧🇩 **সহজ বাংলায়:** না। যে ভুল বুঝে code লিখেছে, সে একই ভুল বুঝে test-ও লিখেছে। একটা সহজ পরীক্ষা করো: code-এ ইচ্ছে করে একটা ভুল ঢোকাও। Test যদি তবুও সবুজ থাকে, ওই test কিছুই দেখছে না।
+
+**What (ki):** Passing tests prove only what the tests check. When one author writes both, both can carry the same mistake.
+**Why (keno):** Typical weak tests check that a function was called, repeat the code's own formula, or mock the very part that can break.
+**How (kivabe):**
+
+1. **Break the code on purpose.** Remove the `tenant_id` filter, or change `>` to `>=`. A test must turn red. Tools that do this for you are called **mutation testing**.
+2. **Write the expected results yourself,** from the requirement, before you look at the code.
+3. **Add the cases it missed:** empty, zero, two at once, another tenant, the same request twice.
+4. **Use the real database** for queries and locks. A mock cannot show a race.
+5. **Look for changed tests.** An agent can make a red test green by weakening it.
+
+**When / When NOT (kokhon):** Do all of it for money, permission and stock. For simple formatting, reading the tests is enough.
+**Real-world scenario:** A discount function has 12 green tests. You change 10% to 20%, and all 12 still pass, because they compute the answer with the same constant.
+**Interview line:** "Not yet. I break the code on purpose and check that a test fails. I write the expected values from the requirement myself, and I add the missing cases: another tenant, two at once, the same request twice." (বাংলা মানে: এখনো না; ইচ্ছে করে code ভাঙি, দেখি test ধরে কিনা, আর বাদ পড়া case নিজে যোগ করি।)
+**Trap:** Reporting 95% coverage as proof. Coverage says a line ran, not that anyone checked the result.
+
+### Q: The agent added a new package. What do you check?
+
+> 🇧🇩 **সহজ বাংলায়:** AI মাঝে মাঝে এমন package-এর নাম বলে যেটা আসলে নেই। খারাপ লোক সেই নামেই একটা ক্ষতিকর package বানিয়ে রাখে। তাই install করার আগে দেখো: এটা সত্যিই আছে কি, কে বানিয়েছে, আর আদৌ লাগবে কি।
+
+**What (ki):** Models sometimes invent package names. Attackers register such names with bad code inside. This is called **slopsquatting**.
+**Why (keno):** An install script can run on your laptop or in CI, where your secrets are. Supply chain failures are A03 in the OWASP Top 10:2025.
+**How (kivabe):**
+
+1. **Do we need it?** Often the platform or an installed package already does the job.
+2. **Is it the real one?** Open the official documentation and follow its link to the package. Check the exact spelling, owner, age and repository.
+3. **Lock it.** Commit the lockfile and use `npm ci` in CI, so nobody gets a surprise version.
+4. **Limit it.** Block install scripts where you can, wait some days before taking brand-new versions, and keep secrets out of the install step.
+5. **Make it a rule:** the agent may suggest a package, and a person approves it.
+
+**When / When NOT (kokhon):** Every new dependency gets this check, whoever suggested it.
+**Real-world scenario:** The agent runs an install for `react-date-utils-pro`. The name sounds right, but it was published four days ago and has no repository. You use the built-in `Intl` API instead.
+**Interview line:** "I ask if we need it, then I check it is the real package from the official docs: owner, age, repository. The lockfile is committed, install scripts are limited, and an agent cannot add a dependency without a person." (বাংলা মানে: লাগবে কিনা, আসল কিনা, lockfile আছে কিনা; agent নিজে নিজে package যোগ করতে পারে না।)
+**Trap:** "npm audit is clean." It knows reported problems. A package made this week is not in the list yet.
+
 ---
 
 ## Part 16: AI in coding interviews
@@ -751,6 +921,44 @@ Run each case several times, for example 3 to 5, and report the success rate. Ad
 **Real-world scenario:** Recruiter confirms AI-assisted round with built-in assistant; you narrate plan first, use assistant for boilerplate, write tests, fix its edge-case bug aloud: strong signal.
 **Interview line:** "I assume AI is banned unless the round explicitly allows it, and I confirm the policy with the recruiter beforehand." (বাংলা মানে: নিয়ম পরিষ্কার না হলে ধরে নিই AI নিষেধ, আগেই জিজ্ঞেস করি।)
 **Trap:** Assuming "everyone uses AI at work, so interview allows it." Using AI where allowed but submitting code you cannot explain.
+
+### Q: What happens in an AI-assisted coding round, and how do you work in it?
+
+> 🇧🇩 **সহজ বাংলায়:** এই round-এ AI চালানো যায়, কিন্তু নম্বর AI-র লেখার জন্য নয়। দেখা হয় তুমি আগে প্রশ্ন করো কিনা, কাজ ছোট ভাগে দাও কিনা, আর AI-র ভুল ধরো কিনা। সব একবারে লিখে দিতে বললে নিজেই আর বোঝাতে পারবে না।
+
+**What (ki):** You get a small existing project or an open problem, an AI tool, and about an hour. Typical parts: fix a bug, add a feature, make it faster. Formats differ. Canva said in 2025 that it expects candidates to use AI tools in technical interviews. Applied Intuition said in July 2026 that its phone screen has no AI, and its onsite has a design talk, then two hours to build that design with any AI, then a demo.
+**Why (keno):** AI solves classic puzzle questions in seconds. So these rounds look at judgement: understanding, splitting, checking and explaining.
+**How (kivabe):** For a 60-minute round:
+
+1. **Minutes 0-10, you.** Read the code, run the tests, ask 3 questions, say your plan. Nothing is generated yet.
+2. **Minutes 10-45, together.** One small part at a time: you set the interface and the rule, AI writes, you read it aloud and run it.
+3. **Minutes 45-55, you.** Edge cases, one speed improvement, delete what is not needed.
+4. **Minutes 55-60, you.** What works, what does not, what you would do next.
+
+**When / When NOT (kokhon):** Use AI for typing, unfamiliar syntax and test cases. Do not use it to decide what the feature means.
+**Real-world scenario:** Task: "patients want a waiting list". You ask: who gets the free slot first, and for how long is it held? The AI wrote a list with no time limit. Because you asked, you notice.
+**Interview line:** "I will read the code and give you my plan first. Then I will use the assistant for small parts, and I will check each one before the next." (বাংলা মানে: আগে code পড়ি আর plan বলি, তারপর ছোট ছোট অংশে AI, প্রতিটা যাচাই করে।)
+**Trap:** One giant prompt, then silence while it runs. You lose the time, and you own code that you cannot explain.
+
+### Q: You get a repository you have never seen, and one test fails. How do you start?
+
+> 🇧🇩 **সহজ বাংলায়:** সব file পড়তে যেও না। আগে test-টা চালাও, error পড়ো, আর শুধু ওই রাস্তাটা ধরে হাঁটো। অনুমান মুখে বলো, একটা একটা করে মিলিয়ে দেখো। না পারলেও কী কী বাদ দিয়েছ সেটা বলতে পারলে নম্বর আছে।
+
+**What (ki):** This is a debugging or code comprehension round. Some companies allow AI in it, and some ban it, so ask.
+**Why (keno):** Daily work is mostly existing code, and now much of it was written by AI. Finding your way is the skill.
+**How (kivabe):**
+
+1. **Run it.** One test, not the whole suite. Read the full error and the first line in the trace that is this project's code.
+2. **State the gap:** "Expected 4 slots, got 3."
+3. **Follow one path:** the test, the function, the data. Ignore the rest of the repository.
+4. **Guess aloud, then test the guess** with a log, a breakpoint or a smaller input. Change one thing at a time.
+5. **Check history:** `git log -p` on that file often shows the cause.
+6. **Fix the cause, not the test.** Run the whole suite, and add one nearby case.
+
+**When / When NOT (kokhon):** If the error is clear, fix it at once. Use the full method when your first guess is wrong.
+**Real-world scenario:** `freeSlots()` returns one slot too few. A booking ends at 10:00 and a slot starts at 10:00, so that slot is free. The overlap check uses `booking.end >= slot.start` where it needs `>`. You add a test for two bookings that touch.
+**Interview line:** "I run the failing test, say what I expected and what I got, and follow only that path. I say each guess aloud and test it. Then I fix the cause and add a nearby case." (বাংলা মানে: test চালাই, ফারাকটা বলি, ওই একটা পথ ধরি, অনুমান মুখে বলে যাচাই করি।)
+**Trap:** Reading the project from the first file, in silence, for 15 minutes.
 
 ---
 
@@ -820,6 +1028,9 @@ Run each case several times, for example 3 to 5, and report the success rate. Ad
 - [ ] Voice: STT→LLM→TTS architecture, latency budget per hop, barge-in, turn-taking, entity confirmation, escalation, cost per resolved call
 - [ ] Provider failover: timeout/backoff/circuit breaker/tested fallback, per-tenant quotas
 - [ ] AI dev workflow: spec→small tasks→review diff→tests; no-trust zones auth/money/migrations; no secrets/PII to external tools
+- [ ] Context engineering vs prompt engineering; step limit, budget and repeat check for an agent loop
+- [ ] Review order for AI code; break the code on purpose to test the tests; check every new package
+- [ ] "AI can write code, why hire you?" in 30 seconds, with one real case
 - [ ] Coding interview AI policy: assume banned unless told, ask recruiter
 - [ ] 2-min and 7-min walkthrough of AI phone receptionist with trade-offs and failure story, no invented metrics
 

@@ -412,7 +412,7 @@ RBAC for coarse capabilities, ABAC rules for limits ("manager can approve up to 
 **How (kivabe):** Deny by default; server-side policy checks per endpoint AND per object; tenant/owner scoping in queries; disable directory listing; log + alert on access-denied spikes. (SSRF fix in Part 6.)
 **When / When NOT (kokhon):** Every endpoint, including exports, reports, file downloads, GraphQL fields.
 **Real-world scenario:** Changing invoice id in URL shows another company's invoice → scoped query + 404.
-**Interview line:** "Deny by default and check permission on the object, with ownership from the token, never trust ids from the client." (বাংলা মানে: default deny, object ধরে অনুমতি যাচাই, মালিকানা token থেকে; client-এর id বিশ্বাস নয়।)
+**Interview line:** "Deny by default and check permission on every object: identity comes from the token, ownership from the database, never from a user id the client sends." (বাংলা মানে: default deny, object ধরে অনুমতি যাচাই, পরিচয় token থেকে, মালিকানা database থেকে; client-এর পাঠানো user id বিশ্বাস নয়।)
 **Trap:** Frontend-only checks; "the button is hidden so it's safe".
 
 ### Q: A02 Security Misconfiguration

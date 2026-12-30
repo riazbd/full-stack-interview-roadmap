@@ -24,14 +24,22 @@ await page.goto(`http://127.0.0.1:${server.address().port}/build.html`);await pa
 const load=l=>Object.fromEntries(l.map(f=>[f,readFileSync(join(ROOT,f),"utf8")])),text=load(files);
 
 /* ---------- questions and search ---------- */
-const {units,search,links}=await page.evaluate(text=>{
-  const out={"#plan":[]},f=[],u=[],heads={},short=(s,n)=>{s=s.replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n).replace(/\s\S*$/,""):s};
+const {units,search,links,lines}=await page.evaluate(text=>{
+  const out={"#plan":[]},lines={},f=[],u=[],heads={},short=(s,n)=>{s=s.replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n).replace(/\s\S*$/,""):s};
   const subj=Object.fromEntries(SUBJECTS.map(s=>[T(s.id),s]));
   for(const [p,md] of Object.entries(text)){
     const root=document.createElement("div");root.innerHTML=mdToHtml(md,p);
     if(p===PLAN)root.querySelectorAll('h3[id^="h-week-"]').forEach(h=>{let n=h.nextElementSibling;while(n&&n.tagName!=="UL")n=n.nextElementSibling;n&&n.querySelectorAll("input[data-key]").forEach(x=>out["#plan"].push(x.dataset.key))});
     const d=split(root,subj[p]?subj[p].cut||3:p===ROUNDS?3:2);heads[p]=[...d.owner.keys()];
     if(subj[p]||p===DRILLS)out[p]=d.seq.map(i=>{const x=d.units[i];return [x.id,x.title,x.part<0?null:d.parts[x.part].no||null]});
+    /* One short answer for every question of the 18 topics: [address, question, part, Bangla, English line to say, trap]. */
+    if(subj[p])lines[p]=d.seq.map(i=>{const x=d.units[i],box=document.createElement("div");x.nodes.forEach(n=>box.append(n.cloneNode(true)));box.querySelectorAll("pre,figure").forEach(n=>n.remove());
+      const num=s=>s.replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/\s+/g," ").trim(),cut=(s,n)=>{s=num(s);if(s.length<=n)return s;const k=Math.max(...["। ",". ","? "].map(e=>s.lastIndexOf(e,n)));return k>n*.4?s.slice(0,k+1):short(s,n)+"…"};
+      const strong=re=>{for(const b of box.querySelectorAll("strong"))if(re.test(b.textContent.trim())){let t=b.closest("p,li,td").textContent,k=t.indexOf(b.textContent);t=t.slice(k+b.textContent.length).split(/\n(?=[A-Z][\w ]+:)/)[0].replace(/^[\s:]+/,"");if(t.length>12)return t;const q=b.closest("p,li").nextElementSibling||b.closest("p,li").querySelector("blockquote,p");return q?q.textContent:t}return ""};
+      const told=[...box.querySelectorAll("h3,h4")].find(n=>/^how to tell it in interview/i.test(n.textContent.trim())),full=strong(/^(interview line|english (answer|line)|answer$|example skeleton)/i)||(told&&told.nextElementSibling?told.nextElementSibling.textContent:""),say=full.replace(/\s*\(?বাংলা মানে:[\s\S]*$/,""),bq=[...box.querySelectorAll("blockquote")].find(b=>/সহজ বাংলা/.test(b.textContent));
+      let easy=bq?bq.textContent.replace(/^[\s\S]*?সহজ বাংলা\S*\s*:?/,""):(/বাংলা মানে:([\s\S]*?)\)?\s*$/.exec(full)||[])[1]||"";
+      if(!easy&&!say)easy=[...box.querySelectorAll("p,li")].map(n=>n.textContent.trim()).filter(t=>t.length>20)[0]||[...box.querySelectorAll("tr")].slice(1,4).map(r=>[...r.children].map(c=>c.textContent.trim()).join(": ")).join(" · ");
+      return [x.id,num(x.title),x.part<0?null:d.parts[x.part].no||null,cut(easy,330),cut(say,420).replace(/^["“]\s*|\s*["”]$/g,""),cut(strong(/^(trap|ফাঁদ)/i),240)]});
     const title=subj[p]?subj[p].t:(root.querySelector("h1")||{textContent:p}).textContent.trim(),long=/^visuals\//.test(p);
     f.push([p,title+(long?", লম্বা নোট":""),subj[p]?6:long?-4:0]);
     d.seq.forEach(i=>{const x=d.units[i],t=x.nodes.filter(n=>n.nodeType===1);if(!x.id)return;
@@ -42,7 +50,7 @@ const {units,search,links}=await page.evaluate(text=>{
   const links=[];const add=(w,x)=>x&&x[0]!=="#"&&links.push([w,x]);
   WEEKS.flatMap(w=>w.tasks).forEach(t=>{add(t.id,t.to);[...(t.read||[]),...(t.also||[])].forEach(([p,nos])=>nos.forEach(n=>{if(!(out[p]||[]).some(r=>r[2]===n))links.push([t.id,p+"#no part "+n])}))});
   SPEAK.forEach(s=>add("speak",s.to));Object.entries(LAST).forEach(([d,m])=>Object.values(m).flat().forEach(r=>add("last "+d,r[2])));
-  return {units:out,search:{f,u},links:links.filter(([,x])=>{const [p,h]=x.split("#");return !heads[p]&&!/^extras\/practice\//.test(p)||h&&!(heads[p]||[]).includes(h)})};
+  return {units:out,lines,search:{f,u},links:links.filter(([,x])=>{const [p,h]=x.split("#");return !heads[p]&&!/^extras\/practice\//.test(p)||h&&!(heads[p]||[]).includes(h)})};
 },text);
 const planTasks=await page.evaluate(()=>WEEKS.flatMap(w=>w.tasks).length);
 
@@ -64,11 +72,13 @@ const svgs=await page.evaluate(async charts=>{
 await b.close();server.close();
 
 /* ---------- write or compare ---------- */
-const OUT=join(ROOT,"app","data"),cards=readFileSync(join(ROOT,"extras/anki-cards.tsv"),"utf8").split(/\r?\n/).filter(Boolean).map(l=>l.split("\t")).filter(c=>/(^| )core/.test(c[2]||"")),made={"cards.json":JSON.stringify(cards),"units.json":JSON.stringify(units),"search.json":JSON.stringify(search)};
+const OUT=join(ROOT,"app","data"),cards=readFileSync(join(ROOT,"extras/anki-cards.tsv"),"utf8").split(/\r?\n/).filter(Boolean).map(l=>l.split("\t")).filter(c=>/(^| )core/.test(c[2]||"")),made={"cards.json":JSON.stringify(cards),"units.json":JSON.stringify(units),"search.json":JSON.stringify(search),"lines.json":JSON.stringify(lines)};
 for(const [k,v] of Object.entries(svgs))made["d/"+k+".svg"]=v;
 const have=[...(existsSync(OUT)?readdirSync(OUT).filter(f=>f.endsWith(".json")):[]),...(existsSync(join(OUT,"d"))?readdirSync(join(OUT,"d")).map(f=>"d/"+f):[])];
 const bad=links.map(([w,x])=>`content.js ${w}: ${x} does not exist`);
 if(units["#plan"].length!==planTasks)bad.push(`the plan file has ${units["#plan"].length} weekly tick boxes, content.js has ${planTasks}`);
+/* Nothing may be missing: every question of every topic needs an answer in lines.json. */
+Object.entries(lines).forEach(([p,l])=>l.forEach(x=>{if(!x[3]&&!x[4])bad.push(`${p}#${x[0]} has no short answer`)}));
 if(CHECK){
   const same=f=>existsSync(join(OUT,f))&&readFileSync(join(OUT,f),"utf8")===made[f];
   Object.keys(made).filter(f=>f.endsWith(".svg")?!existsSync(join(OUT,f)):!same(f)).forEach(f=>bad.push(`app/data/${f} is old. Run: npm run build`));
