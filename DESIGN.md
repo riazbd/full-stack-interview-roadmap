@@ -83,12 +83,12 @@ subject. Text and pages are in `app/all.js`, drawings in
 one subject or position, with a short answer from `app/data/lines.json`. The build
 stops if any question has no short answer.
 
-**Other positions: `#jobs`.** 12 more subjects, one for each position
+**Other positions: `#jobs`.** 16 more subjects, one for each position
 (frontend, mobile, ML, forward deployed, data engineer, data analyst, SRE,
 QA, security, lead, product, bank and government IT). They live on their own
 page, so the 28 stay one path that ends. A position page looks like a subject
 page, and also shows its name, the usual rounds, and which of the 28 it needs
-too. Its questions are Parts 1 to 12 of `topics/roles-and-domains.md`. The
+too. Its questions are Parts 1 to 16 of `topics/roles-and-domains.md`. The
 list is `JOBS` in `app/all.js`. Never state exam marks or a company's rounds
 as fixed: they change, so say where to check.
 
@@ -108,7 +108,7 @@ hurt the eyes and nothing stood out, so these rules replace it:
 
 ## Videos
 
-Each of the 28 subjects and 12 positions opens with one video, then a short list to choose
+Each of the 28 subjects and 16 positions opens with one video, then a short list to choose
 from, then one English line to say. The drawing and the questions stay closed
 below. The list is `app/videos.js`; the player is there too.
 

@@ -1,4 +1,4 @@
-/* The whole interview in 28 scenes, and 12 more for other positions (JOBS, #jobs). #all is a plain list. #all/<id> is one scene: one video (videos.js), one English line, one button,
+/* The whole interview in 28 scenes, and 16 more for other positions (JOBS, #jobs). #all is a plain list. #all/<id> is one scene: one video (videos.js), one English line, one button,
    and every question of that subject closed underneath.
    SCENES: id, g = starts a new group, name (n), big line (h), what it is (d), what experienced people know (scar), English line to say (say), and
    src = which questions belong here: [topic id, list], keep = html stays open under the film. In the list, "8" is a part of that topic and
@@ -124,7 +124,7 @@ const SCENES=[
 
 /* The other positions, on their own page (#jobs), so the 28 above stay one path that ends. Same fields as a scene, and:
    w = what the job is about (shown in the list), rounds = what the interview usually looks like, first = the scenes from the 28 that this position needs too.
-   The new questions are Part 1 to 12 of topics/roles-and-domains.md. A src entry can have a third field, its title on the page. */
+   The new questions are Part 1 to 16 of topics/roles-and-domains.md. A src entry can have a third field, its title on the page. */
 const RD="roles-and-domains",NOWQ="এখন যা জিজ্ঞেস করে",MOREQ="আরও প্রশ্ন";
 const JOBS=[
 {id:"fe",g:"যারা বানায়",n:"Frontend engineer",w:"React, widget, page-এর speed",h:"পুরোনো উত্তর পরে এলে ফেলে দিন",d:"Frontend interview = ছোট একটা widget বানানো, আর সেটা ভাঙে কি না দেখা।",
@@ -137,6 +137,16 @@ const JOBS=[
  scar:"Phone থেকে version ফেরত নেওয়া যায় না। তাই আগে অল্প মানুষকে দিন, আর নতুন জিনিস দূর থেকে বন্ধ করার সুইচ রাখুন।",
  say:"The local database is the source of truth for the screen. Changes go through an outbox with unique ids, so retries are safe.",
  src:[[RD,["2"],NOWQ],[RD,["q-mobile-engineer"],MOREQ]],first:["retry","auth","ts","pair","test"]},
+{id:"game",n:"Game developer",w:"Unity, 60 FPS, online game-এর দেরি",h:"গড় ভালো, তবু একটা ছবি আটকায়",d:"60 FPS = প্রতিটা ছবির জন্য মাত্র 16.7 millisecond।",
+ rounds:"আপনার নিজের একটা game, C# বা C++, একটু অঙ্ক, “আটকে যায় কেন”, আর ছোট একটা game বানিয়ে আনা।",
+ scar:"এক মিনিট চালিয়ে “ঠিক আছে” বলবেন না। 20 মিনিট পরে phone গরম হয়, তখন আসল গতি দেখা যায়।",
+ say:"I set a frame budget, profile on the device, look at the worst frames, and find out whether the CPU or the GPU is over it.",
+ src:[[RD,["15"],NOWQ]],first:["dsa","plug","race","pitch"]},
+{id:"emb",n:"Embedded, firmware",w:"C, RTOS, interrupt, update",h:"Boss অপেক্ষায়, চাবি junior-এর হাতে",d:"Embedded = যন্ত্রের ভেতরে বসানো ছোট computer।",
+ rounds:"C আর bit-এর প্রশ্ন, interrupt আর RTOS, একটা যন্ত্র আটকে যাওয়ার গল্প, আর এখন নিরাপদ update।",
+ scar:"Watchdog যন্ত্রটাকে আবার চালু করে, কিন্তু কারণটা লুকিয়ে ফেলে। যন্ত্রকে দিয়ে লিখিয়ে নিন, কেন restart হলো।",
+ say:"A medium task starves the low task that holds the lock, so the high task waits. Priority inheritance lifts the holder until it releases.",
+ src:[[RD,["14"],NOWQ]],first:["dsa","race","queue","pitch"]},
 {id:"ml",n:"ML, data scientist",w:"Model, RAG, fine-tuning",h:"আগে prompt, তারপর বই, শেষে ট্রেনিং",d:"RAG = বই হাতে দেওয়া। Fine-tune = অভ্যাস শেখানো।",
  rounds:"Python, ML-এর গোড়ার প্রশ্ন, LLM নিয়ে প্রশ্ন, আর একটা বড় ML design, যেমন জালিয়াতি ধরা।",
  scar:"99% নম্বর দেখলে খুশি হবেন না, ভয় পান। প্রায়ই model এমন কিছু দেখে ফেলেছে, যা আসল সময়ে জানা থাকে না।",
@@ -172,6 +182,11 @@ const JOBS=[
  scar:"চাবি এক মিনিটের জন্য public হলেও সেটা চুরি হয়ে গেছে ধরুন। আগে চাবি বদলান, commit পরে মুছবেন।",
  say:"I map the trust boundaries first. My top risk is cross-tenant retrieval, so the tenant filter sits in the query, never in the prompt.",
  src:[[RD,["8"],NOWQ],[RD,["q-security-","q-privacy"],MOREQ]],first:["auth","guard","mcp","ship","read"]},
+{id:"sup",n:"Support engineer",w:"Ticket, log, রাগী customer",h:"এক প্রশ্নে অর্ধেক কারণ বাদ",d:"Support = আন্দাজ না করে কারণ খোঁজা, আর মানুষটাকে জানিয়ে রাখা।",
+ rounds:"একটা ভাঙা জিনিস খোঁজা, রাগী customer-এর অভিনয়, একটা email লেখা, আর log, SQL, network-এর প্রশ্ন।",
+ scar:"কবে ঠিক হবে জানেন না? সেটাই বলুন, কিন্তু পরের ফোনের সময়টা দিন। আর নতুন খবর না থাকলেও ঠিক সময়ে ফোন করুন।",
+ say:"First I find out how many are affected and what changed, then each question I ask cuts the possible causes in half.",
+ src:[[RD,["16"],NOWQ],[RD,["q-support-engineer"],MOREQ]],first:["stuck","run","auth","down","hr"]},
 {id:"lead",g:"যারা পথ দেখায়",n:"Tech lead, manager",w:"মানুষ, deadline, AI আসার পর team",h:"লেখা এখন সস্তা, বোঝা দামি",d:"AI আসার পর code লেখা নয়, review-ই সরু জায়গা।",
  rounds:"মানুষ নিয়ে প্রশ্ন, দেরি হওয়া project, একটা system design, আর AI আসার পর team-এ কী বদলেছে।",
  scar:"পদ না থাকলে থাকার ভান করবেন না। “পদ ছিল না, কিন্তু দুজন junior-কে আমি দেখেছি”, এটা অনেক শক্ত উত্তর।",
@@ -182,6 +197,11 @@ const JOBS=[
  scar:"“AI যোগ করো” শুনলে আগে জিজ্ঞেস করুন: ভুল হলে কতটা ক্ষতি, আর কেউ কি সেটা ধরতে পারবে?",
  say:"I will pick one user and their worst moment, give three options, choose one, and tell you what number would prove me wrong.",
  src:[[RD,["11"],NOWQ],[RD,["q-product-","q-growth"],MOREQ]],first:["hr","evals","rag","pitch"]},
+{id:"ux",n:"UI/UX designer",w:"Portfolio, app-এর ভুল ধরা, AI-র আঁকা screen",h:"AI আঁকে ভরা screen, আপনি বাকি তিনটা",d:"UI = দেখতে কেমন। UX = কাজটা শেষ করা যায় কি না।",
+ rounds:"নিজের একটা কাজ বোঝানো, সবার সামনে একটা নকশা, চেনা app-এর ভুল ধরা। কোথাও AI-র আঁকা screen দিয়ে বলে, ভুল কোথায়।",
+ scar:"“ভালো লাগে?” জিজ্ঞেস করলে মানুষ ভদ্রতা করে হ্যাঁ বলে। একটা কাজ দিন, চুপ করে দেখুন আঙুল কোথায় থামে।",
+ say:"AI made drafting cheap, so my value moved to finding the real problem, choosing with a reason, and testing with people.",
+ src:[[RD,["13"],NOWQ]],first:["pitch","evals","render","hr"],more:[["topics/roles-and-domains.md#q-accessibility-wcag-senior-basics","সবার জন্য ব্যবহারযোগ্য: WCAG"]]},
 {id:"bank",g:"পরীক্ষা দিয়ে চাকরি",n:"ব্যাংক, সরকারি IT",w:"MCQ, লিখিত, viva",h:"100 কোন ঘরে? আগে ঘরের মাপ",d:"এটা interview নয়, পরীক্ষা: MCQ, লিখিত, তারপর viva।",
  rounds:"আগে MCQ, তারপর লিখিত, শেষে viva। নম্বরের ভাগ পদ ধরে বদলায়, তাই আগে circular পড়ুন।",
  scar:"কাজের অভিজ্ঞতা এখানে নম্বর দেয় না। কাগজে হাতে লিখে, ঘড়ি ধরে পুরোনো প্রশ্ন করুন।",

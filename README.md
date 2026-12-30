@@ -174,7 +174,7 @@ The old [phase 0](phase-0-basics.md), [1](phase-1-core.md), [2](phase-2-senior.m
 | 14 | [Bangladesh Interviewer-Proof](topics/bangladesh-interviewer.md) | 🇧🇩 BD only: personal/tricky/nervous/Dhaka, job-hopping, dropout, credibility |
 | 15 | [Global Interview](topics/global-interview.md) | 🌍 Intl only: FAANG/EU/remote, Amazon LP, visa, USD/EUR comp |
 | 16 | [Forward Deployed Engineer (FDE)](topics/forward-deployed-engineer.md) | FDE role: customer-embedded, discovery, prototype, AI deployment |
-| 17 | [Roles & Domains](topics/roles-and-domains.md) | Gap-audit fill, plus one part for each of 12 positions: frontend, mobile, SRE, data engineer, analyst, ML, QA, security, FDE, lead, product, bank and government IT |
+| 17 | [Roles & Domains](topics/roles-and-domains.md) | Gap-audit fill, plus one part for each of 16 positions: frontend, mobile, SRE, data engineer, analyst, ML, QA, security, FDE, lead, product, bank and government IT, UI/UX, embedded, games, support |
 
 ### Visuals (20 posters + map + HTML: 12 core in-page, 8 more linked)
 

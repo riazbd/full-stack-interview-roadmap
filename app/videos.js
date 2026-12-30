@@ -44,6 +44,10 @@ qa:[["PmeE5OXMXj0","AI-র উত্তর test করার 6টা ধাপ",
 sec:[["J3V4x5QtFus","STRIDE দিয়ে ঝুঁকি খোঁজা","English","3:29","Computing & Coding"],["e7G9EpjNcL0","AI-র চাবি চুরি, এক রাতে 55 লাখ টাকার বিল","বাংলা","3:44","Infosec Insider"],["eLuVtMOjR14","Package-এর ভেতর দিয়ে hack, 2026-এর ঘটনা","English","4:16","TuxCare"]],
 lead:[["Ip1nQnYrIEo","Team-এর কাজ খারাপ হলে: একটা mock interview","English","11:02","Exponent"],["EMNfisB2GN0","AI আসার পর একটা team-এ কী বদলাল","English","5:59","Out of Orbit"]],
 pm:[["WE0KeryvpXE","“এটা আরও ভালো করুন” প্রশ্নের উত্তর","English","8:27","Exponent"],["WwvDgTzbeKM","Product manager কী করেন","বাংলা","3:54","EKHON TV"]],
+ux:[["GZlLKKERR_o","UI আর UX আসলে কী, AI আসার পরে","বাংলা","9:56","DesignOverFlow"],["Zkiyx6IDuGY","সবার সামনে নকশা করার round, ধাপে ধাপে","English","9:41","Designalily"],["hH1FANDYLgk","AI ভুল করতে পারে, তাহলে screen কেমন হবে","English","4:12","TechWithLalit-PM"]],
+game:[["RraxKOV7wTw","Unity game আটকে যায়: 5টা জিনিস দেখুন","English","5:00","DevForge Unity"],["FnHjt2zkiBQ","Online game দেরি লুকায় কীভাবে, ছবিতে","English","6:24","Under the Hood Code"],["G0wdQSjjQlU","বাংলাদেশে mobile game বানানো: সুযোগ আর বাধা","বাংলা","6:42","Kalponic Studio"]],
+emb:[["GFeNB8M5BCA","Boss কেন আটকে থাকে: priority inversion, 2 মিনিটে","English","2:14","Phil Koopman"],["B7hDggC2_nA","Update-এর মাঝখানে কারেন্ট গেলে কী হয়","English","8:09","Embedded with Akshay"],["W3pFxSBkeJ8","volatile আসলে কী করে","English","5:47","Siemens Embedded"],["L0J5tw9tgaE","2026-এ embedded শেখার পথ","বাংলা","6:09","Gobeshona"]],
+sup:[["TwnHGvBEKyQ","“Login চাপি, কিছু হয় না”: Network tab দিয়ে খোঁজা","English","9:25","Mykhailo Bulhakov"],["vd6UoMFruOk","একটা ticket AI কীভাবে সামলায়, কখন মানুষ লাগে","English","7:55","Ambilio"],["DWMgvqP8JAs","ঢাকার একটা আসল circular, October 2026: কী চায় (আবেদন শেষ)","বাংলা","3:50","Compilation Error by Ikram"]],
 bank:[["XvpijTAIrmc","Bangladesh Bank AD (ICT): কী পড়বেন, 2025-এর পরীক্ষা","বাংলা","11:52","Liton's IT Solution"],["HZVHHfydt1g","Subnetting, হাতে লিখে","বাংলা","11:27","ICT Help Center"]]
 };
 /* YouTube has no large picture of these */

@@ -16,7 +16,7 @@
 - D. Quality, product, craft
 - E. Trust, career market, global
 - F. Role selection
-- Parts 1 to 12. One part for each position: frontend, mobile, DevOps and SRE, data engineer, data analyst, ML, QA, security, forward deployed, lead and manager, product, bank and government IT. Each starts with the usual rounds, then what is asked now.
+- Parts 1 to 16. One part for each position: frontend, mobile, DevOps and SRE, data engineer, data analyst, ML, QA, security, forward deployed, lead and manager, product, bank and government IT, UI/UX design, embedded, games, support. Each starts with the usual rounds, then what is asked now.
 
 ## A. Roles that were missing or one table row
 
@@ -1887,6 +1887,434 @@
 **Interview line:** "In a bank, being correct matters more than being fast, and I have worked on systems where a mistake costs real money." (বাংলা মানে: এখানে ঠিক হওয়া দ্রুত হওয়ার চেয়ে জরুরি, আর আমি সেরকম কাজ করেছি।)
 
 **Trap:** Complaining about your present company, or guessing an answer in a viva.
+
+## Part 13: UI/UX and product designer
+
+### Q: What rounds does a product design interview usually have now?
+
+> 🇧🇩 **সহজ বাংলায়:** চারটা জিনিস বেশি আসে: নিজের একটা কাজ গল্প করে দেখানো, একটা সমস্যার নকশা সবার সামনে করা, একটা চেনা app-এর ভুল ধরা, আর এখন নতুন করে, AI তুমি কীভাবে কাজে লাগাও।
+
+**What / How (ki/kivabe):** Common parts: a **portfolio talk** on one or two projects, a **design exercise** (live or a small take-home), an **app critique**, and a talk with a product manager and an engineer. Some companies now ask for a working prototype in place of boxes on a board, or give you a screen made by AI and ask what is wrong with it. This is not the same everywhere, so ask which rounds there are, which tools you may use, and how long you should present.
+
+**Real-world scenario:** You get "Design a way to book a doctor". One candidate opens Figma at once. The other asks who books, on which phone, and what goes wrong today. The second one is already ahead.
+
+**Interview line:** "Before I prepare, may I ask which rounds there are, whether AI tools are allowed in the exercise, and how long the portfolio talk should be?" (বাংলা মানে: কোন কোন round, AI চলবে কি না, আর কতক্ষণ বলব, আগেই জেনে নিই।)
+
+**Trap:** Preparing only pretty screens. Most of the marks are for the reason behind them.
+
+### Q: AI makes a nice screen in one minute. What is your job then?
+
+> 🇧🇩 **সহজ বাংলায়:** AI চেহারা বানায়, কিন্তু user কোথায় আটকাবে সেটা ভাবে না। তোমার কাজ তিনটা: সমস্যাটা বোঝা, অনেকগুলোর মধ্যে ঠিকটা বাছা, আর আসল মানুষকে দিয়ে পরীক্ষা করা।
+
+**What / How (ki/kivabe):** Say it in three steps. (1) **Understand:** who is this person, what are they trying to finish, what stops them today? AI does not know that unless you find it out. (2) **Choose:** AI gives ten versions; you pick one and can say why the other nine lose. (3) **Test:** watch real people use it. Then say how you use AI yourself: many quick drafts, dummy text, a clickable prototype. Also say where you did not follow it. Interviewers now ask exactly that: "When did you say no to the AI?"
+
+**Real-world scenario:** AI draws a beautiful payment page for a saree shop with only a card form. You know that many buyers there want cash on delivery. No picture shows that; talking to buyers does.
+
+**Interview line:** "AI made drafting cheap, so my value moved to finding the real problem, choosing with a reason, and testing with people." (বাংলা মানে: আঁকা এখন সস্তা; দামি হলো সমস্যা খোঁজা, কারণ দিয়ে বাছা, আর মানুষকে দিয়ে দেখা।)
+
+**Trap:** Saying "I do not use AI", or "AI does most of it". Both worry them.
+
+### Q: Here is a screen made by AI. What is wrong with it?
+
+> 🇧🇩 **সহজ বাংলায়:** AI প্রায় সবসময় সুখের দিনের ছবি আঁকে: নাম ছোট, list ভরা, net ভালো। তুমি খারাপ দিনটা দেখাও: খালি, ভুল, ধীর, লম্বা নাম, বাংলা লেখা।
+
+**What / How (ki/kivabe):** Go in a fixed order. (1) **The goal:** what should the user do here, and is that the clearest thing? (2) **Missing states:** empty, loading, error, no permission, first time. (3) **Real content:** a long Bangla name, 0 items, 500 items, a price of 7 digits. (4) **Access:** contrast of at least 4.5 to 1 for normal text, a touch target that is big enough, not only colour to show an error, a label on every field. (5) **Trust:** does it say what happens after the tap? (6) **Consistency:** the same thing has the same name and look everywhere. Finish with the one fix you would do first.
+
+**Real-world scenario:** A delivery app screen shows "3 orders". You ask: what does a new rider see on day one? An empty white page. Nobody drew it.
+
+**Interview line:** "I start with the goal, then the missing states, then real content, then access, and I end with the one change I would make first." (বাংলা মানে: আগে কাজটা, তারপর যে screen-গুলো আঁকাই হয়নি, তারপর আসল লেখা, শেষে একটা বদল।)
+
+**Trap:** Talking only about colours and spacing for ten minutes.
+
+### Q: Design exercise: design an ATM for people who cannot read well.
+
+> 🇧🇩 **সহজ বাংলায়:** আঁকা শুরু কোরো না। আগে একজন মানুষ বাছো: ধরো 60 বছরের একজন, টাকা তুলতে এসেছেন, পেছনে লাইন। তাঁর ভয়টা কী? ভুল চাপলে টাকা চলে যাবে। নকশা সেই ভয় দূর করার জন্য।
+
+**What / How (ki/kivabe):** Share the time, for example 45 minutes: **questions 5, user and problem 10, ideas 10, one flow 15, check 5**. (1) Ask: who, where, what goes wrong now? (2) Choose one user and one task: take out money. (3) Write the steps today and mark the worst one. (4) Give three different ideas, not three colours of one idea. (5) Choose one and say why. (6) Draw the flow: pictures of notes, a voice, one question per screen, a big "stop" button, and a clear last screen "take your card". (7) Say what could still go wrong and how you would test it. Talk all the time; they mark the thinking.
+
+**Real-world scenario:** The best moment is small: "He may be ashamed to ask for help, so the voice comes through the earphone hole and the screen shows no mistake in red."
+
+**Interview line:** "I will take one user and one task, find the worst step today, give three ideas, choose one with a reason, and tell you how I would test it." (বাংলা মানে: একজন মানুষ, একটা কাজ, তিনটা বুদ্ধি, একটা বাছাই, তারপর পরীক্ষা।)
+
+**Trap:** Drawing the first idea at minute two and defending it to the end.
+
+### Q: App critique: open an app you use every day and tell me what you think.
+
+> 🇧🇩 **সহজ বাংলায়:** "ভালো লাগে" বা "লাগে না" নয়। আগে বলো app-টা কার জন্য, কী কাজে, তারপর কোনটা সেই কাজে সাহায্য করছে আর কোনটা বাধা দিচ্ছে।
+
+**What / How (ki/kivabe):** Order: (1) **Who and why:** the user and the main job. (2) **What works**, and the reason behind it. The company probably chose it on purpose. (3) **What hurts:** go through one task and stop where you had to think. (4) **How bad:** how many people, how often, how much it costs them. (5) **One change**, what it would cost, and which number would show it worked. Be fair: "I do not know their data; my guess is". If it is their own app, be honest and polite.
+
+**Real-world scenario:** In a money app the "send" button is always in the same place, so your thumb learns it. That is good. But the name of the receiver comes in small text just before the PIN, and sending to a wrong number is the most costly mistake. I would make the name big.
+
+**Interview line:** "I first say who it is for and what job it does, then what works and why, then the one thing that hurts that job most." (বাংলা মানে: আগে কাজটা বলি, তারপর কোনটা সাহায্য করে, শেষে সবচেয়ে বড় বাধা।)
+
+**Trap:** A list of twenty small complaints with no order.
+
+### Q: How do you design a feature where the AI can be wrong?
+
+> 🇧🇩 **সহজ বাংলায়:** AI ভুল করবেই, এটা ধরে নিয়ে আঁকো। মানুষ যেন বুঝতে পারে কতটা ভরসা করা যায়, নিজে ঠিক করতে পারে, আর এক চাপে ফেরত যেতে পারে।
+
+**What / How (ki/kivabe):** Look at two things: **how likely** is a mistake and **how costly** is it? Cheap and easy to undo: let the AI do it, and show an undo. Costly (money, health, a message to a customer): the AI makes a draft, and a person says yes. Then draw the parts: show the source, mark what is not sure in plain words, make every field editable, keep the old version, give a way to say "this is wrong", and a way to work without the AI. A number such as "87% sure" means little to most people; "please check the date" is better. Put wrong answers in your prototype too, not only good ones.
+
+**Real-world scenario:** AI reads a paper bill and fills the form. Do not show five green ticks. Show the amount in yellow with the picture of the bill beside it: "Please check this one".
+
+**Interview line:** "I design for the wrong answer first: show where it came from, make it easy to correct, and ask for a yes before anything costly." (বাংলা মানে: আগে ভুলের জন্য আঁকি; উৎস দেখাই, ঠিক করা সহজ রাখি, দামি কাজের আগে অনুমতি নিই।)
+
+**Trap:** A sparkle icon and a chat box, and nothing about what happens when it is wrong.
+
+### Q: Walk me through one project from your portfolio.
+
+> 🇧🇩 **সহজ বাংলায়:** "এই screen, তারপর এই screen" নয়। একটা গল্প বলো: কী সমস্যা ছিল, কী জানতে পারলে, কোন দুইটা পথের মধ্যে একটা কেন নিলে, শেষে কী হলো।
+
+**What / How (ki/kivabe):** Ten minutes, one project: (1) the problem and for whom, in two sentences; (2) your own part, "I did", not only "we did"; (3) what you found out that surprised you; (4) **one hard choice**: two options, and what you gave up; (5) the final design, quickly; (6) what happened, with a number if you truly have one; (7) what you would do differently. If AI helped, say where, and what you changed. No number? Say honestly what you saw: "support calls about this stopped" or "it did not launch, and here is what I learned".
+
+**Real-world scenario:** "I first removed the long form. Then I watched four shop owners and saw that the form was not the problem; they did not have the trade licence number with them. So I added save for later."
+
+**Interview line:** "I will tell you the problem, the one choice that was hard, what I gave up, and what I would change today." (বাংলা মানে: সমস্যা, কঠিন সিদ্ধান্ত, কী ছাড়লাম, আর আজ হলে কী বদলাতাম।)
+
+**Trap:** Making up numbers like "40% more sales". The next question is "how did you measure it?"
+
+### Q: The engineer says your design will take three weeks. The deadline is one week. What do you do?
+
+> 🇧🇩 **সহজ বাংলায়:** রাগ নয়, হারও নয়। জিজ্ঞেস করো কোন অংশটা সময় নিচ্ছে। প্রায়ই একটা ছোট জিনিস তিন ভাগের দুই ভাগ সময় খায়, আর সেটা বাদ দিলেও মূল কাজ চলে।
+
+**What / How (ki/kivabe):** (1) Ask which part is expensive and why; often you do not know that a small animation needs a new library. (2) Separate **must have** (without it the user cannot finish or gets hurt) from **nice to have**. (3) Offer a smaller version that still solves the problem, using parts that exist already. (4) Write down what comes later, with a reason. (5) Never cut quietly: error messages and access for all are not decoration. Next time, bring the engineer in at the sketch stage.
+
+**Real-world scenario:** The date picker you drew needs two weeks. Three buttons, "today, tomorrow, other day", need two hours, and most people only want the first two.
+
+**Interview line:** "I ask which part costs the time, keep what the user cannot do without, and we agree on what comes in the next version." (বাংলা মানে: কোনটা দামি জেনে নিই, দরকারিটা রাখি, বাকিটা লিখে রাখি পরের জন্য।)
+
+**Trap:** "The developer did not follow my design." It says that you do not talk to them.
+
+### Q: How do you know that your design works?
+
+> 🇧🇩 **সহজ বাংলায়:** নিজের বা boss-এর পছন্দ দিয়ে নয়। পাঁচজন মানুষকে একটা কাজ দাও, চুপ করে দেখো কোথায় আটকায়। বের হওয়ার পর দেখো কতজন কাজটা শেষ করতে পারছে।
+
+**What / How (ki/kivabe):** **Before launch:** give about five people from the real group one task, say nothing, and note where they stop. Five people will show you most of the big problems, but they do not prove a percentage. **After launch:** choose one number that is close to the goal (how many finish the booking), and one that must not get worse (wrong bookings, support calls). If there are enough users, compare the old and the new at the same time. Say what you would do if the result is bad: look, change, or take it back.
+
+**Real-world scenario:** Do not ask "Do you like it?" People are polite and say yes. Say "Please pay this bill" and watch the thumb.
+
+**Interview line:** "I watch about five people do one real task before launch, then follow completion and one number that must not get worse." (বাংলা মানে: আগে পাঁচজনকে কাজ করতে দেখি, পরে কতজন শেষ করছে সেটা গুনি।)
+
+**Trap:** "The client liked it." That is a happy client, not a working design.
+
+## Part 14: Embedded and firmware engineer
+
+### Q: What rounds does an embedded interview usually have?
+
+> 🇧🇩 **সহজ বাংলায়:** C-ই আসল। সাথে hardware-এর সাথে কথা বলা, একসাথে অনেক কাজ চালানো, আর "যন্ত্রটা মাঝে মাঝে আটকে যায়, কেন?" ধরনের গল্প।
+
+**What / How (ki/kivabe):** Common parts: **C questions** (pointers, bits, `volatile`, memory), a small **coding** task such as a ring buffer, **RTOS** or bare-metal questions, buses (UART, I2C, SPI), a **debugging story**, and a small design such as "a battery sensor that sends data every hour". Many job posts now also ask for secure start-up and updates over the air, some for Zephyr or Rust. Read the post: car, medical, IoT and chip companies ask very different things. A project on a cheap board that you can explain to the last wire is worth more than a course certificate.
+
+**Real-world scenario:** "Tell me about your project." "It reads a temperature." "What happens when the sensor cable is pulled out?" That second question is the real interview.
+
+**Interview line:** "May I ask which chip and which RTOS the team uses, and whether the coding round is plain C or on a board?" (বাংলা মানে: কোন chip, কোন RTOS, আর code কি কাগজে না board-এ, জেনে নিই।)
+
+**Trap:** Saying "I know Arduino" and stopping there. Say what happens under `digitalWrite`.
+
+### Q: What does `volatile` do, and what does it not do?
+
+> 🇧🇩 **সহজ বাংলায়:** Compiler চালাক, সে ভাবে "এই মান তো কেউ বদলায়নি, আবার পড়ব কেন?" `volatile` বলে দেয়: বাইরের কেউ বদলাতে পারে, প্রতিবার নতুন করে পড়ো। কিন্তু এটা তালা নয়।
+
+**What / How (ki/kivabe):** It tells the compiler: read this from memory **every time**, and do every write, because something outside this code may change it. Three uses: a hardware register, a variable changed in an interrupt, and memory changed by DMA or another task. What it does **not** do: it does not make `count++` safe, because that is read, add, write, and an interrupt can come in the middle. It also does not make a 64-bit value safe on a 32-bit chip, because it needs two reads. For that, switch the interrupt off for a moment, or use an atomic type or a lock.
+
+**Real-world scenario:** `while(!done);` works in the debug build and hangs in the release build. The faster build read `done` once and never looked again. `volatile` fixes this one.
+
+**Interview line:** "Volatile forces a real read and write each time, but it gives no atomicity, so shared counters still need a critical section." (বাংলা মানে: প্রতিবার আসল মান পড়ায়, কিন্তু মাঝখানে কেউ ঢুকে পড়া থামায় না।)
+
+**Trap:** "Volatile makes it thread safe." This is the wrong answer they are waiting for.
+
+### Q: What must you never do inside an interrupt?
+
+> 🇧🇩 **সহজ বাংলায়:** Interrupt মানে দরজায় বেল। উঠে শুধু জিনিসটা নাও, আবার কাজে ফেরো। দরজায় দাঁড়িয়ে রান্না শুরু কোরো না, তাহলে পরের বেলটা শুনবে না।
+
+**What / How (ki/kivabe):** Keep it short: read the data, clear the flag, tell a task, leave. Do **not** wait, sleep, take a mutex, print, use `malloc`, or do long calculations. Use the special calls made for interrupts (in FreeRTOS their names end in `FromISR`). The heavy work goes to a task that wakes up. Also know the numbers: on ARM Cortex-M a **lower** number means a more urgent interrupt, while in FreeRTOS a **higher** number means a more important task. Many bugs come from mixing these two.
+
+**Real-world scenario:** Someone puts a `printf` in the interrupt of a serial port. It takes a few milliseconds, and in that time the next bytes are lost. The log made the bug.
+
+**Interview line:** "The interrupt grabs the data, clears the flag and wakes a task; anything slow or blocking happens in the task." (বাংলা মানে: Interrupt শুধু ধরে আর ডাক দেয়, আসল কাজ করে task।)
+
+**Trap:** Forgetting to clear the flag. The interrupt comes again at once, forever, and the main program stands still.
+
+### Q: What is priority inversion?
+
+> 🇧🇩 **সহজ বাংলায়:** Boss একটা চাবির জন্য অপেক্ষা করছেন, চাবি junior-এর হাতে। এদিকে মাঝারি একজন এসে junior-কে কাজই করতে দিচ্ছে না। ফলে boss আটকে আছেন মাঝারির জন্য।
+
+**What / How (ki/kivabe):** A low task holds a lock. A high task needs that lock and waits. A **middle** task, which needs no lock, keeps the low one from running. So the most important task waits for a less important one, and nobody knows for how long. **Fix: priority inheritance.** While the high task waits, the low one gets the high priority, finishes fast, gives the lock back, and becomes low again. A mutex in FreeRTOS does this; a binary semaphore does not. Better still: hold locks for a very short time, or let only one task own the thing and send it messages.
+
+**Real-world scenario:** It happened on Mars in 1997: the Pathfinder lander kept restarting. The engineers found this problem and switched priority inheritance on from Earth.
+
+**Interview line:** "A medium task starves the low task that holds the lock, so the high task waits. Priority inheritance lifts the holder until it releases." (বাংলা মানে: মাঝারি কাজটা চাবিওয়ালাকে আটকে রাখে; তাই চাবি ফেরত দেওয়া পর্যন্ত ওকে ওপরে তুলি।)
+
+**Trap:** Saying "raise the priority of the high task". It is already the highest. It is waiting for a lock, not for the CPU.
+
+### Q: Data comes fast on a serial port. Polling, interrupt or DMA?
+
+> 🇧🇩 **সহজ বাংলায়:** Polling: বারবার দরজা খুলে দেখা। Interrupt: বেল বাজলে যাওয়া। DMA: একজন লোক রাখা, সে সব বাক্স ঘরে তুলে শেষে একবার ডাকে।
+
+**What / How (ki/kivabe):** At 115,200 baud a byte comes about every **87 microseconds**. Polling wastes the CPU and may miss bytes. An interrupt per byte is simple and fine for slow data, but costs time at high speed. **DMA** copies the bytes to memory by itself and calls you at half full, at full, or when the line goes quiet. For messages of unknown length use DMA into a ring buffer plus the "line is idle" interrupt. Two traps: DMA happily writes over data that you have not read yet, and on chips with a data cache the CPU may see old memory, so clean the cache or use memory without cache.
+
+**Real-world scenario:** A GPS sends 500 bytes each second in one burst. With DMA the CPU sleeps, wakes twice, and reads two blocks. The battery lasts longer.
+
+**Interview line:** "For bursts I use DMA into a ring buffer with half, full and idle-line events, and I check for overrun." (বাংলা মানে: DMA নিজে তুলে রাখে, আমি অর্ধেক, পুরো আর চুপ হলে দেখি; উপচে পড়ল কি না সেটাও।)
+
+**Trap:** Saying "DMA is always best". For one button press it is only more code.
+
+### Q: The power goes off in the middle of a firmware update. How does the device survive?
+
+> 🇧🇩 **সহজ বাংলায়:** চলতি বাড়ি ভেঙে নতুন বাড়ি তুলো না। পাশের খালি জমিতে তোলো, পরীক্ষা করো, তারপর ওঠো। সমস্যা হলে পুরোনো বাড়ি তো আছেই।
+
+**What / How (ki/kivabe):** Two places in flash: **A** runs, **B** gets the new one. (1) Write the new version to B while A goes on working. (2) Check that it is complete (a hash) and that it is really ours (a **signature**; only the public key is in the device). (3) Change one small mark: "start B next time". (4) B starts as a **trial**. If it does not say "I am fine" in time, the watchdog restarts the device and the bootloader goes back to A. (5) Do not allow old versions with known holes. (6) Send it to 1% of the devices first. In the EU the Cyber Resilience Act adds a reason: makers must report exploited holes since 11 September 2026, and the main duties, with security updates among them, apply from 11 December 2027.
+
+**Real-world scenario:** 10,000 meters stand on roofs across the country. One bad update without a way back means 10,000 visits with a ladder.
+
+**Interview line:** "Write to the spare slot, verify the signature, boot it on trial, and fall back to the old slot unless the new one confirms it is healthy." (বাংলা মানে: খালি ঘরে লেখো, সই মেলাও, পরীক্ষায় চালাও, ঠিক না হলে পুরোনোটায় ফেরো।)
+
+**Trap:** Only checking the hash. It shows that the file is complete, not who made it.
+
+### Q: A device in the field freezes once a week. How do you find out why?
+
+> 🇧🇩 **সহজ বাংলায়:** তোমার টেবিলে কখনো আটকায় না, এটাই সমস্যা। তাই যন্ত্রটাকেই ডায়েরি লিখতে শেখাও: কেন restart হলো, তার আগে কী করছিল।
+
+**What / How (ki/kivabe):** (1) **Get evidence:** save the reset reason, the time since start, the version, the last few events, and the address where it crashed, in memory that survives a restart. (2) A **watchdog** brings it back, but feed it only when every important task has reported, not from a timer interrupt. (3) Compare: which version, which place, which time, warm or cold, weak power? (4) Usual reasons: a stack that is too small, memory that runs out slowly, two tasks waiting for each other, a counter that rolls over (a 32-bit millisecond counter goes back to zero after about **49.7 days**), power dips. (5) Make it happen faster on your table: short timers, bad power, thousands of messages. Change one thing at a time.
+
+**Real-world scenario:** All frozen devices are near a lift. When the motor starts, the voltage falls for a moment. No line of code was wrong.
+
+**Interview line:** "I make the device record its reset reason and last events, compare the affected units, then stress it until it fails on my desk." (বাংলা মানে: যন্ত্রকে দিয়ে লিখিয়ে নিই, মিল খুঁজি, তারপর আমার টেবিলে ভাঙাই।)
+
+**Trap:** "I would add a watchdog." It hides the problem. You still do not know the reason.
+
+### Q: Set, clear, flip and test one bit in a register.
+
+> 🇧🇩 **সহজ বাংলায়:** Register মানে একসারি সুইচ। একটা সুইচ বদলাতে গিয়ে বাকিগুলোতে যেন হাত না লাগে, এটাই পুরো খেলা।
+
+**What / How (ki/kivabe):** For bit `n`: **set** `reg |= (1u << n);` **clear** `reg &= ~(1u << n);` **flip** `reg ^= (1u << n);` **test** `if (reg & (1u << n))`. Write a field of 3 bits: first clear with a mask, then put the value in: `reg = (reg & ~(7u << 4)) | ((val & 7u) << 4);` (without `& 7u` a value that is too big spills into the next bits). Count the ones: `while (x) { x &= x - 1; count++; }`, because each round removes the lowest one. Say two more things: use `1u` and not `1`, and `|=` is read, change, write, so an interrupt in the middle can lose a change.
+
+**Real-world scenario:** "Is x a power of two?" `x != 0 && (x & (x - 1)) == 0`. 8 is 1000 and 7 is 0111, so together they give 0.
+
+**Interview line:** "I mask only my bits and leave the rest untouched, and I remember that read-modify-write is not atomic." (বাংলা মানে: শুধু নিজের bit ধরি, আর মনে রাখি মাঝখানে interrupt ঢুকতে পারে।)
+
+**Trap:** `reg = (1 << n);` It sets your bit and switches off all the others.
+
+### Q: AI wrote a driver for this sensor. What do you check?
+
+> 🇧🇩 **সহজ বাংলায়:** Code দেখতে ঠিক, compile-ও হয়। কিন্তু AI datasheet না পড়ে আন্দাজে register-এর ঠিকানা বসাতে পারে। তাই datasheet খুলে সংখ্যা ধরে ধরে মেলাও।
+
+**What / How (ki/kivabe):** AI is good at the shape of a driver and weak at the exact numbers of your chip. Check in this order. (1) **Addresses, bits and waiting times** against the datasheet, one by one, and the list of known chip faults too. (2) **Every wait has an end:** what if the sensor never answers? (3) What is called from an interrupt, and is it allowed there? (4) Shared data: `volatile`, atomic or a lock? (5) Memory: stack size, no `malloc` in a loop. (6) Then look at the wire with a **logic analyser**; it does not lie. Pull the cable out while it runs. Also ask whether the company allows its code or a secret datasheet to be given to an AI tool.
+
+**Real-world scenario:** The driver waits for "ready" with `while(!ready);`. On the table it always works. In a factory a cable comes loose and the whole machine stops.
+
+**Interview line:** "I check each register and timing against the datasheet, make sure every wait has a timeout, and confirm it on a logic analyser." (বাংলা মানে: সংখ্যা datasheet-এ মেলাই, প্রতিটা অপেক্ষার শেষ রাখি, আর তারে কী যাচ্ছে নিজে দেখি।)
+
+**Trap:** "It compiled and the value looks right." One right value on one warm day proves little.
+
+## Part 15: Game developer
+
+### Q: What rounds does a game developer interview usually have?
+
+> 🇧🇩 **সহজ বাংলায়:** তোমার বানানো একটা game চালিয়ে দেখে, তারপর C# বা C++, একটু অঙ্ক, আর "game আটকে আটকে চলে, কেন?" কোথাও একটা ছোট game বানিয়ে আনতে দেয়।
+
+**What / How (ki/kivabe):** Common parts: your **own game** (playable, with a short video), engine questions (Unity with C#, or Unreal with C++), some **maths** (vectors, angles, distance), a **performance** question, a small task to take home, and a talk with designers. The studio looks for two things: do you finish, and can you explain why it feels good? Rules about AI differ: at least one big studio says no AI in interviews and tests unless the test allows it, while others want people who use it every day. Ask before each round.
+
+**Real-world scenario:** One small game that is finished, with a menu, sound and an end, beats five big ones that stop at the first level.
+
+**Interview line:** "May I ask whether the test allows AI tools, which engine version you use, and whether you prefer a small finished game or a technical demo?" (বাংলা মানে: AI চলবে কি না, কোন engine, আর কী দেখতে চান, আগে জেনে নিই।)
+
+**Trap:** Sending a project that does not open. Send a build that runs, and a one-minute video.
+
+### Q: The game stutters. How do you find out why?
+
+> 🇧🇩 **সহজ বাংলায়:** 60 FPS মানে প্রতিটা ছবির জন্য 16.7 millisecond। গড় ঠিক থাকলেও একটা ছবি 60 millisecond নিলে চোখে ধরা পড়ে। তাই গড় নয়, সবচেয়ে খারাপ ছবিটা দেখো।
+
+**What / How (ki/kivabe):** (1) Set the budget: 1000 / 60 = **16.7 ms**; at 30 FPS it is 33.3 ms. (2) Measure on the **real phone** with the profiler, not in the editor. (3) Look at the slow frames, not at the average. (4) Is it the CPU or the GPU? They work side by side, so the slower one decides. (5) CPU spikes in Unity: garbage collection from new strings, lists and LINQ in `Update`; many `Instantiate` calls; loading a file. GPU: too many layers drawn over each other, heavy shaders, big screen size. (6) Change one thing and measure again.
+
+**Real-world scenario:** Every four seconds there is a small stop. The score text was built again in every frame: `"Score: " + score`. Now it changes only when the score changes, and the stop is gone.
+
+**Interview line:** "I set a frame budget, profile on the device, look at the worst frames, and find out whether the CPU or the GPU is over it." (বাংলা মানে: সময়ের সীমা ঠিক করি, আসল phone-এ মাপি, সবচেয়ে খারাপ ছবিটা ধরি।)
+
+**Trap:** Making the 3D models smaller as a first step. If the CPU is slow, nothing changes.
+
+### Q: Why does the character run faster on a better phone?
+
+> 🇧🇩 **সহজ বাংলায়:** প্রতি ছবিতে 1 পা হাঁটলে, যে phone সেকেন্ডে 120টা ছবি দেখায় সেখানে সে দ্বিগুণ হাঁটে। তাই "প্রতি ছবিতে" নয়, "প্রতি সেকেন্ডে" কত হাঁটবে বলো।
+
+**What / How (ki/kivabe):** Multiply by the time since the last frame: `position += speed * Time.deltaTime`. Speed is now per **second**. In Unity: input and movement you see go in `Update`; **physics** goes in `FixedUpdate`, which runs in equal steps (0.02 seconds by default); the camera that follows goes in `LateUpdate`. Read a key press in `Update`, because `FixedUpdate` may miss it. If one frame takes very long, limit the step, or the player goes through the wall.
+
+**Real-world scenario:** 5 metres per second. At 60 FPS each step is about 8.3 cm, at 120 FPS about 4.2 cm. After one second both have walked 5 metres.
+
+**Interview line:** "Movement is speed times delta time, physics runs in the fixed step, and input is read every frame." (বাংলা মানে: গতি সময় দিয়ে গুণ, physics সমান ধাপে, আর চাপ দেখি প্রতি ছবিতে।)
+
+**Trap:** Multiplying a mouse movement by delta time. It is already the movement of that frame.
+
+### Q: What is object pooling, and when do you not need it?
+
+> 🇧🇩 **সহজ বাংলায়:** প্রতিটা গুলির জন্য নতুন গুলি বানিয়ে ফেলে দেওয়া নয়। 30টা গুলি আগে থেকে রাখো, ছোড়ো, আবার তুলে নাও। চায়ের দোকানের কাপের মতো।
+
+**What / How (ki/kivabe):** Making and destroying objects costs time and leaves garbage, and that gives a spike in the middle of a fight. A **pool** makes them early, switches them off and gives them out again. Unity has one ready: `ObjectPool<T>` in `UnityEngine.Pool`. The bugs are always in the **reset**: old speed, old life, an old trail, a listener that was added twice. Decide what happens when it is empty: make more, or use the oldest one again. You do **not** need it for things that appear once, such as a boss. Measure first.
+
+**Real-world scenario:** A bullet comes back from the pool and flies sideways, because it still has the speed from its last life. One line in the reset fixes it.
+
+**Interview line:** "I pool things that appear often, reset every bit of state on reuse, and only after the profiler shows that spawning is the cost." (বাংলা মানে: যা বারবার আসে শুধু সেটাই, আর ফেরত নেওয়ার সময় সব মুছে নিই।)
+
+**Trap:** Forgetting that a pooled object is never destroyed, so `OnDestroy` never cleans up.
+
+### Q: How does an online game hide the delay?
+
+> 🇧🇩 **সহজ বাংলায়:** তুমি যাকে দেখছ, সে আসলে একটু আগের। তাই নিজের চরিত্র সাথে সাথে নড়ে (আন্দাজ), অন্যদের একটু দেরিতে মসৃণ করে দেখায়, আর গুলির বিচারে server সময় একটু পেছনে নেয়।
+
+**What / How (ki/kivabe):** Four tricks. (1) **Prediction:** your own move shows at once, before the server answers. (2) **Correction:** the server sends the true position; if yours differs, go back to it and play your later inputs again. (3) **Interpolation:** other players are shown a little in the past, about 100 ms, moving smoothly between two known points. (4) **Lag compensation:** for a shot, the server looks at where the target was when you fired. Fighting games often use **rollback**: guess the other player's input and replay if the guess was wrong. Strategy games often send only the commands (**lockstep**).
+
+**Real-world scenario:** You ran behind a wall and still got hit. On the screen of the other player you were still outside. Somebody must lose; the game chose the one who was hiding.
+
+**Interview line:** "Predict my own player, correct from the server, show others slightly in the past, and rewind time on the server to judge a hit." (বাংলা মানে: নিজেরটা আন্দাজে, অন্যেরটা একটু দেরিতে, আর বিচার হয় সময় পিছিয়ে।)
+
+**Trap:** "Use a faster server." Distance is the problem; light also needs time.
+
+### Q: A player changes the score in memory. How do you stop cheating?
+
+> 🇧🇩 **সহজ বাংলায়:** Phone player-এর হাতে, তাই phone-কে বিশ্বাস করা যাবে না। Phone বলবে "আমি গুলি করলাম", server ঠিক করবে লাগল কি না।
+
+**What / How (ki/kivabe):** The client sends what the player **wants**, not the **result**. The server checks: is this speed possible, was the gun ready, does he own this item? Coins, purchases and rank live only on the server, and a purchase is checked with the store before the item is given. For a small offline game do not spend months on it: hide the values a little and protect only the leaderboard, for example by throwing out scores that are impossible for the time played. Say the price: a server for every match costs money, so many small games let one player be the host, and then the host can cheat.
+
+**Real-world scenario:** The message "add 5,000 coins" is a hole. The message "I finished level 7" lets the server work out the coins itself.
+
+**Interview line:** "The client sends intentions, the server decides results, and anything worth money never lives only on the device." (বাংলা মানে: Phone ইচ্ছা জানায়, ফল ঠিক করে server।)
+
+**Trap:** Only hiding the code. It slows people down, but it does not stop them.
+
+### Q: "The jump feels bad." How do you fix it?
+
+> 🇧🇩 **সহজ বাংলায়:** অঙ্কে ঠিক, হাতে ভুল। Player একটু দেরিতে বা একটু আগে চাপে, আর game "না" বলে দেয়। ভালো game একটু ছাড় দেয়।
+
+**What / How (ki/kivabe):** Ask or watch: too slow, too floaty, or "I pressed and it did not jump"? Then the known tools: **coyote time**, you may still jump for about 0.1 seconds after leaving the edge; **jump buffer**, a press just before landing still counts; faster falling than rising; a short press gives a low jump; and an answer at once: sound, dust, a small squash. Put the numbers where a designer can change them while the game runs. Test it with a new player and say nothing.
+
+**Real-world scenario:** Players say "the button does not work". The record shows that they press 60 ms after leaving the edge. The button is fine, the rule was too strict.
+
+**Interview line:** "I find out what feels wrong, then add coyote time and a jump buffer, and put the values where the designer can tune them live." (বাংলা মানে: একটু দেরি আর একটু আগের চাপও মেনে নিই, আর সংখ্যাগুলো designer-এর হাতে দিই।)
+
+**Trap:** "The code is correct." A game is judged by the hand, not by the code.
+
+### Q: The game must run on a cheap phone. What do you do?
+
+> 🇧🇩 **সহজ বাংলায়:** আমাদের দেশের অনেক player-এর phone সস্তা, net-ও মাপা। তোমার ভালো phone-এ চলা কিছু প্রমাণ করে না। সবচেয়ে সস্তা phone-টা প্রথম দিন থেকে টেবিলে রাখো।
+
+**What / How (ki/kivabe):** Decide the lowest phone at the start and test on it every week. **Memory:** pictures take the most; compress them (ASTC), use smaller sizes, load each level apart, and unload it. When memory runs out, the phone closes the game without a message. **Drawing:** fewer different materials, a texture atlas, light that is baked in, fewer see-through layers. **Heat:** a phone that gets hot becomes slower, so 30 FPS that stays is better than 60 that falls. **Size:** a small first download, and the rest later on Wi-Fi. Give a low, middle and high setting and choose it by the phone.
+
+**Real-world scenario:** It runs well for three minutes and then slows down. No leak: the phone is hot. A test of 20 minutes finds it, a test of one minute never does.
+
+**Interview line:** "I pick the weakest target phone first, budget memory and frame time for it, and test for twenty minutes because of heat." (বাংলা মানে: সবচেয়ে দুর্বল phone ধরে মাপ ঠিক করি, আর গরম হওয়া পর্যন্ত চালাই।)
+
+**Trap:** Leaving it for the last month. Then every picture has to be made again.
+
+### Q: How do you use AI when you make games?
+
+> 🇧🇩 **সহজ বাংলায়:** AI দিয়ে ছোট যন্ত্র আর খসড়া বানাও, কিন্তু যা player দেখে বা শোনে সেখানে সাবধান। কার ছবি থেকে শেখা, দোকানে জানাতে হবে কি না, এসব প্রশ্ন আছে।
+
+**What / How (ki/kivabe):** Split it in two. **Behind the scenes:** editor tools, test data, first versions of code, searching a log. Useful, and you check it as always: allocations in `Update`, old API names, code that works in the editor but not on a phone. **What the player sees:** pictures, voices, text. Here ask about rights, the style of the game, the rule of the studio, and the rule of the shop; Steam, for example, asks you to declare AI content that players see. A character that talks with a model inside the game also needs limits: cost per player, delay, and what it must never say. Do not say "AI made my game"; say what you decided.
+
+**Real-world scenario:** AI writes an enemy that finds the player with a search through all objects in every frame. It works with 3 enemies and dies with 60. You find it because you measured.
+
+**Interview line:** "I use it for tools and first drafts, profile what it writes, and follow the studio's rule for anything players see or hear." (বাংলা মানে: যন্ত্র আর খসড়ায় কাজে লাগাই, মেপে নিই, আর player যা দেখে সেখানে studio-র নিয়ম মানি।)
+
+**Trap:** Using AI pictures in the test without saying so. Artists sit in the same room.
+
+## Part 16: Support engineer, technical support
+
+### Q: What rounds does a support engineer interview usually have now?
+
+> 🇧🇩 **সহজ বাংলায়:** একটা ভাঙা জিনিস দিয়ে দেখে কোন ক্রমে খোঁজো, একজন রাগী customer-এর সাথে কথা বলায়, একটা email লেখায়, আর কিছু log, SQL বা network-এর প্রশ্ন।
+
+**What / How (ki/kivabe):** Common parts: a **troubleshooting** case, a **written reply** to a customer, a **role play** with an angry person, technical basics (HTTP, logs, simple SQL, Linux or network), and a story about a hard ticket. Easy questions now often go to a chatbot first, so companies look for people who handle the rest: unclear problems, upset customers, and mistakes made by the bot. In some places they give you an answer drafted by AI and ask you to correct it. In Bangladesh many posts also mean phone calls, visits and installing the software, so ask about shifts and travel.
+
+**Real-world scenario:** "The software does not work." They do not want the solution. They want your first three questions.
+
+**Interview line:** "May I ask how tickets reach the team, what the bot already answers, and whether the role has night shifts or customer visits?" (বাংলা মানে: কোন কাজ bot করে, কোনটা আমার, আর রাত বা বাইরে যাওয়া আছে কি না।)
+
+**Trap:** Calling it "a way into a developer job". Maybe it is true, but say first why this work is good.
+
+### Q: A customer writes: "I click login and nothing happens." What do you do?
+
+> 🇧🇩 **সহজ বাংলায়:** আন্দাজে "cache মুছুন" বলো না। আগে তিনটা জিনিস জানো: একজনের, না সবার? কবে থেকে? কী বদলেছে? তারপর এমন প্রশ্ন করো যাতে অর্ধেক কারণ একবারে বাদ যায়।
+
+**What / How (ki/kivabe):** (1) **How big:** one user, one company or everybody? If everybody, it is an incident; tell the team now. (2) **When and what changed:** new version, new password, new office network? (3) **Cut in half:** another browser, another network, another user on the same computer. (4) **See it yourself:** open the Network tab of the browser. No request: the page or an add-on stops it. 401: wrong login. 403: known, but not allowed. 429: too many tries. 500: our server; look for the request id in the log. (5) Tell the customer what you found and when you will write again. (6) Write down the reason, so that the next person needs two minutes.
+
+**Real-world scenario:** It fails only in one office, and only with one browser. An add-on for blocking ads stops our login script. You find it in three questions, without touching the server.
+
+**Interview line:** "First I find out how many are affected and what changed, then each question I ask cuts the possible causes in half." (বাংলা মানে: কতজনের, কী বদলেছে; তারপর প্রতি প্রশ্নে অর্ধেক কারণ বাদ।)
+
+**Trap:** "Please clear your cache and try again" as the first line. The customer has heard it ten times.
+
+### Q: Role play: the customer is shouting. The system has been down for two hours.
+
+> 🇧🇩 **সহজ বাংলায়:** আগে মানুষ, পরে যন্ত্র। বাধা দিও না, "শান্ত হোন" বোলো না। ক্ষতিটা নিজের মুখে বলো, তারপর বলো এখন কী হচ্ছে আর কখন আবার জানাবে।
+
+**What / How (ki/kivabe):** (1) Listen to the end. (2) Say the **damage** in your own words: "Your shop could not take payments since ten o'clock." (3) Say sorry for that, one time, without excuses and without blaming another team. (4) Say what you **know**, what you do **not** know, and what is being done. (5) Give a time for the **next message**, not for the repair, and keep it, even when there is nothing new. (6) Offer a way to work until then, if there is one. If the person insults you: calm, polite, one clear limit, then a senior.
+
+**Real-world scenario:** "I do not have the repair time yet. I will call you at 12:30 with news, even if it is not fixed. Until then you can take orders on the paper form; I am sending it now."
+
+**Interview line:** "Two hours without payments is serious, and I am sorry. I do not have a repair time yet, but I will call you at 12:30 either way." (বাংলা মানে: ক্ষতিটা মানি, যা জানি না সেটাও বলি, আর পরের ফোনের সময় দিই।)
+
+**Trap:** Promising "it will be fixed in ten minutes" only to end the call. The second call is worse.
+
+### Q: When do you escalate, and what do you write?
+
+> 🇧🇩 **সহজ বাংলায়:** দুটো ভুল: সবকিছু ওপরে পাঠানো, আর নিজের কাছে তিন দিন ধরে রাখা। টাকা, data বা অনেক মানুষের সমস্যা হলে সাথে সাথে। পাঠানোর সময় এমনভাবে লেখো যেন developer-এর একটাও প্রশ্ন না থাকে।
+
+**What / How (ki/kivabe):** **At once:** data lost or seen by the wrong person, money wrong, many customers down. **After a set time:** when you have done your steps and it does not move, or the promised time is near. The note has: one line on what is broken; **who and how many**; steps to repeat it; what should happen and what happens; time with time zone, version, account id and request id; what you **already tried**; a way around, if any; and what you need, by when. No passwords and no full card numbers. You stay the one who talks to the customer.
+
+**Real-world scenario:** "Login broken, please check urgently" comes back with five questions. "Since 10:05, all users of company 311, error 500, request id 8f2c, began after version 4.2, other companies fine" is taken at once.
+
+**Interview line:** "I escalate early for data, money or many users, and I send steps, impact, request ids and what I already ruled out." (বাংলা মানে: Data, টাকা বা অনেক মানুষ হলে সাথে সাথে; সাথে প্রমাণ আর কী কী বাদ দিয়েছি।)
+
+**Trap:** Passing the ticket on and forgetting the customer. For them you are the company.
+
+### Q: Here is a reply drafted by AI. Would you send it?
+
+> 🇧🇩 **সহজ বাংলায়:** ভাষা সুন্দর, আত্মবিশ্বাসও আছে, আর ঠিক এ কারণেই বিপদ। আগে দেখো কথাটা সত্যি কি না, তারপর এমন কিছু কথা দিয়ে ফেলেছে কি না যা আমরা দিতে পারি না।
+
+**What / How (ki/kivabe):** Read it in this order. (1) **True?** Does this button or setting exist in the customer's version? Check it. (2) **Promise?** A refund, a date, a discount that nobody approved? The company may have to keep it. (3) **The question:** does it answer what was asked, or only a similar question? (4) **Private:** does it show another customer's data or an inside note? (5) **Tone:** a cheerful "Great question!" to someone who lost money is an insult. (6) **Next step:** one clear action. Then correct it, and report the mistake, so that the help text or the bot gets better. One wrong article makes a hundred wrong answers.
+
+**Real-world scenario:** The draft says "You will get your refund in 24 hours." The rule is 7 working days. One word from the bot, and next week you have an angry customer with proof.
+
+**Interview line:** "I check the facts and the promises before the tone, fix the draft, and then fix the article it learned from." (বাংলা মানে: আগে সত্যি আর কথা দেওয়া, পরে ভাষা; শেষে যে লেখা থেকে ভুলটা এল, সেটাও ঠিক করি।)
+
+**Trap:** Only correcting the grammar.
+
+### Q: Ten tickets are open and your shift has just started. Which one first?
+
+> 🇧🇩 **সহজ বাংলায়:** যে সবচেয়ে জোরে চেঁচায় সে নয়, যার ক্ষতি সবচেয়ে বেশি আর সময় সবচেয়ে কম। দশটা একবার পড়ো, পাঁচ মিনিট, তারপর ক্রম।
+
+**What / How (ki/kivabe):** First read all of them, five minutes. Look for the same problem in several: three tickets with the same error may be one incident. Then order by **damage** (money, data, how many people), by **time left** in the promise (SLA), and by whether there is **another way** to work. Send a short first answer to the ones that must wait: "I have it, I will write by 3 pm." Answer the two-minute ones together. Tell your lead early when a promise will be missed, not after it.
+
+**Real-world scenario:** An important customer wants a new logo colour today. A small shop cannot take payments. The shop goes first, and the big customer gets a time.
+
+**Interview line:** "I scan all of them for a common cause, then order by damage and time left, and everybody who waits gets a time from me." (বাংলা মানে: আগে সব পড়ি, মিল খুঁজি, ক্ষতি আর সময় ধরে সাজাই, বাকিদের সময় বলি।)
+
+**Trap:** Starting at the top and working down.
+
+### Q: You may read the production database. A customer says an order is missing. What do you do?
+
+> 🇧🇩 **সহজ বাংলায়:** শুধু দেখো, কিছু বদলিও না। Customer-এর নাম নয়, id ধরে খোঁজো। আর "নেই" বলার আগে দেখো: অন্য অবস্থায়, অন্য তারিখে, না অন্য account-এ আছে কি না।
+
+**What / How (ki/kivabe):** Use a read-only login and, if there is one, the copy (replica). Always put a filter and a limit: `SELECT id, status, created_at FROM orders WHERE customer_id = 311 AND created_at >= '2026-12-29' ORDER BY id DESC LIMIT 20;` Think of the usual reasons: the time zone (our database is in UTC, Dhaka is 6 hours ahead), a cancelled or draft status that the page hides, a second account with another phone number, a payment that went through while the order failed. Then the log with that time. If something must be changed, a second person checks it, it is written down, and it is done by the agreed tool, not by hand at night.
+
+**Real-world scenario:** The customer ordered at 2 am on the 30th. In the database it is 8 pm on the 29th. The report by date does not show it. Nothing is lost.
+
+**Interview line:** "Read-only, by id, with a limit. I check time zone, status and a second account before I say that it does not exist." (বাংলা মানে: শুধু পড়ি; সময়, অবস্থা আর অন্য account দেখে তবেই বলি নেই।)
+
+**Trap:** Running an `UPDATE` to "help quickly", with no `WHERE` and no second pair of eyes.
+
+### Q: The same question comes forty times a month. What do you do?
+
+> 🇧🇩 **সহজ বাংলায়:** চল্লিশবার ভালো করে উত্তর দেওয়া কাজ নয়, একচল্লিশতমটা যেন না আসে সেটাই কাজ। গোনো, দেখাও, আর যেখানে সমস্যা সেখানে ঠিক করাও।
+
+**What / How (ki/kivabe):** (1) **Count** it: give it a label, note how many and how many minutes each. (2) Ask why people have to ask: the button is hidden, the message is unclear, or it is a real bug. (3) Fix it at the best place: **the product** first (a clearer text costs one hour), then a **help article** in the words that customers use, then the bot. (4) Take it to the product team with numbers and three real sentences from customers, not with "people complain a lot". (5) Count again a month later.
+
+**Real-world scenario:** "Where is my invoice?" 40 times, 6 minutes each: 4 hours a month. A link in the payment email needs one hour, one time.
+
+**Interview line:** "I count it, bring the product team the numbers and real quotes, and check a month later whether it went down." (বাংলা মানে: গুনি, সংখ্যা আর customer-এর কথা দেখাই, এক মাস পরে আবার গুনি।)
+
+**Trap:** Being proud of how fast you answer it.
 
 ## Cross-reference map: already deep, do not re-read here
 
